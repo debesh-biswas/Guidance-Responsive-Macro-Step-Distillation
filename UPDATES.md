@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-10-06 — In progress
+
+- **Work unit:** E1 oracle-state response
+- **Branch:** `E1-oracle-response`
+- **Summary:** Registered the oracle-state response-learning experiment before implementation or execution.
+- **Important files:** `experiments/E1-oracle-response/spec.md`.
+- **Decision:** Freeze the protocol defined in `docs/RESEARCH_PLAN.md`; test archives remain inaccessible to E1.
+- **Verification:** Specification reviewed against the proposal and research plan; no experiment run has started.
+- **Known issues:** Formal execution requires the user's SCC project, module, and storage selections.
+- **Next step:** Implement the smallest tested response-training and evaluation path, then prepare the SCC job script.
+
 ## 2026-10-06 — Completed
 
 - **Work unit:** W2 research plan
