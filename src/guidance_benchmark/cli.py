@@ -450,6 +450,222 @@ def _compare_responses(args: argparse.Namespace) -> None:
         )
 
 
+def _save_a1_figure(
+    report: dict[str, object],
+    rows: list[dict[str, object]],
+    images: dict[tuple[int, str, str], np.ndarray],
+    output: Path,
+) -> None:
+    from .analysis import FAILURE_FLAGS, select_representative_keys
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figure = plt.figure(figsize=(14, 9))
+    grid = figure.add_gridspec(3, 4, height_ratios=(1.2, 1, 1))
+
+    validity = figure.add_subplot(grid[0, 0])
+    methods = ("scalar", "learned", "oracle")
+    validity.bar(
+        methods,
+        [report["aggregate"][method]["valid_image_rate"]["mean"] for method in methods],
+    )
+    validity.set_ylim(0, 1)
+    validity.set_title("Valid-image rate")
+
+    transitions = figure.add_subplot(grid[0, 1])
+    transition_values = report["paired_validity_transitions"]
+    transition_labels = ("both valid", "S valid / L invalid", "S invalid / L valid", "both invalid")
+    transitions.barh(transition_labels, list(transition_values.values()))
+    transitions.set_title("Paired scalar/learned validity")
+
+    failures = figure.add_subplot(grid[0, 2:])
+    rates = report["primary_cohort"]["failure_flag_rates"]
+    failures.bar([flag.replace("_", "\n") for flag in FAILURE_FLAGS], [rates[flag] for flag in FAILURE_FLAGS])
+    failures.axhline(0.5, color="black", linestyle="--", linewidth=1)
+    failures.set_ylim(0, 1)
+    failures.set_title("Flags in scalar-valid / learned-invalid cohort")
+
+    representatives = select_representative_keys(rows, limit=4)
+    row_index = {
+        (int(row["seed"]), str(row["sample_id"]), str(row["method"])): row for row in rows
+    }
+    for column in range(4):
+        for row_number, method in enumerate(("scalar", "learned"), start=1):
+            axis = figure.add_subplot(grid[row_number, column])
+            if column >= len(representatives):
+                axis.axis("off")
+                continue
+            seed, sample_id = representatives[column]
+            axis.imshow(images[(seed, sample_id, method)], cmap="gray", vmin=0, vmax=1)
+            diagnostic = row_index[(seed, sample_id, method)]
+            axis.scatter(
+                diagnostic["target_x"] * 31,
+                diagnostic["target_y"] * 31,
+                marker="x",
+                color="red",
+                s=30,
+            )
+            axis.set_title(f"{method} | s={seed}\n{sample_id}", fontsize=8)
+            axis.axis("off")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    figure.tight_layout()
+    figure.savefig(output, dpi=150)
+    plt.close(figure)
+
+
+def _analyze_e1_validity(args: argparse.Namespace) -> None:
+    import torch
+
+    from .analysis import (
+        diagnose_method,
+        render_summary_markdown,
+        summarize_diagnostics,
+        write_diagnostics_csv,
+        write_json,
+    )
+    from .response import load_response, predict_response
+    from .teacher import load_teacher, select_device, teacher_intervention_responses
+
+    started = datetime.now(timezone.utc)
+    with np.load(args.targets) as target_file:
+        all_targets = target_file["targets"]
+        all_ids = target_file["sample_ids"]
+    if args.target_offset + args.count > len(all_targets):
+        raise ValueError("target file contains fewer rows than requested")
+    targets = all_targets[args.target_offset : args.target_offset + args.count]
+    sample_ids = all_ids[args.target_offset : args.target_offset + args.count]
+
+    device = select_device(args.device)
+    teacher, _ = load_teacher(args.teacher_checkpoint, device)
+    response_model, response_metadata = load_response(args.response_checkpoint, device)
+    if response_metadata["intervention_time"] != args.intervention_time:
+        raise ValueError("response checkpoint intervention time does not match analysis")
+    if response_metadata["guidance_strength"] != args.guidance_strength:
+        raise ValueError("response checkpoint guidance strength does not match analysis")
+    scalar = float(response_metadata["fitted_scalar"])
+
+    rows: list[dict[str, object]] = []
+    images: dict[tuple[int, str, str], np.ndarray] = {}
+    for seed in args.seeds:
+        result = teacher_intervention_responses(
+            teacher,
+            targets=torch.from_numpy(targets),
+            steps=args.steps,
+            intervention_time=args.intervention_time,
+            guidance_strength=args.guidance_strength,
+            device=device,
+            seed=seed,
+        )
+        learned = predict_response(
+            response_model,
+            result["state"],
+            result["delta"],
+            args.intervention_time,
+            device,
+        )
+        corrections = {
+            "scalar": scalar * result["delta"],
+            "learned": learned,
+            "oracle": result["response"],
+        }
+        for method, correction in corrections.items():
+            raw = result["unguided"] + correction
+            rows.extend(
+                diagnose_method(
+                    raw.numpy(),
+                    correction.numpy(),
+                    result["response"].numpy(),
+                    result["delta"].numpy(),
+                    targets,
+                    sample_ids,
+                    seed=seed,
+                    method=method,
+                )
+            )
+            clamped = raw.clamp(0, 1).numpy()
+            for sample_id, image in zip(sample_ids, clamped):
+                images[(seed, str(sample_id), method)] = image
+
+    method_order = {"scalar": 0, "learned": 1, "oracle": 2}
+    rows.sort(key=lambda row: (int(row["seed"]), str(row["sample_id"]), method_order[str(row["method"])]))
+    analysis = summarize_diagnostics(rows)
+
+    reproduction: dict[str, object] | None = None
+    if args.reference_report:
+        reference = json.loads(args.reference_report.read_text())
+        comparisons: dict[str, float] = {}
+        for method in ("scalar", "learned", "oracle"):
+            for metric in (
+                "valid_image_rate",
+                "constraint_satisfaction_rate",
+                "position_error_valid_mean",
+                "response_mse_to_oracle",
+            ):
+                observed = analysis["aggregate"][method][metric]["mean"]
+                expected = reference["aggregate"][method][metric]["mean"]
+                if observed is None or expected is None:
+                    difference = 0.0 if observed is None and expected is None else float("inf")
+                else:
+                    difference = abs(float(observed) - float(expected))
+                comparisons[f"{method}.{metric}"] = difference
+        maximum = max(comparisons.values(), default=0.0)
+        reproduction = {
+            "reference_report": str(args.reference_report),
+            "reference_report_sha256": _sha256(args.reference_report),
+            "absolute_differences": comparisons,
+            "maximum_absolute_difference": maximum,
+            "tolerance": args.reproduction_tolerance,
+            "passed": maximum <= args.reproduction_tolerance,
+        }
+        if not reproduction["passed"]:
+            raise RuntimeError("A1 replay does not reproduce the registered E1 aggregate")
+
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "teacher_checkpoint": str(args.teacher_checkpoint),
+        "teacher_checkpoint_sha256": _sha256(args.teacher_checkpoint),
+        "response_checkpoint": str(args.response_checkpoint),
+        "response_checkpoint_sha256": _sha256(args.response_checkpoint),
+        "targets": str(args.targets),
+        "targets_sha256": _sha256(args.targets),
+        "dataset_manifest_sha256": _sha256(args.targets.parent / "manifest.json"),
+        "resolved_config": {
+            "target_offset": args.target_offset,
+            "count": args.count,
+            "seeds": args.seeds,
+            "steps": args.steps,
+            "intervention_time": args.intervention_time,
+            "guidance_strength": args.guidance_strength,
+            "fitted_scalar": scalar,
+        },
+        "reference_reproduction": reproduction,
+        **analysis,
+    }
+    write_diagnostics_csv(rows, args.csv)
+    write_json(report, args.report)
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.write_text(render_summary_markdown(report))
+    _save_a1_figure(report, rows, images, args.figure)
+    print(
+        f"A1 cohort={report['primary_cohort']['count']} "
+        f"dominant={report['dominant_mechanisms']} "
+        f"follow-up={report['recommended_follow_up']}"
+    )
+
+
+def _summarize_a1_validity(args: argparse.Namespace) -> None:
+    from .analysis import render_summary_markdown
+
+    report = json.loads(args.report.read_text())
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(render_summary_markdown(report))
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gr-benchmark")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -546,6 +762,34 @@ def _parser() -> argparse.ArgumentParser:
     response.add_argument("--seed", type=int, default=41)
     response.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
     response.set_defaults(handler=_train_response)
+
+    analyze = commands.add_parser("analyze-e1-validity", help="diagnose the E1 learned-response validity deficit")
+    analyze.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt"))
+    analyze.add_argument("--response-checkpoint", type=Path, default=Path("artifacts/e1-response.pt"))
+    analyze.add_argument("--targets", type=Path, default=Path("data/benchmark/validation_targets.npz"))
+    analyze.add_argument("--reference-report", type=Path, default=Path("reports/e1-oracle-response.json"))
+    analyze.add_argument("--csv", type=Path, default=Path("results/A1-e1-validity-analysis/per-sample.csv"))
+    analyze.add_argument("--report", type=Path, default=Path("reports/a1-e1-validity.json"))
+    analyze.add_argument("--figure", type=Path, default=Path("reports/a1-e1-validity.png"))
+    analyze.add_argument("--summary", type=Path, default=Path("reports/a1-e1-validity-summary.md"))
+    analyze.add_argument("--target-offset", type=int, default=200)
+    analyze.add_argument("--count", type=int, default=800)
+    analyze.add_argument("--steps", type=int, default=50)
+    analyze.add_argument("--intervention-time", type=float, default=0.5)
+    analyze.add_argument("--guidance-strength", type=float, default=200.0)
+    analyze.add_argument("--seeds", type=int, nargs="+", default=[29, 31, 37])
+    analyze.add_argument("--reproduction-tolerance", type=float, default=1e-6)
+    analyze.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    analyze.set_defaults(handler=_analyze_e1_validity)
+
+    summarize = commands.add_parser("summarize-a1-validity", help="render the committed A1 summary")
+    summarize.add_argument("--report", type=Path, default=Path("reports/a1-e1-validity.json"))
+    summarize.add_argument(
+        "--output",
+        type=Path,
+        default=Path("analysis/A1-e1-validity-analysis/summary.md"),
+    )
+    summarize.set_defaults(handler=_summarize_a1_validity)
     return parser
 
 
