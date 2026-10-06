@@ -1,0 +1,23 @@
+# SCC Job Log
+
+Record every formal SCC job here. Add the submission details when the job is
+queued and fill in the end time, actual runtime, execution host, GPU model, exit
+status, and report paths after it leaves the scheduler.
+
+## Job 7899825 — E1 oracle-state response
+
+- **Description:** Recreated the registered teacher, trained the oracle-state response model, and evaluated E1 on the fixed validation partition and seeds.
+- **Branch / commit:** `E1-oracle-response` / `3a1e4e0689c679ab9adbb117561b4c3075d53fee`
+- **SCC project:** `cs505am`
+- **Submitted:** 2026-10-06 12:32:01 EDT
+- **Started:** 2026-10-06 12:32:41 EDT
+- **Ended:** 2026-10-06 14:10:52 EDT
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 8 CPU cores, and a 12-hour wall-time limit.
+- **Execution host:** `scc-204.scc.bu.edu`
+- **GPU model:** NVIDIA Tesla V100-SXM2-16GB.
+- **Actual runtime:** 1:38:11 (5,891 seconds), from scheduler start to end.
+- **Combined scheduler output:** `runs/grmd-e1.o7899825`.
+- **Generated reports:** `reports/e1-teacher-training.json`, `reports/e1-response-training.json`, `reports/e1-oracle-response.json`, and `reports/e1-oracle-response.png`.
+- **Result:** The learned response beat the scalar baseline on response MSE (`0.005005 < 0.015315`) and constraint satisfaction (`0.03292 > 0.02250`) but failed the validity criterion (`0.72958` versus `0.84833`; maximum permitted deficit `0.02`). E1 therefore failed its registered gate.
+- **Provenance note:** The teacher-training report records `git_dirty=true` because Grid Engine created its untracked scheduler-output file in the repository root before that report captured provenance. The response-training and evaluation reports record clean commit `3a1e4e0`; no tracked source file differed from that commit.

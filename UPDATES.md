@@ -1,15 +1,16 @@
 # Project Updates
 
-## 2026-10-06 — In progress
+## 2026-10-06 — Completed
 
 - **Work unit:** E1 oracle-state response
 - **Branch:** `E1-oracle-response`
-- **Summary:** Registered and implemented oracle-state response learning: true-state capture, deterministic response training and best-checkpoint selection, learned-baseline evaluation, provenance reports, and an SCC batch entrypoint.
-- **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `scripts/run_e1_scc.sh`, `tests/`, and `README.md`.
-- **Decision:** Freeze the protocol defined in `docs/RESEARCH_PLAN.md`; test archives remain inaccessible to E1.
-- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 23 tests passed. `.venv/bin/python -m compileall -q src tests` and `git diff --check` passed. The local CLI smoke test used four training examples, two teacher steps, one epoch, and CPU; it is not research evidence.
-- **Known issues:** No formal run has started because this session cannot reach SCC. The work unit remains in progress and must not merge until the scheduled run ID, resources, outputs, and pass/fail result are recorded. Submission still requires the user's SCC project, prepared CUDA environment, and repository path.
-- **Next step:** On SCC, submit `qsub -P <project> -v GRMD_REPO=<absolute-repository-path> scripts/run_e1_scc.sh`, then record the job ID and returned reports here.
+- **Summary:** Registered, implemented, and ran oracle-state response learning: true-state capture, deterministic response training and best-checkpoint selection, learned-baseline evaluation, provenance reports, and an SCC batch entrypoint. Updated the entrypoint to keep future scheduler logs under ignored `runs/`.
+- **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `scripts/run_e1_scc.sh`, `JOB_LOG.md`, `tests/`, and `README.md`.
+- **Decision:** E1 failed its registered gate. The learned method beat the scalar baseline on response MSE and constraint satisfaction but exceeded the permitted two-point validity deficit, so E2 must not start.
+- **Formal run:** SCC job `7899825`, commit `3a1e4e0`, validation seeds 29/31/37, NVIDIA Tesla V100-SXM2-16GB, runtime 1:38:11. Learned versus scalar aggregate metrics: response MSE `0.005005` versus `0.015315`; CSR `0.03292` versus `0.02250`; valid-image rate `0.72958` versus `0.84833`.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 23 tests passed before submission. The scheduled job completed with `failed=0` and `exit_status=0`; all registered reports were generated. `bash -n scripts/run_e1_scc.sh`, `.venv/bin/python -m compileall -q src tests`, and `git diff --check` passed after the scheduler-log fix.
+- **Known issues:** The teacher-training report records a dirty tree solely because Grid Engine initially opened its untracked output file in the repository root. Response-training and evaluation reports record the clean submitted commit. Full runtime reports and checkpoints remain ignored as designed.
+- **Next step:** Allocate `A1-e1-validity-analysis` to diagnose where the learned correction creates invalid disks, using only E1 artifacts and the registered validation data. Do not start E2 or tune a replacement model until that analysis motivates a new pre-run experiment specification.
 
 ## 2026-10-06 — Completed
 

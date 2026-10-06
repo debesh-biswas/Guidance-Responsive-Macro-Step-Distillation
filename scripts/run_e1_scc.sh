@@ -1,5 +1,7 @@
 #!/bin/bash -l
 #$ -N grmd-e1
+#$ -cwd
+#$ -o runs
 #$ -j y
 #$ -l h_rt=12:00:00
 #$ -l gpus=1

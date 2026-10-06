@@ -206,10 +206,14 @@ local smoke run can use `train-response` with `--train-limit`, one epoch, and
 two teacher steps. Formal E1 runs on SCC with the versioned job script:
 
 ```bash
+mkdir -p runs
 qsub -P <project> -v GRMD_REPO=/projectnb/<project>/<username>/guidance-response scripts/run_e1_scc.sh
 ```
 
 Use the Python/CUDA environment prepared for this repository before submission.
+The `runs/` directory must exist before submission because Grid Engine opens the
+combined job log before the script starts. The job script routes that log into
+the ignored directory so scheduler output does not mark the Git tree dirty.
 The script recreates the teacher, trains the response model, and evaluates all
 registered baselines on validation rows 200–999. Keep the generated checkpoints
 and reports outside Git; record the returned scheduler job ID in `UPDATES.md`.
