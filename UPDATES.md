@@ -8,8 +8,9 @@
 - **Important files:** `analysis/A1-e1-validity-analysis/spec.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a1_scc.sh`, `tests/test_analysis.py`, and `README.md`.
 - **Decision:** Replay only E1 validation rows 200--999 and seeds 29/31/37; diagnose paired scalar-valid/learned-invalid cases without retraining, changing the protocol, or loading test data.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 26 tests passed, including every invalidity flag, overlapping failures, deterministic row ordering, tiny end-to-end replay, aggregate reproduction, and generated summary equivalence. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a1_scc.sh`, and `git diff --check` passed.
-- **Known issues:** The aggregate E1 report omitted per-sample inspections, so the formal A1 result still requires the registered deterministic SCC replay from the frozen checkpoints.
-- **Next step:** Run the full local suite, commit the implementation, then submit the A1 SCC replay from a clean commit.
+- **SCC job:** `7908798`, submitted held at 2026-10-06 19:00:55 EDT with one GPU, 16 GB GPU memory, four CPU cores, and a one-hour ceiling.
+- **Known issues:** The aggregate E1 report omitted per-sample inspections, so the formal A1 result awaits the registered deterministic SCC replay from the frozen checkpoints.
+- **Next step:** Commit this job registration, release job `7908798`, report its expected duration, and wait for the user's status check rather than monitoring continuously.
 
 ## 2026-10-06 — Completed
 

@@ -4,6 +4,23 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7908798 — A1 E1 validity-failure analysis
+
+- **Description:** Replay the fixed E1 validation evaluation and diagnose paired scalar-valid/learned-invalid outputs without retraining.
+- **Branch / implementation commit:** `A1-e1-validity-analysis` / `7b989d835ce1b19ee69ca2d85ff8af31adb40cbe`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-06 19:00:55 EDT, initially held for job-log registration.
+- **Started:** Pending release and scheduling.
+- **Ended:** Pending.
+- **Status:** Held after submission; release follows the metadata commit.
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, and a 1-hour wall-time limit.
+- **Execution host:** Pending.
+- **GPU model:** Pending.
+- **Actual runtime:** Pending.
+- **Estimated duration:** About 5--15 minutes after scheduling; the enforced upper bound is 1 hour.
+- **Combined scheduler output:** `runs/grmd-a1.o7908798`.
+- **Expected outputs:** `results/A1-e1-validity-analysis/per-sample.csv`, `reports/a1-e1-validity.json`, `reports/a1-e1-validity.png`, and `reports/a1-e1-validity-summary.md`.
+
 ## Job 7899825 — E1 oracle-state response
 
 - **Description:** Recreated the registered teacher, trained the oracle-state response model, and evaluated E1 on the fixed validation partition and seeds.
