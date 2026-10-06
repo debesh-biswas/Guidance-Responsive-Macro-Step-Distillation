@@ -4,12 +4,12 @@
 
 - **Work unit:** E1 oracle-state response
 - **Branch:** `E1-oracle-response`
-- **Summary:** Registered the oracle-state response-learning experiment, exposed the true intervention state, and added the tested response-model training/checkpoint path.
-- **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `tests/test_teacher.py`, `tests/test_response.py`.
+- **Summary:** Registered and implemented oracle-state response learning: true-state capture, deterministic response training and best-checkpoint selection, learned-baseline evaluation, provenance reports, and an SCC batch entrypoint.
+- **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `scripts/run_e1_scc.sh`, `tests/`, and `README.md`.
 - **Decision:** Freeze the protocol defined in `docs/RESEARCH_PLAN.md`; test archives remain inaccessible to E1.
-- **Verification:** Focused response tests passed (3 tests); no formal experiment run has started.
-- **Known issues:** Formal execution requires the user's SCC project, module, and storage selections.
-- **Next step:** Connect response training and evaluation to the CLI, add provenance, and prepare the SCC job script.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 23 tests passed. `.venv/bin/python -m compileall -q src tests` and `git diff --check` passed. The local CLI smoke test used four training examples, two teacher steps, one epoch, and CPU; it is not research evidence.
+- **Known issues:** No formal run has started because this session cannot reach SCC. The work unit remains in progress and must not merge until the scheduled run ID, resources, outputs, and pass/fail result are recorded. Submission still requires the user's SCC project, prepared CUDA environment, and repository path.
+- **Next step:** On SCC, submit `qsub -P <project> -v GRMD_REPO=<absolute-repository-path> scripts/run_e1_scc.sh`, then record the job ID and returned reports here.
 
 ## 2026-10-06 — Completed
 

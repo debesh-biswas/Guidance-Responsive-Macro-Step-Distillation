@@ -146,6 +146,11 @@ def train_response(
         "history": history,
         "model_state": best_state,
     }
+    scalar = checkpoint["fitted_scalar"]
+    checkpoint["training_response_mse"] = {
+        "identity": float(F.mse_loss(training["delta"], training["response"])),
+        "scalar": float(F.mse_loss(scalar * training["delta"], training["response"])),
+    }
     temporary = checkpoint_path.with_suffix(checkpoint_path.suffix + ".tmp")
     torch.save(checkpoint, temporary)
     temporary.replace(checkpoint_path)
