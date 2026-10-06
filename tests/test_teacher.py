@@ -26,6 +26,11 @@ class TeacherModelTests(unittest.TestCase):
         self.assertEqual(output.shape, (3, 1, 32, 32))
         self.assertTrue(torch.isfinite(output).all())
 
+    def test_velocity_model_accepts_configurable_input_channels(self):
+        model = VelocityUNet(base_channels=8, input_channels=2)
+        output = model(torch.randn(3, 2, 32, 32), torch.tensor([0.1, 0.5, 0.9]))
+        self.assertEqual(output.shape, (3, 1, 32, 32))
+
     def test_flow_matching_batch_uses_linear_path(self):
         clean = torch.ones(2, 1, 32, 32)
         noisy, times, velocity = flow_matching_batch(clean, seed=7)
@@ -83,6 +88,7 @@ class TeacherModelTests(unittest.TestCase):
         )
         torch.testing.assert_close(result["guided"] - result["unguided"], result["response"])
         self.assertEqual(result["delta"].shape, (1, 32, 32))
+        self.assertEqual(result["state"].shape, (1, 32, 32))
 
     def test_explicit_cpu_device_is_supported(self):
         self.assertEqual(select_device("cpu").type, "cpu")

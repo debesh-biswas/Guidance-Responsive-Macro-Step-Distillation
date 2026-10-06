@@ -4,12 +4,12 @@
 
 - **Work unit:** E1 oracle-state response
 - **Branch:** `E1-oracle-response`
-- **Summary:** Registered the oracle-state response-learning experiment before implementation or execution.
-- **Important files:** `experiments/E1-oracle-response/spec.md`.
+- **Summary:** Registered the oracle-state response-learning experiment, exposed the true intervention state, and added the tested response-model training/checkpoint path.
+- **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `tests/test_teacher.py`, `tests/test_response.py`.
 - **Decision:** Freeze the protocol defined in `docs/RESEARCH_PLAN.md`; test archives remain inaccessible to E1.
-- **Verification:** Specification reviewed against the proposal and research plan; no experiment run has started.
+- **Verification:** Focused response tests passed (3 tests); no formal experiment run has started.
 - **Known issues:** Formal execution requires the user's SCC project, module, and storage selections.
-- **Next step:** Implement the smallest tested response-training and evaluation path, then prepare the SCC job script.
+- **Next step:** Connect response training and evaluation to the CLI, add provenance, and prepare the SCC job script.
 
 ## 2026-10-06 — Completed
 

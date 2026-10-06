@@ -68,7 +68,7 @@ class ResidualBlock(nn.Module):
 class VelocityUNet(nn.Module):
     """Compact time-conditioned U-Net for 32×32 single-channel velocity fields."""
 
-    def __init__(self, base_channels: int = 32) -> None:
+    def __init__(self, base_channels: int = 32, input_channels: int = 1) -> None:
         super().__init__()
         if base_channels % 8:
             raise ValueError("base_channels must be divisible by 8")
@@ -79,7 +79,7 @@ class VelocityUNet(nn.Module):
             nn.SiLU(),
             nn.Linear(time_channels, time_channels),
         )
-        self.input = nn.Conv2d(1, base_channels, 3, padding=1)
+        self.input = nn.Conv2d(input_channels, base_channels, 3, padding=1)
         self.encoder = ResidualBlock(base_channels, base_channels, time_channels)
         self.down = nn.Conv2d(base_channels, base_channels * 2, 4, stride=2, padding=1)
         self.middle1 = ResidualBlock(base_channels * 2, base_channels * 2, time_channels)
@@ -177,6 +177,7 @@ def teacher_intervention_responses(
     unguided_batches: list[torch.Tensor] = []
     guided_batches: list[torch.Tensor] = []
     delta_batches: list[torch.Tensor] = []
+    state_batches: list[torch.Tensor] = []
 
     for start in range(0, len(targets), batch_size):
         initial = noise[start : start + batch_size].to(device)
@@ -189,8 +190,11 @@ def teacher_intervention_responses(
             with torch.no_grad():
                 unguided = unguided + step_size * model(unguided, times)
                 guided = guided + step_size * model(guided, times)
-            if index + 1 == intervention_step and guidance_strength:
-                guided = guided.detach().requires_grad_(True)
+            if index + 1 == intervention_step:
+                state = guided.detach()
+                if not guidance_strength:
+                    continue
+                guided = state.requires_grad_(True)
                 tau = torch.full((len(initial),), intervention_time, device=device)
                 clean_estimate = guided + (1 - intervention_time) * model(guided, tau)
                 loss = position_loss(clean_estimate, batch_targets) * len(initial)
@@ -200,12 +204,14 @@ def teacher_intervention_responses(
         unguided_batches.append(unguided[:, 0].cpu())
         guided_batches.append(guided[:, 0].cpu())
         delta_batches.append(delta[:, 0].cpu())
+        state_batches.append(state[:, 0].cpu())
     unguided_result = torch.cat(unguided_batches)
     guided_result = torch.cat(guided_batches)
     return {
         "unguided": unguided_result,
         "guided": guided_result,
         "delta": torch.cat(delta_batches),
+        "state": torch.cat(state_batches),
         "response": guided_result - unguided_result,
     }
 
