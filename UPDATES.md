@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-10-06 — In progress
+
+- **Work unit:** A1 E1 validity-failure analysis
+- **Branch:** `A1-e1-validity-analysis`
+- **Summary:** Registered a deterministic, artifact-only analysis of the learned response's E1 validity deficit.
+- **Important files:** `analysis/A1-e1-validity-analysis/spec.md`.
+- **Decision:** Replay only E1 validation rows 200--999 and seeds 29/31/37; diagnose paired scalar-valid/learned-invalid cases without retraining, changing the protocol, or loading test data.
+- **Verification:** Specification checked against the E1 report, evaluator thresholds, and `docs/RESEARCH_PLAN.md` failure path.
+- **Known issues:** The aggregate E1 report omitted per-sample inspections, so A1 requires a deterministic inference replay from the frozen checkpoints.
+- **Next step:** Commit this specification before implementing the analysis command and SCC replay script.
+
 ## 2026-10-06 — Completed
 
 - **Work unit:** E1 oracle-state response
