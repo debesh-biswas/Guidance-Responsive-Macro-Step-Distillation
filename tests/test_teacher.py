@@ -26,6 +26,11 @@ class TeacherModelTests(unittest.TestCase):
         self.assertEqual(output.shape, (3, 1, 32, 32))
         self.assertTrue(torch.isfinite(output).all())
 
+    def test_velocity_model_accepts_configurable_input_channels(self):
+        model = VelocityUNet(base_channels=8, input_channels=2)
+        output = model(torch.randn(3, 2, 32, 32), torch.tensor([0.1, 0.5, 0.9]))
+        self.assertEqual(output.shape, (3, 1, 32, 32))
+
     def test_flow_matching_batch_uses_linear_path(self):
         clean = torch.ones(2, 1, 32, 32)
         noisy, times, velocity = flow_matching_batch(clean, seed=7)
@@ -83,6 +88,7 @@ class TeacherModelTests(unittest.TestCase):
         )
         torch.testing.assert_close(result["guided"] - result["unguided"], result["response"])
         self.assertEqual(result["delta"].shape, (1, 32, 32))
+        self.assertEqual(result["state"].shape, (1, 32, 32))
 
     def test_explicit_cpu_device_is_supported(self):
         self.assertEqual(select_device("cpu").type, "cpu")
@@ -131,6 +137,7 @@ class TeacherTrainingTests(unittest.TestCase):
             main([
                 "train-teacher", "--data", str(root / "data"),
                 "--checkpoint", str(root / "teacher.pt"),
+                "--report", str(root / "teacher-training.json"),
                 "--epochs", "1", "--batch-size", "4", "--base-channels", "8",
                 "--limit", "8", "--device", "cpu",
             ])
@@ -169,4 +176,25 @@ class TeacherTrainingTests(unittest.TestCase):
             baseline_report = __import__("json").loads((root / "baselines.json").read_text())
             self.assertEqual(baseline_report["fitted_scalar"], 0.0)
             self.assertEqual(len(baseline_report["runs"]), 2)
+            main([
+                "train-response", "--data", str(root / "data"),
+                "--teacher-checkpoint", str(root / "teacher.pt"),
+                "--checkpoint", str(root / "response.pt"),
+                "--report", str(root / "response-training.json"),
+                "--epochs", "1", "--batch-size", "4", "--base-channels", "8",
+                "--train-limit", "4", "--development-count", "2", "--steps", "2",
+                "--intervention-time", "0.5", "--guidance-strength", "0", "--device", "cpu",
+            ])
+            main([
+                "compare-responses", "--checkpoint", str(root / "teacher.pt"),
+                "--response-checkpoint", str(root / "response.pt"),
+                "--targets", str(root / "data" / "validation_targets.npz"),
+                "--report", str(root / "learned.json"), "--preview", str(root / "learned.png"),
+                "--calibration-count", "2", "--count", "2", "--target-offset", "2",
+                "--steps", "2", "--intervention-time", "0.5",
+                "--guidance-strength", "0", "--seeds", "10", "--device", "cpu",
+            ])
+            learned_report = __import__("json").loads((root / "learned.json").read_text())
+            self.assertIn("learned", learned_report["aggregate"])
+            self.assertTrue((root / "response-training.json").exists())
             self.assertTrue((root / "baselines.png").exists())

@@ -3,13 +3,51 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import platform
+import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
 
 from .data import DEFAULT_SIZES, save_benchmark
 from .evaluation import evaluate_predictions, summarize_samples
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _run_context(device: object) -> dict[str, object]:
+    import torch
+
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, check=True).stdout)
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = "unavailable", None
+    hardware = platform.machine()
+    if str(device).startswith("cuda"):
+        hardware = torch.cuda.get_device_name(device)
+    return {
+        "git_commit": commit,
+        "git_dirty": dirty,
+        "python_version": platform.python_version(),
+        "torch_version": torch.__version__,
+        "numpy_version": np.__version__,
+        "device": str(device),
+        "hardware": hardware,
+        "scheduler_job_id": os.environ.get("JOB_ID"),
+    }
 
 
 def _generate(args: argparse.Namespace) -> None:
@@ -69,9 +107,10 @@ def _save_grid(
 def _train_teacher(args: argparse.Namespace) -> None:
     from .teacher import select_device, train_teacher
 
+    started = datetime.now(timezone.utc)
     device = select_device(args.device)
     print(f"training teacher on {device}")
-    train_teacher(
+    history = train_teacher(
         args.data,
         args.checkpoint,
         epochs=args.epochs,
@@ -83,6 +122,25 @@ def _train_teacher(args: argparse.Namespace) -> None:
         seed=args.seed,
         progress=True,
     )
+    manifest = args.data / "manifest.json"
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "checkpoint": str(args.checkpoint),
+        "checkpoint_sha256": _sha256(args.checkpoint),
+        "dataset_manifest_sha256": _sha256(manifest) if manifest.exists() else None,
+        "resolved_config": {
+            "epochs": args.epochs,
+            "batch_size": args.batch_size,
+            "learning_rate": args.learning_rate,
+            "base_channels": args.base_channels,
+            "limit": args.limit,
+            "seed": args.seed,
+        },
+        "history": history,
+    }
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"saved checkpoint to {args.checkpoint}")
 
 
@@ -119,6 +177,65 @@ def _sample_teacher(args: argparse.Namespace) -> None:
     _save_grid(images[:16], args.preview)
     print(f"valid image rate: {report['valid_image_rate']:.3f}")
     print(f"saved samples to {args.output}")
+
+
+def _train_response(args: argparse.Namespace) -> None:
+    from .response import load_response, train_response
+    from .teacher import select_device
+
+    started = datetime.now(timezone.utc)
+    device = select_device(args.device)
+    print(f"training response model on {device}")
+    history = train_response(
+        args.data,
+        args.teacher_checkpoint,
+        args.checkpoint,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        base_channels=args.base_channels,
+        train_limit=args.train_limit,
+        development_count=args.development_count,
+        steps=args.steps,
+        intervention_time=args.intervention_time,
+        guidance_strength=args.guidance_strength,
+        train_seed=args.train_seed,
+        development_seed=args.development_seed,
+        seed=args.seed,
+        device_name=args.device,
+        progress=True,
+    )
+    _, metadata = load_response(args.checkpoint, device)
+    manifest = args.data / "manifest.json"
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "teacher_checkpoint": str(args.teacher_checkpoint),
+        "teacher_checkpoint_sha256": _sha256(args.teacher_checkpoint),
+        "response_checkpoint": str(args.checkpoint),
+        "response_checkpoint_sha256": _sha256(args.checkpoint),
+        "dataset_manifest_sha256": _sha256(manifest) if manifest.exists() else None,
+        "resolved_config": {
+            "epochs": args.epochs,
+            "batch_size": args.batch_size,
+            "learning_rate": args.learning_rate,
+            "base_channels": args.base_channels,
+            "train_limit": args.train_limit,
+            "development_count": args.development_count,
+            "steps": args.steps,
+            "intervention_time": args.intervention_time,
+            "guidance_strength": args.guidance_strength,
+            "train_seed": args.train_seed,
+            "development_seed": args.development_seed,
+            "seed": args.seed,
+        },
+        "best_epoch": metadata["best_epoch"],
+        "fitted_scalar": metadata["fitted_scalar"],
+        "history": history,
+    }
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    print(f"saved checkpoint to {args.checkpoint}")
 
 
 def _guide_teacher(args: argparse.Namespace) -> None:
@@ -188,8 +305,10 @@ def _guide_teacher(args: argparse.Namespace) -> None:
 def _compare_responses(args: argparse.Namespace) -> None:
     import torch
 
+    from .response import load_response, predict_response
     from .teacher import fit_scalar_response, load_teacher, select_device, teacher_intervention_responses
 
+    started = datetime.now(timezone.utc)
     with np.load(args.targets) as target_file:
         all_targets = target_file["targets"]
         all_ids = target_file["sample_ids"]
@@ -200,16 +319,32 @@ def _compare_responses(args: argparse.Namespace) -> None:
 
     device = select_device(args.device)
     model, _ = load_teacher(args.checkpoint, device)
-    calibration = teacher_intervention_responses(
-        model,
-        targets=torch.from_numpy(all_targets[: args.calibration_count]),
-        steps=args.steps,
-        intervention_time=args.intervention_time,
-        guidance_strength=args.guidance_strength,
-        device=device,
-        seed=args.calibration_seed,
-    )
-    scalar = fit_scalar_response(calibration["delta"], calibration["response"])
+    response_model = None
+    if args.response_checkpoint:
+        response_model, response_metadata = load_response(args.response_checkpoint, device)
+        if response_metadata["intervention_time"] != args.intervention_time:
+            raise ValueError("response checkpoint intervention time does not match evaluation")
+        if response_metadata["guidance_strength"] != args.guidance_strength:
+            raise ValueError("response checkpoint guidance strength does not match evaluation")
+        scalar = float(response_metadata["fitted_scalar"])
+        calibration_response_mse = response_metadata["training_response_mse"]
+        scalar_fit_source = "response training split"
+    else:
+        calibration = teacher_intervention_responses(
+            model,
+            targets=torch.from_numpy(all_targets[: args.calibration_count]),
+            steps=args.steps,
+            intervention_time=args.intervention_time,
+            guidance_strength=args.guidance_strength,
+            device=device,
+            seed=args.calibration_seed,
+        )
+        scalar = fit_scalar_response(calibration["delta"], calibration["response"])
+        calibration_response_mse = {
+            "identity": float(torch.mean((calibration["delta"] - calibration["response"]) ** 2)),
+            "scalar": float(torch.mean((scalar * calibration["delta"] - calibration["response"]) ** 2)),
+        }
+        scalar_fit_source = "target calibration rows"
     targets = all_targets[args.target_offset : args.target_offset + args.count]
     sample_ids = all_ids[args.target_offset : args.target_offset + args.count]
     runs: list[dict[str, object]] = []
@@ -229,6 +364,14 @@ def _compare_responses(args: argparse.Namespace) -> None:
             "scalar": result["unguided"] + scalar * result["delta"],
             "oracle": result["guided"],
         }
+        if response_model is not None:
+            outputs["learned"] = result["unguided"] + predict_response(
+                response_model,
+                result["state"],
+                result["delta"],
+                args.intervention_time,
+                device,
+            )
         method_reports: dict[str, object] = {}
         for name, output in outputs.items():
             evaluated = evaluate_predictions(output.clamp(0, 1).numpy(), targets, sample_ids)
@@ -246,8 +389,9 @@ def _compare_responses(args: argparse.Namespace) -> None:
         "position_error_valid_mean",
         "response_mse_to_oracle",
     )
+    methods = tuple(outputs)
     aggregate: dict[str, dict[str, dict[str, float | None]]] = {}
-    for method in ("unguided", "identity", "scalar", "oracle"):
+    for method in methods:
         aggregate[method] = {}
         for metric in metrics:
             values = [run["methods"][method][metric] for run in runs]
@@ -258,8 +402,19 @@ def _compare_responses(args: argparse.Namespace) -> None:
                 else {"mean": None, "std": None}
             )
 
-    report = {
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
         "checkpoint": str(args.checkpoint),
+        "checkpoint_sha256": _sha256(args.checkpoint),
+        "response_checkpoint": str(args.response_checkpoint) if args.response_checkpoint else None,
+        "response_checkpoint_sha256": _sha256(args.response_checkpoint) if args.response_checkpoint else None,
+        "targets_sha256": _sha256(args.targets),
+        "dataset_manifest_sha256": (
+            _sha256(args.targets.parent / "manifest.json")
+            if (args.targets.parent / "manifest.json").exists()
+            else None
+        ),
         "device": str(device),
         "steps": args.steps,
         "intervention_time": args.intervention_time,
@@ -270,17 +425,15 @@ def _compare_responses(args: argparse.Namespace) -> None:
         "evaluation_count_per_seed": args.count,
         "evaluation_seeds": args.seeds,
         "fitted_scalar": scalar,
-        "calibration_response_mse": {
-            "identity": float(torch.mean((calibration["delta"] - calibration["response"]) ** 2)),
-            "scalar": float(torch.mean((scalar * calibration["delta"] - calibration["response"]) ** 2)),
-        },
+        "scalar_fit_source": scalar_fit_source,
+        "calibration_response_mse": calibration_response_mse,
         "aggregate": aggregate,
         "runs": runs,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     preview_count = min(4, args.count)
-    names = ("unguided", "identity", "scalar", "oracle")
+    names = methods
     images = np.stack(
         [[outputs[name][index].clamp(0, 1).numpy() for name in names] for index in range(preview_count)]
     ).reshape(-1, 32, 32)
@@ -288,7 +441,7 @@ def _compare_responses(args: argparse.Namespace) -> None:
     points = np.repeat(targets[:preview_count], len(names), axis=0)
     _save_grid(images, args.preview, titles, points)
     print(f"fitted scalar: {scalar:.4f}")
-    for method in ("unguided", "identity", "scalar", "oracle"):
+    for method in methods:
         csr = aggregate[method]["constraint_satisfaction_rate"]
         validity = aggregate[method]["valid_image_rate"]
         print(
@@ -322,6 +475,7 @@ def _parser() -> argparse.ArgumentParser:
     train = commands.add_parser("train-teacher", help="train the toy rectified-flow teacher")
     train.add_argument("--data", type=Path, default=Path("data/benchmark"))
     train.add_argument("--checkpoint", type=Path, default=Path("artifacts/teacher.pt"))
+    train.add_argument("--report", type=Path, default=Path("reports/teacher_training.json"))
     train.add_argument("--epochs", type=int, default=20)
     train.add_argument("--batch-size", type=int, default=128)
     train.add_argument("--learning-rate", type=float, default=1e-3)
@@ -358,6 +512,7 @@ def _parser() -> argparse.ArgumentParser:
 
     compare = commands.add_parser("compare-responses", help="compare identity and fitted-scalar response baselines")
     compare.add_argument("--checkpoint", type=Path, default=Path("artifacts/teacher.pt"))
+    compare.add_argument("--response-checkpoint", type=Path)
     compare.add_argument("--targets", type=Path, default=Path("data/benchmark/validation_targets.npz"))
     compare.add_argument("--report", type=Path, default=Path("reports/response_baselines.json"))
     compare.add_argument("--preview", type=Path, default=Path("reports/response_baselines.png"))
@@ -371,6 +526,26 @@ def _parser() -> argparse.ArgumentParser:
     compare.add_argument("--seeds", type=int, nargs="+", default=[29, 31, 37])
     compare.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
     compare.set_defaults(handler=_compare_responses)
+
+    response = commands.add_parser("train-response", help="train the oracle-state response model")
+    response.add_argument("--data", type=Path, default=Path("data/benchmark"))
+    response.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/teacher.pt"))
+    response.add_argument("--checkpoint", type=Path, default=Path("artifacts/response.pt"))
+    response.add_argument("--report", type=Path, default=Path("reports/response_training.json"))
+    response.add_argument("--epochs", type=int, default=20)
+    response.add_argument("--batch-size", type=int, default=128)
+    response.add_argument("--learning-rate", type=float, default=1e-3)
+    response.add_argument("--base-channels", type=int, default=32)
+    response.add_argument("--train-limit", type=int)
+    response.add_argument("--development-count", type=int, default=200)
+    response.add_argument("--steps", type=int, default=50)
+    response.add_argument("--intervention-time", type=float, default=0.5)
+    response.add_argument("--guidance-strength", type=float, default=200.0)
+    response.add_argument("--train-seed", type=int, default=101)
+    response.add_argument("--development-seed", type=int, default=103)
+    response.add_argument("--seed", type=int, default=41)
+    response.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    response.set_defaults(handler=_train_response)
     return parser
 
 
