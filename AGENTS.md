@@ -8,12 +8,12 @@ This file holds the working rules agents must follow in this repository. Guidanc
 
 Guidance-Responsive Macro-Step Distillation is a research project. The research proposal is the source of truth for goals, hypotheses, scope, and success criteria.
 
-- Proposal: `docs/PROPOSAL.md` (pending; to be refined and finalized with the user before implementation)
-- Research plan (derived from the proposal: hypotheses, experiments, metrics, compute budget): `docs/RESEARCH_PLAN.md` (pending)
+- Proposal: `docs/PROPOSAL.md` (finalized)
+- Research plan (derived from the proposal: hypotheses, experiments, metrics, compute budget): `docs/RESEARCH_PLAN.md` (finalized for E1; later experiments require their own pre-run specifications)
 - Compute: Boston University's Shared Computing Cluster (SCC); details (queues, GPU types, allocation, storage paths) to be settled later in the research plan.
 - Stack, datasets, and models: TBD in the research plan; do not assume any before it is finalized.
 
-Until the proposal is finalized, do not start implementation or runs; planning and scaffolding only.
+Do not start an experiment implementation or run until its hypothesis, protocol, metrics, and decision rule are registered in an experiment specification.
 
 ## Research Principles
 

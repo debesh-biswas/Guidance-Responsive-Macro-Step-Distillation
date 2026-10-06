@@ -2,6 +2,17 @@
 
 ## 2026-10-06 — Completed
 
+- **Work unit:** W2 research plan
+- **Branch:** `W2-research-plan`
+- **Summary:** Derived the staged research plan and registered the E1 oracle-state protocol, partitions, seeds, model, baselines, metrics, decision rule, provenance, and compute ceiling.
+- **Important files:** `docs/RESEARCH_PLAN.md`, `AGENTS.md`.
+- **Decision:** Use train centers for response fitting, validation rows 0–199 for model selection, rows 200–999 with seeds 29/31/37 for registered evaluation, and leave the test split untouched.
+- **Verification:** Cross-checked the protocol against `docs/PROPOSAL.md` and repository research principles; `git diff --check` passed.
+- **Known issues:** SCC project, queue, modules, and storage paths remain submission-time parameters.
+- **Next step:** Create and commit the E1 experiment specification before implementing response learning.
+
+## 2026-10-06 — Completed
+
 - **Work unit:** W1 finalize proposal
 - **Branch:** `W1-finalize-proposal`
 - **Summary:** Finalized the research proposal with the research question, hypotheses, contribution boundary, staged method, evaluation requirements, and the oracle-state Stage 4 gate.
