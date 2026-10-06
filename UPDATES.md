@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-10-06 — Completed
+
+- **Work unit:** W1 finalize proposal
+- **Branch:** `W1-finalize-proposal`
+- **Summary:** Finalized the research proposal with the research question, hypotheses, contribution boundary, staged method, evaluation requirements, and the oracle-state Stage 4 gate.
+- **Important files:** `docs/PROPOSAL.md`.
+- **Decision:** Treat the positioned-disk experiment as mechanistic evidence and require learned response MSE, CSR, and validity criteria before attempting hidden-state approximation.
+- **Verification:** Reviewed the proposal against `docs/RESEARCH_BRIEF.md`, `Writeup.md`, and the research principles in `AGENTS.md`; `git diff --check` passed.
+- **Known issues:** Publication novelty remains unresolved and SCC-specific resources are not yet known.
+- **Next step:** Derive and approve `docs/RESEARCH_PLAN.md` before implementing the registered experiment.
+
 ## 2026-10-05 — Completed
 
 - **Work unit:** REFACTOR1 remove reviewed redundancy
