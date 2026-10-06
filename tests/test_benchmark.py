@@ -129,7 +129,3 @@ class CommandTests(unittest.TestCase):
             report = json.loads((root / "report.json").read_text())
             self.assertEqual(report["count"], 3)
             self.assertEqual(report["success_count"], 3)
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -73,7 +73,6 @@ class VelocityUNet(nn.Module):
         if base_channels % 8:
             raise ValueError("base_channels must be divisible by 8")
         time_channels = base_channels * 4
-        self.base_channels = base_channels
         self.time_embedding = nn.Sequential(
             TimeEmbedding(base_channels),
             nn.Linear(base_channels, time_channels),
@@ -149,31 +148,6 @@ def sample_flow(
             samples = samples + step_size * model(samples, times)
         batches.append(samples[:, 0].clamp(0, 1).cpu())
     return torch.cat(batches)
-
-
-def sample_flow_with_intervention(
-    model: nn.Module,
-    *,
-    targets: torch.Tensor,
-    steps: int,
-    intervention_time: float,
-    guidance_strength: float,
-    device: torch.device,
-    seed: int,
-    batch_size: int = 128,
-) -> tuple[torch.Tensor, torch.Tensor]:
-    """Sample paired trajectories with one clean-estimate position intervention."""
-    result = teacher_intervention_responses(
-        model,
-        targets=targets,
-        steps=steps,
-        intervention_time=intervention_time,
-        guidance_strength=guidance_strength,
-        device=device,
-        seed=seed,
-        batch_size=batch_size,
-    )
-    return result["unguided"].clamp(0, 1), result["guided"].clamp(0, 1)
 
 
 def teacher_intervention_responses(
