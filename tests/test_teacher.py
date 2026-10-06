@@ -12,7 +12,6 @@ from guidance_benchmark.teacher import (
     fit_scalar_response,
     load_teacher,
     sample_flow,
-    sample_flow_with_intervention,
     teacher_intervention_responses,
     select_device,
     train_teacher,
@@ -43,7 +42,7 @@ class TeacherModelTests(unittest.TestCase):
     def test_zero_strength_intervention_matches_unguided_sampling(self):
         model = VelocityUNet(base_channels=8)
         targets = torch.tensor([[0.3, 0.4], [0.7, 0.6]])
-        unguided, guided = sample_flow_with_intervention(
+        result = teacher_intervention_responses(
             model,
             targets=targets,
             steps=4,
@@ -52,12 +51,12 @@ class TeacherModelTests(unittest.TestCase):
             device=torch.device("cpu"),
             seed=9,
         )
-        torch.testing.assert_close(unguided, guided)
+        torch.testing.assert_close(result["unguided"], result["guided"])
 
     def test_intervention_time_must_align_with_a_sampling_boundary(self):
         model = VelocityUNet(base_channels=8)
         with self.assertRaisesRegex(ValueError, "sampling boundary"):
-            sample_flow_with_intervention(
+            teacher_intervention_responses(
                 model,
                 targets=torch.tensor([[0.5, 0.5]]),
                 steps=4,
@@ -171,7 +170,3 @@ class TeacherTrainingTests(unittest.TestCase):
             self.assertEqual(baseline_report["fitted_scalar"], 0.0)
             self.assertEqual(len(baseline_report["runs"]), 2)
             self.assertTrue((root / "baselines.png").exists())
-
-
-if __name__ == "__main__":
-    unittest.main()

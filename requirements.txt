@@ -1,4 +1,1 @@
-# Runtime and benchmark dependencies. Python 3.10-3.13.
-numpy>=2.0
-matplotlib>=3.9
-torch>=2.5
+-e .

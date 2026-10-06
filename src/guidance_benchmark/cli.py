@@ -116,8 +116,7 @@ def _sample_teacher(args: argparse.Namespace) -> None:
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    if args.preview:
-        _save_grid(images[:16], args.preview)
+    _save_grid(images[:16], args.preview)
     print(f"valid image rate: {report['valid_image_rate']:.3f}")
     print(f"saved samples to {args.output}")
 
@@ -125,7 +124,7 @@ def _sample_teacher(args: argparse.Namespace) -> None:
 def _guide_teacher(args: argparse.Namespace) -> None:
     import torch
 
-    from .teacher import load_teacher, sample_flow_with_intervention, select_device
+    from .teacher import load_teacher, select_device, teacher_intervention_responses
 
     with np.load(args.targets) as target_file:
         targets = target_file["targets"][: args.count]
@@ -135,7 +134,7 @@ def _guide_teacher(args: argparse.Namespace) -> None:
 
     device = select_device(args.device)
     model, _ = load_teacher(args.checkpoint, device)
-    unguided, guided = sample_flow_with_intervention(
+    result = teacher_intervention_responses(
         model,
         targets=torch.from_numpy(targets),
         steps=args.steps,
@@ -144,8 +143,8 @@ def _guide_teacher(args: argparse.Namespace) -> None:
         device=device,
         seed=args.seed,
     )
-    unguided_images = unguided.numpy()
-    guided_images = guided.numpy()
+    unguided_images = result["unguided"].clamp(0, 1).numpy()
+    guided_images = result["guided"].clamp(0, 1).numpy()
     unguided_report = evaluate_predictions(unguided_images, targets, sample_ids)
     guided_report = evaluate_predictions(guided_images, targets, sample_ids)
     report = {
@@ -173,12 +172,11 @@ def _guide_teacher(args: argparse.Namespace) -> None:
     )
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    if args.preview:
-        preview_count = min(8, args.count)
-        comparison = np.stack((unguided_images[:preview_count], guided_images[:preview_count]), axis=1)
-        titles = [label for index in range(preview_count) for label in (f"U {index}", f"G {index}")]
-        points = np.repeat(targets[:preview_count], 2, axis=0)
-        _save_grid(comparison.reshape(-1, 32, 32), args.preview, titles, points)
+    preview_count = min(8, args.count)
+    comparison = np.stack((unguided_images[:preview_count], guided_images[:preview_count]), axis=1)
+    titles = [label for index in range(preview_count) for label in (f"U {index}", f"G {index}")]
+    points = np.repeat(targets[:preview_count], 2, axis=0)
+    _save_grid(comparison.reshape(-1, 32, 32), args.preview, titles, points)
     print(
         f"CSR: {unguided_report['constraint_satisfaction_rate']:.3f} -> "
         f"{guided_report['constraint_satisfaction_rate']:.3f}; "
@@ -215,8 +213,6 @@ def _compare_responses(args: argparse.Namespace) -> None:
     targets = all_targets[args.target_offset : args.target_offset + args.count]
     sample_ids = all_ids[args.target_offset : args.target_offset + args.count]
     runs: list[dict[str, object]] = []
-    preview_methods: dict[str, np.ndarray] | None = None
-
     for seed in args.seeds:
         result = teacher_intervention_responses(
             model,
@@ -243,8 +239,6 @@ def _compare_responses(args: argparse.Namespace) -> None:
             )
             method_reports[name] = evaluated
         runs.append({"seed": seed, "methods": method_reports})
-        if preview_methods is None:
-            preview_methods = {name: output.clamp(0, 1).numpy() for name, output in outputs.items()}
 
     metrics = (
         "constraint_satisfaction_rate",
@@ -285,15 +279,14 @@ def _compare_responses(args: argparse.Namespace) -> None:
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    if args.preview and preview_methods:
-        preview_count = min(4, args.count)
-        names = ("unguided", "identity", "scalar", "oracle")
-        images = np.stack(
-            [[preview_methods[name][index] for name in names] for index in range(preview_count)]
-        ).reshape(-1, 32, 32)
-        titles = [name[0].upper() for _ in range(preview_count) for name in names]
-        points = np.repeat(targets[:preview_count], len(names), axis=0)
-        _save_grid(images, args.preview, titles, points)
+    preview_count = min(4, args.count)
+    names = ("unguided", "identity", "scalar", "oracle")
+    images = np.stack(
+        [[outputs[name][index].clamp(0, 1).numpy() for name in names] for index in range(preview_count)]
+    ).reshape(-1, 32, 32)
+    titles = [name[0].upper() for _ in range(preview_count) for name in names]
+    points = np.repeat(targets[:preview_count], len(names), axis=0)
+    _save_grid(images, args.preview, titles, points)
     print(f"fitted scalar: {scalar:.4f}")
     for method in ("unguided", "identity", "scalar", "oracle"):
         csr = aggregate[method]["constraint_satisfaction_rate"]
