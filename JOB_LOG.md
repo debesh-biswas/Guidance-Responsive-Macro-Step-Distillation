@@ -4,6 +4,26 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7932012 — E2 structure-aware response rerun
+
+- **Description:** Rerun the unchanged registered E2 four-candidate grid with per-epoch recovery checkpoints, then run the fresh confirmation only if a candidate passes the development eligibility gate.
+- **Branch / implementation commit:** `E2-structure-aware-response` / `06b1103`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-07 12:51:03 EDT, initially held for job-log registration.
+- **Started:** Pending scheduling after release.
+- **Ended:** Pending.
+- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 8 CPU cores, and a 12-hour wall-time limit.
+- **Execution host:** Pending.
+- **GPU model:** Pending scheduler assignment; the batch output records the exact GPU at startup.
+- **Actual runtime:** Pending.
+- **Estimated duration at submission:** About 7--9 hours after scheduling; the enforced upper bound is 12 hours.
+- **Recovery checkpoint:** `artifacts/e2-structured-recovery.pt`, written atomically after every epoch and candidate boundary. Resume validates the teacher checkpoint, dataset archives, resolved hyperparameters, seeds, and candidate grid.
+- **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Combined scheduler output:** `runs/grmd-e2.o7932012`.
+- **Expected outputs:** `reports/e2-structured-training.json` and the recovery checkpoint; `artifacts/e2-structured-response.pt`, `reports/e2-structure-aware-confirmation.json`, and `reports/e2-structure-aware-confirmation.png` are produced only if a candidate passes the registered development eligibility gate.
+- **Result:** Pending.
+
 ## Job 7910819 — E2 structure-aware oracle-state response
 
 - **Description:** Train four registered structure-aware response candidates from shared E1 training pairs, select only an eligible candidate on the fixed development partition, and, if eligible, evaluate it once on the fresh E2 confirmation archive.
