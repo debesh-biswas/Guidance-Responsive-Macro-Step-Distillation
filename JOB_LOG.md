@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7910819 — E2 structure-aware oracle-state response
+
+- **Description:** Train four registered structure-aware response candidates from shared E1 training pairs, select only an eligible candidate on the fixed development partition, and, if eligible, evaluate it once on the fresh E2 confirmation archive.
+- **Branch / implementation commit:** `E2-structure-aware-response` / `d58433e0f4f65a5984fa2d7ecd7b144b64023b57`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-06 21:59:57 EDT, initially held for job-log registration.
+- **Started:** Pending scheduling after release.
+- **Ended:** Pending.
+- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 8 CPU cores, and a 6-hour wall-time limit.
+- **Execution host:** Pending.
+- **GPU model:** Pending scheduler assignment.
+- **Actual runtime:** Pending.
+- **Estimated duration at submission:** About 2--3 hours after scheduling, depending on GPU assignment; the enforced upper bound is 6 hours.
+- **Combined scheduler output:** `runs/grmd-e2.o7910819`.
+- **Expected outputs:** `data/benchmark/e2_confirmation_targets.npz` and `reports/e2-structured-training.json`; `artifacts/e2-structured-response.pt`, `reports/e2-structure-aware-confirmation.json`, and `reports/e2-structure-aware-confirmation.png` are produced only if a candidate passes the registered development eligibility gate.
+- **Result:** Pending.
+
 ## Job 7908798 — A1 E1 validity-failure analysis
 
 - **Description:** Replay the fixed E1 validation evaluation and diagnose paired scalar-valid/learned-invalid outputs without retraining.

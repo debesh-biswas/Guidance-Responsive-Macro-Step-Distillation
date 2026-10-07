@@ -8,8 +8,9 @@
 - **Important files:** `experiments/E2-structure-aware-response/spec.md`, `docs/RESEARCH_PLAN.md`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `src/guidance_benchmark/data.py`, `scripts/run_e2_scc.sh`, and `tests/test_e2.py`.
 - **Decision:** Insert validity repair as E2 and shift approximate-state, matched-cost, and robustness work to E3--E5. Select only on E1 training/development data; exclude observed E1 evaluation rows and final test archives; confirm once on 1,000 new targets from seed 6606 with noise seeds 43/47/53.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 30 tests passed, including deterministic target generation, soft-Dice behavior, the no-eligible early stop, checkpoint/hash boundaries, six-method confirmation, and generated summary output. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e2_scc.sh`, and `git diff --check` passed.
-- **Known issues:** The formal candidate grid has not run. Its walltime estimate remains bounded by the registered six-hour ceiling. The fresh confirmation archive must not be loaded during model selection.
-- **Next step:** Run the full local suite, commit the E2 implementation, then submit the formal SCC job from a clean commit using the held-job registration workflow.
+- **Formal run:** SCC job `7910819` was submitted at 2026-10-06 21:59:57 EDT from implementation commit `d58433e`, initially held while its metadata is committed. It requests one GPU with at least 16 GB memory, eight CPU cores, and a six-hour wall-time ceiling. Expected duration is about 2--3 hours after scheduling.
+- **Known issues:** Results are pending. The fresh confirmation archive must not be loaded during model selection; the batch entrypoint skips confirmation if no candidate satisfies the registered development gate.
+- **Next step:** Commit this job registration, release job `7910819`, and wait for the user-requested check-in before querying completion or logs.
 
 ## 2026-10-06 — Completed
 
