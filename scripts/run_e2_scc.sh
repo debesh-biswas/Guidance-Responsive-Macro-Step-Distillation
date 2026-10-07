@@ -3,7 +3,7 @@
 #$ -cwd
 #$ -o runs
 #$ -j y
-#$ -l h_rt=06:00:00
+#$ -l h_rt=12:00:00
 #$ -l gpus=1
 #$ -l gpu_memory=16G
 #$ -pe omp 8
@@ -14,6 +14,9 @@ set -euo pipefail
 
 cd "$GRMD_REPO"
 source .venv/bin/activate
+export PYTHONUNBUFFERED=1
+
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 
 gr-benchmark generate-e2-confirmation \
   --output data/benchmark/e2_confirmation_targets.npz \

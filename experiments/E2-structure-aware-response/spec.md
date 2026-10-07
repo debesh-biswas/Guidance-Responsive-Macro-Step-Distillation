@@ -108,6 +108,17 @@ four decision-rule booleans.
 Runtime artifacts remain under ignored `artifacts/`, `runs/`, `reports/`, and
 `results/`. Commit only this specification and a generated small result
 summary. Use one SCC GPU with at least 16 GB GPU memory, at most 8 CPU cores,
-32 GB host memory, and a six-hour wall-time ceiling. Generate response pairs
-once and reuse them across candidates. If the ceiling is exceeded, stop and
-revise the specification rather than increasing resources silently.
+32 GB host memory, and a twelve-hour wall-time ceiling. Generate response pairs
+once and reuse them across candidates.
+
+## Pre-Rerun Compute Amendment (2026-10-07)
+
+SCC job `7910819` reached the original six-hour wall-time limit during the
+fixed four-candidate training grid and was terminated with exit status 137.
+It emitted no candidate metrics, training report, checkpoint, or confirmation
+result, so no experimental observation informed this amendment. The fixed
+protocol, candidate grid, seeds, selection rule, and confirmation rule remain
+unchanged. The ceiling is increased to twelve hours, with an expected runtime
+of seven to nine hours based on the observed censored runtime and the E1
+single-candidate runtime. The rerun must log its GPU identity at startup and
+emit unbuffered progress so candidate timing is observable.

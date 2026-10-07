@@ -10,17 +10,17 @@ status, and report paths after it leaves the scheduler.
 - **Branch / implementation commit:** `E2-structure-aware-response` / `d58433e0f4f65a5984fa2d7ecd7b144b64023b57`.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-06 21:59:57 EDT, initially held for job-log registration.
-- **Started:** Pending scheduling after release.
-- **Ended:** Pending.
-- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Started:** 2026-10-06 22:03:15 EDT.
+- **Ended:** 2026-10-07 04:03:16 EDT.
+- **Status:** Failed at the wall-time limit (`failed=100`, `exit_status=137`).
 - **Requested resources:** 1 GPU with at least 16 GB GPU memory, 8 CPU cores, and a 6-hour wall-time limit.
-- **Execution host:** Pending.
-- **GPU model:** Pending scheduler assignment.
-- **Actual runtime:** Pending.
-- **Estimated duration at submission:** About 2--3 hours after scheduling, depending on GPU assignment; the enforced upper bound is 6 hours.
+- **Execution host:** `scc-201.scc.bu.edu`.
+- **GPU model:** NVIDIA V100 (from the SCC host resource record).
+- **Actual runtime:** 6:00:01 (21,601 seconds), from scheduler start to forced termination.
+- **Estimated duration at submission:** About 2--3 hours after scheduling; this estimate was too low. The run reached the enforced 6-hour limit before completing the four-candidate grid.
 - **Combined scheduler output:** `runs/grmd-e2.o7910819`.
-- **Expected outputs:** `data/benchmark/e2_confirmation_targets.npz` and `reports/e2-structured-training.json`; `artifacts/e2-structured-response.pt`, `reports/e2-structure-aware-confirmation.json`, and `reports/e2-structure-aware-confirmation.png` are produced only if a candidate passes the registered development eligibility gate.
-- **Result:** Pending.
+- **Generated output:** `data/benchmark/e2_confirmation_targets.npz`. No training report, checkpoint, or confirmation report was produced.
+- **Result:** Operational failure before any candidate result was reported. The process was killed during the fixed training grid, so this job provides no E2 metric or selection evidence and requires a clean rerun under a revised compute ceiling.
 
 ## Job 7908798 — A1 E1 validity-failure analysis
 
