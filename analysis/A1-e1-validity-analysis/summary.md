@@ -27,4 +27,4 @@ Scalar-valid/learned-invalid pairs: **367** (15.29% of registered pairs).
 Dominant mechanism(s): low_disk_iou.
 Recommended follow-up direction: **structure-aware response objective**.
 
-A1 is descriptive and does not reopen E1 or authorize E2.
+A1 is descriptive and does not reopen E1 or authorize approximate-state work.

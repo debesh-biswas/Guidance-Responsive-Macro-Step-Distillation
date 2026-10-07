@@ -1,16 +1,27 @@
 # Project Updates
 
+## 2026-10-06 — In progress
+
+- **Work unit:** E2 structure-aware oracle-state response
+- **Branch:** `E2-structure-aware-response`
+- **Summary:** Registered a follow-up oracle-state experiment that adds soft endpoint Dice loss to response MSE and uses a fresh confirmation-target protocol.
+- **Important files:** `experiments/E2-structure-aware-response/spec.md`, `docs/RESEARCH_PLAN.md`.
+- **Decision:** Insert validity repair as E2 and shift approximate-state, matched-cost, and robustness work to E3--E5. Select only on E1 training/development data; exclude observed E1 evaluation rows and final test archives; confirm once on 1,000 new targets from seed 6606 with noise seeds 43/47/53.
+- **Verification:** Cross-checked the hypothesis and objective against A1's low-disk-IoU finding and retained the original E1 gate plus an explicit improvement over the frozen E1 model. `.venv/bin/python -m unittest discover -s tests -v` — 26 tests passed; `git diff --check` passed.
+- **Known issues:** E2 implementation and compute estimates still require local smoke validation. The fresh confirmation archive must not be loaded during model selection.
+- **Next step:** Commit this pre-run specification before implementing candidate training, selection, confirmation generation, evaluation, and tests.
+
 ## 2026-10-06 — Completed
 
 - **Work unit:** A1 E1 validity-failure analysis
 - **Branch:** `A1-e1-validity-analysis`
 - **Summary:** Registered, implemented, and ran deterministic replay diagnostics for the learned response's E1 validity deficit, including per-sample geometry, paired validity transitions, clipping and response-magnitude measures, stratification, a generated summary, and a diagnostic figure.
 - **Important files:** `analysis/A1-e1-validity-analysis/spec.md`, `analysis/A1-e1-validity-analysis/summary.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a1_scc.sh`, `tests/test_analysis.py`, and `JOB_LOG.md`.
-- **Decision:** Low disk IoU is the sole dominant failure mechanism: it occurs in 326 of 367 scalar-valid/learned-invalid pairs (88.83%). The fixed interpretation rule therefore recommends a structure-aware response objective. A1 is descriptive; E1 remains failed and E2 remains blocked.
+- **Decision:** Low disk IoU is the sole dominant failure mechanism: it occurs in 326 of 367 scalar-valid/learned-invalid pairs (88.83%). The fixed interpretation rule therefore recommends a structure-aware response objective. A1 is descriptive; E1 remains failed and approximate-state work remains blocked.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 26 tests passed, including every invalidity flag, overlapping failures, deterministic row ordering, tiny end-to-end replay, aggregate reproduction, and generated summary equivalence. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a1_scc.sh`, and `git diff --check` passed.
 - **Formal run:** SCC job `7908798`, clean commit `481c2b7`, validation seeds 29/31/37, NVIDIA Tesla V100-SXM2-16GB, runtime 30 seconds. The replay reproduced every registered E1 aggregate within `4.66e-10`. Paired transitions across 2,400 cases were 1,669 both valid, 367 scalar-valid/learned-invalid, 82 scalar-invalid/learned-valid, and 282 both invalid.
 - **Known issues:** Failure flags overlap by design. Fragmentation occurred in 22.34% and too-small radius in 10.63% of the primary cohort, but neither met the registered 50% dominance threshold. Full CSV, JSON, and figure artifacts remain ignored as designed.
-- **Next step:** Register a new pre-run experiment specification for a structure-aware response objective using a fresh confirmatory validation protocol. Do not reuse the observed E1 evaluation rows for model selection or claim confirmation, and do not start approximate-state E2.
+- **Next step:** Register a new pre-run experiment specification for a structure-aware response objective using a fresh confirmatory validation protocol. Do not reuse the observed E1 evaluation rows for model selection or claim confirmation, and do not start approximate-state work (now E3).
 
 ## 2026-10-06 — Completed
 
@@ -18,7 +29,7 @@
 - **Branch:** `E1-oracle-response`
 - **Summary:** Registered, implemented, and ran oracle-state response learning: true-state capture, deterministic response training and best-checkpoint selection, learned-baseline evaluation, provenance reports, and an SCC batch entrypoint. Updated the entrypoint to keep future scheduler logs under ignored `runs/`.
 - **Important files:** `experiments/E1-oracle-response/spec.md`, `src/guidance_benchmark/teacher.py`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `scripts/run_e1_scc.sh`, `JOB_LOG.md`, `tests/`, and `README.md`.
-- **Decision:** E1 failed its registered gate. The learned method beat the scalar baseline on response MSE and constraint satisfaction but exceeded the permitted two-point validity deficit, so E2 must not start.
+- **Decision:** E1 failed its registered gate. The learned method beat the scalar baseline on response MSE and constraint satisfaction but exceeded the permitted two-point validity deficit, so the then-planned approximate-state stage must not start.
 - **Formal run:** SCC job `7899825`, commit `3a1e4e0`, validation seeds 29/31/37, NVIDIA Tesla V100-SXM2-16GB, runtime 1:38:11. Learned versus scalar aggregate metrics: response MSE `0.005005` versus `0.015315`; CSR `0.03292` versus `0.02250`; valid-image rate `0.72958` versus `0.84833`.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 23 tests passed before submission. The scheduled job completed with `failed=0` and `exit_status=0`; all registered reports were generated. `bash -n scripts/run_e1_scc.sh`, `.venv/bin/python -m compileall -q src tests`, and `git diff --check` passed after the scheduler-log fix.
 - **Known issues:** The teacher-training report records a dirty tree solely because Grid Engine initially opened its untracked output file in the repository root. Response-training and evaluation reports record the clean submitted commit. Full runtime reports and checkpoints remain ignored as designed.

@@ -397,7 +397,7 @@ def render_summary_markdown(report: dict[str, object]) -> str:
             "Dominant mechanism(s): " + (", ".join(dominant) if dominant else "mixed failure") + ".",
             f"Recommended follow-up direction: **{report['recommended_follow_up']}**.",
             "",
-            "A1 is descriptive and does not reopen E1 or authorize E2.",
+            "A1 is descriptive and does not reopen E1 or authorize approximate-state work.",
             "",
         ]
     )

@@ -50,8 +50,8 @@ All conditions must hold on the registered evaluation aggregate:
 2. learned mean CSR is higher than fitted-scalar mean CSR;
 3. learned valid-image rate is at least scalar valid-image rate minus 0.02.
 
-If any condition fails, E1 fails and E2 does not start. Report the result
-without changing this specification.
+If any condition fails, E1 fails and approximate-state work does not start.
+Report the result without changing this specification.
 
 ## Compute and Outputs
 

@@ -6,15 +6,20 @@ Experiments proceed only when the preceding gate passes:
 
 1. **E1 — oracle-state response:** learn the endpoint response using the true
    teacher state at the intervention boundary.
-2. **E2 — approximate-state response:** replace the true state with an
+2. **E2 — structure-aware response:** repair the E1 validity failure while
+   retaining its response-error and constraint-satisfaction gains.
+3. **E3 — approximate-state response:** replace the true state with an
    inference-time estimate and measure the loss relative to E1.
-3. **E3 — matched-cost method:** combine the response model with a few-step
+4. **E4 — matched-cost method:** combine the response model with a few-step
    student and compare complete methods at matched latency.
-4. **E4 — robustness:** freeze the method and vary targets, intervention times,
+5. **E5 — robustness:** freeze the method and vary targets, intervention times,
    strengths, and constraint families before final testing.
 
-Only E1 is registered here in implementation detail. Later experiments require
-their own pre-run specifications after the previous gate is resolved.
+E1 remains registered here in implementation detail. E2 was inserted after E1
+failed and A1 identified low disk IoU as the dominant learned-output failure;
+its fixed protocol lives in `experiments/E2-structure-aware-response/spec.md`.
+Later experiments require their own pre-run specifications after the previous
+gate is resolved.
 
 ## E1 Hypothesis
 
@@ -128,7 +133,8 @@ experiment rather than silently increasing resources.
 
 ## Later-Stage Requirements
 
-E2 must compare oracle and approximate state using the frozen E1 response
-model. E3 must include ordinary distillation, sensitivity matching, and an
-extra-evaluation guidance baseline at measured end-to-end latency. E4 must
-freeze all choices before the final test split is accessed.
+E3 must compare oracle and approximate state using the frozen response model
+that clears the oracle-state gate. E4 must include ordinary distillation,
+sensitivity matching, and an extra-evaluation guidance baseline at measured
+end-to-end latency. E5 must freeze all choices before the final test split is
+accessed.

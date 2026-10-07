@@ -236,4 +236,5 @@ gr-benchmark summarize-a1-validity
 ```
 
 A1 uses validation rows 200–999 and seeds 29, 31, and 37. It does not load the
-test archives, retrain a checkpoint, reopen E1, or authorize E2.
+test archives, retrain a checkpoint, reopen E1, or authorize approximate-state
+work.
