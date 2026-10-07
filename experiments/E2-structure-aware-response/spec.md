@@ -121,4 +121,8 @@ protocol, candidate grid, seeds, selection rule, and confirmation rule remain
 unchanged. The ceiling is increased to twelve hours, with an expected runtime
 of seven to nine hours based on the observed censored runtime and the E1
 single-candidate runtime. The rerun must log its GPU identity at startup and
-emit unbuffered progress so candidate timing is observable.
+emit unbuffered progress so candidate timing is observable. It must also save
+an atomic recovery checkpoint after every epoch, validate the resolved config
+and input hashes before resuming, and request scheduler email at job begin,
+end, and abort. Recovery changes execution mechanics only; the registered
+training and selection protocol remains fixed.

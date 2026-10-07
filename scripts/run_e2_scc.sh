@@ -7,6 +7,8 @@
 #$ -l gpus=1
 #$ -l gpu_memory=16G
 #$ -pe omp 8
+#$ -m bea
+#$ -M dbeeby@bu.edu
 
 set -euo pipefail
 
@@ -28,6 +30,7 @@ gr-benchmark train-structured-response \
   --teacher-checkpoint artifacts/e1-teacher.pt \
   --teacher-report reports/e1-teacher-training.json \
   --checkpoint artifacts/e2-structured-response.pt \
+  --recovery-checkpoint artifacts/e2-structured-recovery.pt \
   --report reports/e2-structured-training.json \
   --loss-weights 0.0 0.01 0.03 0.1 \
   --epochs 20 \

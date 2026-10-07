@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -76,6 +77,82 @@ class StructureLossTests(unittest.TestCase):
             self.assertIsNone(metadata["selected"])
             self.assertEqual(len(metadata["candidate_histories"]), 2)
             self.assertFalse((root / "structured.pt").exists())
+
+    def test_interrupted_training_resumes_exactly_and_rejects_config_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "data"
+            save_benchmark(data, sizes={"train": 4, "validation": 4, "test": 4})
+            teacher = root / "teacher.pt"
+            train_teacher(
+                data,
+                teacher,
+                epochs=1,
+                batch_size=4,
+                base_channels=8,
+                limit=4,
+                device_name="cpu",
+            )
+            recovery = root / "recovery.pt"
+            from guidance_benchmark import response as response_module
+
+            original_save = response_module._atomic_torch_save
+            interrupted = False
+
+            def save_then_interrupt(payload, path):
+                nonlocal interrupted
+                original_save(payload, path)
+                if path == recovery and payload.get("next_epoch") == 2 and not interrupted:
+                    interrupted = True
+                    raise RuntimeError("simulated scheduler termination")
+
+            common = {
+                "loss_weights": (0.0,),
+                "epochs": 2,
+                "batch_size": 4,
+                "base_channels": 8,
+                "train_limit": 4,
+                "development_count": 2,
+                "steps": 2,
+                "intervention_time": 0.5,
+                "guidance_strength": 0,
+                "device_name": "cpu",
+            }
+            with patch.object(response_module, "_atomic_torch_save", side_effect=save_then_interrupt):
+                with self.assertRaisesRegex(RuntimeError, "simulated scheduler termination"):
+                    train_structure_aware_response(
+                        data,
+                        teacher,
+                        root / "resumed.pt",
+                        recovery_checkpoint_path=recovery,
+                        **common,
+                    )
+
+            resumed = train_structure_aware_response(
+                data,
+                teacher,
+                root / "resumed.pt",
+                recovery_checkpoint_path=recovery,
+                **common,
+            )
+            uninterrupted = train_structure_aware_response(
+                data,
+                teacher,
+                root / "uninterrupted.pt",
+                **common,
+            )
+            self.assertTrue(resumed["resumed_from_recovery"])
+            self.assertEqual(resumed["candidate_histories"], uninterrupted["candidate_histories"])
+            saved = torch.load(recovery, map_location="cpu", weights_only=True)
+            self.assertEqual(saved["candidate_index"], 1)
+            with self.assertRaisesRegex(ValueError, "configuration does not match"):
+                train_structure_aware_response(
+                    data,
+                    teacher,
+                    root / "changed.pt",
+                    recovery_checkpoint_path=recovery,
+                    **(common | {"batch_size": 2}),
+                )
 
 
 class E2ConfirmationCommandTests(unittest.TestCase):

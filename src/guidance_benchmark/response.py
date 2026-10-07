@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,22 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from .evaluation import evaluate_predictions
 from .teacher import VelocityUNet, fit_scalar_response, load_teacher, select_device, teacher_intervention_responses
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _atomic_torch_save(payload: object, path: Path) -> None:
+    """Write a torch artifact atomically so termination cannot expose a partial file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    torch.save(payload, temporary)
+    temporary.replace(path)
 
 
 @torch.no_grad()
@@ -62,8 +79,9 @@ def train_structure_aware_response(
     seed: int = 41,
     device_name: str = "auto",
     progress: bool = False,
+    recovery_checkpoint_path: Path | None = None,
 ) -> dict[str, object]:
-    """Train fixed structure-loss candidates and select only by development gates."""
+    """Train fixed candidates, resuming an exact per-epoch recovery checkpoint."""
     if epochs < 1 or batch_size < 1 or development_count < 1:
         raise ValueError("epochs, batch_size, and development_count must be positive")
     if not loss_weights or any(weight < 0 for weight in loss_weights):
@@ -78,6 +96,42 @@ def train_structure_aware_response(
     development_targets = torch.from_numpy(development_targets_np)
 
     device = select_device(device_name)
+    recovery_config: dict[str, object] = {
+        "train_sha256": _file_sha256(data_dir / "train.npz"),
+        "validation_sha256": _file_sha256(data_dir / "validation_targets.npz"),
+        "teacher_checkpoint_sha256": _file_sha256(teacher_checkpoint),
+        "loss_weights": [float(weight) for weight in loss_weights],
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "learning_rate": learning_rate,
+        "base_channels": base_channels,
+        "train_limit": train_limit,
+        "development_count": development_count,
+        "steps": steps,
+        "intervention_time": intervention_time,
+        "guidance_strength": guidance_strength,
+        "train_seed": train_seed,
+        "development_seed": development_seed,
+        "seed": seed,
+        "device_name": device_name,
+    }
+    recovery: dict[str, object] | None = None
+    if recovery_checkpoint_path is not None and recovery_checkpoint_path.exists():
+        recovery = torch.load(recovery_checkpoint_path, map_location=device, weights_only=True)
+        if recovery.get("format_version") != 1:
+            raise ValueError("unsupported structure-aware recovery checkpoint format")
+        if recovery.get("config") != recovery_config:
+            raise ValueError("recovery checkpoint configuration does not match this run")
+        candidate_index = int(recovery["candidate_index"])
+        if not 0 <= candidate_index <= len(loss_weights):
+            raise ValueError("recovery checkpoint candidate index is out of range")
+        if progress:
+            print(
+                f"resuming recovery checkpoint at candidate {candidate_index + 1} "
+                f"epoch {int(recovery['next_epoch'])}",
+                flush=True,
+            )
+
     teacher, _ = load_teacher(teacher_checkpoint, device)
     training = teacher_intervention_responses(
         teacher,
@@ -118,23 +172,48 @@ def train_structure_aware_response(
     unguided_endpoints = training["unguided"][:, None]
     guided_endpoints = training["guided"][:, None]
     dataset = TensorDataset(inputs, response_targets, unguided_endpoints, guided_endpoints)
-    candidate_histories: list[dict[str, object]] = []
-    best_key: tuple[float, float, float, int] | None = None
-    best_state: dict[str, torch.Tensor] | None = None
-    selected: dict[str, object] | None = None
+    candidate_histories: list[dict[str, object]] = (
+        list(recovery["candidate_histories"]) if recovery is not None else []
+    )
+    best_key = (
+        tuple(recovery["best_key"])
+        if recovery is not None and recovery["best_key"] is not None
+        else None
+    )
+    best_state: dict[str, torch.Tensor] | None = (
+        recovery["best_state"] if recovery is not None else None
+    )
+    selected: dict[str, object] | None = recovery["selected"] if recovery is not None else None
+    resume_candidate_index = int(recovery["candidate_index"]) if recovery is not None else 0
 
-    for loss_weight in loss_weights:
+    for candidate_index, loss_weight in enumerate(loss_weights):
+        if candidate_index < resume_candidate_index:
+            continue
         torch.manual_seed(seed)
+        loader_generator = torch.Generator().manual_seed(seed)
         loader = DataLoader(
             dataset,
             batch_size=batch_size,
             shuffle=True,
-            generator=torch.Generator().manual_seed(seed),
+            generator=loader_generator,
         )
         model = VelocityUNet(base_channels, input_channels=2).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
         history: list[dict[str, object]] = []
-        for epoch in range(1, epochs + 1):
+        next_epoch = 1
+        if recovery is not None and candidate_index == resume_candidate_index:
+            next_epoch = int(recovery["next_epoch"])
+            history = list(recovery["current_history"])
+            if next_epoch > 1:
+                model.load_state_dict(recovery["model_state"])
+                optimizer.load_state_dict(recovery["optimizer_state"])
+                loader_generator.set_state(recovery["loader_generator_state"].cpu())
+                torch.set_rng_state(recovery["torch_rng_state"].cpu())
+                if torch.cuda.is_available():
+                    torch.cuda.set_rng_state_all(
+                        [state.cpu() for state in recovery["cuda_rng_states"]]
+                    )
+        for epoch in range(next_epoch, epochs + 1):
             model.train()
             total_loss = 0.0
             total_mse = 0.0
@@ -219,9 +298,52 @@ def train_structure_aware_response(
                     f"lambda={loss_weight:.2f} epoch {epoch:03d}/{epochs:03d} "
                     f"mse={development_mse:.6f} "
                     f"csr={evaluated['constraint_satisfaction_rate']:.3f} "
-                    f"valid={evaluated['valid_image_rate']:.3f} eligible={eligible}"
+                    f"valid={evaluated['valid_image_rate']:.3f} eligible={eligible}",
+                    flush=True,
+                )
+            if recovery_checkpoint_path is not None:
+                _atomic_torch_save(
+                    {
+                        "format_version": 1,
+                        "config": recovery_config,
+                        "candidate_index": candidate_index,
+                        "next_epoch": epoch + 1,
+                        "candidate_histories": candidate_histories,
+                        "current_history": history,
+                        "best_key": list(best_key) if best_key is not None else None,
+                        "best_state": best_state,
+                        "selected": selected,
+                        "model_state": model.state_dict(),
+                        "optimizer_state": optimizer.state_dict(),
+                        "loader_generator_state": loader_generator.get_state(),
+                        "torch_rng_state": torch.get_rng_state(),
+                        "cuda_rng_states": torch.cuda.get_rng_state_all()
+                        if torch.cuda.is_available()
+                        else [],
+                    },
+                    recovery_checkpoint_path,
                 )
         candidate_histories.append({"loss_weight": float(loss_weight), "history": history})
+        if recovery_checkpoint_path is not None:
+            _atomic_torch_save(
+                {
+                    "format_version": 1,
+                    "config": recovery_config,
+                    "candidate_index": candidate_index + 1,
+                    "next_epoch": 1,
+                    "candidate_histories": candidate_histories,
+                    "current_history": [],
+                    "best_key": list(best_key) if best_key is not None else None,
+                    "best_state": best_state,
+                    "selected": selected,
+                    "model_state": None,
+                    "optimizer_state": None,
+                    "loader_generator_state": None,
+                    "torch_rng_state": None,
+                    "cuda_rng_states": [],
+                },
+                recovery_checkpoint_path,
+            )
 
     metadata: dict[str, object] = {
         "format_version": 2,
@@ -235,13 +357,11 @@ def train_structure_aware_response(
         "scalar_development": scalar_development,
         "candidate_histories": candidate_histories,
         "selected": selected,
+        "resumed_from_recovery": recovery is not None,
     }
     if selected is not None and best_state is not None:
-        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
         checkpoint = metadata | {"model_state": best_state}
-        temporary = checkpoint_path.with_suffix(checkpoint_path.suffix + ".tmp")
-        torch.save(checkpoint, temporary)
-        temporary.replace(checkpoint_path)
+        _atomic_torch_save(checkpoint, checkpoint_path)
     return metadata
 
 

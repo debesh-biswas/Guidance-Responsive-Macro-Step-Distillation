@@ -704,6 +704,7 @@ def _train_structured_response(args: argparse.Namespace) -> None:
         seed=args.seed,
         device_name=args.device,
         progress=True,
+        recovery_checkpoint_path=args.recovery_checkpoint,
     )
     manifest = args.data / "manifest.json"
     report = _run_context(device) | {
@@ -716,6 +717,8 @@ def _train_structured_response(args: argparse.Namespace) -> None:
         "response_checkpoint_sha256": (
             _sha256(args.checkpoint) if metadata["selected"] else None
         ),
+        "recovery_checkpoint": str(args.recovery_checkpoint),
+        "recovery_checkpoint_sha256": _sha256(args.recovery_checkpoint),
         "dataset_manifest_sha256": _sha256(manifest),
         "resolved_config": {
             "loss_weights": args.loss_weights,
@@ -731,6 +734,7 @@ def _train_structured_response(args: argparse.Namespace) -> None:
             "train_seed": args.train_seed,
             "development_seed": args.development_seed,
             "seed": args.seed,
+            "recovery_checkpoint": str(args.recovery_checkpoint),
         },
         **metadata,
     }
@@ -1074,6 +1078,11 @@ def _parser() -> argparse.ArgumentParser:
     structured.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt"))
     structured.add_argument("--teacher-report", type=Path, default=Path("reports/e1-teacher-training.json"))
     structured.add_argument("--checkpoint", type=Path, default=Path("artifacts/e2-structured-response.pt"))
+    structured.add_argument(
+        "--recovery-checkpoint",
+        type=Path,
+        default=Path("artifacts/e2-structured-recovery.pt"),
+    )
     structured.add_argument("--report", type=Path, default=Path("reports/e2-structured-training.json"))
     structured.add_argument("--loss-weights", type=float, nargs="+", default=[0.0, 0.01, 0.03, 0.1])
     structured.add_argument("--epochs", type=int, default=20)
