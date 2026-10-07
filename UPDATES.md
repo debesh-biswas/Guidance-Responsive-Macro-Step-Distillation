@@ -4,12 +4,12 @@
 
 - **Work unit:** E2 structure-aware oracle-state response
 - **Branch:** `E2-structure-aware-response`
-- **Summary:** Registered a follow-up oracle-state experiment that adds soft endpoint Dice loss to response MSE and uses a fresh confirmation-target protocol.
-- **Important files:** `experiments/E2-structure-aware-response/spec.md`, `docs/RESEARCH_PLAN.md`.
+- **Summary:** Registered and implemented a follow-up oracle-state experiment that adds soft endpoint Dice loss to response MSE, trains four fixed candidates from shared response pairs, applies development-only eligibility and selection, and uses a fresh confirmation-target protocol.
+- **Important files:** `experiments/E2-structure-aware-response/spec.md`, `docs/RESEARCH_PLAN.md`, `src/guidance_benchmark/response.py`, `src/guidance_benchmark/cli.py`, `src/guidance_benchmark/data.py`, `scripts/run_e2_scc.sh`, and `tests/test_e2.py`.
 - **Decision:** Insert validity repair as E2 and shift approximate-state, matched-cost, and robustness work to E3--E5. Select only on E1 training/development data; exclude observed E1 evaluation rows and final test archives; confirm once on 1,000 new targets from seed 6606 with noise seeds 43/47/53.
-- **Verification:** Cross-checked the hypothesis and objective against A1's low-disk-IoU finding and retained the original E1 gate plus an explicit improvement over the frozen E1 model. `.venv/bin/python -m unittest discover -s tests -v` — 26 tests passed; `git diff --check` passed.
-- **Known issues:** E2 implementation and compute estimates still require local smoke validation. The fresh confirmation archive must not be loaded during model selection.
-- **Next step:** Commit this pre-run specification before implementing candidate training, selection, confirmation generation, evaluation, and tests.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 30 tests passed, including deterministic target generation, soft-Dice behavior, the no-eligible early stop, checkpoint/hash boundaries, six-method confirmation, and generated summary output. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e2_scc.sh`, and `git diff --check` passed.
+- **Known issues:** The formal candidate grid has not run. Its walltime estimate remains bounded by the registered six-hour ceiling. The fresh confirmation archive must not be loaded during model selection.
+- **Next step:** Run the full local suite, commit the E2 implementation, then submit the formal SCC job from a clean commit using the held-job registration workflow.
 
 ## 2026-10-06 — Completed
 

@@ -10,6 +10,7 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
+from .evaluation import evaluate_predictions
 from .teacher import VelocityUNet, fit_scalar_response, load_teacher, select_device, teacher_intervention_responses
 
 
@@ -30,6 +31,218 @@ def predict_response(
         times = torch.full((len(inputs),), intervention_time, device=device)
         outputs.append(model(inputs, times)[:, 0].cpu())
     return torch.cat(outputs)
+
+
+def soft_dice_endpoint_loss(predicted: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """Measure differentiable endpoint overlap after evaluation-range clamping."""
+    predicted = predicted.clamp(0, 1).flatten(1)
+    target = target.clamp(0, 1).flatten(1)
+    numerator = 2 * torch.sum(predicted * target, dim=1) + 1e-6
+    denominator = torch.sum(predicted**2, dim=1) + torch.sum(target**2, dim=1) + 1e-6
+    return torch.mean(1 - numerator / denominator)
+
+
+def train_structure_aware_response(
+    data_dir: Path,
+    teacher_checkpoint: Path,
+    checkpoint_path: Path,
+    *,
+    loss_weights: tuple[float, ...] = (0.0, 0.01, 0.03, 0.1),
+    epochs: int = 20,
+    batch_size: int = 128,
+    learning_rate: float = 1e-3,
+    base_channels: int = 32,
+    train_limit: int | None = None,
+    development_count: int = 200,
+    steps: int = 50,
+    intervention_time: float = 0.5,
+    guidance_strength: float = 200.0,
+    train_seed: int = 101,
+    development_seed: int = 103,
+    seed: int = 41,
+    device_name: str = "auto",
+    progress: bool = False,
+) -> dict[str, object]:
+    """Train fixed structure-loss candidates and select only by development gates."""
+    if epochs < 1 or batch_size < 1 or development_count < 1:
+        raise ValueError("epochs, batch_size, and development_count must be positive")
+    if not loss_weights or any(weight < 0 for weight in loss_weights):
+        raise ValueError("loss_weights must contain nonnegative values")
+    with np.load(data_dir / "train.npz") as split:
+        train_targets = torch.from_numpy(split["centers"][:train_limit])
+    with np.load(data_dir / "validation_targets.npz") as split:
+        if development_count > len(split["targets"]):
+            raise ValueError("development_count exceeds available validation targets")
+        development_targets_np = split["targets"][:development_count]
+        development_ids = split["sample_ids"][:development_count]
+    development_targets = torch.from_numpy(development_targets_np)
+
+    device = select_device(device_name)
+    teacher, _ = load_teacher(teacher_checkpoint, device)
+    training = teacher_intervention_responses(
+        teacher,
+        targets=train_targets,
+        steps=steps,
+        intervention_time=intervention_time,
+        guidance_strength=guidance_strength,
+        device=device,
+        seed=train_seed,
+        batch_size=batch_size,
+    )
+    development = teacher_intervention_responses(
+        teacher,
+        targets=development_targets,
+        steps=steps,
+        intervention_time=intervention_time,
+        guidance_strength=guidance_strength,
+        device=device,
+        seed=development_seed,
+        batch_size=batch_size,
+    )
+
+    scalar = fit_scalar_response(training["delta"], training["response"])
+    scalar_response = scalar * development["delta"]
+    scalar_evaluation = evaluate_predictions(
+        (development["unguided"] + scalar_response).clamp(0, 1).numpy(),
+        development_targets_np,
+        development_ids,
+    )
+    scalar_development = {
+        "response_mse": float(F.mse_loss(scalar_response, development["response"])),
+        "constraint_satisfaction_rate": scalar_evaluation["constraint_satisfaction_rate"],
+        "valid_image_rate": scalar_evaluation["valid_image_rate"],
+    }
+
+    inputs = torch.stack((training["state"], training["delta"]), dim=1)
+    response_targets = training["response"][:, None]
+    unguided_endpoints = training["unguided"][:, None]
+    guided_endpoints = training["guided"][:, None]
+    dataset = TensorDataset(inputs, response_targets, unguided_endpoints, guided_endpoints)
+    candidate_histories: list[dict[str, object]] = []
+    best_key: tuple[float, float, float, int] | None = None
+    best_state: dict[str, torch.Tensor] | None = None
+    selected: dict[str, object] | None = None
+
+    for loss_weight in loss_weights:
+        torch.manual_seed(seed)
+        loader = DataLoader(
+            dataset,
+            batch_size=batch_size,
+            shuffle=True,
+            generator=torch.Generator().manual_seed(seed),
+        )
+        model = VelocityUNet(base_channels, input_channels=2).to(device)
+        optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+        history: list[dict[str, object]] = []
+        for epoch in range(1, epochs + 1):
+            model.train()
+            total_loss = 0.0
+            total_mse = 0.0
+            total_dice = 0.0
+            count = 0
+            for batch_inputs, batch_response, batch_unguided, batch_guided in loader:
+                batch_inputs = batch_inputs.to(device)
+                batch_response = batch_response.to(device)
+                batch_unguided = batch_unguided.to(device)
+                batch_guided = batch_guided.to(device)
+                times = torch.full((len(batch_inputs),), intervention_time, device=device)
+                optimizer.zero_grad(set_to_none=True)
+                predicted = model(batch_inputs, times)
+                mse = F.mse_loss(predicted, batch_response)
+                dice = soft_dice_endpoint_loss(batch_unguided + predicted, batch_guided)
+                loss = mse + loss_weight * dice
+                loss.backward()
+                optimizer.step()
+                total_loss += float(loss.detach()) * len(batch_inputs)
+                total_mse += float(mse.detach()) * len(batch_inputs)
+                total_dice += float(dice.detach()) * len(batch_inputs)
+                count += len(batch_inputs)
+
+            predicted_development = predict_response(
+                model,
+                development["state"],
+                development["delta"],
+                intervention_time,
+                device,
+                batch_size,
+            )
+            development_mse = float(F.mse_loss(predicted_development, development["response"]))
+            evaluated = evaluate_predictions(
+                (development["unguided"] + predicted_development).clamp(0, 1).numpy(),
+                development_targets_np,
+                development_ids,
+            )
+            eligible = (
+                development_mse < scalar_development["response_mse"]
+                and evaluated["constraint_satisfaction_rate"]
+                > scalar_development["constraint_satisfaction_rate"]
+                and evaluated["valid_image_rate"]
+                >= scalar_development["valid_image_rate"] - 0.02
+            )
+            metrics: dict[str, object] = {
+                "epoch": epoch,
+                "train_loss": total_loss / count,
+                "train_response_mse": total_mse / count,
+                "train_soft_dice_loss": total_dice / count,
+                "development_response_mse": development_mse,
+                "development_constraint_satisfaction_rate": evaluated[
+                    "constraint_satisfaction_rate"
+                ],
+                "development_valid_image_rate": evaluated["valid_image_rate"],
+                "eligible": eligible,
+            }
+            history.append(metrics)
+            if eligible:
+                key = (
+                    -float(evaluated["valid_image_rate"]),
+                    development_mse,
+                    float(loss_weight),
+                    epoch,
+                )
+                if best_key is None or key < best_key:
+                    best_key = key
+                    best_state = {
+                        name: value.detach().cpu().clone()
+                        for name, value in model.state_dict().items()
+                    }
+                    selected = {
+                        "loss_weight": float(loss_weight),
+                        "epoch": epoch,
+                        "development_response_mse": development_mse,
+                        "development_constraint_satisfaction_rate": evaluated[
+                            "constraint_satisfaction_rate"
+                        ],
+                        "development_valid_image_rate": evaluated["valid_image_rate"],
+                    }
+            if progress:
+                print(
+                    f"lambda={loss_weight:.2f} epoch {epoch:03d}/{epochs:03d} "
+                    f"mse={development_mse:.6f} "
+                    f"csr={evaluated['constraint_satisfaction_rate']:.3f} "
+                    f"valid={evaluated['valid_image_rate']:.3f} eligible={eligible}"
+                )
+        candidate_histories.append({"loss_weight": float(loss_weight), "history": history})
+
+    metadata: dict[str, object] = {
+        "format_version": 2,
+        "base_channels": base_channels,
+        "input_channels": 2,
+        "intervention_time": intervention_time,
+        "guidance_strength": guidance_strength,
+        "seed": seed,
+        "fitted_scalar": scalar,
+        "loss_weights": [float(weight) for weight in loss_weights],
+        "scalar_development": scalar_development,
+        "candidate_histories": candidate_histories,
+        "selected": selected,
+    }
+    if selected is not None and best_state is not None:
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        checkpoint = metadata | {"model_state": best_state}
+        temporary = checkpoint_path.with_suffix(checkpoint_path.suffix + ".tmp")
+        torch.save(checkpoint, temporary)
+        temporary.replace(checkpoint_path)
+    return metadata
 
 
 def train_response(

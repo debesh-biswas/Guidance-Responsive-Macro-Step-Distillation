@@ -56,6 +56,23 @@ def _image_hashes(images: np.ndarray) -> set[str]:
     return {hashlib.sha256(image.tobytes()).hexdigest() for image in images}
 
 
+def save_target_archive(path: Path, *, count: int, seed: int, prefix: str) -> None:
+    """Write a deterministic standalone target archive with stable IDs."""
+    if count < 1 or not prefix:
+        raise ValueError("count must be positive and prefix must be nonempty")
+    rng = np.random.default_rng(seed)
+    targets = rng.uniform(0.25, 0.75, size=(count, 2)).astype(np.float32)
+    sample_ids = np.array([f"{prefix}-{index:06d}" for index in range(count)])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        path,
+        targets=targets,
+        sample_ids=sample_ids,
+        split=np.array(prefix),
+        seed=np.array(seed, dtype=np.int64),
+    )
+
+
 def save_benchmark(
     output_dir: Path,
     *,
