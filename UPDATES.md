@@ -1,16 +1,16 @@
 # Project Updates
 
-## 2026-10-06 — In progress
+## 2026-10-06 — Completed
 
 - **Work unit:** A1 E1 validity-failure analysis
 - **Branch:** `A1-e1-validity-analysis`
-- **Summary:** Registered and implemented deterministic replay diagnostics for the learned response's E1 validity deficit, including per-sample geometry, paired validity transitions, clipping and response-magnitude measures, stratification, generated summaries, and diagnostic figures.
-- **Important files:** `analysis/A1-e1-validity-analysis/spec.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a1_scc.sh`, `tests/test_analysis.py`, and `README.md`.
-- **Decision:** Replay only E1 validation rows 200--999 and seeds 29/31/37; diagnose paired scalar-valid/learned-invalid cases without retraining, changing the protocol, or loading test data.
+- **Summary:** Registered, implemented, and ran deterministic replay diagnostics for the learned response's E1 validity deficit, including per-sample geometry, paired validity transitions, clipping and response-magnitude measures, stratification, a generated summary, and a diagnostic figure.
+- **Important files:** `analysis/A1-e1-validity-analysis/spec.md`, `analysis/A1-e1-validity-analysis/summary.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a1_scc.sh`, `tests/test_analysis.py`, and `JOB_LOG.md`.
+- **Decision:** Low disk IoU is the sole dominant failure mechanism: it occurs in 326 of 367 scalar-valid/learned-invalid pairs (88.83%). The fixed interpretation rule therefore recommends a structure-aware response objective. A1 is descriptive; E1 remains failed and E2 remains blocked.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 26 tests passed, including every invalidity flag, overlapping failures, deterministic row ordering, tiny end-to-end replay, aggregate reproduction, and generated summary equivalence. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a1_scc.sh`, and `git diff --check` passed.
-- **SCC job:** `7908798`, submitted held at 2026-10-06 19:00:55 EDT with one GPU, 16 GB GPU memory, four CPU cores, and a one-hour ceiling.
-- **Known issues:** The aggregate E1 report omitted per-sample inspections, so the formal A1 result awaits the registered deterministic SCC replay from the frozen checkpoints.
-- **Next step:** Commit this job registration, release job `7908798`, report its expected duration, and wait for the user's status check rather than monitoring continuously.
+- **Formal run:** SCC job `7908798`, clean commit `481c2b7`, validation seeds 29/31/37, NVIDIA Tesla V100-SXM2-16GB, runtime 30 seconds. The replay reproduced every registered E1 aggregate within `4.66e-10`. Paired transitions across 2,400 cases were 1,669 both valid, 367 scalar-valid/learned-invalid, 82 scalar-invalid/learned-valid, and 282 both invalid.
+- **Known issues:** Failure flags overlap by design. Fragmentation occurred in 22.34% and too-small radius in 10.63% of the primary cohort, but neither met the registered 50% dominance threshold. Full CSV, JSON, and figure artifacts remain ignored as designed.
+- **Next step:** Register a new pre-run experiment specification for a structure-aware response objective using a fresh confirmatory validation protocol. Do not reuse the observed E1 evaluation rows for model selection or claim confirmation, and do not start approximate-state E2.
 
 ## 2026-10-06 — Completed
 

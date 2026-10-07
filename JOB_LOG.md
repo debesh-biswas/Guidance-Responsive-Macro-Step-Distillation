@@ -10,16 +10,17 @@ status, and report paths after it leaves the scheduler.
 - **Branch / implementation commit:** `A1-e1-validity-analysis` / `7b989d835ce1b19ee69ca2d85ff8af31adb40cbe`.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-06 19:00:55 EDT, initially held for job-log registration.
-- **Started:** Pending release and scheduling.
-- **Ended:** Pending.
-- **Status:** Held after submission; release follows the metadata commit.
+- **Started:** 2026-10-06 19:04:46 EDT.
+- **Ended:** 2026-10-06 19:05:16 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
 - **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, and a 1-hour wall-time limit.
-- **Execution host:** Pending.
-- **GPU model:** Pending.
-- **Actual runtime:** Pending.
-- **Estimated duration:** About 5--15 minutes after scheduling; the enforced upper bound is 1 hour.
+- **Execution host:** `scc-203.scc.bu.edu`.
+- **GPU model:** NVIDIA Tesla V100-SXM2-16GB.
+- **Actual runtime:** 30 seconds from scheduler start to end; the analysis command ran for 14 seconds.
+- **Estimated duration at submission:** About 5--15 minutes after scheduling; the actual run completed faster. The enforced upper bound was 1 hour.
 - **Combined scheduler output:** `runs/grmd-a1.o7908798`.
-- **Expected outputs:** `results/A1-e1-validity-analysis/per-sample.csv`, `reports/a1-e1-validity.json`, `reports/a1-e1-validity.png`, and `reports/a1-e1-validity-summary.md`.
+- **Generated outputs:** `results/A1-e1-validity-analysis/per-sample.csv`, `reports/a1-e1-validity.json`, `reports/a1-e1-validity.png`, and `reports/a1-e1-validity-summary.md`.
+- **Result:** The replay matched every registered E1 aggregate within `4.66e-10`. Among 367 scalar-valid/learned-invalid pairs, 326 (88.83%) failed the disk-IoU threshold, making low disk IoU the sole dominant mechanism. The registered interpretation rule recommends a structure-aware response objective.
 
 ## Job 7899825 — E1 oracle-state response
 
