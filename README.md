@@ -217,3 +217,23 @@ the ignored directory so scheduler output does not mark the Git tree dirty.
 The script recreates the teacher, trains the response model, and evaluates all
 registered baselines on validation rows 200–999. Keep the generated checkpoints
 and reports outside Git; record the returned scheduler job ID in `UPDATES.md`.
+
+## A1: E1 validity analysis
+
+After E1, replay the fixed validation evaluation to produce per-sample validity
+diagnostics without retraining either model:
+
+```bash
+mkdir -p runs
+qsub -P <project> -v GRMD_REPO=/projectnb/<project>/<username>/guidance-response scripts/run_a1_scc.sh
+```
+
+The analysis writes its full CSV, JSON, and figure under ignored runtime
+directories. After the job completes, generate the small versioned summary:
+
+```bash
+gr-benchmark summarize-a1-validity
+```
+
+A1 uses validation rows 200–999 and seeds 29, 31, and 37. It does not load the
+test archives, retrain a checkpoint, reopen E1, or authorize E2.
