@@ -8,8 +8,8 @@ blocked until a newly registered oracle-state response experiment passes.
 
 1. **E1 — oracle-state response:** completed; failed validity.
 2. **E2 — structure-aware response:** completed; failed validity.
-3. **E3 — teacher-guidance calibration:** development selection of a single
-   intervention strength/time with fresh confirmation. See
+3. **E3 — teacher-guidance calibration:** completed; selected strength 100 at
+   time 0.3 and passed fresh confirmation. See
    `experiments/E3-teacher-guidance-calibration/spec.md`.
 4. **Future response repair:** register after calibration; retain the original
    response MSE, CSR, and relative-validity gate.
@@ -43,6 +43,48 @@ satisfaction without materially reducing validity.
 
 The teacher is recreated as a formal run because the exploratory checkpoint
 does not have the complete provenance required for evidence.
+
+## Why Rectified Flow Is the Initial Teacher
+
+The current teacher is a small, time-conditioned U-Net trained by
+rectified-flow matching. It generates 32x32 grayscale disks directly in pixel
+space by integrating a learned velocity field from Gaussian noise for 50
+deterministic steps. It is not a VQ-VAE: there is no encoder, decoder, discrete
+codebook, or compressed latent representation. It is also not a conventional
+DDPM trained to reverse a stochastic noising chain.
+
+Rectified flow is the initial experimental teacher because this project studies
+the endpoint effect of an intervention inserted inside a sampling interval. Its
+continuous trajectory provides an explicit internal state, continuation map,
+and intervention time. We can therefore form and measure the exact paired
+response
+
+```text
+T_tau->b(x_tau + delta) - T_tau->b(x_tau)
+```
+
+without adding stochastic differences between the guided and unguided
+continuations. The compact pixel-space model also makes controlled sweeps,
+paired failure analysis, and exact replay inexpensive. This choice is an
+experimental simplification, not a claim that rectified flow is inherently
+better than diffusion.
+
+The response-learning question is intended to be independent of the teacher
+family. A deterministic DDIM sampler or diffusion probability-flow ODE exposes
+the same state/continuation structure and can use the same response interface.
+For a stochastic reverse-diffusion sampler, guided and unguided continuations
+must share every subsequent random draw; otherwise their endpoint difference
+mixes the intervention response with sampling noise.
+
+Dataset transfer will be registered separately. A later MNIST study should
+compare a small pixel-space DDPM/DDIM teacher with the rectified-flow teacher.
+A later CIFAR-10 study may use a standard pretrained diffusion or flow teacher,
+but it should use a deterministic sampler or explicitly paired randomness.
+Each dataset needs its own guidance objective, quality/diversity evaluation,
+split protocol, and calibration. Numerical strengths, disk-validity thresholds,
+and the disk-specific overlap loss must not be transferred unchanged. The
+model and storage interfaces should remain teacher-family neutral so these
+comparisons do not require redesigning the experiment pipeline.
 
 ## E1 Data Protocol
 
