@@ -2,6 +2,20 @@
 
 ## 2026-10-08 — Completed
 
+- **Work unit:** A3 E2 residual-validity analysis
+- **Branch:** `A3-e2-validity-analysis`
+- **Summary:** Registered, implemented, and completed a bounded replay analysis of the 247 scalar-valid/structured-invalid E2 confirmation pairs to identify the remaining validity mechanism without training, changing E2, or loading either test archive.
+- **Important files:** `analysis/A3-e2-validity-analysis/spec.md`, `analysis/A3-e2-validity-analysis/summary.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a3_scc.sh`, `tests/test_e2.py`, and `JOB_LOG.md`.
+- **Decision:** Allocate A3 because the user-abandoned presentation-assets branch already allocated A2 and branch numbers are never reused. Treat E2 confirmation only as a descriptive analysis cohort; any repair informed by A3 must use a new pre-registered confirmation archive.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 31 tests passed, including generic structured-candidate naming, exact tiny E2 aggregate reproduction, deterministic CSV rows, generated-summary equivalence, and diagnostic figure output. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a3_scc.sh`, and `git diff --check` passed.
+- **Formal run:** SCC job `7963748` ran clean executed commit `243c21e` on `scc-202.scc.bu.edu` with an NVIDIA Tesla V100-SXM2-16GB. It started at 2026-10-08 12:06:04 EDT and completed successfully at 12:07:12 EDT (`failed=0`, `exit_status=0`, 68-second scheduler runtime). The replay reproduced the E2 reference within `6.61e-10`, below the registered `1e-6` tolerance, and recovered the exact 247-case primary cohort.
+- **Formal result:** Low disk IoU affected 196 of 247 scalar-valid/structured-invalid pairs (79.35%) and was the sole flag above the registered 50% dominance threshold. Fragmentation affected 80 cases (32.39%) and too-small radius affected 25 (10.12%); failure flags overlap. The fixed interpretation rule recommends **stronger structure/shape preservation**.
+- **Decision:** A3 is descriptive and does not reopen E2. E2 remains failed, and approximate-state E3 remains blocked. Any validity-repair experiment motivated by A3 must be pre-registered and use a fresh confirmation archive rather than tune on the E2 confirmation cohort.
+- **Known issues:** The diagnostic identifies an endpoint geometry failure category but does not establish which training-objective or architecture change will fix it. The highest response-RMS quartile had a 12.93% cohort rate versus 3.60% in the lowest quartile, while target edge-distance quartiles were comparatively flat; these are descriptive associations from the observed confirmation data.
+- **Next step:** Merge A3 into `main`, then specify a bounded structure/shape-preservation repair experiment with development-only selection and a fresh confirmation protocol before any new run.
+
+## 2026-10-08 — Completed
+
 - **Work unit:** E2 structure-aware oracle-state response
 - **Branch:** `E2-structure-aware-response`
 - **Summary:** Registered, implemented, and completed a follow-up oracle-state experiment that adds soft endpoint Dice loss to response MSE, trains four fixed candidates from shared response pairs, applies development-only eligibility and selection, and confirms the selected candidate once on fresh targets.

@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7963748 — A3 E2 residual-validity analysis
+
+- **Description:** Replay the frozen E2 confirmation protocol and diagnose the 247 scalar-valid/structured-invalid pairs without training, model selection, or test-archive access.
+- **Branch / commits:** `A3-e2-validity-analysis`; implementation `f3ce5b4`, clean executed HEAD `243c21e`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-08 12:04:54 EDT, initially held for job-log registration.
+- **Started:** 2026-10-08 12:06:04 EDT.
+- **Ended:** 2026-10-08 12:07:12 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, and a 1-hour wall-time limit.
+- **Execution host:** `scc-202.scc.bu.edu`.
+- **GPU model:** NVIDIA Tesla V100-SXM2-16GB.
+- **Actual runtime:** 1:08 (68 seconds), from scheduler start to end; the analysis command ran for about 19 seconds.
+- **Estimated duration at submission:** About 5--15 minutes after scheduling; the run completed faster. The enforced upper bound was 1 hour.
+- **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Combined scheduler output:** `runs/grmd-a3.o7963748`.
+- **Generated outputs:** `results/A3-e2-validity-analysis/per-sample.csv`, `reports/a3-e2-validity.json`, `reports/a3-e2-validity.png`, and `reports/a3-e2-validity-summary.md`; the generated summary is committed as `analysis/A3-e2-validity-analysis/summary.md`.
+- **Result:** The clean replay reproduced the E2 reference within `6.61e-10`, below the registered `1e-6` tolerance, and recovered the exact 247-case primary cohort. Low disk IoU affected 196 cases (79.35%) and was the sole failure flag above the 50% dominance threshold. The registered interpretation recommends stronger structure/shape preservation. A3 is descriptive; E2 remains failed and approximate-state E3 remains blocked.
+
 ## Job 7932012 — E2 structure-aware response rerun
 
 - **Description:** Rerun the unchanged registered E2 four-candidate grid with per-epoch recovery checkpoints, then run the fresh confirmation only if a candidate passes the development eligibility gate.
