@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-10-08 — Registered
+
+- **Work unit:** A3 E2 residual-validity analysis
+- **Branch:** `A3-e2-validity-analysis`
+- **Summary:** Registered a bounded replay analysis of the 247 scalar-valid/structured-invalid E2 confirmation pairs to identify the remaining validity mechanism without training, changing E2, or loading either test archive.
+- **Important files:** `analysis/A3-e2-validity-analysis/spec.md`.
+- **Decision:** Allocate A3 because the user-abandoned presentation-assets branch already allocated A2 and branch numbers are never reused. Treat E2 confirmation only as a descriptive analysis cohort; any repair informed by A3 must use a new pre-registered confirmation archive.
+- **Verification:** Cross-checked the scope, frozen inputs, seeds, aggregate reproduction requirement, 50% dominance rule, and compute ceiling against the E2 specification and generated confirmation report; `git diff --check` passed.
+- **Known issues:** E2 lacks persisted per-sample outputs, so diagnosis requires a deterministic replay of frozen checkpoints on the existing confirmation archive. Approximate-state E3 remains blocked.
+- **Next step:** Commit this analysis specification before implementing or running the replay command.
+
 ## 2026-10-08 — Completed
 
 - **Work unit:** E2 structure-aware oracle-state response
