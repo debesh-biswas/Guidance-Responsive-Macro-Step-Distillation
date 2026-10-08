@@ -4,6 +4,26 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7965113 — E3 teacher-guidance calibration
+
+- **Description:** Sweep the registered five guidance strengths and three intervention times on development data, freeze one eligible setting if present, and evaluate only that setting against the current reference and unguided control on fresh confirmation targets.
+- **Branch / implementation commit:** `E3-teacher-guidance-calibration` / `9b6e65b`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-08 13:22:04 EDT, initially held for job-log registration.
+- **Started:** Pending scheduling after release.
+- **Ended:** Pending.
+- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, 8 GB per core (32 GB total), and a 1-hour wall-time limit.
+- **Execution host:** Pending.
+- **GPU model:** Pending scheduler assignment; the batch output records the exact GPU at startup.
+- **Actual runtime:** Pending.
+- **Estimated duration at submission:** About 5--20 minutes after scheduling; the enforced upper bound is 1 hour.
+- **Recovery:** Atomic per-phase/setting/seed NPZ units and `results/E3-teacher-guidance-calibration/recovery.json`; resume validates source, configuration, inputs, and every completed artifact hash.
+- **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Combined scheduler output:** `runs/grmd-e3.o7965113`.
+- **Expected outputs:** `results/E3-teacher-guidance-calibration/`, `reports/e3-teacher-guidance-calibration.json`, `reports/e3-teacher-guidance-calibration.png`, and `reports/e3-teacher-guidance-calibration-summary.md`. The fresh confirmation archive is created only if a development-eligible setting exists.
+- **Result:** Pending.
+
 ## Job 7963748 — A3 E2 residual-validity analysis
 
 - **Description:** Replay the frozen E2 confirmation protocol and diagnose the 247 scalar-valid/structured-invalid pairs without training, model selection, or test-archive access.
