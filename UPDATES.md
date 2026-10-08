@@ -14,18 +14,7 @@
 - **Formal result:** Job `7932012` completed successfully on an NVIDIA Tesla V100-SXM2-16GB in 8:05:49. Development selected `lambda=0.1` at epoch 20. On 1,000 fresh targets paired across seeds 43/47/53, structured versus scalar metrics were response MSE `0.003801` versus `0.014047`, CSR `0.03933` versus `0.02333`, and validity `0.82800` versus `0.85333`; frozen E1 validity was `0.71267`. The structure-aware model passed three of four conditions but missed the required validity floor of `0.83333` by `0.00533`, so **E2 failed its registered gate**.
 - **Decision:** Approximate-state E3 remains blocked. The structure-aware objective repaired most of E1's validity loss and retained its MSE/CSR gains, but the pre-registered rule requires every condition. The result must be treated as a near miss rather than rounded into a pass.
 - **Known issues:** Confirmation paired validity across 3,000 cases included 247 scalar-valid/structured-invalid and 171 scalar-invalid/structured-valid transitions, a net validity loss of 76 cases. The aggregate report does not contain per-sample outputs sufficient to diagnose those transitions without a separately registered analysis run.
-- **Next step:** Do not start approximate-state work; first register a bounded follow-up analysis or validity-repair experiment with a fresh confirmation protocol and no reuse of E2 confirmation data for tuning.
-
-## 2026-10-07 — Completed
-
-- **Work unit:** W3 proposal presentation content
-- **Branch:** `W3-proposal-presentation-content`
-- **Summary:** Added a detailed content source for a later proposal slide deck covering the project objective, problem, deliverables, method, input/output contract, evaluation design and metric rationale, baselines, literature position, current evidence, risks, and gated timeline.
-- **Important files:** `docs/PROPOSAL_PRESENTATION_CONTENT.md`.
-- **Decision:** Keep the document descriptive and slide-oriented while separating the finalized proposal from preliminary E1/A1 evidence and explicitly labeling E2 as in progress. Present the novelty claim as unresolved and distinguish peer-reviewed work from 2026 preprints.
-- **Verification:** Cross-checked project claims against `docs/PROPOSAL.md`, `docs/RESEARCH_PLAN.md`, `docs/RESEARCH_BRIEF.md`, and registered E1/E2 records. Verified venue and contribution summaries against primary CVF, PMLR, OpenReview, and arXiv pages. `git diff --check` passed.
-- **Known issues:** The narrative records E2 as in progress because it was frozen before the E2 result. Update that status when converting the source into slides; do not alter the historical document merely to imply it contained later evidence.
-- **Next step:** Use the content source to build the concise slide deck when requested, incorporating the now-completed E2 result from its generated summary.
+- **Next step:** Merge E2 into `main`. Do not start approximate-state work; first register a bounded follow-up analysis or validity-repair experiment with a fresh confirmation protocol and no reuse of E2 confirmation data for tuning.
 
 ## 2026-10-06 — Completed
 
