@@ -1,5 +1,26 @@
 # Project Updates
 
+## 2026-10-08 — In progress (specification registered; implementation pending)
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Registered a teacher-only experiment that tests whether any hidden internal intervention can reach useful control before more response learning. It runs two arms in parallel on paired noise and targets:
+  - repeated centroid guidance over windows `single`/`short`/`long`/`all`, at total strengths 100--1600;
+  - a single integer state slide toward the target, at times 0.1--0.5 and fractions 0.5--1.0.
+- **Why:** E3's best intervention reached CSR `0.06567` against `0.02133` unguided. Mean valid position error fell only from `0.278` to `0.199`, against a `0.05` tolerance. No E3 setting exceeded `0.0717` CSR. E1/E2 learned responses imitate this intervention, so their ceiling is about 6.6%. The brief's assumptions 1 and 3 (a single internal intervention controls; local perturbations permit useful control) were never tested directly. The E3 handoff's "response repair" step is therefore deferred.
+- **Files:** `experiments/E4-teacher-control-headroom/spec.md`, `docs/RESEARCH_PLAN.md` (sequence item 4), `docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md` (task-by-task implementation plan).
+- **Decisions:**
+  - **One experiment, not two:** both options run as arms of one experiment rather than two concurrent work units. `AGENTS.md` permits one open unit, and paired arms make the comparison direct.
+  - **Useful control:** confirmation CSR >=0.50 at validity >=0.90.
+  - **Fixed outcomes:** `hidden_intervention_viable` / `full_guidance_only` / `no_useful_control`.
+  - **Data:** development rows 0--199, seeds 103/107/109; fresh confirmation target seed 8808, noise seeds 71/73/79.
+  - **Untouched code:** `calibration.py`/`teacher.py` stay unmodified to preserve E3's recorded implementation hashes; E3 helpers are imported.
+- **Verification:** Documentation only; no code was written and no job was submitted. Plan self-review checked the following:
+  - namespace imports of `tests.test_control`;
+  - boundary arithmetic (`15/50 == 0.3` etc.);
+  - hand-computed slide and shift expectations.
+- **Known limits:** The slide is translation-specific and does not transfer unchanged to MNIST/CIFAR constraints. The 0.50 bar is an engineering threshold, not a significance claim. The runtime estimate (3--15 minutes) is scaled from E3, not measured.
+- **Next step:** The user reviews the spec and plan. Then implement Tasks 1--6 of the plan on this branch, run the full suite, and hand the job script to the user for SCC submission.
+
 ## 2026-10-08 — Completed
 
 - **Work unit / branch:** E3 teacher-guidance calibration / `E3-teacher-guidance-calibration`.

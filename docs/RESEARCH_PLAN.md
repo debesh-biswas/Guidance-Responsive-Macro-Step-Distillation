@@ -11,11 +11,19 @@ blocked until a newly registered oracle-state response experiment passes.
 3. **E3 — teacher-guidance calibration:** completed; selected strength 100 at
    time 0.3 and passed fresh confirmation. See
    `experiments/E3-teacher-guidance-calibration/spec.md`.
-4. **Future response repair:** register after calibration; retain the original
-   response MSE, CSR, and relative-validity gate.
-5. **Future approximate-state response:** requires a successful oracle-state
+4. **E4 — teacher control headroom:** registered. E3's best single
+   intervention reached only 6.6% CSR (2.1% unguided), which caps any
+   learned response. E4 compares repeated guidance windows and a single
+   state slide on paired noise. It decides whether a hidden internal
+   intervention can reach useful control (CSR >=0.50 at validity >=0.90).
+   See `experiments/E4-teacher-control-headroom/spec.md`.
+5. **Future oracle-state response:** deferred until E4 reports. If E4 finds a
+   viable hidden intervention, register response learning for it with the
+   original response MSE, CSR, and relative-validity gate. Otherwise follow
+   E4's registered negative-result path.
+6. **Future approximate-state response:** requires a successful oracle-state
    response model.
-6. **Future matched-cost and robustness stages:** require the preceding gates.
+7. **Future matched-cost and robustness stages:** require the preceding gates.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
