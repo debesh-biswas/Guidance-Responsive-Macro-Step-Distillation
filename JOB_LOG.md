@@ -4,6 +4,26 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7965113 — E3 teacher-guidance calibration
+
+- **Description:** Sweep the registered five guidance strengths and three intervention times on development data, freeze one eligible setting if present, and evaluate only that setting against the current reference and unguided control on fresh confirmation targets.
+- **Branch / commits:** `E3-teacher-guidance-calibration`; implementation `9b6e65b`, clean executed HEAD `3ca0f89`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-08 13:22:04 EDT, initially held for job-log registration.
+- **Started:** 2026-10-08 13:29:21 EDT.
+- **Ended:** 2026-10-08 13:30:33 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, 8 GB per core (32 GB total), and a 1-hour wall-time limit.
+- **Execution host:** `scc-218.scc.bu.edu`.
+- **GPU model:** NVIDIA A40 (46,068 MiB reported).
+- **Actual runtime:** 1:12 (72 seconds), from scheduler start to end; the calibration command reported 57.38 seconds.
+- **Estimated duration at submission:** About 5--20 minutes after scheduling; the run completed faster. The enforced upper bound was 1 hour.
+- **Recovery:** Atomic per-phase/setting/seed NPZ units and `results/E3-teacher-guidance-calibration/recovery.json`; resume validates source, configuration, inputs, and every completed artifact hash.
+- **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Combined scheduler output:** `runs/grmd-e3.o7965113`.
+- **Generated outputs:** `results/E3-teacher-guidance-calibration/`, `data/benchmark/e3_confirmation_targets.npz`, `reports/e3-teacher-guidance-calibration.json`, `reports/e3-teacher-guidance-calibration.png`, and `reports/e3-teacher-guidance-calibration-summary.md`; the generated summary is committed as `experiments/E3-teacher-guidance-calibration/summary.md`.
+- **Result:** Development selected guidance strength 100 at intervention time 0.3. On fresh confirmation, selected versus reference (strength 200, time 0.5) CSR was `0.06567 ± 0.01050` versus `0.04600 ± 0.00804`, and validity was `0.97600 ± 0.00535` versus `0.90567 ± 0.00403`. All three registered conditions passed. E3 calibrates the teacher but does not reopen E2 or unlock approximate-state work.
+
 ## Job 7963748 — A3 E2 residual-validity analysis
 
 - **Description:** Replay the frozen E2 confirmation protocol and diagnose the 247 scalar-valid/structured-invalid pairs without training, model selection, or test-archive access.

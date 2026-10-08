@@ -2,24 +2,26 @@
 
 ## Research Sequence
 
-Experiments proceed only when the preceding gate passes:
+E1 and E2 failed their registered validity gates. Diagnostic and calibration
+work may investigate those failures; progression to approximate states remains
+blocked until a newly registered oracle-state response experiment passes.
 
-1. **E1 — oracle-state response:** learn the endpoint response using the true
-   teacher state at the intervention boundary.
-2. **E2 — structure-aware response:** repair the E1 validity failure while
-   retaining its response-error and constraint-satisfaction gains.
-3. **E3 — approximate-state response:** replace the true state with an
-   inference-time estimate and measure the loss relative to E1.
-4. **E4 — matched-cost method:** combine the response model with a few-step
-   student and compare complete methods at matched latency.
-5. **E5 — robustness:** freeze the method and vary targets, intervention times,
-   strengths, and constraint families before final testing.
+1. **E1 — oracle-state response:** completed; failed validity.
+2. **E2 — structure-aware response:** completed; failed validity.
+3. **E3 — teacher-guidance calibration:** completed; selected strength 100 at
+   time 0.3 and passed fresh confirmation. See
+   `experiments/E3-teacher-guidance-calibration/spec.md`.
+4. **Future response repair:** register after calibration; retain the original
+   response MSE, CSR, and relative-validity gate.
+5. **Future approximate-state response:** requires a successful oracle-state
+   response model.
+6. **Future matched-cost and robustness stages:** require the preceding gates.
 
-E1 remains registered here in implementation detail. E2 was inserted after E1
-failed and A1 identified low disk IoU as the dominant learned-output failure;
-its fixed protocol lives in `experiments/E2-structure-aware-response/spec.md`.
-Later experiments require their own pre-run specifications after the previous
-gate is resolved.
+E3 is allocated to calibration. Earlier references to approximate-state E3 and
+planned E4/E5 are historical roadmap labels, not registered experiments; future
+numbers will be allocated when their work units start. E1/E2 protocols and
+results remain frozen. E1 is specified below; E2's protocol lives in
+`experiments/E2-structure-aware-response/spec.md`.
 
 ## E1 Hypothesis
 
@@ -41,6 +43,48 @@ satisfaction without materially reducing validity.
 
 The teacher is recreated as a formal run because the exploratory checkpoint
 does not have the complete provenance required for evidence.
+
+## Why Rectified Flow Is the Initial Teacher
+
+The current teacher is a small, time-conditioned U-Net trained by
+rectified-flow matching. It generates 32x32 grayscale disks directly in pixel
+space by integrating a learned velocity field from Gaussian noise for 50
+deterministic steps. It is not a VQ-VAE: there is no encoder, decoder, discrete
+codebook, or compressed latent representation. It is also not a conventional
+DDPM trained to reverse a stochastic noising chain.
+
+Rectified flow is the initial experimental teacher because this project studies
+the endpoint effect of an intervention inserted inside a sampling interval. Its
+continuous trajectory provides an explicit internal state, continuation map,
+and intervention time. We can therefore form and measure the exact paired
+response
+
+```text
+T_tau->b(x_tau + delta) - T_tau->b(x_tau)
+```
+
+without adding stochastic differences between the guided and unguided
+continuations. The compact pixel-space model also makes controlled sweeps,
+paired failure analysis, and exact replay inexpensive. This choice is an
+experimental simplification, not a claim that rectified flow is inherently
+better than diffusion.
+
+The response-learning question is intended to be independent of the teacher
+family. A deterministic DDIM sampler or diffusion probability-flow ODE exposes
+the same state/continuation structure and can use the same response interface.
+For a stochastic reverse-diffusion sampler, guided and unguided continuations
+must share every subsequent random draw; otherwise their endpoint difference
+mixes the intervention response with sampling noise.
+
+Dataset transfer will be registered separately. A later MNIST study should
+compare a small pixel-space DDPM/DDIM teacher with the rectified-flow teacher.
+A later CIFAR-10 study may use a standard pretrained diffusion or flow teacher,
+but it should use a deterministic sampler or explicitly paired randomness.
+Each dataset needs its own guidance objective, quality/diversity evaluation,
+split protocol, and calibration. Numerical strengths, disk-validity thresholds,
+and the disk-specific overlap loss must not be transferred unchanged. The
+model and storage interfaces should remain teacher-family neutral so these
+comparisons do not require redesigning the experiment pipeline.
 
 ## E1 Data Protocol
 
@@ -133,8 +177,8 @@ experiment rather than silently increasing resources.
 
 ## Later-Stage Requirements
 
-E3 must compare oracle and approximate state using the frozen response model
-that clears the oracle-state gate. E4 must include ordinary distillation,
-sensitivity matching, and an extra-evaluation guidance baseline at measured
-end-to-end latency. E5 must freeze all choices before the final test split is
-accessed.
+The approximate-state stage must compare oracle and approximate state using
+the frozen response model that clears the oracle-state gate. The matched-cost
+stage must include ordinary distillation, sensitivity matching, and an
+extra-evaluation guidance baseline at measured end-to-end latency. Robustness
+work must freeze all choices before the final test split is accessed.

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import os
 import platform
 import subprocess
@@ -1128,6 +1129,50 @@ def _summarize_e2(args: argparse.Namespace) -> None:
     args.output.write_text(render_e2_summary_markdown(report))
 
 
+def _calibrate_teacher_guidance(args: argparse.Namespace) -> None:
+    from .calibration import run_calibration
+    from .teacher import select_device
+
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    device = select_device(args.device)
+    report = run_calibration(
+        teacher_checkpoint=args.teacher_checkpoint,
+        teacher_report=args.teacher_report,
+        development_targets=args.development_targets,
+        confirmation_targets=args.confirmation_targets,
+        results_dir=args.results_dir,
+        report_path=args.report,
+        figure_path=args.figure,
+        summary_path=args.summary,
+        spec_path=args.spec,
+        run_context=_run_context(device),
+        device=device,
+        strengths=tuple(args.strengths),
+        intervention_times=tuple(args.intervention_times),
+        development_count=args.development_count,
+        development_seeds=tuple(args.development_seeds),
+        confirmation_count=args.confirmation_count,
+        confirmation_target_seed=args.confirmation_target_seed,
+        confirmation_seeds=tuple(args.confirmation_seeds),
+        steps=args.steps,
+        batch_size=args.batch_size,
+        reference_strength=args.reference_strength,
+        reference_time=args.reference_time,
+    )
+    print(
+        f"E3 status={report['status']} selected="
+        f"{None if report['selected'] is None else report['selected']['setting_id']}"
+    )
+
+
+def _summarize_e3(args: argparse.Namespace) -> None:
+    from .calibration import render_summary_markdown
+
+    report = json.loads(args.report.read_text())
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(render_summary_markdown(report))
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gr-benchmark")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -1363,6 +1408,90 @@ def _parser() -> argparse.ArgumentParser:
         "--output", type=Path, default=Path("experiments/E2-structure-aware-response/summary.md")
     )
     summarize_e2.set_defaults(handler=_summarize_e2)
+
+    calibrate = commands.add_parser(
+        "calibrate-teacher-guidance",
+        help="run or resume the registered E3 teacher-guidance calibration",
+    )
+    calibrate.add_argument(
+        "--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt")
+    )
+    calibrate.add_argument(
+        "--teacher-report", type=Path, default=Path("reports/e1-teacher-training.json")
+    )
+    calibrate.add_argument(
+        "--development-targets",
+        type=Path,
+        default=Path("data/benchmark/validation_targets.npz"),
+    )
+    calibrate.add_argument(
+        "--confirmation-targets",
+        type=Path,
+        default=Path("data/benchmark/e3_confirmation_targets.npz"),
+    )
+    calibrate.add_argument(
+        "--results-dir",
+        type=Path,
+        default=Path("results/E3-teacher-guidance-calibration"),
+    )
+    calibrate.add_argument(
+        "--report",
+        type=Path,
+        default=Path("reports/e3-teacher-guidance-calibration.json"),
+    )
+    calibrate.add_argument(
+        "--figure",
+        type=Path,
+        default=Path("reports/e3-teacher-guidance-calibration.png"),
+    )
+    calibrate.add_argument(
+        "--summary",
+        type=Path,
+        default=Path("reports/e3-teacher-guidance-calibration-summary.md"),
+    )
+    calibrate.add_argument(
+        "--spec",
+        type=Path,
+        default=Path("experiments/E3-teacher-guidance-calibration/spec.md"),
+    )
+    calibrate.add_argument(
+        "--strengths", type=float, nargs="+", default=[50, 100, 200, 400, 800]
+    )
+    calibrate.add_argument(
+        "--intervention-times", type=float, nargs="+", default=[0.3, 0.5, 0.7]
+    )
+    calibrate.add_argument("--development-count", type=int, default=200)
+    calibrate.add_argument(
+        "--development-seeds", type=int, nargs="+", default=[103, 107, 109]
+    )
+    calibrate.add_argument("--confirmation-count", type=int, default=1000)
+    calibrate.add_argument("--confirmation-target-seed", type=int, default=7707)
+    calibrate.add_argument(
+        "--confirmation-seeds", type=int, nargs="+", default=[59, 61, 67]
+    )
+    calibrate.add_argument("--steps", type=int, default=50)
+    calibrate.add_argument("--batch-size", type=int, default=128)
+    calibrate.add_argument("--reference-strength", type=float, default=200.0)
+    calibrate.add_argument("--reference-time", type=float, default=0.5)
+    calibrate.add_argument(
+        "--device", choices=("auto", "cpu", "mps", "cuda"), default="auto"
+    )
+    calibrate.set_defaults(handler=_calibrate_teacher_guidance)
+
+    summarize_e3 = commands.add_parser(
+        "summarize-e3", help="render the committed E3 calibration summary"
+    )
+    summarize_e3.add_argument(
+        "--report",
+        type=Path,
+        default=Path("reports/e3-teacher-guidance-calibration.json"),
+    )
+    summarize_e3.add_argument(
+        "--output",
+        type=Path,
+        default=Path("experiments/E3-teacher-guidance-calibration/summary.md"),
+    )
+    summarize_e3.set_defaults(handler=_summarize_e3)
     return parser
 
 
