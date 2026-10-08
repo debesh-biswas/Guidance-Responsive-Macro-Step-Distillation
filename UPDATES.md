@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-10-07 — Ready for review
+
+- **Work unit:** W3 proposal presentation content
+- **Branch:** `W3-proposal-presentation-content`
+- **Summary:** Added a detailed content source for a later proposal slide deck covering the project objective, problem, deliverables, method, input/output contract, evaluation design and metric rationale, baselines, literature position, current evidence, risks, and gated timeline.
+- **Important files:** `docs/PROPOSAL_PRESENTATION_CONTENT.md`.
+- **Decision:** Keep the document descriptive and slide-oriented while separating the finalized proposal from preliminary E1/A1 evidence and explicitly labeling E2 as in progress. Present the novelty claim as unresolved and distinguish peer-reviewed work from 2026 preprints.
+- **Verification:** Cross-checked project claims against `docs/PROPOSAL.md`, `docs/RESEARCH_PLAN.md`, `docs/RESEARCH_BRIEF.md`, and registered E1/E2 records. Verified venue and contribution summaries against primary CVF, PMLR, OpenReview, and arXiv pages. `git diff --check` passed.
+- **Known issues:** This branch was created from `main` in an isolated worktree at the user's explicit request while E2 runs. It must remain separate until E2 completes so the experiment checkout and provenance stay unchanged; reconcile the top `UPDATES.md` entry when merging.
+- **Next step:** Review the content with the user, then convert the agreed narrative into a concise slide deck after E2's status is known.
+
 ## 2026-10-06 — Completed
 
 - **Work unit:** A1 E1 validity-failure analysis
