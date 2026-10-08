@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-10-08 — Completed
+
+- **Work unit:** A2 presentation figures
+- **Branch:** `A2-presentation-figures`
+- **Summary:** Added a read-only figure-generation entrypoint that builds slide-ready assets from artifacts already on disk, and committed the resulting PNGs with a provenance manifest. No sampling, training, evaluation, or scheduler submission was performed, and neither test archive was opened.
+- **Important files:** `scripts/make_presentation_figures.py`, `analysis/presentation-assets/{e1_metrics.png,dataset_samples.png,e1_output_examples.png,manifest.json}`.
+- **Figures:** `e1_metrics.png` plots response MSE, constraint satisfaction rate, and valid-image rate for identity/scalar/learned/oracle as mean ± std over seeds 29/31/37, read directly from `reports/e1-oracle-response.json` (E1 job `7899825`, commit `3a1e4e0`); no number is hand-typed. `dataset_samples.png` shows the first 12 `data/benchmark/train.npz` disks. `e1_output_examples.png` is a verbatim copy of the E1 run figure `reports/e1-oracle-response.png`.
+- **Decision:** Ship the existing E1 run figure verbatim rather than regenerating a per-row example grid. E1 persisted only aggregate metrics, so a fresh grid would require re-running the teacher and response models, which this unit is not authorized to do.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests` — 26 tests passed (the suite as it stands on `main`). `.venv/bin/python -m compileall -q src tests scripts` and `git diff --check` passed. All three PNGs confirmed 300 dpi with a white background, except the verbatim copy, which retains its source 150 dpi.
+- **Known issues:** The figure sources (`reports/`, `data/`) are git-ignored runtime artifacts, so `manifest.json` records each source path with its SHA-256 and the originating scheduler job to keep the committed figures traceable. `e1_output_examples.png` is 1200x1500 at 150 dpi because it is copied, not regenerated. Skipped: a per-row `e1_examples.png` and any teacher sample grid, both of which require a model run.
+- **Next step:** Close out the unmerged `E2-structure-aware-response` work unit. Its rerun (job `7932012`) appears to have completed — `reports/e2-structure-aware-confirmation.json` and the `artifacts/e2-structured-*.pt` checkpoints are dated 2026-10-07 21:00–21:01 — but `UPDATES.md` on that branch still records the job as held and the branch is not merged into `main`.
+
 ## 2026-10-06 — Completed
 
 - **Work unit:** A1 E1 validity-failure analysis
