@@ -2,7 +2,7 @@
 
 ## Status and Motivation
 
-Pre-run specification; implementation and formal execution are pending.
+Pre-run specification; implementation is complete and formal execution is pending.
 E2 failed its validity gate. A3 diagnosed residual endpoint geometry failures,
 but improving response imitation alone cannot make the teacher intervention
 more effective. Existing evidence is recorded in
@@ -130,8 +130,9 @@ other geometry-specific output postprocessing is added here.
 
 ## Artifacts, Recovery, and Provenance
 
-Planned implementation: `src/guidance_benchmark/calibration.py`, a CLI entry,
-`scripts/run_e3_scc.sh`, and focused tests before formal execution.
+Implementation: `src/guidance_benchmark/calibration.py`, the
+`calibrate-teacher-guidance` and `summarize-e3` CLI entries,
+`scripts/run_e3_scc.sh`, and focused tests.
 Persist every completed (phase, setting, seed) unit atomically under
 `results/E3-teacher-guidance-calibration/`, including per-sample metrics and
 raw endpoint arrays plus IDs/targets sufficient for deterministic later plots.

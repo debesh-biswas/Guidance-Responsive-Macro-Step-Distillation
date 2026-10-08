@@ -150,6 +150,72 @@ def sample_flow(
     return torch.cat(batches)
 
 
+def teacher_intervention_endpoint(
+    model: nn.Module,
+    *,
+    targets: torch.Tensor,
+    steps: int,
+    intervention_time: float,
+    guidance_strength: float,
+    device: torch.device,
+    seed: int,
+    batch_size: int = 128,
+) -> dict[str, torch.Tensor]:
+    """Integrate one guided trajectory without also replaying an unguided path."""
+    if targets.ndim != 2 or targets.shape[1] != 2:
+        raise ValueError("targets must have shape (N, 2)")
+    if steps < 1 or not 0 < intervention_time < 1:
+        raise ValueError("steps must be positive and intervention_time must be inside (0, 1)")
+    intervention_step = round(intervention_time * steps)
+    if not math.isclose(intervention_step / steps, intervention_time, abs_tol=1e-9):
+        raise ValueError("intervention_time must align with a sampling boundary")
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+
+    generator = torch.Generator().manual_seed(seed)
+    noise = torch.randn((len(targets), 1, 32, 32), generator=generator)
+    step_size = 1.0 / steps
+    model.eval()
+    endpoint_batches: list[torch.Tensor] = []
+    delta_batches: list[torch.Tensor] = []
+    state_batches: list[torch.Tensor] = []
+    for start in range(0, len(targets), batch_size):
+        samples = noise[start : start + batch_size].to(device)
+        batch_targets = targets[start : start + batch_size].to(
+            device=device, dtype=samples.dtype
+        )
+        delta = torch.zeros_like(samples)
+        state = torch.zeros_like(samples)
+        for index in range(steps):
+            times = torch.full(
+                (len(samples),), (index + 0.5) * step_size, device=device
+            )
+            with torch.no_grad():
+                samples = samples + step_size * model(samples, times)
+            if index + 1 == intervention_step:
+                state = samples.detach()
+                if guidance_strength:
+                    samples = state.requires_grad_(True)
+                    tau = torch.full(
+                        (len(samples),), intervention_time, device=device
+                    )
+                    clean_estimate = samples + (1 - intervention_time) * model(
+                        samples, tau
+                    )
+                    loss = position_loss(clean_estimate, batch_targets) * len(samples)
+                    gradient, = torch.autograd.grad(loss, samples)
+                    delta = -guidance_strength * gradient
+                    samples = (samples + delta).detach()
+        endpoint_batches.append(samples[:, 0].detach().cpu())
+        delta_batches.append(delta[:, 0].detach().cpu())
+        state_batches.append(state[:, 0].detach().cpu())
+    return {
+        "endpoint": torch.cat(endpoint_batches),
+        "delta": torch.cat(delta_batches),
+        "state": torch.cat(state_batches),
+    }
+
+
 def teacher_intervention_responses(
     model: nn.Module,
     *,
