@@ -7,22 +7,22 @@ status, and report paths after it leaves the scheduler.
 ## Job 7932012 — E2 structure-aware response rerun
 
 - **Description:** Rerun the unchanged registered E2 four-candidate grid with per-epoch recovery checkpoints, then run the fresh confirmation only if a candidate passes the development eligibility gate.
-- **Branch / implementation commit:** `E2-structure-aware-response` / `06b1103`.
+- **Branch / commits:** `E2-structure-aware-response`; checkpointing implementation `06b1103`, clean executed HEAD `2db8024`.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-07 12:51:03 EDT, initially held for job-log registration.
-- **Started:** Pending scheduling after release.
-- **Ended:** Pending.
-- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Started:** 2026-10-07 12:55:22 EDT.
+- **Ended:** 2026-10-07 21:01:11 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
 - **Requested resources:** 1 GPU with at least 16 GB GPU memory, 8 CPU cores, and a 12-hour wall-time limit.
-- **Execution host:** Pending.
-- **GPU model:** Pending scheduler assignment; the batch output records the exact GPU at startup.
-- **Actual runtime:** Pending.
-- **Estimated duration at submission:** About 7--9 hours after scheduling; the enforced upper bound is 12 hours.
+- **Execution host:** `scc-202.scc.bu.edu`.
+- **GPU model:** NVIDIA Tesla V100-SXM2-16GB.
+- **Actual runtime:** 8:05:49 (29,149 seconds), from scheduler start to end.
+- **Estimated duration at submission:** About 7--9 hours after scheduling; the actual runtime was within this estimate. The enforced upper bound was 12 hours.
 - **Recovery checkpoint:** `artifacts/e2-structured-recovery.pt`, written atomically after every epoch and candidate boundary. Resume validates the teacher checkpoint, dataset archives, resolved hyperparameters, seeds, and candidate grid.
 - **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
 - **Combined scheduler output:** `runs/grmd-e2.o7932012`.
-- **Expected outputs:** `reports/e2-structured-training.json` and the recovery checkpoint; `artifacts/e2-structured-response.pt`, `reports/e2-structure-aware-confirmation.json`, and `reports/e2-structure-aware-confirmation.png` are produced only if a candidate passes the registered development eligibility gate.
-- **Result:** Pending.
+- **Generated outputs:** `reports/e2-structured-training.json`, `artifacts/e2-structured-recovery.pt`, `artifacts/e2-structured-response.pt`, `reports/e2-structure-aware-confirmation.json`, and `reports/e2-structure-aware-confirmation.png`.
+- **Result:** The selected candidate (`lambda=0.1`, epoch 20) passed development eligibility and improved confirmation response MSE (`0.003801 < 0.014047`), CSR (`0.03933 > 0.02333`), and validity relative to frozen E1 (`0.82800 > 0.71267`). It failed the required scalar-validity margin: scalar validity was `0.85333`, requiring at least `0.83333`, while the structured model reached `0.82800`. E2 therefore failed and approximate-state E3 remains blocked.
 
 ## Job 7910819 — E2 structure-aware oracle-state response
 
