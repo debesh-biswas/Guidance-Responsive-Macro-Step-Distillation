@@ -117,3 +117,98 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(only_full["outcome"], "full_guidance_only")
         nothing = classify_outcome(self._arms(candidate(full, 0.49, 0.99)))
         self.assertEqual(nothing["outcome"], "no_useful_control")
+
+
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+import torch
+
+from guidance_benchmark.headroom import render_e4_summary_markdown, run_headroom
+from tests.test_control import tiny_teacher
+
+
+def arguments(root: Path, fixture: dict[str, Path]) -> dict[str, object]:
+    return {
+        "teacher_checkpoint": fixture["checkpoint"],
+        "teacher_report": fixture["teacher_report"],
+        "development_targets": fixture["data"] / "validation_targets.npz",
+        "confirmation_targets": root / "confirmation.npz",
+        "results_dir": root / "results",
+        "report_path": root / "report.json",
+        "figure_path": root / "figure.png",
+        "summary_path": root / "summary.md",
+        "spec_path": fixture["spec"],
+        "run_context": {"git_commit": "test", "git_dirty": False},
+        "device": torch.device("cpu"),
+        "windows": ("single", "all"),
+        "total_strengths": (1.0,),
+        "slide_times": (0.3,),
+        "slide_fractions": (1.0,),
+        "development_count": 2,
+        "development_seeds": (3,),
+        "confirmation_count": 2,
+        "confirmation_target_seed": 8808,
+        "confirmation_seeds": (5,),
+        "steps": 50,
+        "batch_size": 2,
+        "reference_strength": 1.0,
+    }
+
+
+class RunTests(unittest.TestCase):
+    def setUp(self):
+        self._directory = tempfile.TemporaryDirectory()
+        self.root = Path(self._directory.name)
+        self.fixture = tiny_teacher(self.root)
+        self.arguments = arguments(self.root, self.fixture)
+
+    def tearDown(self):
+        self._directory.cleanup()
+
+    def test_no_eligible_arm_stops_before_confirmation(self):
+        def reject(*args, **kwargs):
+            raise AssertionError("confirmation must remain untouched")
+
+        report = run_headroom(**self.arguments, minimum_validity=1.01, target_generator=reject)
+        self.assertEqual(report["status"], "development_no_eligible_arm")
+        self.assertFalse((self.root / "confirmation.npz").exists())
+        self.assertTrue((self.root / "figure.png").exists())
+        self.assertIn("not created", (self.root / "summary.md").read_text())
+
+    def test_confirmation_is_resumable_and_hash_guarded(self):
+        report = run_headroom(**self.arguments, minimum_validity=0.0)
+        resumed = run_headroom(**self.arguments, minimum_validity=0.0)
+        self.assertIn(report["status"], {"hidden_intervention_viable", "full_guidance_only", "no_useful_control"})
+        self.assertEqual(resumed["outcome"], report["outcome"])
+        self.assertEqual((self.root / "summary.md").read_text(), render_e4_summary_markdown(resumed))
+        with np.load(self.root / "confirmation.npz", allow_pickle=False) as archive:
+            self.assertEqual(str(archive["split"]), "e4-confirmation")
+        self.assertEqual(len(report["centroid_bias"]["development"]), 1)
+        unit = sorted((self.root / "results" / "units").glob("development__unguided__*.npz"))[0]
+        with np.load(unit, allow_pickle=False) as archive:
+            self.assertEqual(archive["probe_centroids"].shape, (2, 1, 2))
+        unit.write_bytes(unit.read_bytes() + b"corrupt")
+        with self.assertRaisesRegex(ValueError, "artifact hash mismatch"):
+            run_headroom(**self.arguments, minimum_validity=0.0)
+
+    def test_confirmation_deduplicates_reference(self):
+        report = run_headroom(**self.arguments, minimum_validity=0.0)
+        arm_ids = list(report["confirmation"]["arms"])
+        self.assertEqual(len(arm_ids), len(set(arm_ids)))
+        self.assertIn("guidance-single-s1", arm_ids)
+        units = [p.name for p in (self.root / "results" / "units").glob("confirmation__*.npz")]
+        self.assertEqual(len(units), len(set(units)))
+
+    def test_unaligned_grid_fails_before_execution(self):
+        with patch("guidance_benchmark.headroom.load_teacher", side_effect=AssertionError("too late")):
+            with self.assertRaisesRegex(ValueError, "interior sampling boundary"):
+                run_headroom(**(self.arguments | {"slide_times": (0.31,)}))
+            with self.assertRaisesRegex(ValueError, "no sampling boundary"):
+                run_headroom(**(self.arguments | {"steps": 2}))
+        self.assertFalse((self.root / "results").exists())
+
+    def test_development_partition_is_enforced(self):
+        with self.assertRaisesRegex(ValueError, "development partition"):
+            run_headroom(**(self.arguments | {"development_count": 5}))
