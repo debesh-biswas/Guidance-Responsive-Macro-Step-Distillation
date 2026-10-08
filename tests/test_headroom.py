@@ -212,3 +212,40 @@ class RunTests(unittest.TestCase):
     def test_development_partition_is_enforced(self):
         with self.assertRaisesRegex(ValueError, "development partition"):
             run_headroom(**(self.arguments | {"development_count": 5}))
+
+
+from guidance_benchmark.cli import main
+
+
+class CliTests(unittest.TestCase):
+    def test_cli_runs_and_summary_matches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = tiny_teacher(root)
+            runtime_summary = root / "runtime-summary.md"
+            main([
+                "run-e4-headroom",
+                "--teacher-checkpoint", str(fixture["checkpoint"]),
+                "--teacher-report", str(fixture["teacher_report"]),
+                "--development-targets", str(fixture["data"] / "validation_targets.npz"),
+                "--confirmation-targets", str(root / "confirmation.npz"),
+                "--results-dir", str(root / "results"),
+                "--report", str(root / "report.json"),
+                "--figure", str(root / "figure.png"),
+                "--summary", str(runtime_summary),
+                "--spec", str(fixture["spec"]),
+                "--windows", "single", "all",
+                "--total-strengths", "1",
+                "--slide-times", "0.3",
+                "--slide-fractions", "1",
+                "--development-count", "2",
+                "--development-seeds", "3",
+                "--confirmation-count", "2",
+                "--confirmation-seeds", "5",
+                "--batch-size", "2",
+                "--reference-strength", "1",
+                "--device", "cpu",
+            ])
+            generated = root / "generated.md"
+            main(["summarize-e4", "--report", str(root / "report.json"), "--output", str(generated)])
+            self.assertEqual(generated.read_text(), runtime_summary.read_text())
