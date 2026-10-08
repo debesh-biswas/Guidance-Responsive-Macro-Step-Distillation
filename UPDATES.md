@@ -12,8 +12,14 @@
   - modified: `src/guidance_benchmark/guidance.py` (extracted `soft_centroid`; `position_loss` unchanged in behavior), `src/guidance_benchmark/cli.py`, and the spec status line.
 - **Decisions:** `calibration.py` and `teacher.py` are unmodified, preserving E3's recorded implementation hashes; E3's persistence/aggregation helpers are imported. Nonfinite summary values are stored as JSON `null`, so a numerically exploding strong-guidance arm counts as invalid rather than crashing the run.
 - **Verification:**
-  - `.venv/bin/python -m unittest discover -s tests` — 63 tests passed (37 existing + 26 new). The new tests include exact bitwise equivalence of the `single` window with E3's intervention, probes leaving endpoints unchanged, the slide sign convention on a rendered disk, inclusive thresholds and tie-breaks, outcome classification, the early stop when nothing is eligible, resume with hash rejection, confirmation deduplication, failing before execution on unaligned grids, and CLI summary equivalence.
+  - `.venv/bin/python -m unittest discover -s tests` — 66 tests passed (37 existing + 29 new). The new tests include exact bitwise equivalence of the `single` window with E3's intervention, probes leaving endpoints unchanged, the slide sign convention on a rendered disk, inclusive thresholds and tie-breaks, outcome classification, the early stop when nothing is eligible, resume with hash rejection, confirmation deduplication, failing before execution on unaligned grids, and CLI summary equivalence.
   - `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check main...HEAD` passed.
+- **Final review:** One whole-branch review (fresh reviewer, most capable model) found no Critical issues and confirmed the pairing, the E3 equivalence, the S/n strength, the slide sign, and the selection/outcome rules. Fixed with failing-first tests:
+  1. run context now records hostname, `NSLOTS` and `QUEUE`;
+  2. windows are registered as explicit boundary times, so a different `steps` fails rather than silently resizing them (the resolved indices are recorded in the config);
+  3. the confirmation archive is created atomically, and an existing archive must equal a fresh regeneration.
+
+  Kept as-is: resume is rejected after any new commit, matching E3's strictness. A crashed run restarts from an empty `results/E4-teacher-control-headroom/` (rerun at most about 15 minutes).
 - **Known limits:** Runtime is still an estimate (3--15 minutes on an A40). The formal run has not been submitted. Implementation plan: `docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md`.
 - **Next step:** The user submits `qsub -h -v GRMD_REPO=<absolute repo path> scripts/run_e4_scc.sh` from an SCC login node and reports the job ID. Then record it in `JOB_LOG.md`, commit, and release the hold. After completion, run `gr-benchmark summarize-e4`, record results here, and follow the spec's decision rule.
 

@@ -249,3 +249,38 @@ class CliTests(unittest.TestCase):
             generated = root / "generated.md"
             main(["summarize-e4", "--report", str(root / "report.json"), "--output", str(generated)])
             self.assertEqual(generated.read_text(), runtime_summary.read_text())
+
+
+class ReviewFixTests(unittest.TestCase):
+    def test_run_context_records_host_and_scheduler_slots(self):
+        from guidance_benchmark.cli import _run_context
+
+        with patch.dict("os.environ", {"NSLOTS": "4", "QUEUE": "gpu-q"}):
+            context = _run_context("cpu")
+        self.assertTrue(context["hostname"])
+        self.assertEqual(context["scheduler_slots"], "4")
+        self.assertEqual(context["scheduler_queue"], "gpu-q")
+
+    def test_windows_keep_registered_boundaries_at_other_step_counts(self):
+        from guidance_benchmark.control import window_boundaries
+
+        self.assertEqual(len(window_boundaries("short", 100)), 5)
+        self.assertEqual(len(window_boundaries("all", 100)), 49)
+        with self.assertRaisesRegex(ValueError, "no sampling boundary"):
+            window_boundaries("short", 20)
+
+    def test_existing_confirmation_archive_must_match_regeneration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = tiny_teacher(root)
+            args = arguments(root, fixture)
+            from guidance_benchmark.data import save_target_archive
+
+            save_target_archive(root / "confirmation.npz", count=2, seed=8808, prefix="e4-confirmation")
+            with np.load(root / "confirmation.npz") as archive:
+                tampered = {name: archive[name] for name in archive.files}
+            tampered["targets"] = tampered["targets"] + 0.01
+            np.savez_compressed(root / "confirmation.npz", **tampered)
+            with self.assertRaisesRegex(ValueError, "do not match a fresh regeneration"):
+                run_headroom(**args, minimum_validity=0.0)
+            self.assertEqual(sorted(p.name for p in root.glob("confirmation*")), ["confirmation.npz"])

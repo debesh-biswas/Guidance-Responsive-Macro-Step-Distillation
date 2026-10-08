@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import platform
+import socket
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,6 +49,9 @@ def _run_context(device: object) -> dict[str, object]:
         "device": str(device),
         "hardware": hardware,
         "scheduler_job_id": os.environ.get("JOB_ID"),
+        "hostname": socket.gethostname(),
+        "scheduler_slots": os.environ.get("NSLOTS"),
+        "scheduler_queue": os.environ.get("QUEUE"),
     }
 
 

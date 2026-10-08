@@ -362,6 +362,7 @@ def run_headroom(
         "development_targets_sha256": file_sha256(development_targets),
         "development_slice": [0, development_count],
         "windows": {window: list(WINDOWS[window]) for window in windows},
+        "window_boundary_indices": {window: list(window_boundaries(window, steps)) for window in windows},
         "total_strengths": list(total_strengths),
         "slide_times": list(slide_times),
         "slide_fractions": list(slide_fractions),
@@ -541,13 +542,19 @@ def run_headroom(
     else:
         _atomic_json(selection_record, selection_path)
 
-    if not confirmation_targets.exists():
-        target_generator(
-            confirmation_targets,
-            count=confirmation_count,
-            seed=confirmation_target_seed,
-            prefix=CONFIRMATION_PREFIX,
-        )
+    fresh = confirmation_targets.with_name(confirmation_targets.name + ".fresh.npz")
+    target_generator(fresh, count=confirmation_count, seed=confirmation_target_seed, prefix=CONFIRMATION_PREFIX)
+    try:
+        if confirmation_targets.exists():
+            protocol = {"count": confirmation_count, "seed": confirmation_target_seed, "prefix": CONFIRMATION_PREFIX}
+            expected = _validate_target_archive(fresh, **protocol)
+            observed = _validate_target_archive(confirmation_targets, **protocol)
+            if not all(np.array_equal(left, right) for left, right in zip(expected, observed)):
+                raise ValueError("existing confirmation targets do not match a fresh regeneration")
+        else:
+            fresh.replace(confirmation_targets)
+    finally:
+        fresh.unlink(missing_ok=True)
     confirmation_values, confirmation_ids = _validate_target_archive(
         confirmation_targets,
         count=confirmation_count,

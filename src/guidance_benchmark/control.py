@@ -7,25 +7,32 @@ from torch import nn
 
 from .guidance import position_loss, soft_centroid
 
-WINDOWS: dict[str, tuple[float, float]] = {
-    "single": (0.30, 0.30),
-    "short": (0.26, 0.34),
-    "long": (0.16, 0.44),
-    "all": (0.02, 0.98),
+def _times(start: float, end: float, spacing: float = 0.02) -> tuple[float, ...]:
+    return tuple(round(start + index * spacing, 10) for index in range(round((end - start) / spacing) + 1))
+
+
+# Registered boundary times (spec table); never resized to fit a different step count.
+WINDOWS: dict[str, tuple[float, ...]] = {
+    "single": (0.30,),
+    "short": _times(0.26, 0.34),
+    "long": _times(0.16, 0.44),
+    "all": _times(0.02, 0.98),
 }
 
 
 def window_boundaries(window: str, steps: int) -> tuple[int, ...]:
-    """Return 1-based step indices whose end boundary `k / steps` lies in the window."""
+    """Return the 1-based step index of every registered boundary time in the window."""
     if window not in WINDOWS:
         raise ValueError(f"unknown window {window!r}")
-    start, end = WINDOWS[window]
-    indices = tuple(
-        index for index in range(1, steps) if start - 1e-9 <= index / steps <= end + 1e-9
-    )
-    if not indices:
-        raise ValueError(f"window {window!r} contains no sampling boundary at {steps} steps")
-    return indices
+    indices = []
+    for time in WINDOWS[window]:
+        index = round(time * steps)
+        if not 0 < index < steps or abs(index / steps - time) > 1e-9:
+            raise ValueError(
+                f"window {window!r} has no sampling boundary at time {time:g} for {steps} steps"
+            )
+        indices.append(index)
+    return tuple(indices)
 
 
 def slide_shift_pixels(
