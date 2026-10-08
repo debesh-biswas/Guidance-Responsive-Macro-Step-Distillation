@@ -8,8 +8,9 @@
 - **Important files:** `analysis/A3-e2-validity-analysis/spec.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a3_scc.sh`, and `tests/test_e2.py`.
 - **Decision:** Allocate A3 because the user-abandoned presentation-assets branch already allocated A2 and branch numbers are never reused. Treat E2 confirmation only as a descriptive analysis cohort; any repair informed by A3 must use a new pre-registered confirmation archive.
 - **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 31 tests passed, including generic structured-candidate naming, exact tiny E2 aggregate reproduction, deterministic CSV rows, generated-summary equivalence, and diagnostic figure output. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a3_scc.sh`, and `git diff --check` passed.
+- **Formal run:** SCC job `7963748` was submitted at 2026-10-08 12:04:54 EDT from implementation commit `f3ce5b4`, initially held while its metadata is committed. It requests one GPU with at least 16 GB memory, four CPU cores, a one-hour ceiling, and begin/end/abort email to `dbeeby@bu.edu`; expected runtime is 5--15 minutes.
 - **Known issues:** E2 lacks persisted per-sample outputs, so diagnosis requires a deterministic replay of frozen checkpoints on the existing confirmation archive. Approximate-state E3 remains blocked.
-- **Next step:** Commit and push the analysis implementation, then submit the short SCC replay from a clean held job and register its scheduler ID before release.
+- **Next step:** Commit this job registration, release job `7963748`, and wait for the user-requested check-in before querying its progress or output.
 
 ## 2026-10-08 — Completed
 

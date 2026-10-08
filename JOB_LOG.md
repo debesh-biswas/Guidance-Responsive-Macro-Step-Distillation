@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7963748 — A3 E2 residual-validity analysis
+
+- **Description:** Replay the frozen E2 confirmation protocol and diagnose the 247 scalar-valid/structured-invalid pairs without training, model selection, or test-archive access.
+- **Branch / implementation commit:** `A3-e2-validity-analysis` / `f3ce5b4`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-08 12:04:54 EDT, initially held for job-log registration.
+- **Started:** Pending scheduling after release.
+- **Ended:** Pending.
+- **Status:** Submitted and held while this job record is committed; release is the next action.
+- **Requested resources:** 1 GPU with at least 16 GB GPU memory, 4 CPU cores, and a 1-hour wall-time limit.
+- **Execution host:** Pending.
+- **GPU model:** Pending scheduler assignment; the batch output records the exact GPU at startup.
+- **Actual runtime:** Pending.
+- **Estimated duration at submission:** About 5--15 minutes after scheduling; the enforced upper bound is 1 hour.
+- **Email notifications:** Begin, end, and abort events to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Combined scheduler output:** `runs/grmd-a3.o7963748`.
+- **Expected outputs:** `results/A3-e2-validity-analysis/per-sample.csv`, `reports/a3-e2-validity.json`, `reports/a3-e2-validity.png`, and `reports/a3-e2-validity-summary.md`.
+- **Result:** Pending.
+
 ## Job 7932012 — E2 structure-aware response rerun
 
 - **Description:** Rerun the unchanged registered E2 four-candidate grid with per-epoch recovery checkpoints, then run the fresh confirmation only if a candidate passes the development eligibility gate.
