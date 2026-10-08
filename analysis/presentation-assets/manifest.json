@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-10-08T05:27:46.167041+00:00",
+  "generated_at": "2026-10-08T05:29:02.377797+00:00",
   "work_unit": "A2-presentation-figures",
-  "commit": "2e2809b56c0988cdb55976455d9ddc5906c1d9d8",
-  "dirty": true,
+  "commit": "796012564dec54ca14f72ee84b316314cb6e4a1c",
+  "dirty": false,
   "figure_dpi": 300,
   "model_runs_performed": false,
   "test_archives_read": false,
