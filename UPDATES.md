@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-10-08 — Spec registered; experiment pending
+
+- **Work unit / branch:** E3 teacher-guidance calibration / `E3-teacher-guidance-calibration`.
+- **Summary:** Register a frozen-teacher sweep of five strengths and three intervention times, development-only selection, and one fresh confirmation of the selected setting. This turn prepares the specification only.
+- **Files:** `experiments/E3-teacher-guidance-calibration/spec.md`, `docs/RESEARCH_PLAN.md`.
+- **Decision:** User prioritizes teacher control quality before more response training. Allocate E3, the next unused experiment number; previously planned approximate-state E3 was never registered and is now unnumbered and blocked. Passing calibration does not reopen E2 or satisfy the response gate.
+- **Protocol:** Development rows 0--199 with seeds 103/107/109; confirmation target seed 7707 and noise seeds 59/61/67. Require at least one percentage point CSR gain over the current teacher intervention, validity within two points of that reference, and absolute validity >=90%. These prospective engineering thresholds do not assert statistical significance or practical sufficiency.
+- **Transfer:** Keep disks as the current diagnostic benchmark; MNIST/CIFAR require future dataset-specific guidance and quality specifications. Avoid disk-specific output repairs.
+- **Verification:** Reviewed against the proposal, E2/A3 evidence, existing sampler/evaluator, and target-generation API; `git diff --check` passed. Documentation-only registration; no model execution, archive loading, tests, or job submission in this turn.
+- **References:** Starts from A3 merge `6bc2e7b`, verified equal to remote main. E2/A3 jobs are 7932012/7963748.
+- **Known limits:** Runtime estimate 5--20 minutes is provisional; planned ceiling one GPU-hour. Specification is ready, implementation and formal results remain pending. Presentation branches remain separate.
+- **Next step:** Implement the registered sweep, recovery, reports, and SCC script with begin/end/abort email; verify tiny fixtures and the full suite before formal submission. Keep this experiment branch open until results are recorded.
+
 ## 2026-10-08 — Completed
 
 - **Work unit:** A3 E2 residual-validity analysis

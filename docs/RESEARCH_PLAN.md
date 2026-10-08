@@ -2,24 +2,26 @@
 
 ## Research Sequence
 
-Experiments proceed only when the preceding gate passes:
+E1 and E2 failed their registered validity gates. Diagnostic and calibration
+work may investigate those failures; progression to approximate states remains
+blocked until a newly registered oracle-state response experiment passes.
 
-1. **E1 — oracle-state response:** learn the endpoint response using the true
-   teacher state at the intervention boundary.
-2. **E2 — structure-aware response:** repair the E1 validity failure while
-   retaining its response-error and constraint-satisfaction gains.
-3. **E3 — approximate-state response:** replace the true state with an
-   inference-time estimate and measure the loss relative to E1.
-4. **E4 — matched-cost method:** combine the response model with a few-step
-   student and compare complete methods at matched latency.
-5. **E5 — robustness:** freeze the method and vary targets, intervention times,
-   strengths, and constraint families before final testing.
+1. **E1 — oracle-state response:** completed; failed validity.
+2. **E2 — structure-aware response:** completed; failed validity.
+3. **E3 — teacher-guidance calibration:** development selection of a single
+   intervention strength/time with fresh confirmation. See
+   `experiments/E3-teacher-guidance-calibration/spec.md`.
+4. **Future response repair:** register after calibration; retain the original
+   response MSE, CSR, and relative-validity gate.
+5. **Future approximate-state response:** requires a successful oracle-state
+   response model.
+6. **Future matched-cost and robustness stages:** require the preceding gates.
 
-E1 remains registered here in implementation detail. E2 was inserted after E1
-failed and A1 identified low disk IoU as the dominant learned-output failure;
-its fixed protocol lives in `experiments/E2-structure-aware-response/spec.md`.
-Later experiments require their own pre-run specifications after the previous
-gate is resolved.
+E3 is allocated to calibration. Earlier references to approximate-state E3 and
+planned E4/E5 are historical roadmap labels, not registered experiments; future
+numbers will be allocated when their work units start. E1/E2 protocols and
+results remain frozen. E1 is specified below; E2's protocol lives in
+`experiments/E2-structure-aware-response/spec.md`.
 
 ## E1 Hypothesis
 
@@ -133,8 +135,8 @@ experiment rather than silently increasing resources.
 
 ## Later-Stage Requirements
 
-E3 must compare oracle and approximate state using the frozen response model
-that clears the oracle-state gate. E4 must include ordinary distillation,
-sensitivity matching, and an extra-evaluation guidance baseline at measured
-end-to-end latency. E5 must freeze all choices before the final test split is
-accessed.
+The approximate-state stage must compare oracle and approximate state using
+the frozen response model that clears the oracle-state gate. The matched-cost
+stage must include ordinary distillation, sensitivity matching, and an
+extra-evaluation guidance baseline at measured end-to-end latency. Robustness
+work must freeze all choices before the final test split is accessed.
