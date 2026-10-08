@@ -1,15 +1,15 @@
 # Project Updates
 
-## 2026-10-08 — Registered
+## 2026-10-08 — In progress
 
 - **Work unit:** A3 E2 residual-validity analysis
 - **Branch:** `A3-e2-validity-analysis`
-- **Summary:** Registered a bounded replay analysis of the 247 scalar-valid/structured-invalid E2 confirmation pairs to identify the remaining validity mechanism without training, changing E2, or loading either test archive.
-- **Important files:** `analysis/A3-e2-validity-analysis/spec.md`.
+- **Summary:** Registered and implemented a bounded replay analysis of the 247 scalar-valid/structured-invalid E2 confirmation pairs to identify the remaining validity mechanism without training, changing E2, or loading either test archive.
+- **Important files:** `analysis/A3-e2-validity-analysis/spec.md`, `src/guidance_benchmark/analysis.py`, `src/guidance_benchmark/cli.py`, `scripts/run_a3_scc.sh`, and `tests/test_e2.py`.
 - **Decision:** Allocate A3 because the user-abandoned presentation-assets branch already allocated A2 and branch numbers are never reused. Treat E2 confirmation only as a descriptive analysis cohort; any repair informed by A3 must use a new pre-registered confirmation archive.
-- **Verification:** Cross-checked the scope, frozen inputs, seeds, aggregate reproduction requirement, 50% dominance rule, and compute ceiling against the E2 specification and generated confirmation report; `git diff --check` passed.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests -v` — 31 tests passed, including generic structured-candidate naming, exact tiny E2 aggregate reproduction, deterministic CSV rows, generated-summary equivalence, and diagnostic figure output. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_a3_scc.sh`, and `git diff --check` passed.
 - **Known issues:** E2 lacks persisted per-sample outputs, so diagnosis requires a deterministic replay of frozen checkpoints on the existing confirmation archive. Approximate-state E3 remains blocked.
-- **Next step:** Commit this analysis specification before implementing or running the replay command.
+- **Next step:** Commit and push the analysis implementation, then submit the short SCC replay from a clean held job and register its scheduler ID before release.
 
 ## 2026-10-08 — Completed
 

@@ -1,4 +1,4 @@
-"""Deterministic diagnostics for the E1 validity failure."""
+"""Deterministic diagnostics for response-model validity failures."""
 
 from __future__ import annotations
 
@@ -157,16 +157,17 @@ def _metric_summary(rows: list[dict[str, object]]) -> dict[str, float | int | No
 
 
 def _stratify(
-    learned_rows: list[dict[str, object]],
+    candidate_rows: list[dict[str, object]],
     cohort_keys: set[tuple[int, str]],
     metric: str,
+    candidate_method: str,
 ) -> dict[str, object]:
-    values = np.array([float(row[metric]) for row in learned_rows], dtype=np.float64)
+    values = np.array([float(row[metric]) for row in candidate_rows], dtype=np.float64)
     edges = np.quantile(values, [0.0, 0.25, 0.5, 0.75, 1.0])
     bins: list[dict[str, object]] = []
     assignments = np.searchsorted(edges[1:-1], values, side="right")
     for index in range(4):
-        selected = [row for row, assigned in zip(learned_rows, assignments) if assigned == index]
+        selected = [row for row, assigned in zip(candidate_rows, assignments) if assigned == index]
         failures = sum((int(row["seed"]), str(row["sample_id"])) in cohort_keys for row in selected)
         bins.append(
             {
@@ -174,21 +175,25 @@ def _stratify(
                 "lower": float(edges[index]),
                 "upper": float(edges[index + 1]),
                 "count": len(selected),
-                "scalar_valid_learned_invalid_count": failures,
-                "scalar_valid_learned_invalid_rate": failures / len(selected) if selected else 0.0,
+                f"scalar_valid_{candidate_method}_invalid_count": failures,
+                f"scalar_valid_{candidate_method}_invalid_rate": (
+                    failures / len(selected) if selected else 0.0
+                ),
             }
         )
     return {"edges": edges.tolist(), "bins": bins}
 
 
-def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
+def summarize_diagnostics(
+    rows: list[dict[str, object]], *, candidate_method: str = "learned"
+) -> dict[str, object]:
     """Summarize method metrics and paired validity failure mechanisms."""
     if not rows:
         raise ValueError("analysis requires at least one diagnostic row")
     methods = sorted({str(row["method"]) for row in rows})
     seeds = sorted({int(row["seed"]) for row in rows})
-    if not {"scalar", "learned", "oracle"}.issubset(methods):
-        raise ValueError("analysis requires scalar, learned, and oracle rows")
+    if not {"scalar", candidate_method, "oracle"}.issubset(methods):
+        raise ValueError(f"analysis requires scalar, {candidate_method}, and oracle rows")
 
     per_seed: dict[str, dict[str, object]] = {}
     for seed in seeds:
@@ -220,28 +225,30 @@ def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
         (int(row["seed"]), str(row["sample_id"]), str(row["method"])): row
         for row in rows
     }
-    learned_rows = [row for row in rows if row["method"] == "learned"]
+    candidate_rows = [row for row in rows if row["method"] == candidate_method]
+    scalar_valid_candidate_invalid = f"scalar_valid_{candidate_method}_invalid"
+    scalar_invalid_candidate_valid = f"scalar_invalid_{candidate_method}_valid"
     transition_counts = {
         "both_valid": 0,
-        "scalar_valid_learned_invalid": 0,
-        "scalar_invalid_learned_valid": 0,
+        scalar_valid_candidate_invalid: 0,
+        scalar_invalid_candidate_valid: 0,
         "both_invalid": 0,
     }
     cohort: list[dict[str, object]] = []
     cohort_by_seed: dict[str, int] = {str(seed): 0 for seed in seeds}
-    for learned in learned_rows:
-        key = (int(learned["seed"]), str(learned["sample_id"]))
+    for candidate in candidate_rows:
+        key = (int(candidate["seed"]), str(candidate["sample_id"]))
         scalar = index[key + ("scalar",)]
         scalar_valid = bool(scalar["valid"])
-        learned_valid = bool(learned["valid"])
-        if scalar_valid and learned_valid:
+        candidate_valid = bool(candidate["valid"])
+        if scalar_valid and candidate_valid:
             transition_counts["both_valid"] += 1
         elif scalar_valid:
-            transition_counts["scalar_valid_learned_invalid"] += 1
-            cohort.append(learned)
-            cohort_by_seed[str(learned["seed"])] += 1
-        elif learned_valid:
-            transition_counts["scalar_invalid_learned_valid"] += 1
+            transition_counts[scalar_valid_candidate_invalid] += 1
+            cohort.append(candidate)
+            cohort_by_seed[str(candidate["seed"])] += 1
+        elif candidate_valid:
+            transition_counts[scalar_invalid_candidate_valid] += 1
         else:
             transition_counts["both_invalid"] += 1
 
@@ -264,7 +271,7 @@ def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
     dominant = [flag for flag in FAILURE_FLAGS if flag_rates[flag] >= 0.5]
     cohort_keys = {(int(row["seed"]), str(row["sample_id"])) for row in cohort}
     stratifications = {
-        metric: _stratify(learned_rows, cohort_keys, metric)
+        metric: _stratify(candidate_rows, cohort_keys, metric, candidate_method)
         for metric in (
             "target_edge_distance",
             "perturbation_rms",
@@ -272,16 +279,20 @@ def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
             "clipped_pixel_fraction",
         )
     }
-    overall_rate = len(cohort) / len(learned_rows) if learned_rows else 0.0
+    overall_rate = len(cohort) / len(candidate_rows) if candidate_rows else 0.0
 
     def concentrated(metric: str, bin_index: int) -> bool:
         rate = stratifications[metric]["bins"][bin_index][
-            "scalar_valid_learned_invalid_rate"
+            f"scalar_valid_{candidate_method}_invalid_rate"
         ]
         return overall_rate > 0.0 and float(rate) >= 1.5 * overall_rate
 
     if "fragmented" in dominant or "low_disk_iou" in dominant:
-        recommendation = "structure-aware response objective"
+        recommendation = (
+            "stronger structure/shape preservation"
+            if candidate_method == "structured"
+            else "structure-aware response objective"
+        )
     elif "radius_too_small" in dominant or "radius_too_large" in dominant:
         recommendation = "mass or radius preservation"
     elif concentrated("response_rms", 3) or concentrated("clipped_pixel_fraction", 3):
@@ -294,11 +305,12 @@ def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
     return {
         "seeds": seeds,
         "methods": methods,
+        "candidate_method": candidate_method,
         "per_seed": per_seed,
         "aggregate": aggregate,
         "paired_validity_transitions": transition_counts,
         "primary_cohort": {
-            "definition": "scalar valid and learned invalid",
+            "definition": f"scalar valid and {candidate_method} invalid",
             "count": len(cohort),
             "count_by_seed": cohort_by_seed,
             "rate_among_all_pairs": overall_rate,
@@ -313,9 +325,9 @@ def summarize_diagnostics(rows: list[dict[str, object]]) -> dict[str, object]:
 
 
 def select_representative_keys(
-    rows: list[dict[str, object]], limit: int = 4
+    rows: list[dict[str, object]], limit: int = 4, *, candidate_method: str = "learned"
 ) -> list[tuple[int, str]]:
-    """Select stable, mechanism-diverse scalar-valid/learned-invalid examples."""
+    """Select stable, mechanism-diverse scalar-valid/candidate-invalid examples."""
     index = {
         (int(row["seed"]), str(row["sample_id"]), str(row["method"])): row
         for row in rows
@@ -323,7 +335,7 @@ def select_representative_keys(
     cohort = [
         row
         for row in rows
-        if row["method"] == "learned"
+        if row["method"] == candidate_method
         and not row["valid"]
         and index[(int(row["seed"]), str(row["sample_id"]), "scalar")]["valid"]
     ]
@@ -438,6 +450,60 @@ def render_e2_summary_markdown(report: dict[str, object]) -> str:
             f"- **E2 pass: {decision['passed']}**",
             "",
             "Approximate-state E3 remains blocked unless every condition passes.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def render_a3_summary_markdown(report: dict[str, object]) -> str:
+    """Render the committed A3 residual-validity summary from its JSON report."""
+    aggregate = report["aggregate"]
+    cohort = report["primary_cohort"]
+    lines = [
+        "# A3: E2 Residual Validity Analysis",
+        "",
+        "This summary is generated from `reports/a3-e2-validity.json`.",
+        "",
+        "## Aggregate E2 Replay",
+        "",
+        "| Method | Valid rate | CSR | Response MSE |",
+        "|---|---:|---:|---:|",
+    ]
+    for method in ("scalar", "structured", "oracle"):
+        metrics = aggregate[method]
+        lines.append(
+            f"| {method} | {metrics['valid_image_rate']['mean']:.5f} | "
+            f"{metrics['constraint_satisfaction_rate']['mean']:.5f} | "
+            f"{metrics['response_mse_to_oracle']['mean']:.6f} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Paired Failure Diagnosis",
+            "",
+            f"Scalar-valid/structured-invalid pairs: **{cohort['count']}** "
+            f"({cohort['rate_among_all_pairs']:.2%} of registered pairs).",
+            "",
+            "| Failure flag | Count | Cohort rate |",
+            "|---|---:|---:|",
+        ]
+    )
+    for flag in FAILURE_FLAGS:
+        lines.append(
+            f"| {flag.replace('_', ' ')} | {cohort['failure_flag_counts'][flag]} | "
+            f"{cohort['failure_flag_rates'][flag]:.2%} |"
+        )
+    dominant = report["dominant_mechanisms"]
+    lines.extend(
+        [
+            "",
+            "## Conclusion",
+            "",
+            "Dominant mechanism(s): " + (", ".join(dominant) if dominant else "mixed failure") + ".",
+            f"Recommended follow-up direction: **{report['recommended_follow_up']}**.",
+            "",
+            "A3 is descriptive and does not reopen E2 or authorize approximate-state work.",
             "",
         ]
     )

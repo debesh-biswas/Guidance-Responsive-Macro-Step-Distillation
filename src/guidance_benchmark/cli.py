@@ -450,11 +450,13 @@ def _compare_responses(args: argparse.Namespace) -> None:
         )
 
 
-def _save_a1_figure(
+def _save_validity_figure(
     report: dict[str, object],
     rows: list[dict[str, object]],
     images: dict[tuple[int, str, str], np.ndarray],
     output: Path,
+    *,
+    candidate_method: str = "learned",
 ) -> None:
     from .analysis import FAILURE_FLAGS, select_representative_keys
 
@@ -467,7 +469,7 @@ def _save_a1_figure(
     grid = figure.add_gridspec(3, 4, height_ratios=(1.2, 1, 1))
 
     validity = figure.add_subplot(grid[0, 0])
-    methods = ("scalar", "learned", "oracle")
+    methods = ("scalar", candidate_method, "oracle")
     validity.bar(
         methods,
         [report["aggregate"][method]["valid_image_rate"]["mean"] for method in methods],
@@ -477,7 +479,13 @@ def _save_a1_figure(
 
     transitions = figure.add_subplot(grid[0, 1])
     transition_values = report["paired_validity_transitions"]
-    transition_labels = ("both valid", "S valid / L invalid", "S invalid / L valid", "both invalid")
+    abbreviation = candidate_method[0].upper()
+    transition_labels = (
+        "both valid",
+        f"S valid / {abbreviation} invalid",
+        f"S invalid / {abbreviation} valid",
+        "both invalid",
+    )
     transitions.barh(transition_labels, list(transition_values.values()))
     transitions.set_title("Paired scalar/learned validity")
 
@@ -486,14 +494,16 @@ def _save_a1_figure(
     failures.bar([flag.replace("_", "\n") for flag in FAILURE_FLAGS], [rates[flag] for flag in FAILURE_FLAGS])
     failures.axhline(0.5, color="black", linestyle="--", linewidth=1)
     failures.set_ylim(0, 1)
-    failures.set_title("Flags in scalar-valid / learned-invalid cohort")
+    failures.set_title(f"Flags in scalar-valid / {candidate_method}-invalid cohort")
 
-    representatives = select_representative_keys(rows, limit=4)
+    representatives = select_representative_keys(
+        rows, limit=4, candidate_method=candidate_method
+    )
     row_index = {
         (int(row["seed"]), str(row["sample_id"]), str(row["method"])): row for row in rows
     }
     for column in range(4):
-        for row_number, method in enumerate(("scalar", "learned"), start=1):
+        for row_number, method in enumerate(("scalar", candidate_method), start=1):
             axis = figure.add_subplot(grid[row_number, column])
             if column >= len(representatives):
                 axis.axis("off")
@@ -650,7 +660,7 @@ def _analyze_e1_validity(args: argparse.Namespace) -> None:
     write_json(report, args.report)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(render_summary_markdown(report))
-    _save_a1_figure(report, rows, images, args.figure)
+    _save_validity_figure(report, rows, images, args.figure)
     print(
         f"A1 cohort={report['primary_cohort']['count']} "
         f"dominant={report['dominant_mechanisms']} "
@@ -664,6 +674,188 @@ def _summarize_a1_validity(args: argparse.Namespace) -> None:
     report = json.loads(args.report.read_text())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(render_summary_markdown(report))
+
+
+def _analyze_e2_validity(args: argparse.Namespace) -> None:
+    import torch
+
+    from .analysis import (
+        diagnose_method,
+        render_a3_summary_markdown,
+        summarize_diagnostics,
+        write_diagnostics_csv,
+        write_json,
+    )
+    from .response import load_response, predict_response
+    from .teacher import load_teacher, select_device, teacher_intervention_responses
+
+    started = datetime.now(timezone.utc)
+    training_report = json.loads(args.training_report.read_text())
+    reference = json.loads(args.reference_report.read_text())
+    if training_report["selected"] is None:
+        raise ValueError("E2 has no selected structured checkpoint")
+    if _sha256(args.teacher_checkpoint) != training_report["teacher_checkpoint_sha256"]:
+        raise ValueError("teacher checkpoint hash does not match E2 training")
+    if _sha256(args.response_checkpoint) != training_report["response_checkpoint_sha256"]:
+        raise ValueError("structured checkpoint hash does not match E2 training")
+
+    with np.load(args.targets) as target_file:
+        all_targets = target_file["targets"]
+        all_ids = target_file["sample_ids"]
+        target_seed = int(target_file["seed"])
+    if target_seed != args.target_seed:
+        raise ValueError("confirmation target seed does not match analysis")
+    if args.count > len(all_targets):
+        raise ValueError("target file contains fewer rows than requested")
+    targets = all_targets[: args.count]
+    sample_ids = all_ids[: args.count]
+
+    device = select_device(args.device)
+    teacher, _ = load_teacher(args.teacher_checkpoint, device)
+    response_model, response_metadata = load_response(args.response_checkpoint, device)
+    if response_metadata.get("selected") != training_report["selected"]:
+        raise ValueError("structured checkpoint selection does not match E2 training")
+    if response_metadata["intervention_time"] != args.intervention_time:
+        raise ValueError("response checkpoint intervention time does not match analysis")
+    if response_metadata["guidance_strength"] != args.guidance_strength:
+        raise ValueError("response checkpoint guidance strength does not match analysis")
+    scalar = float(response_metadata["fitted_scalar"])
+
+    rows: list[dict[str, object]] = []
+    images: dict[tuple[int, str, str], np.ndarray] = {}
+    for seed in args.seeds:
+        result = teacher_intervention_responses(
+            teacher,
+            targets=torch.from_numpy(targets),
+            steps=args.steps,
+            intervention_time=args.intervention_time,
+            guidance_strength=args.guidance_strength,
+            device=device,
+            seed=seed,
+        )
+        structured = predict_response(
+            response_model,
+            result["state"],
+            result["delta"],
+            args.intervention_time,
+            device,
+        )
+        corrections = {
+            "scalar": scalar * result["delta"],
+            "structured": structured,
+            "oracle": result["response"],
+        }
+        for method, correction in corrections.items():
+            raw = result["unguided"] + correction
+            rows.extend(
+                diagnose_method(
+                    raw.numpy(),
+                    correction.numpy(),
+                    result["response"].numpy(),
+                    result["delta"].numpy(),
+                    targets,
+                    sample_ids,
+                    seed=seed,
+                    method=method,
+                )
+            )
+            clamped = raw.clamp(0, 1).numpy()
+            for sample_id, image in zip(sample_ids, clamped):
+                images[(seed, str(sample_id), method)] = image
+
+    method_order = {"scalar": 0, "structured": 1, "oracle": 2}
+    rows.sort(
+        key=lambda row: (
+            int(row["seed"]),
+            str(row["sample_id"]),
+            method_order[str(row["method"])],
+        )
+    )
+    analysis = summarize_diagnostics(rows, candidate_method="structured")
+
+    comparisons: dict[str, float] = {}
+    for method in ("scalar", "structured", "oracle"):
+        for metric in (
+            "valid_image_rate",
+            "constraint_satisfaction_rate",
+            "position_error_valid_mean",
+            "response_mse_to_oracle",
+        ):
+            observed = analysis["aggregate"][method][metric]["mean"]
+            expected = reference["aggregate"][method][metric]["mean"]
+            if observed is None or expected is None:
+                difference = 0.0 if observed is None and expected is None else float("inf")
+            else:
+                difference = abs(float(observed) - float(expected))
+            comparisons[f"{method}.{metric}"] = difference
+    expected_cohort = sum(
+        int(run["paired_validity"]["scalar_valid_structured_invalid"])
+        for run in reference["runs"]
+    )
+    comparisons["primary_cohort.count"] = abs(
+        int(analysis["primary_cohort"]["count"]) - expected_cohort
+    )
+    maximum = max(comparisons.values(), default=0.0)
+    reproduction = {
+        "reference_report": str(args.reference_report),
+        "reference_report_sha256": _sha256(args.reference_report),
+        "absolute_differences": comparisons,
+        "expected_primary_cohort_count": expected_cohort,
+        "maximum_absolute_difference": maximum,
+        "tolerance": args.reproduction_tolerance,
+        "passed": maximum <= args.reproduction_tolerance,
+    }
+    if not reproduction["passed"]:
+        raise RuntimeError("A3 replay does not reproduce the registered E2 aggregate")
+
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "teacher_checkpoint": str(args.teacher_checkpoint),
+        "teacher_checkpoint_sha256": _sha256(args.teacher_checkpoint),
+        "response_checkpoint": str(args.response_checkpoint),
+        "response_checkpoint_sha256": _sha256(args.response_checkpoint),
+        "training_report": str(args.training_report),
+        "training_report_sha256": _sha256(args.training_report),
+        "targets": str(args.targets),
+        "targets_sha256": _sha256(args.targets),
+        "dataset_manifest_sha256": _sha256(args.targets.parent / "manifest.json"),
+        "resolved_config": {
+            "count": args.count,
+            "target_seed": args.target_seed,
+            "seeds": args.seeds,
+            "steps": args.steps,
+            "intervention_time": args.intervention_time,
+            "guidance_strength": args.guidance_strength,
+            "fitted_scalar": scalar,
+        },
+        "reference_reproduction": reproduction,
+        **analysis,
+    }
+    write_diagnostics_csv(rows, args.csv)
+    write_json(report, args.report)
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.write_text(render_a3_summary_markdown(report))
+    _save_validity_figure(
+        report,
+        rows,
+        images,
+        args.figure,
+        candidate_method="structured",
+    )
+    print(
+        f"A3 cohort={report['primary_cohort']['count']} "
+        f"dominant={report['dominant_mechanisms']} "
+        f"follow-up={report['recommended_follow_up']}"
+    )
+
+
+def _summarize_a3_validity(args: argparse.Namespace) -> None:
+    from .analysis import render_a3_summary_markdown
+
+    report = json.loads(args.report.read_text())
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(render_a3_summary_markdown(report))
 
 
 def _generate_e2_confirmation(args: argparse.Namespace) -> None:
@@ -1060,6 +1252,49 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("analysis/A1-e1-validity-analysis/summary.md"),
     )
     summarize.set_defaults(handler=_summarize_a1_validity)
+
+    analyze_e2 = commands.add_parser(
+        "analyze-e2-validity", help="diagnose the residual E2 structured-response validity deficit"
+    )
+    analyze_e2.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt"))
+    analyze_e2.add_argument(
+        "--response-checkpoint", type=Path, default=Path("artifacts/e2-structured-response.pt")
+    )
+    analyze_e2.add_argument(
+        "--training-report", type=Path, default=Path("reports/e2-structured-training.json")
+    )
+    analyze_e2.add_argument(
+        "--targets", type=Path, default=Path("data/benchmark/e2_confirmation_targets.npz")
+    )
+    analyze_e2.add_argument(
+        "--reference-report", type=Path, default=Path("reports/e2-structure-aware-confirmation.json")
+    )
+    analyze_e2.add_argument(
+        "--csv", type=Path, default=Path("results/A3-e2-validity-analysis/per-sample.csv")
+    )
+    analyze_e2.add_argument("--report", type=Path, default=Path("reports/a3-e2-validity.json"))
+    analyze_e2.add_argument("--figure", type=Path, default=Path("reports/a3-e2-validity.png"))
+    analyze_e2.add_argument(
+        "--summary", type=Path, default=Path("reports/a3-e2-validity-summary.md")
+    )
+    analyze_e2.add_argument("--count", type=int, default=1000)
+    analyze_e2.add_argument("--target-seed", type=int, default=6606)
+    analyze_e2.add_argument("--steps", type=int, default=50)
+    analyze_e2.add_argument("--intervention-time", type=float, default=0.5)
+    analyze_e2.add_argument("--guidance-strength", type=float, default=200.0)
+    analyze_e2.add_argument("--seeds", type=int, nargs="+", default=[43, 47, 53])
+    analyze_e2.add_argument("--reproduction-tolerance", type=float, default=1e-6)
+    analyze_e2.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    analyze_e2.set_defaults(handler=_analyze_e2_validity)
+
+    summarize_a3 = commands.add_parser(
+        "summarize-a3-validity", help="render the committed A3 summary"
+    )
+    summarize_a3.add_argument("--report", type=Path, default=Path("reports/a3-e2-validity.json"))
+    summarize_a3.add_argument(
+        "--output", type=Path, default=Path("analysis/A3-e2-validity-analysis/summary.md")
+    )
+    summarize_a3.set_defaults(handler=_summarize_a3_validity)
 
     confirmation = commands.add_parser(
         "generate-e2-confirmation", help="generate the registered fresh E2 confirmation targets"

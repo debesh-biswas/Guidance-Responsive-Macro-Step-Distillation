@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 import tempfile
@@ -181,7 +182,7 @@ class E2ConfirmationCommandTests(unittest.TestCase):
             structured_checkpoint = torch.load(response, map_location="cpu", weights_only=True)
             structured_checkpoint["selected"] = selected
             torch.save(structured_checkpoint, structured)
-            targets = root / "confirmation.npz"
+            targets = data / "confirmation.npz"
             main([
                 "generate-e2-confirmation", "--output", str(targets),
                 "--count", "2", "--seed", "6606",
@@ -213,6 +214,31 @@ class E2ConfirmationCommandTests(unittest.TestCase):
                 {"unguided", "identity", "scalar", "e1_learned", "structured", "oracle"},
             )
             self.assertFalse(payload["decision_rule"]["passed"])
+            analysis_report = root / "a3.json"
+            analysis_csv = root / "a3.csv"
+            runtime_summary = root / "a3-runtime-summary.md"
+            main([
+                "analyze-e2-validity", "--teacher-checkpoint", str(teacher),
+                "--response-checkpoint", str(structured),
+                "--training-report", str(training_report), "--targets", str(targets),
+                "--reference-report", str(report), "--csv", str(analysis_csv),
+                "--report", str(analysis_report), "--figure", str(root / "a3.png"),
+                "--summary", str(runtime_summary), "--count", "2", "--target-seed", "6606",
+                "--steps", "2", "--intervention-time", "0.5", "--guidance-strength", "0",
+                "--seeds", "43", "--device", "cpu",
+            ])
+            analysis_payload = json.loads(analysis_report.read_text())
+            self.assertTrue(analysis_payload["reference_reproduction"]["passed"])
+            self.assertEqual(analysis_payload["candidate_method"], "structured")
+            with analysis_csv.open(newline="") as source:
+                self.assertEqual(len(list(csv.DictReader(source))), 6)
+            committed_a3_summary = root / "a3-summary.md"
+            main([
+                "summarize-a3-validity", "--report", str(analysis_report),
+                "--output", str(committed_a3_summary),
+            ])
+            self.assertEqual(runtime_summary.read_text(), committed_a3_summary.read_text())
+            self.assertTrue((root / "a3.png").exists())
             summary = root / "summary.md"
             main(["summarize-e2", "--report", str(report), "--output", str(summary)])
             self.assertIn("E2 pass: False", summary.read_text())
