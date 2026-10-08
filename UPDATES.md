@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-10-08 — In progress (implemented and verified; awaiting SCC submission)
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Implemented the registered E4 protocol:
+  - one sampler (`controlled_endpoint`) that applies centroid guidance over a window of boundaries, one integer state slide, or read-only clean-estimate centroid probes;
+  - a resumable runner that sweeps 20 guidance and 12 slide settings on development data, selects per group (four windows plus slide), confirms selected arms against the E3 reference on fresh targets, and applies the fixed useful-control outcome rule;
+  - distance-closed and centroid-bias diagnostics, report/figure/generated summary, CLI (`run-e4-headroom`, `summarize-e4`), and `scripts/run_e4_scc.sh`.
+- **Files:**
+  - new: `src/guidance_benchmark/control.py`, `src/guidance_benchmark/headroom.py`, `scripts/run_e4_scc.sh`, `tests/test_control.py`, `tests/test_headroom.py`;
+  - modified: `src/guidance_benchmark/guidance.py` (extracted `soft_centroid`; `position_loss` unchanged in behavior), `src/guidance_benchmark/cli.py`, and the spec status line.
+- **Decisions:** `calibration.py` and `teacher.py` are unmodified, preserving E3's recorded implementation hashes; E3's persistence/aggregation helpers are imported. Nonfinite summary values are stored as JSON `null`, so a numerically exploding strong-guidance arm counts as invalid rather than crashing the run.
+- **Verification:**
+  - `.venv/bin/python -m unittest discover -s tests` — 63 tests passed (37 existing + 26 new). The new tests include exact bitwise equivalence of the `single` window with E3's intervention, probes leaving endpoints unchanged, the slide sign convention on a rendered disk, inclusive thresholds and tie-breaks, outcome classification, the early stop when nothing is eligible, resume with hash rejection, confirmation deduplication, failing before execution on unaligned grids, and CLI summary equivalence.
+  - `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check main...HEAD` passed.
+- **Known limits:** Runtime is still an estimate (3--15 minutes on an A40). The formal run has not been submitted. Implementation plan: `docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md`.
+- **Next step:** The user submits `qsub -h -v GRMD_REPO=<absolute repo path> scripts/run_e4_scc.sh` from an SCC login node and reports the job ID. Then record it in `JOB_LOG.md`, commit, and release the hold. After completion, run `gr-benchmark summarize-e4`, record results here, and follow the spec's decision rule.
+
 ## 2026-10-08 — In progress (specification registered; implementation pending)
 
 - **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.

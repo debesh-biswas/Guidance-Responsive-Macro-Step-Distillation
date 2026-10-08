@@ -2,7 +2,7 @@
 
 ## Status and Motivation
 
-Pre-run specification; implementation and formal execution are pending.
+Pre-run specification; implementation is complete and formal execution is pending.
 
 E3 (job 7965113) calibrated the single centroid-guidance intervention and
 passed its registered gate, but the resulting control is weak. On fresh
