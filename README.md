@@ -236,4 +236,23 @@ gr-benchmark summarize-a1-validity
 ```
 
 A1 uses validation rows 200–999 and seeds 29, 31, and 37. It does not load the
-test archives, retrain a checkpoint, reopen E1, or authorize E2.
+test archives, retrain a checkpoint, reopen E1, or authorize approximate-state
+work.
+
+## E2: structure-aware response repair
+
+The registered E2 protocol is in
+`experiments/E2-structure-aware-response/spec.md`. Its SCC entrypoint generates
+the fresh confirmation targets, trains all fixed structure-loss candidates from
+shared response pairs, performs development-only selection, and opens the
+confirmation archive only when an eligible checkpoint exists:
+
+```bash
+mkdir -p runs
+qsub -P <project> -v GRMD_REPO=/projectnb/<project>/<username>/guidance-response scripts/run_e2_scc.sh
+```
+
+If development selection fails, the job exits successfully after writing the
+complete candidate histories and does not run confirmation. After a completed
+confirmation, generate the small versioned result summary with
+`gr-benchmark summarize-e2`.

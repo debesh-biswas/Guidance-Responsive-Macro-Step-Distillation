@@ -62,4 +62,4 @@ Map the observed result to one follow-up direction without implementing it:
   scheduler job ID, and start/end time.
 
 This analysis is descriptive. It makes no significance claim and cannot reopen
-the failed E1 gate or authorize E2.
+the failed E1 gate or authorize approximate-state work.

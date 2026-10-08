@@ -666,6 +666,276 @@ def _summarize_a1_validity(args: argparse.Namespace) -> None:
     args.output.write_text(render_summary_markdown(report))
 
 
+def _generate_e2_confirmation(args: argparse.Namespace) -> None:
+    from .data import save_target_archive
+
+    save_target_archive(args.output, count=args.count, seed=args.seed, prefix="confirmation")
+    print(f"saved {args.count} confirmation targets to {args.output}")
+
+
+def _train_structured_response(args: argparse.Namespace) -> None:
+    from .response import train_structure_aware_response
+    from .teacher import select_device
+
+    started = datetime.now(timezone.utc)
+    teacher_report = json.loads(args.teacher_report.read_text())
+    expected_teacher_hash = teacher_report["checkpoint_sha256"]
+    actual_teacher_hash = _sha256(args.teacher_checkpoint)
+    if actual_teacher_hash != expected_teacher_hash:
+        raise ValueError("teacher checkpoint hash does not match the E1 training report")
+    device = select_device(args.device)
+    print(f"training structure-aware response candidates on {device}")
+    metadata = train_structure_aware_response(
+        args.data,
+        args.teacher_checkpoint,
+        args.checkpoint,
+        loss_weights=tuple(args.loss_weights),
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        base_channels=args.base_channels,
+        train_limit=args.train_limit,
+        development_count=args.development_count,
+        steps=args.steps,
+        intervention_time=args.intervention_time,
+        guidance_strength=args.guidance_strength,
+        train_seed=args.train_seed,
+        development_seed=args.development_seed,
+        seed=args.seed,
+        device_name=args.device,
+        progress=True,
+        recovery_checkpoint_path=args.recovery_checkpoint,
+    )
+    manifest = args.data / "manifest.json"
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "teacher_checkpoint": str(args.teacher_checkpoint),
+        "teacher_checkpoint_sha256": actual_teacher_hash,
+        "teacher_report_sha256": _sha256(args.teacher_report),
+        "response_checkpoint": str(args.checkpoint) if metadata["selected"] else None,
+        "response_checkpoint_sha256": (
+            _sha256(args.checkpoint) if metadata["selected"] else None
+        ),
+        "recovery_checkpoint": str(args.recovery_checkpoint),
+        "recovery_checkpoint_sha256": _sha256(args.recovery_checkpoint),
+        "dataset_manifest_sha256": _sha256(manifest),
+        "resolved_config": {
+            "loss_weights": args.loss_weights,
+            "epochs": args.epochs,
+            "batch_size": args.batch_size,
+            "learning_rate": args.learning_rate,
+            "base_channels": args.base_channels,
+            "train_limit": args.train_limit,
+            "development_count": args.development_count,
+            "steps": args.steps,
+            "intervention_time": args.intervention_time,
+            "guidance_strength": args.guidance_strength,
+            "train_seed": args.train_seed,
+            "development_seed": args.development_seed,
+            "seed": args.seed,
+            "recovery_checkpoint": str(args.recovery_checkpoint),
+        },
+        **metadata,
+    }
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    if metadata["selected"]:
+        print(f"selected {metadata['selected']}; saved checkpoint to {args.checkpoint}")
+    else:
+        print("no development-eligible checkpoint; confirmation must remain unopened")
+
+
+def _confirm_e2(args: argparse.Namespace) -> None:
+    import torch
+
+    from .response import load_response, predict_response
+    from .teacher import load_teacher, select_device, teacher_intervention_responses
+
+    started = datetime.now(timezone.utc)
+    training_report = json.loads(args.training_report.read_text())
+    if training_report["selected"] is None:
+        raise ValueError("E2 has no development-eligible checkpoint")
+    if _sha256(args.teacher_checkpoint) != training_report["teacher_checkpoint_sha256"]:
+        raise ValueError("teacher checkpoint hash does not match structured training")
+    if _sha256(args.structured_checkpoint) != training_report["response_checkpoint_sha256"]:
+        raise ValueError("structured checkpoint hash does not match its training report")
+    e1_report = json.loads(args.e1_report.read_text())
+    if _sha256(args.e1_checkpoint) != e1_report["response_checkpoint_sha256"]:
+        raise ValueError("E1 checkpoint hash does not match the E1 training report")
+    with np.load(args.targets) as target_file:
+        targets = target_file["targets"]
+        sample_ids = target_file["sample_ids"]
+        target_seed = int(target_file["seed"])
+        target_split = str(target_file["split"])
+    if len(targets) != args.count or target_seed != args.target_seed or target_split != "confirmation":
+        raise ValueError("confirmation target archive does not match the registered protocol")
+    expected_ids = np.array([f"confirmation-{index:06d}" for index in range(args.count)])
+    if not np.array_equal(sample_ids, expected_ids):
+        raise ValueError("confirmation sample IDs do not match the registered protocol")
+
+    device = select_device(args.device)
+    teacher, _ = load_teacher(args.teacher_checkpoint, device)
+    structured_model, structured_metadata = load_response(args.structured_checkpoint, device)
+    e1_model, e1_metadata = load_response(args.e1_checkpoint, device)
+    if structured_metadata.get("selected") != training_report["selected"]:
+        raise ValueError("structured checkpoint selection does not match its training report")
+    for metadata in (structured_metadata, e1_metadata):
+        if metadata["intervention_time"] != args.intervention_time:
+            raise ValueError("response checkpoint intervention time does not match confirmation")
+        if metadata["guidance_strength"] != args.guidance_strength:
+            raise ValueError("response checkpoint guidance strength does not match confirmation")
+    scalar = float(structured_metadata["fitted_scalar"])
+    runs: list[dict[str, object]] = []
+    preview_outputs: dict[str, torch.Tensor] = {}
+    for seed in args.seeds:
+        result = teacher_intervention_responses(
+            teacher,
+            targets=torch.from_numpy(targets),
+            steps=args.steps,
+            intervention_time=args.intervention_time,
+            guidance_strength=args.guidance_strength,
+            device=device,
+            seed=seed,
+        )
+        corrections = {
+            "unguided": torch.zeros_like(result["response"]),
+            "identity": result["delta"],
+            "scalar": scalar * result["delta"],
+            "e1_learned": predict_response(
+                e1_model, result["state"], result["delta"], args.intervention_time, device
+            ),
+            "structured": predict_response(
+                structured_model,
+                result["state"],
+                result["delta"],
+                args.intervention_time,
+                device,
+            ),
+            "oracle": result["response"],
+        }
+        method_reports: dict[str, object] = {}
+        validity: dict[str, list[bool]] = {}
+        outputs: dict[str, torch.Tensor] = {}
+        for method, correction in corrections.items():
+            output = result["unguided"] + correction
+            outputs[method] = output
+            evaluated = evaluate_predictions(output.clamp(0, 1).numpy(), targets, sample_ids)
+            validity[method] = [bool(sample["valid"]) for sample in evaluated["samples"]]
+            evaluated["main_component_fraction_mean"] = float(
+                np.mean([sample["main_component_fraction"] for sample in evaluated["samples"]])
+            )
+            evaluated.pop("samples")
+            evaluated["response_mse_to_oracle"] = float(
+                torch.mean((correction - result["response"]) ** 2)
+            )
+            method_reports[method] = evaluated
+        transitions = {
+            "both_valid": 0,
+            "scalar_valid_structured_invalid": 0,
+            "scalar_invalid_structured_valid": 0,
+            "both_invalid": 0,
+        }
+        for scalar_valid, structured_valid in zip(validity["scalar"], validity["structured"]):
+            if scalar_valid and structured_valid:
+                transitions["both_valid"] += 1
+            elif scalar_valid:
+                transitions["scalar_valid_structured_invalid"] += 1
+            elif structured_valid:
+                transitions["scalar_invalid_structured_valid"] += 1
+            else:
+                transitions["both_invalid"] += 1
+        runs.append({"seed": seed, "methods": method_reports, "paired_validity": transitions})
+        preview_outputs = outputs
+
+    metrics = (
+        "constraint_satisfaction_rate",
+        "valid_image_rate",
+        "position_error_valid_mean",
+        "response_mse_to_oracle",
+        "disk_iou_valid_mean",
+        "radius_valid_mean",
+        "main_component_fraction_mean",
+    )
+    methods = tuple(preview_outputs)
+    aggregate: dict[str, dict[str, dict[str, float | None]]] = {}
+    for method in methods:
+        aggregate[method] = {}
+        for metric in metrics:
+            values = [run["methods"][method][metric] for run in runs]
+            finite = [float(value) for value in values if value is not None]
+            aggregate[method][metric] = (
+                {"mean": float(np.mean(finite)), "std": float(np.std(finite))}
+                if finite
+                else {"mean": None, "std": None}
+            )
+    decision = {
+        "response_mse_below_scalar": (
+            aggregate["structured"]["response_mse_to_oracle"]["mean"]
+            < aggregate["scalar"]["response_mse_to_oracle"]["mean"]
+        ),
+        "csr_above_scalar": (
+            aggregate["structured"]["constraint_satisfaction_rate"]["mean"]
+            > aggregate["scalar"]["constraint_satisfaction_rate"]["mean"]
+        ),
+        "validity_within_scalar_margin": (
+            aggregate["structured"]["valid_image_rate"]["mean"]
+            >= aggregate["scalar"]["valid_image_rate"]["mean"] - 0.02
+        ),
+        "validity_above_e1_learned": (
+            aggregate["structured"]["valid_image_rate"]["mean"]
+            > aggregate["e1_learned"]["valid_image_rate"]["mean"]
+        ),
+    }
+    decision["passed"] = all(decision.values())
+    report = _run_context(device) | {
+        "started_at": started.isoformat(),
+        "ended_at": datetime.now(timezone.utc).isoformat(),
+        "teacher_checkpoint": str(args.teacher_checkpoint),
+        "teacher_checkpoint_sha256": _sha256(args.teacher_checkpoint),
+        "e1_checkpoint": str(args.e1_checkpoint),
+        "e1_checkpoint_sha256": _sha256(args.e1_checkpoint),
+        "e1_report_sha256": _sha256(args.e1_report),
+        "structured_checkpoint": str(args.structured_checkpoint),
+        "structured_checkpoint_sha256": _sha256(args.structured_checkpoint),
+        "training_report_sha256": _sha256(args.training_report),
+        "confirmation_targets": str(args.targets),
+        "confirmation_targets_sha256": _sha256(args.targets),
+        "target_seed": target_seed,
+        "evaluation_seeds": args.seeds,
+        "steps": args.steps,
+        "intervention_time": args.intervention_time,
+        "guidance_strength": args.guidance_strength,
+        "fitted_scalar": scalar,
+        "selected": training_report["selected"],
+        "runs": runs,
+        "aggregate": aggregate,
+        "decision_rule": decision,
+    }
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    names = methods
+    preview_count = min(4, args.count)
+    images = np.stack(
+        [
+            [preview_outputs[name][index].clamp(0, 1).numpy() for name in names]
+            for index in range(preview_count)
+        ]
+    ).reshape(-1, 32, 32)
+    titles = [name for _ in range(preview_count) for name in names]
+    points = np.repeat(targets[:preview_count], len(names), axis=0)
+    _save_grid(images, args.preview, titles, points)
+    print(f"E2 pass={decision['passed']} selected={training_report['selected']}")
+
+
+def _summarize_e2(args: argparse.Namespace) -> None:
+    from .analysis import render_e2_summary_markdown
+
+    report = json.loads(args.report.read_text())
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(render_e2_summary_markdown(report))
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gr-benchmark")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -790,6 +1060,74 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("analysis/A1-e1-validity-analysis/summary.md"),
     )
     summarize.set_defaults(handler=_summarize_a1_validity)
+
+    confirmation = commands.add_parser(
+        "generate-e2-confirmation", help="generate the registered fresh E2 confirmation targets"
+    )
+    confirmation.add_argument(
+        "--output", type=Path, default=Path("data/benchmark/e2_confirmation_targets.npz")
+    )
+    confirmation.add_argument("--count", type=int, default=1000)
+    confirmation.add_argument("--seed", type=int, default=6606)
+    confirmation.set_defaults(handler=_generate_e2_confirmation)
+
+    structured = commands.add_parser(
+        "train-structured-response", help="train and select registered E2 response candidates"
+    )
+    structured.add_argument("--data", type=Path, default=Path("data/benchmark"))
+    structured.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt"))
+    structured.add_argument("--teacher-report", type=Path, default=Path("reports/e1-teacher-training.json"))
+    structured.add_argument("--checkpoint", type=Path, default=Path("artifacts/e2-structured-response.pt"))
+    structured.add_argument(
+        "--recovery-checkpoint",
+        type=Path,
+        default=Path("artifacts/e2-structured-recovery.pt"),
+    )
+    structured.add_argument("--report", type=Path, default=Path("reports/e2-structured-training.json"))
+    structured.add_argument("--loss-weights", type=float, nargs="+", default=[0.0, 0.01, 0.03, 0.1])
+    structured.add_argument("--epochs", type=int, default=20)
+    structured.add_argument("--batch-size", type=int, default=128)
+    structured.add_argument("--learning-rate", type=float, default=0.001)
+    structured.add_argument("--base-channels", type=int, default=32)
+    structured.add_argument("--train-limit", type=int)
+    structured.add_argument("--development-count", type=int, default=200)
+    structured.add_argument("--steps", type=int, default=50)
+    structured.add_argument("--intervention-time", type=float, default=0.5)
+    structured.add_argument("--guidance-strength", type=float, default=200.0)
+    structured.add_argument("--train-seed", type=int, default=101)
+    structured.add_argument("--development-seed", type=int, default=103)
+    structured.add_argument("--seed", type=int, default=41)
+    structured.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    structured.set_defaults(handler=_train_structured_response)
+
+    confirm = commands.add_parser("confirm-e2", help="run the one-time registered E2 confirmation")
+    confirm.add_argument("--teacher-checkpoint", type=Path, default=Path("artifacts/e1-teacher.pt"))
+    confirm.add_argument("--e1-checkpoint", type=Path, default=Path("artifacts/e1-response.pt"))
+    confirm.add_argument("--e1-report", type=Path, default=Path("reports/e1-response-training.json"))
+    confirm.add_argument(
+        "--structured-checkpoint", type=Path, default=Path("artifacts/e2-structured-response.pt")
+    )
+    confirm.add_argument("--training-report", type=Path, default=Path("reports/e2-structured-training.json"))
+    confirm.add_argument("--targets", type=Path, default=Path("data/benchmark/e2_confirmation_targets.npz"))
+    confirm.add_argument("--report", type=Path, default=Path("reports/e2-structure-aware-confirmation.json"))
+    confirm.add_argument("--preview", type=Path, default=Path("reports/e2-structure-aware-confirmation.png"))
+    confirm.add_argument("--count", type=int, default=1000)
+    confirm.add_argument("--target-seed", type=int, default=6606)
+    confirm.add_argument("--steps", type=int, default=50)
+    confirm.add_argument("--intervention-time", type=float, default=0.5)
+    confirm.add_argument("--guidance-strength", type=float, default=200.0)
+    confirm.add_argument("--seeds", type=int, nargs="+", default=[43, 47, 53])
+    confirm.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    confirm.set_defaults(handler=_confirm_e2)
+
+    summarize_e2 = commands.add_parser("summarize-e2", help="render the committed E2 summary")
+    summarize_e2.add_argument(
+        "--report", type=Path, default=Path("reports/e2-structure-aware-confirmation.json")
+    )
+    summarize_e2.add_argument(
+        "--output", type=Path, default=Path("experiments/E2-structure-aware-response/summary.md")
+    )
+    summarize_e2.set_defaults(handler=_summarize_e2)
     return parser
 
 

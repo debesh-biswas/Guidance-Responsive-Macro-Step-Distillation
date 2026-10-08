@@ -397,7 +397,47 @@ def render_summary_markdown(report: dict[str, object]) -> str:
             "Dominant mechanism(s): " + (", ".join(dominant) if dominant else "mixed failure") + ".",
             f"Recommended follow-up direction: **{report['recommended_follow_up']}**.",
             "",
-            "A1 is descriptive and does not reopen E1 or authorize E2.",
+            "A1 is descriptive and does not reopen E1 or authorize approximate-state work.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def render_e2_summary_markdown(report: dict[str, object]) -> str:
+    """Render the committed E2 confirmation summary from its JSON report."""
+    aggregate = report["aggregate"]
+    decision = report["decision_rule"]
+    lines = [
+        "# E2: Structure-Aware Oracle-State Response",
+        "",
+        "This summary is generated from `reports/e2-structure-aware-confirmation.json`.",
+        "",
+        f"Selected structure weight: `{report['selected']['loss_weight']}` at epoch "
+        f"`{report['selected']['epoch']}`.",
+        "",
+        "| Method | Valid rate | CSR | Response MSE |",
+        "|---|---:|---:|---:|",
+    ]
+    for method in ("scalar", "e1_learned", "structured", "oracle"):
+        metrics = aggregate[method]
+        lines.append(
+            f"| {method} | {metrics['valid_image_rate']['mean']:.5f} | "
+            f"{metrics['constraint_satisfaction_rate']['mean']:.5f} | "
+            f"{metrics['response_mse_to_oracle']['mean']:.6f} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Registered Decision Rule",
+            "",
+            f"- Response MSE below scalar: **{decision['response_mse_below_scalar']}**",
+            f"- CSR above scalar: **{decision['csr_above_scalar']}**",
+            f"- Validity within 0.02 of scalar: **{decision['validity_within_scalar_margin']}**",
+            f"- Validity above frozen E1 model: **{decision['validity_above_e1_learned']}**",
+            f"- **E2 pass: {decision['passed']}**",
+            "",
+            "Approximate-state E3 remains blocked unless every condition passes.",
             "",
         ]
     )

@@ -31,6 +31,8 @@ Do not start an experiment implementation or run until its hypothesis, protocol,
 
 - Heavy work (training, large evaluation) runs on SCC through its batch scheduler, never on login nodes. Develop and smoke-test locally or in this session on tiny inputs only.
 - Job scripts live in `scripts/` and are versioned; each run records the scheduler job ID, requested resources (cores, GPUs, memory, walltime), loaded modules/environment, and node/GPU type alongside the usual run metadata.
+- Long or expensive jobs save atomic restart checkpoints at least once per epoch or equivalent bounded unit. Resume only after validating the checkpoint against the resolved configuration and input hashes.
+- SCC submissions request email notification when the job begins, ends, or is aborted, using the user's configured notification address.
 - Large data, checkpoints, and results live in SCC storage (paths TBD) and stay out of git; commit only small summaries and manifests that point to them.
 - This session cannot reach SCC. Prepare and review job scripts here, and have the user submit them and report back job IDs/outputs. Do not invent cluster-specific paths, queue names, or limits; ask or leave them as TBD.
 
