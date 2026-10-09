@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7975143 — E4 teacher control headroom
+
+- **Description:** Compare repeated centroid guidance over four windows and single state slides; select on development data and confirm selected arms on fresh targets.
+- **Branch / implementation commit:** `E4-teacher-control-headroom` / `beb5934`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-08 23:30:06 EDT via `scc1`, initially held for metadata registration.
+- **Started / ended:** Pending.
+- **Status:** Submitted held; release follows this metadata commit.
+- **Requested resources:** 1 GPU with at least 16 GB memory, 4 CPU cores, 8 GB host memory per core (32 GB total), 1-hour walltime.
+- **Execution host / GPU:** Pending scheduler assignment; exact GPU is logged at startup.
+- **Actual runtime:** Pending.
+- **Estimated duration:** 3--15 minutes after scheduling, with a 1-hour ceiling.
+- **Recovery:** Atomic per-phase/arm/seed units and hash-validated recovery manifest under `results/E4-teacher-control-headroom/`.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Scheduler output:** `runs/grmd-e4.o7975143`.
+- **Expected outputs:** `reports/e4-teacher-control-headroom.json`, `.png`, `reports/e4-teacher-control-headroom-summary.md`, and `results/E4-teacher-control-headroom/`; fresh confirmation targets are gated on development selection.
+- **Result:** Pending. Status is checked only at user-requested check-ins.
+
 ## Job 7965113 — E3 teacher-guidance calibration
 
 - **Description:** Sweep the registered five guidance strengths and three intervention times on development data, freeze one eligible setting if present, and evaluate only that setting against the current reference and unguided control on fresh confirmation targets.

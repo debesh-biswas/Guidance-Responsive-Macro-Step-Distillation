@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-08 23:30 EDT — Submitted held; release pending
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** User authorized formal submission. Job `7975143` (`grmd-e4`) was accepted via SCC login node `scc1` at 23:30:06 EDT, from clean implementation commit `beb5934`, held until this metadata is committed.
+- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and implementation are unchanged.
+- **Resources:** Project `cs505am`, one GPU >=16 GB, four CPU cores, 32 GB host memory, one-hour ceiling. Estimated runtime 3--15 minutes after scheduling. Begin/end/abort email to `dbeeby@bu.edu` verified in scheduler metadata.
+- **Verification:** Clean worktree before submission; scheduler verified working directory, resources, script, project, and email. `git diff --check` passed. Existing implementation verification records 66 passing tests; no code changed for submission.
+- **Known issues:** Local scheduler lookup failed because the interactive node's directory service is unavailable; login-node submission succeeded. No experiment results yet.
+- **Next step:** Commit and push metadata, release job `7975143`, then wait for the user's next check-in. Record actual host/GPU, runtime, exit status, and generated results after completion.
+
 ## 2026-10-08 — In progress (implemented and verified; awaiting SCC submission)
 
 - **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
