@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-09 — Registered; implementation pending
+
+- **Work unit / branch:** Allocate E5, next unused experiment number / `E5-window-response` from clean current main `f6885a5`.
+- **Summary:** User authorized necessary longer overnight work. Register oracle-state learning for E4's passing long window before implementation or execution.
+- **Files / protocol:** `experiments/E5-window-response/spec.md`; fixed 15-boundary window, strength 1600, input true state and first gradient at 0.16, target full-window endpoint response. Four objective weights 0/0.1/0.3/1, 20 epochs, development-only selection; fresh confirmation seed 9909 and noise seeds 83/89/97. Original response MSE/CSR/relative-validity gate.
+- **Decision / discrepancy:** E4's registered follow-up extends the proposal's initial single-impulse scope to a fixed window policy. Explicitly document this extension; no future guided-path information enters learner inputs. E1/E2 remain frozen. No approximate-state or matched-cost claim yet.
+- **Budget:** One >=16 GB GPU, eight cores, 32 GB RAM, 12h ceiling; provisional 2--9h runtime. Per-epoch and per-batch recovery plus begin/end/abort email required. User's overnight request supplies long-run authorization; no automatic follow-on run.
+- **Verification:** Specification only; clean main confirmed against remote, no job submitted.
+- **Next step:** Implement and test the frozen E5 protocol, commit clean source, submit held, record job ID, then release after job metadata is committed.
+
 ## 2026-10-09 00:04 EDT — Completed and merged
 
 - **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
