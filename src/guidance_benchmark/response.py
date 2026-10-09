@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import torch
@@ -80,8 +81,16 @@ def train_structure_aware_response(
     device_name: str = "auto",
     progress: bool = False,
     recovery_checkpoint_path: Path | None = None,
+    pair_provider: Callable[..., dict[str, torch.Tensor]] | None = None,
+    recovery_provenance: dict[str, object] | None = None,
+    epoch_callback: Callable[[dict[str, object]], None] | None = None,
 ) -> dict[str, object]:
-    """Train fixed candidates, resuming an exact per-epoch recovery checkpoint."""
+    """Train fixed candidates, resuming an exact per-epoch recovery checkpoint.
+
+    An injected pair provider may implement another registered intervention;
+    its immutable provenance becomes part of recovery validation. The default
+    preserves E2's single-impulse protocol and checkpoint format.
+    """
     if epochs < 1 or batch_size < 1 or development_count < 1:
         raise ValueError("epochs, batch_size, and development_count must be positive")
     if not loss_weights or any(weight < 0 for weight in loss_weights):
@@ -116,6 +125,9 @@ def train_structure_aware_response(
         "device_name": device_name,
     }
     recovery: dict[str, object] | None = None
+    if recovery_provenance is not None:
+        recovery_config["pair_provider_provenance"] = recovery_provenance
+    provider = pair_provider if pair_provider is not None else teacher_intervention_responses
     if recovery_checkpoint_path is not None and recovery_checkpoint_path.exists():
         recovery = torch.load(recovery_checkpoint_path, map_location=device, weights_only=True)
         if recovery.get("format_version") != 1:
@@ -133,7 +145,7 @@ def train_structure_aware_response(
             )
 
     teacher, _ = load_teacher(teacher_checkpoint, device)
-    training = teacher_intervention_responses(
+    training = provider(
         teacher,
         targets=train_targets,
         steps=steps,
@@ -143,7 +155,7 @@ def train_structure_aware_response(
         seed=train_seed,
         batch_size=batch_size,
     )
-    development = teacher_intervention_responses(
+    development = provider(
         teacher,
         targets=development_targets,
         steps=steps,
@@ -323,6 +335,8 @@ def train_structure_aware_response(
                     },
                     recovery_checkpoint_path,
                 )
+            if epoch_callback is not None:
+                epoch_callback({"loss_weight": float(loss_weight), **metrics})
         candidate_histories.append({"loss_weight": float(loss_weight), "history": history})
         if recovery_checkpoint_path is not None:
             _atomic_torch_save(
