@@ -1,5 +1,69 @@
 # Project Updates
 
+## 2026-10-09 00:04 EDT — Completed; ready to merge
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Job `7975143` completed successfully (`failed=0`, `exit_status=0`) with registered outcome `hidden_intervention_viable`. The smallest passing hidden guidance window is `long` at total strength 1600. The slide and full-guidance arms pass; single and short fail the CSR threshold. All selections, confirmation metrics and seed variance are in the generated `experiments/E4-teacher-control-headroom/summary.md`; no response model was trained by E4.
+- **Files:** Generated summary and artifact manifest in `experiments/E4-teacher-control-headroom/`; completion status only in the frozen spec; `JOB_LOG.md` actuals; `docs/RESEARCH_PLAN.md` completed stage and next gate. Bulky artifacts remain ignored.
+- **Run provenance:** Clean executed commit `cad1197`, development seeds 103/107/109, confirmation seeds 71/73/79, fresh target seed 8808. Scheduler start/end Oct 8 23:34:03/23:35:40 EDT, 97 seconds, host `scc-506.scc.bu.edu`, one NVIDIA L40S. Experiment-command runtime 67.151399 seconds. Artifact hashes and source paths are recorded in the manifest.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests` — all 66 tests passed. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check` passed. Generated summary read directly from the saved report; report confirms clean tree, job ID and hardware. Remote main matches local `1452a3f`. No new formal run or job was submitted during this check.
+- **Decision / limits:** Follow E4's preregistered positive path: prefer the passing guidance window over the translation-specific slide. E1/E2 remain failed; approximate-state work remains blocked. E4 confirmation cannot be used for later tuning.
+- **Next step:** Merge E4 into main, then register a separate oracle-state response experiment for the long guidance window with fresh confirmation and the original response MSE/CSR/relative-validity gate. Do not start that run as part of this status check.
+
+## 2026-10-08 23:30 EDT — Submitted held; release pending
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** User authorized formal submission. Job `7975143` (`grmd-e4`) was accepted via SCC login node `scc1` at 23:30:06 EDT, from clean implementation commit `beb5934`, held until this metadata is committed.
+- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and implementation are unchanged.
+- **Resources:** Project `cs505am`, one GPU >=16 GB, four CPU cores, 32 GB host memory, one-hour ceiling. Estimated runtime 3--15 minutes after scheduling. Begin/end/abort email to `dbeeby@bu.edu` verified in scheduler metadata.
+- **Verification:** Clean worktree before submission; scheduler verified working directory, resources, script, project, and email. `git diff --check` passed. Existing implementation verification records 66 passing tests; no code changed for submission.
+- **Known issues:** Local scheduler lookup failed because the interactive node's directory service is unavailable; login-node submission succeeded. No experiment results yet.
+- **Next step:** Commit and push metadata, release job `7975143`, then wait for the user's next check-in. Record actual host/GPU, runtime, exit status, and generated results after completion.
+
+## 2026-10-08 — In progress (implemented and verified; awaiting SCC submission)
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Implemented the registered E4 protocol:
+  - one sampler (`controlled_endpoint`) that applies centroid guidance over a window of boundaries, one integer state slide, or read-only clean-estimate centroid probes;
+  - a resumable runner that sweeps 20 guidance and 12 slide settings on development data, selects per group (four windows plus slide), confirms selected arms against the E3 reference on fresh targets, and applies the fixed useful-control outcome rule;
+  - distance-closed and centroid-bias diagnostics, report/figure/generated summary, CLI (`run-e4-headroom`, `summarize-e4`), and `scripts/run_e4_scc.sh`.
+- **Files:**
+  - new: `src/guidance_benchmark/control.py`, `src/guidance_benchmark/headroom.py`, `scripts/run_e4_scc.sh`, `tests/test_control.py`, `tests/test_headroom.py`;
+  - modified: `src/guidance_benchmark/guidance.py` (extracted `soft_centroid`; `position_loss` unchanged in behavior), `src/guidance_benchmark/cli.py`, and the spec status line.
+- **Decisions:** `calibration.py` and `teacher.py` are unmodified, preserving E3's recorded implementation hashes; E3's persistence/aggregation helpers are imported. Nonfinite summary values are stored as JSON `null`, so a numerically exploding strong-guidance arm counts as invalid rather than crashing the run.
+- **Verification:**
+  - `.venv/bin/python -m unittest discover -s tests` — 66 tests passed (37 existing + 29 new). The new tests include exact bitwise equivalence of the `single` window with E3's intervention, probes leaving endpoints unchanged, the slide sign convention on a rendered disk, inclusive thresholds and tie-breaks, outcome classification, the early stop when nothing is eligible, resume with hash rejection, confirmation deduplication, failing before execution on unaligned grids, and CLI summary equivalence.
+  - `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check main...HEAD` passed.
+- **Final review:** One whole-branch review (fresh reviewer, most capable model) found no Critical issues and confirmed the pairing, the E3 equivalence, the S/n strength, the slide sign, and the selection/outcome rules. Fixed with failing-first tests:
+  1. run context now records hostname, `NSLOTS` and `QUEUE`;
+  2. windows are registered as explicit boundary times, so a different `steps` fails rather than silently resizing them (the resolved indices are recorded in the config);
+  3. the confirmation archive is created atomically, and an existing archive must equal a fresh regeneration.
+
+  Kept as-is: resume is rejected after any new commit, matching E3's strictness. A crashed run restarts from an empty `results/E4-teacher-control-headroom/` (rerun at most about 15 minutes).
+- **Known limits:** Runtime is still an estimate (3--15 minutes on an A40). The formal run has not been submitted. Implementation plan: `docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md`.
+- **Next step:** The user submits `qsub -h -v GRMD_REPO=<absolute repo path> scripts/run_e4_scc.sh` from an SCC login node and reports the job ID. Then record it in `JOB_LOG.md`, commit, and release the hold. After completion, run `gr-benchmark summarize-e4`, record results here, and follow the spec's decision rule.
+
+## 2026-10-08 — In progress (specification registered; implementation pending)
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Registered a teacher-only experiment that tests whether any hidden internal intervention can reach useful control before more response learning. It runs two arms in parallel on paired noise and targets:
+  - repeated centroid guidance over windows `single`/`short`/`long`/`all`, at total strengths 100--1600;
+  - a single integer state slide toward the target, at times 0.1--0.5 and fractions 0.5--1.0.
+- **Why:** E3's best intervention reached CSR `0.06567` against `0.02133` unguided. Mean valid position error fell only from `0.278` to `0.199`, against a `0.05` tolerance. No E3 setting exceeded `0.0717` CSR. E1/E2 learned responses imitate this intervention, so their ceiling is about 6.6%. The brief's assumptions 1 and 3 (a single internal intervention controls; local perturbations permit useful control) were never tested directly. The E3 handoff's "response repair" step is therefore deferred.
+- **Files:** `experiments/E4-teacher-control-headroom/spec.md`, `docs/RESEARCH_PLAN.md` (sequence item 4), `docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md` (task-by-task implementation plan).
+- **Decisions:**
+  - **One experiment, not two:** both options run as arms of one experiment rather than two concurrent work units. `AGENTS.md` permits one open unit, and paired arms make the comparison direct.
+  - **Useful control:** confirmation CSR >=0.50 at validity >=0.90.
+  - **Fixed outcomes:** `hidden_intervention_viable` / `full_guidance_only` / `no_useful_control`.
+  - **Data:** development rows 0--199, seeds 103/107/109; fresh confirmation target seed 8808, noise seeds 71/73/79.
+  - **Untouched code:** `calibration.py`/`teacher.py` stay unmodified to preserve E3's recorded implementation hashes; E3 helpers are imported.
+- **Verification:** Documentation only; no code was written and no job was submitted. Plan self-review checked the following:
+  - namespace imports of `tests.test_control`;
+  - boundary arithmetic (`15/50 == 0.3` etc.);
+  - hand-computed slide and shift expectations.
+- **Known limits:** The slide is translation-specific and does not transfer unchanged to MNIST/CIFAR constraints. The 0.50 bar is an engineering threshold, not a significance claim. The runtime estimate (3--15 minutes) is scaled from E3, not measured.
+- **Next step:** The user reviews the spec and plan. Then implement Tasks 1--6 of the plan on this branch, run the full suite, and hand the job script to the user for SCC submission.
+
 ## 2026-10-08 — Completed
 
 - **Work unit / branch:** E3 teacher-guidance calibration / `E3-teacher-guidance-calibration`.

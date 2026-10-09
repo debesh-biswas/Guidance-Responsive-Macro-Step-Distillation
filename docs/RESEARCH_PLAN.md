@@ -11,11 +11,19 @@ blocked until a newly registered oracle-state response experiment passes.
 3. **E3 — teacher-guidance calibration:** completed; selected strength 100 at
    time 0.3 and passed fresh confirmation. See
    `experiments/E3-teacher-guidance-calibration/spec.md`.
-4. **Future response repair:** register after calibration; retain the original
-   response MSE, CSR, and relative-validity gate.
-5. **Future approximate-state response:** requires a successful oracle-state
+4. **E4 — teacher control headroom:** completed; `hidden_intervention_viable`.
+   The smallest passing hidden guidance window is `long` (15 boundaries,
+   total strength 1600). The state slide and full-guidance arm also pass;
+   single and short windows fail the CSR threshold. See the generated
+   `experiments/E4-teacher-control-headroom/summary.md` for all results and
+   `experiments/E4-teacher-control-headroom/spec.md` for the frozen protocol.
+5. **Future oracle-state response:** register response learning for the
+   passing long guidance window with the original response MSE, CSR, and
+   relative-validity gate, using fresh confirmation targets. Prefer the
+   guidance window to the slide because the slide is translation-specific.
+6. **Future approximate-state response:** requires a successful oracle-state
    response model.
-6. **Future matched-cost and robustness stages:** require the preceding gates.
+7. **Future matched-cost and robustness stages:** require the preceding gates.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
