@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 7999572 — E5 hidden-window oracle-state response
+
+- **Description:** Train four fixed response objectives for E4's passing long guidance window; select on development only, then confirm an eligible model on fresh targets.
+- **Branch / implementation commit:** `E5-window-response` / `73ec505`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-09 18:44:54 EDT via `scc1`, initially held for metadata registration. The prior overnight turn was interrupted before submission; this is the first E5 job.
+- **Started / ended:** Pending.
+- **Status:** Queued (initial submission held for metadata registration; release follows this metadata commit).
+- **Requested resources:** 1 GPU with at least 16 GB memory, 8 CPU cores, 4 GB host memory per core (32 GB total), twelve-hour walltime.
+- **Execution host / GPU:** Pending scheduler assignment; GPU inventory logged at startup and actual device recorded in the run report.
+- **Actual runtime:** Pending.
+- **Estimated duration:** About 2--9 hours after scheduling, hardware dependent; twelve-hour ceiling.
+- **Recovery:** Atomic per-batch pair caches in `results/E5-window-response/`; per-epoch/candidate checkpoint `artifacts/e5-window-recovery.pt`. Resume validates configuration, execution sources, specification, inputs and cached output hashes.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Scheduler output:** `runs/grmd-e5.o7999572`.
+- **Expected outputs:** `reports/e5-window-response.json`, `.png`, `reports/e5-window-response-summary.md`, `results/E5-window-response/`, and an eligible model in `artifacts/e5-window-response.pt`. Fresh confirmation targets are generated only after eligible selection is frozen.
+- **Result:** Pending. Status checked only at user-requested check-ins.
+
 ## Job 7975143 — E4 teacher control headroom
 
 - **Description:** Compare repeated centroid guidance over four windows and single state slides; select on development data and confirm selected arms on fresh targets.
