@@ -2,7 +2,9 @@
 
 ## Status and Motivation
 
-Pre-run specification; implementation is complete and formal execution is pending.
+Frozen pre-run specification. Formal job `7975143` completed with outcome
+`hidden_intervention_viable`; see [generated results](summary.md). The protocol
+below is unchanged.
 
 E3 (job 7965113) calibrated the single centroid-guidance intervention and
 passed its registered gate, but the resulting control is weak. On fresh

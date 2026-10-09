@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-09 00:04 EDT — Completed; ready to merge
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Job `7975143` completed successfully (`failed=0`, `exit_status=0`) with registered outcome `hidden_intervention_viable`. The smallest passing hidden guidance window is `long` at total strength 1600. The slide and full-guidance arms pass; single and short fail the CSR threshold. All selections, confirmation metrics and seed variance are in the generated `experiments/E4-teacher-control-headroom/summary.md`; no response model was trained by E4.
+- **Files:** Generated summary and artifact manifest in `experiments/E4-teacher-control-headroom/`; completion status only in the frozen spec; `JOB_LOG.md` actuals; `docs/RESEARCH_PLAN.md` completed stage and next gate. Bulky artifacts remain ignored.
+- **Run provenance:** Clean executed commit `cad1197`, development seeds 103/107/109, confirmation seeds 71/73/79, fresh target seed 8808. Scheduler start/end Oct 8 23:34:03/23:35:40 EDT, 97 seconds, host `scc-506.scc.bu.edu`, one NVIDIA L40S. Experiment-command runtime 67.151399 seconds. Artifact hashes and source paths are recorded in the manifest.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests` — all 66 tests passed. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check` passed. Generated summary read directly from the saved report; report confirms clean tree, job ID and hardware. Remote main matches local `1452a3f`. No new formal run or job was submitted during this check.
+- **Decision / limits:** Follow E4's preregistered positive path: prefer the passing guidance window over the translation-specific slide. E1/E2 remain failed; approximate-state work remains blocked. E4 confirmation cannot be used for later tuning.
+- **Next step:** Merge E4 into main, then register a separate oracle-state response experiment for the long guidance window with fresh confirmation and the original response MSE/CSR/relative-validity gate. Do not start that run as part of this status check.
+
 ## 2026-10-08 23:30 EDT — Submitted held; release pending
 
 - **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.

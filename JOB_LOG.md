@@ -7,20 +7,21 @@ status, and report paths after it leaves the scheduler.
 ## Job 7975143 — E4 teacher control headroom
 
 - **Description:** Compare repeated centroid guidance over four windows and single state slides; select on development data and confirm selected arms on fresh targets.
-- **Branch / implementation commit:** `E4-teacher-control-headroom` / `beb5934`.
+- **Branch / commits:** `E4-teacher-control-headroom`; implementation `beb5934`, clean executed HEAD `cad1197`.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-08 23:30:06 EDT via `scc1`, initially held for metadata registration.
-- **Started / ended:** Pending.
-- **Status:** Submitted held; release follows this metadata commit.
+- **Started:** 2026-10-08 23:34:03 EDT.
+- **Ended:** 2026-10-08 23:35:40 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
 - **Requested resources:** 1 GPU with at least 16 GB memory, 4 CPU cores, 8 GB host memory per core (32 GB total), 1-hour walltime.
-- **Execution host / GPU:** Pending scheduler assignment; exact GPU is logged at startup.
-- **Actual runtime:** Pending.
+- **Execution host / GPU:** `scc-506.scc.bu.edu`; one allocated NVIDIA L40S (46,068 MiB reported; startup inventory lists all four host GPUs).
+- **Actual runtime:** 1:37 (97 seconds), from scheduler start to end; the experiment command reported 67.151399 seconds.
 - **Estimated duration:** 3--15 minutes after scheduling, with a 1-hour ceiling.
 - **Recovery:** Atomic per-phase/arm/seed units and hash-validated recovery manifest under `results/E4-teacher-control-headroom/`.
 - **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
 - **Scheduler output:** `runs/grmd-e4.o7975143`.
-- **Expected outputs:** `reports/e4-teacher-control-headroom.json`, `.png`, `reports/e4-teacher-control-headroom-summary.md`, and `results/E4-teacher-control-headroom/`; fresh confirmation targets are gated on development selection.
-- **Result:** Pending. Status is checked only at user-requested check-ins.
+- **Generated outputs:** `reports/e4-teacher-control-headroom.json`, `.png`, `reports/e4-teacher-control-headroom-summary.md`, `results/E4-teacher-control-headroom/`, and `data/benchmark/e4_confirmation_targets.npz`. The generated summary is committed as `experiments/E4-teacher-control-headroom/summary.md`.
+- **Result:** `hidden_intervention_viable`. See the generated summary for all arms and seed variance. The smallest passing hidden guidance window is `long` (15 boundaries, total strength 1600); the selected state slide also passes. Single and short windows fail the CSR threshold. E4 measures teacher control; approximate-state work still requires a successful new oracle-state response experiment. Status is checked only at user-requested check-ins.
 
 ## Job 7965113 — E3 teacher-guidance calibration
 
