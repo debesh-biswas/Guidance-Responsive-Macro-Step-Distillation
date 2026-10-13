@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8070857 — E6 MNIST teacher and evaluation calibration
+
+- **Description:** Train separate guidance/evaluation classifiers and RF/DDPM teachers on MNIST training-derived splits; calibrate internal digit guidance with independent quality/diversity proxies and confirm only eligible selections.
+- **Branch / implementation commit:** `E6-mnist-teacher-calibration` / `084de5a`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-13 17:44:22 EDT via `scc1`, initially held for metadata registration.
+- **Started / ended:** Pending.
+- **Status:** Queued (initially held for metadata; release follows this commit).
+- **Requested resources:** 1 GPU >=16 GB, 8 CPU cores, 4 GB host memory per core (32 GB total), four-hour walltime.
+- **Execution host / GPU:** Pending scheduling; startup GPU inventory and report record exact hardware.
+- **Actual runtime:** Pending.
+- **Estimated duration:** About 20--90 minutes after scheduling; provisional four-hour ceiling.
+- **Recovery:** Atomic per-epoch optimizer/EMA/RNG/loader checkpoints in `results/E6-mnist-teacher-calibration/models/`, plus hash-validated arm/seed evaluation units and frozen selection. Same script resumes with unchanged execution sources/spec/configuration/inputs.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Scheduler output:** `runs/grmd-e6.o8070857`.
+- **Expected outputs:** `reports/e6-mnist-teacher-calibration.json`, `reports/e6-mnist-teacher-calibration-summary.md`, and `results/E6-mnist-teacher-calibration/` including model histories/checkpoints, raw image units and fixed-order sample grids. Real confirmation file opens only after eligible selection; official test files were never downloaded.
+- **Result:** Pending. Class and image quality metrics are proxies; no response training or automatic follow-on submission. Check status only when the user requests it.
+
 ## Job 7999572 — E5 hidden-window oracle-state response
 
 - **Description:** Train four fixed response objectives for E4's passing long guidance window; select on development only, then confirm an eligible model on fresh targets.
