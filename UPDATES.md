@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-10-13 — A4 completed; ready to merge
+
+- **Work unit / branch:** A4 / `A4-e5-saved-validity`.
+- **Summary:** Generated saved-output diagnosis from all E5 seeds, without model/evaluator calls. Disk IoU is the sole dominant failure flag in all three registered cohorts. All counts, rates, seed counts and raw clipping fractions are generated in `analysis/A4-e5-saved-validity/summary.md`; E5 remains passed.
+- **Files:** `src/guidance_benchmark/saved_validity.py`, `tests/test_saved_validity.py`, generated summary, registered spec. Ignored `reports/a4-e5-saved-validity.json` records report/unit source hashes and unchanged E5 gate.
+- **Verification:** Full supported suite passed (80 tests); compile and diff check passed. Unit hashes, IDs, saved records and report validity agree for all seeds. Four A4 tests cover overlapping flags, empty cohorts, dominance, corruption and validity reproduction rejection. Remote main verified at `4e66639`.
+- **Decision / limits:** Saved flags establish shape distortion as the dominant observed failure, not a causal diagnosis. Move to MNIST; retain separate quality proxies and classifier success, rather than transfer disk thresholds or treat confidence as validity. No additional model or SCC run.
+- **Next step:** Merge A4, then preregister E6 MNIST teacher/classifier calibration before implementation or training.
+
+## 2026-10-13 — Registered A4 saved-output analysis
+
+- **Work unit / branch:** Allocate A4 / `A4-e5-saved-validity` from clean main `4e66639`.
+- **Summary / files:** User requested the E5 diagnosis and MNIST transition. Register `analysis/A4-e5-saved-validity/spec.md` before executing analysis. Read existing E5 evaluator records only; verify units and report validity, describe overlapping geometry failures for three fixed cohorts.
+- **Decision / verification:** No model run, target archive access, tuning or SCC submission. E5's gate is frozen. Specification-only diff check; no analysis yet.
+- **Next step:** Implement deterministic saved-record analysis and tests, generate/commit results and merge; then register MNIST calibration as E6.
+
 ## 2026-10-13 16:01 EDT — Completed and merged
 
 - **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
