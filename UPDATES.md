@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-13 — Registered A4 saved-output analysis
+
+- **Work unit / branch:** Allocate A4 / `A4-e5-saved-validity` from clean main `4e66639`.
+- **Summary / files:** User requested the E5 diagnosis and MNIST transition. Register `analysis/A4-e5-saved-validity/spec.md` before executing analysis. Read existing E5 evaluator records only; verify units and report validity, describe overlapping geometry failures for three fixed cohorts.
+- **Decision / verification:** No model run, target archive access, tuning or SCC submission. E5's gate is frozen. Specification-only diff check; no analysis yet.
+- **Next step:** Implement deterministic saved-record analysis and tests, generate/commit results and merge; then register MNIST calibration as E6.
+
 ## 2026-10-13 16:01 EDT — Completed and merged
 
 - **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
