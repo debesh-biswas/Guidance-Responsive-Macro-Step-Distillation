@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-13 16:01 EDT — Completed; verified for merge
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Job `7999572` completed Oct 9 with `failed=0`, `exit_status=0`. All three preregistered conditions pass. Selection was lambda 1.0, epoch 20. Full generated metrics and seed variance are committed in `experiments/E5-window-response/summary.md`, including the weak absolute learned validity and large oracle gap.
+- **Files:** Generated summary and small artifact manifest under `experiments/E5-window-response/`; `JOB_LOG.md` completion actuals; `docs/RESEARCH_PLAN.md` E5 result and next recommendation. Frozen specification and execution code are unchanged.
+- **Provenance / completeness:** Clean executed commit `8afa394`; all four weights have 20-epoch histories, training cache count 10,000 and development count 200. Confirmation seeds 83/89/97 and fresh target seed 9909 match registration. Start/end Oct 9 18:47:01/18:50:44 EDT, 223 seconds, `scc-201.scc.bu.edu`, one Tesla V100-SXM2-16GB. Original 2--9h estimate was substantially too high; measured completion is verified by accounting and the full report, not inferred from partial progress.
+- **Verification:** Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-completion-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Compile, shell syntax and diff checks passed. Accounting confirms successful exit; saved report confirms clean provenance and registered conditions. Report/model SHA-256 values recorded in artifact manifest. Remote main remains `f6885a5`; E5 remote matches local pre-results `8afa394`.
+- **Decision / limits:** E5's formal relative gate passes and permits separate approximate-state registration. Learned validity remains far below the full-window oracle, while scalar validity is also low. Recommend first diagnosing existing invalid outputs under a new analysis specification; do not quietly add an absolute-quality condition to the completed gate. No speedup or practical-quality claim, no confirmation tuning, no new job submitted.
+- **Next step:** Merge/push completed E5, then register a bounded analysis of its saved invalid outputs and oracle gap with no new model calls. Use that evidence before deciding whether to repair validity or proceed with the frozen model to approximate states.
+
 ## 2026-10-09 18:45 EDT — Submitted held; release pending
 
 - **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.

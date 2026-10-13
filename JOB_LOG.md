@@ -7,20 +7,21 @@ status, and report paths after it leaves the scheduler.
 ## Job 7999572 — E5 hidden-window oracle-state response
 
 - **Description:** Train four fixed response objectives for E4's passing long guidance window; select on development only, then confirm an eligible model on fresh targets.
-- **Branch / implementation commit:** `E5-window-response` / `73ec505`.
+- **Branch / commits:** `E5-window-response`; implementation `73ec505`, clean executed HEAD `8afa394`.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-09 18:44:54 EDT via `scc1`, initially held for metadata registration. The prior overnight turn was interrupted before submission; this is the first E5 job.
-- **Started / ended:** Pending.
-- **Status:** Queued (initial submission held for metadata registration; release follows this metadata commit).
+- **Started:** 2026-10-09 18:47:01 EDT.
+- **Ended:** 2026-10-09 18:50:44 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
 - **Requested resources:** 1 GPU with at least 16 GB memory, 8 CPU cores, 4 GB host memory per core (32 GB total), twelve-hour walltime.
-- **Execution host / GPU:** Pending scheduler assignment; GPU inventory logged at startup and actual device recorded in the run report.
-- **Actual runtime:** Pending.
-- **Estimated duration:** About 2--9 hours after scheduling, hardware dependent; twelve-hour ceiling.
+- **Execution host / GPU:** `scc-201.scc.bu.edu`; one allocated NVIDIA Tesla V100-SXM2-16GB (16,384 MiB reported; startup inventory lists all four host GPUs).
+- **Actual runtime:** 3:43 (223 seconds), from scheduler start to end.
+- **Estimated duration at submission:** About 2--9 hours after scheduling, hardware dependent; twelve-hour ceiling. This estimate was substantially too high; all four 20-epoch candidates completed in the recorded 223-second job.
 - **Recovery:** Atomic per-batch pair caches in `results/E5-window-response/`; per-epoch/candidate checkpoint `artifacts/e5-window-recovery.pt`. Resume validates configuration, execution sources, specification, inputs and cached output hashes.
 - **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
 - **Scheduler output:** `runs/grmd-e5.o7999572`.
-- **Expected outputs:** `reports/e5-window-response.json`, `.png`, `reports/e5-window-response-summary.md`, `results/E5-window-response/`, and an eligible model in `artifacts/e5-window-response.pt`. Fresh confirmation targets are generated only after eligible selection is frozen.
-- **Result:** Pending. Status checked only at user-requested check-ins.
+- **Generated outputs:** `reports/e5-window-response.json`, `.png`, `reports/e5-window-response-summary.md`, `results/E5-window-response/`, selected model `artifacts/e5-window-response.pt`, recovery checkpoint `artifacts/e5-window-recovery.pt`, and fresh `data/benchmark/e5_confirmation_targets.npz`. Generated summary committed as `experiments/E5-window-response/summary.md`.
+- **Result:** Passed all three registered relative-to-scalar conditions; selected lambda 1.0 at epoch 20. See the generated summary for all methods and confirmation-seed variance. Absolute learned validity remains substantially below oracle validity; passing does not establish useful image quality or an inference speedup. Status checked only at user-requested check-ins.
 
 ## Job 7975143 — E4 teacher control headroom
 
