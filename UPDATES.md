@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-13 — E6 registered; implementation pending
+
+- **Work unit / branch:** Allocate E6 / `E6-mnist-teacher-calibration` from clean merged main `5ecce5c`.
+- **Summary / files:** User authorized the complete MNIST transition; register `experiments/E6-mnist-teacher-calibration/spec.md` before implementation. Train-only MNIST ingestion, disjoint guidance/evaluation classifiers, RF and DDPM/DDIM teachers, development-only guidance selection and fresh confirmation.
+- **Decisions:** Keep class success separate from independent pixel-manifold quality/recall and confidence proxies; no definitive validity claim. No torchvision dependency/test downloads. Preserve official test set and disk test archives. Publisher dataset license is unspecified; record uncertainty rather than invent one. Sources cited in spec.
+- **Budget:** One >=16 GB GPU, eight cores, 32 GB RAM, 4h ceiling, provisional 20--90min; user `ok do all` authorizes this bounded stage. Epoch/unit checkpoints, source/input validation and begin/end/abort email. No automatic response-learning run.
+- **Verification / next:** Documentation only. Implement and test frozen protocol; prepare data, commit verified source and submit SCC job with job-log registration.
+
 ## 2026-10-13 — A4 completed and merged
 
 - **Work unit / branch:** A4 / `A4-e5-saved-validity`.
