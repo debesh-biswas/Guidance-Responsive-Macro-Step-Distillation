@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-13 — E6 implemented and verified; ready for SCC
+
+- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
+- **Summary:** Implemented train-only MNIST ingestion, separate disjoint-training guidance/evaluation CNNs, RF and DDPM/50-step DDIM teachers, EMA/epoch recovery, independent pixel-manifold precision/recall and recognition proxies, fixed guidance grid, frozen selection and fresh confirmation. No MNIST model trained outside tiny synthetic tests.
+- **Files:** `mnist_data.py`, `mnist.py`, `tests/test_mnist.py`, `scripts/run_e6_scc.sh`, README and research-plan handoff. Preregistered spec `e5e310c`; clarified separate-archive isolation before formal execution, without changing splits, grid, metrics or gates.
+- **Data / provenance:** Downloaded only official training image/label gzip files and verified published MD5. Manifest records SHA-256, publisher/license uncertainty and original IDs. Fixed 50,000/5,000/5,000 training-derived partitions; all 60,000 indices exhaustive and disjoint. Separate checked train/development/confirmation archives prevent confirmation-image loading during training/selection. Neither official test files nor disk test archives opened.
+- **Verification:** Narrow MNIST suite passed; final full supported suite `MPLCONFIGDIR=/tmp/grmd-e6-mpl .venv/bin/python -m unittest discover -s tests` — 96 tests passed. Covers train-only download/checksum/IDX bounds/retry ceiling, splits/scales, RF/DDIM formulas and zero-guidance equivalence, RMS changes, neighbor self exclusion, confidence calibration, quality/class separation and nonfinite denominators, inclusive gates/ties, exact classifier and diffusion EMA/RNG epoch recovery, full synthetic save/resume, artifact/source rejection, classifier-failure gating, and no-eligible confirmation-file isolation. Compile, shell syntax and diff checks passed. No formatter/linter/type checker is configured.
+- **Budget / limits:** One >=16 GB GPU, eight cores, 32 GB RAM, 4h ceiling; provisional 20--90min. Pixel-space precision/recall and confidence are proxies, not true validity. Classifier/teacher/guidance failures remain reported and stop progression. No MNIST response model or automatic follow-on run.
+- **Next step:** Commit/push clean source, submit held E6 under the user's `ok do all` authorization, register job ID/resources/email, then release and wait for the user's check-in.
+
 ## 2026-10-13 — E6 registered; implementation pending
 
 - **Work unit / branch:** Allocate E6 / `E6-mnist-teacher-calibration` from clean merged main `5ecce5c`.

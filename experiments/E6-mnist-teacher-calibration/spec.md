@@ -26,6 +26,9 @@ next 5,000 development, last 5,000 held-out real confirmation images. Preserve
 original indices as IDs and verify disjoint exhaustive splits. Pad 28x28 to
 32x32 with two black pixels per side; teacher data are scaled to [-1,1],
 classifier/quality inputs to [0,1]. No augmentation or disk thresholds.
+Persist train/development/confirmation as separate checked archives. During
+model training and selection, the confirmation archive is never opened; only
+its expected hash and split IDs are carried in provenance.
 
 Guidance classifier trains on the first 25,000 training indices; evaluation
 classifier trains on the remaining 25,000. Teachers train on all 50,000.
@@ -107,7 +110,8 @@ smaller strength, earlier tau. Freeze selected IDs, classifier thresholds and
 all checkpoint/input hashes before accessing any confirmation indices.
 
 If no candidate is eligible in either family, stop with a negative calibration
-outcome. No confirmation is generated/loaded. Otherwise confirm only the
+outcome. No generated confirmation targets or sampling units are created, and
+the prepared real confirmation archive is not opened. Otherwise confirm only the
 selected candidate(s) plus matching unguided controls. Use 1,000 fresh balanced
 targets permuted with seed 1202, noise seeds 149/151/157; hold-out real recall
 bank comes only from the real confirmation split. No choices may change.
