@@ -1,5 +1,45 @@
 # Project Updates
 
+## 2026-10-13 16:01 EDT — Completed; verified for merge
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Job `7999572` completed Oct 9 with `failed=0`, `exit_status=0`. All three preregistered conditions pass. Selection was lambda 1.0, epoch 20. Full generated metrics and seed variance are committed in `experiments/E5-window-response/summary.md`, including the weak absolute learned validity and large oracle gap.
+- **Files:** Generated summary and small artifact manifest under `experiments/E5-window-response/`; `JOB_LOG.md` completion actuals; `docs/RESEARCH_PLAN.md` E5 result and next recommendation. Frozen specification and execution code are unchanged.
+- **Provenance / completeness:** Clean executed commit `8afa394`; all four weights have 20-epoch histories, training cache count 10,000 and development count 200. Confirmation seeds 83/89/97 and fresh target seed 9909 match registration. Start/end Oct 9 18:47:01/18:50:44 EDT, 223 seconds, `scc-201.scc.bu.edu`, one Tesla V100-SXM2-16GB. Original 2--9h estimate was substantially too high; measured completion is verified by accounting and the full report, not inferred from partial progress.
+- **Verification:** Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-completion-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Compile, shell syntax and diff checks passed. Accounting confirms successful exit; saved report confirms clean provenance and registered conditions. Report/model SHA-256 values recorded in artifact manifest. Remote main remains `f6885a5`; E5 remote matches local pre-results `8afa394`.
+- **Decision / limits:** E5's formal relative gate passes and permits separate approximate-state registration. Learned validity remains far below the full-window oracle, while scalar validity is also low. Recommend first diagnosing existing invalid outputs under a new analysis specification; do not quietly add an absolute-quality condition to the completed gate. No speedup or practical-quality claim, no confirmation tuning, no new job submitted.
+- **Next step:** Merge/push completed E5, then register a bounded analysis of its saved invalid outputs and oracle gap with no new model calls. Use that evidence before deciding whether to repair validity or proceed with the frozen model to approximate states.
+
+## 2026-10-09 18:45 EDT — Submitted held; release pending
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Job `7999572` (`grmd-e5`) accepted via `scc1` from clean implementation `73ec505`. The earlier overnight turn was interrupted after implementation commit, before pushing/submitting; no E5 job ran overnight. The user's status check resumes the previously authorized submission, and queue inspection confirmed no existing E5 job.
+- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and verified implementation unchanged. Spec `55a614d`; implementation `73ec505`; branch pushed.
+- **Budget / recovery:** One >=16 GB GPU, eight CPU cores, 32 GB host memory, twelve-hour limit; expected 2--9h after scheduling. Per-batch generation and per-epoch training checkpoints; begin/end/abort email to configured address.
+- **Verification:** Clean worktree before submission; prior full suite 76 passed, compile/shell syntax/diff checks passed. Scheduler confirms cwd, `cs505am`, one GPU >=16 GB, 8 slots, 4 GB per core, 43200-second ceiling, and `mail_options=abe`. Submission held until metadata is committed. No training/evaluation performed during this status check.
+- **Known limits:** No formal E5 results yet. Earlier estimate did not account for the interrupted submission; actual walltime begins when scheduled.
+- **Next step:** Commit/push metadata, release job `7999572`, verify initial scheduler state, then wait for the user's next requested check-in. Keep experiment branch open until results are complete.
+
+## 2026-10-09 01:05 EDT — Implemented and verified; submission next
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Implemented the preregistered window-policy response experiment, atomic batch pair caches, per-epoch training recovery, development-only selection and fresh confirmation. Learner input is only state/first impulse at 0.16; future gradients enter targets only. No formal job submitted yet.
+- **Files:** New `src/guidance_benchmark/window_response.py`, `scripts/run_e5_scc.sh`, `tests/test_window_response.py`. `response.py` accepts an injected pair provider, immutable recovery provenance and epoch callback; default E2 mechanics/checkpoint configuration remain unchanged. Spec committed before implementation as `55a614d`.
+- **Recovery / provenance:** Cache each pair-generation batch; validate target/ID, source/spec/input/configuration hashes and artifact checksums. Record library versions and each attempt's Git state; permit documentation-only commit changes when execution hashes are identical. Freeze selected checkpoint/training report hashes before confirmation generation. Cache raw confirmation outputs and per-sample evaluator records by seed. Script uses clean-tree enforcement, deterministic cuDNN settings, configured begin/end/abort email and a twelve-hour ceiling.
+- **Verification:** Narrow E5 suite: 10 tests passed. Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Includes bitwise E4 endpoint/first-impulse equivalence, first-gradient-only input, global-noise ordering across cached batches, interruption/resumption, input/corruption rejection, raw unclamped MSE, denominator counts, population std and inclusive validity gate, actual tiny training/no-eligible stop, complete confirmation plumbing and frozen selection, source changes, partition/checkpoint rejection, and exact provider-based epoch recovery. Compile, shell syntax and `git diff --check` passed. No formatter/linter/type-checker is configured in this repository.
+- **Known limits:** Formal GPU training has not run; 2--9h estimate is provisional. A passing relative gate does not establish absolute useful learned control or inference speedup. Confirmation and raw training artifacts remain ignored.
+- **Next step:** Push clean branch, submit one held E5 job under the user's overnight authorization, register scheduler/job metadata, release, and leave runtime/results for the user's next requested check-in.
+
+## 2026-10-09 — Registered; implementation pending
+
+- **Work unit / branch:** Allocate E5, next unused experiment number / `E5-window-response` from clean current main `f6885a5`.
+- **Summary:** User authorized necessary longer overnight work. Register oracle-state learning for E4's passing long window before implementation or execution.
+- **Files / protocol:** `experiments/E5-window-response/spec.md`; fixed 15-boundary window, strength 1600, input true state and first gradient at 0.16, target full-window endpoint response. Four objective weights 0/0.1/0.3/1, 20 epochs, development-only selection; fresh confirmation seed 9909 and noise seeds 83/89/97. Original response MSE/CSR/relative-validity gate.
+- **Decision / discrepancy:** E4's registered follow-up extends the proposal's initial single-impulse scope to a fixed window policy. Explicitly document this extension; no future guided-path information enters learner inputs. E1/E2 remain frozen. No approximate-state or matched-cost claim yet.
+- **Budget:** One >=16 GB GPU, eight cores, 32 GB RAM, 12h ceiling; provisional 2--9h runtime. Per-epoch and per-batch recovery plus begin/end/abort email required. User's overnight request supplies long-run authorization; no automatic follow-on run.
+- **Verification:** Specification only; clean main confirmed against remote, no job submitted.
+- **Next step:** Implement and test the frozen E5 protocol, commit clean source, submit held, record job ID, then release after job metadata is committed.
+
 ## 2026-10-09 00:04 EDT — Completed and merged
 
 - **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.

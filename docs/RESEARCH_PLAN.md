@@ -2,9 +2,10 @@
 
 ## Research Sequence
 
-E1 and E2 failed their registered validity gates. Diagnostic and calibration
-work may investigate those failures; progression to approximate states remains
-blocked until a newly registered oracle-state response experiment passes.
+E1 and E2 failed their registered validity gates. E5 passed the registered
+oracle-state response gate for a fixed guidance-window policy. This permits
+registration of approximate-state work, but its absolute image validity remains
+weak. Diagnose the saved invalid outputs before adding state approximation.
 
 1. **E1 — oracle-state response:** completed; failed validity.
 2. **E2 — structure-aware response:** completed; failed validity.
@@ -17,13 +18,19 @@ blocked until a newly registered oracle-state response experiment passes.
    single and short windows fail the CSR threshold. See the generated
    `experiments/E4-teacher-control-headroom/summary.md` for all results and
    `experiments/E4-teacher-control-headroom/spec.md` for the frozen protocol.
-5. **Future oracle-state response:** register response learning for the
-   passing long guidance window with the original response MSE, CSR, and
-   relative-validity gate, using fresh confirmation targets. Prefer the
-   guidance window to the slide because the slide is translation-specific.
-6. **Future approximate-state response:** requires a successful oracle-state
-   response model.
-7. **Future matched-cost and robustness stages:** require the preceding gates.
+5. **E5 — hidden-window oracle-state response:** completed; passed the original
+   response MSE/CSR/relative-validity gate on fresh confirmation. Selected loss
+   weight 1.0 at epoch 20. See `experiments/E5-window-response/summary.md` for
+   all methods and seed variance. This is a fixed-window policy response,
+   extending the initial single-impulse scope; E1/E2 results remain unchanged.
+6. **Next recommended analysis:** diagnose E5's saved invalid outputs and
+   oracle/learned gap, without additional model calls or tuning on confirmation.
+   Register a separate analysis specification before that work.
+7. **Future approximate-state response:** may now be registered using the
+   frozen passing E5 model, but prioritize validity diagnosis first. Any
+   subsequent model tuning requires development-only selection and fresh
+   confirmation. E5 does not establish absolute quality or inference speedup.
+8. **Future matched-cost and robustness stages:** require the preceding gates.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
