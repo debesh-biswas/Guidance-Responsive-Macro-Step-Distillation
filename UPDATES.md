@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-14 — W3 retain presentation content without slide outline
+
+- **Work unit / branch:** W3 / `W3-presentation-through-e7`, following user review of `a5fea3f`.
+- **Summary / files:** Remove `docs/presentation/SLIDE_OUTLINE.md` and its links/mentions from presentation CONTENT/README and root README. Retain detailed content, generated results, source references and assets. Experiment work remains paused; branch stays separate.
+- **Verification:** Documentation link and diff checks pass; no experimental code, models, outputs or jobs changed. Historical handoff entries retain their description of the earlier snapshot.
+- **Next step:** User can copy only `docs/` to their local machine with SCP from the checked-out presentation workspace; review CONTENT/RESULTS for presentation drafting.
+
 ## 2026-10-14 — W3 final formatting verification
 
 - **Work unit / branch:** W3 / `W3-presentation-through-e7`; content/assets commit `1873b6f`.

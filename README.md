@@ -5,8 +5,8 @@ An initial guidance-responsive macro-step distillation experiment: a determinist
 The benchmark isolates control mechanics before training a student or moving to complex images.
 
 The [presentation snapshot through E7](docs/presentation/README.md) contains
-detailed proposal/progress content, a slide outline, generated result tables
-and figures. Experiment work is paused while the presentation is prepared.
+detailed proposal/progress content, generated result tables and figures.
+Experiment work is paused while the presentation is prepared.
 
 ## MNIST transition (E6)
 

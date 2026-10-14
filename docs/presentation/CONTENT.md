@@ -5,8 +5,7 @@ Detailed presentation source, updated through E7 on 2026-10-14.
 This document is the narrative source for the proposal/progress presentation.
 The finalized [proposal](../PROPOSAL.md) remains the source of truth for the
 research objective. Registered protocols and completed evidence are linked
-throughout. Numerical result tables are generated in [RESULTS.md](RESULTS.md);
-slide structure is in [SLIDE_OUTLINE.md](SLIDE_OUTLINE.md).
+throughout. Numerical result tables are generated in [RESULTS.md](RESULTS.md).
 
 **Current position:** learning an oracle-state response works under E5's fixed
 guidance-window policy and relative-quality criterion on disks. It has not

@@ -4,8 +4,7 @@ Experiment work is paused at the user's request. This presentation branch is
 kept separate from main; it does not authorize any further experiment.
 
 Start with [CONTENT.md](CONTENT.md), the detailed source document covering all
-requested proposal questions. [SLIDE_OUTLINE.md](SLIDE_OUTLINE.md) turns it into
-a slide sequence. [RESULTS.md](RESULTS.md) contains generated result tables,
+requested proposal questions. [RESULTS.md](RESULTS.md) contains generated result tables,
 including negative experiments and saved-output analyses.
 
 Figures live in [analysis/presentation-assets](../../analysis/presentation-assets/).
