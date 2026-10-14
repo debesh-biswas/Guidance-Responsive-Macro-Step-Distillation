@@ -27,19 +27,24 @@ teacher/evaluator calibration before more disk tuning or state approximation.
 6. **A4 — saved E5 validity diagnosis:** completed without model calls. Disk
    IoU is the sole dominant saved failure flag. See
    `analysis/A4-e5-saved-validity/summary.md`; E5 remains passed.
-7. **E6 — MNIST teacher/evaluator calibration:** preregistered in
+7. **E6 — MNIST teacher/evaluator calibration:** completed; negative development
+   outcome (`development_no_eligible_teacher_guidance`). Both classifiers pass
+   accuracy; neither teacher/guidance family passes quality. Full results in
+   `experiments/E6-mnist-teacher-calibration/summary.md`; frozen protocol in
    `experiments/E6-mnist-teacher-calibration/spec.md`. Train-only data and fixed
    splits, disjoint guidance/evaluation classifiers, RF and DDPM/DDIM teachers,
    class-control guidance calibrated before any response learning. Quality
    uses independent pixel-manifold and recognition proxies, not disk geometry
    or a claim that classifier confidence proves validity. Official tests stay
-   untouched. See the spec for frozen budgets, thresholds and confirmation.
+   untouched. Before more training, audit real development-image acceptance
+   under the quality proxy and separate saved confidence/manifold rejections.
 8. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
    confirmation. E5 does not establish absolute quality or inference speedup.
-9. **Future MNIST response and matched-cost stages:** require a passing E6
-   teacher handoff and their own registered protocols; no automatic follow-on.
+9. **Future MNIST response and matched-cost stages:** blocked by E6's negative
+   calibration. Require a new passing teacher handoff and registered protocols;
+   never weaken or reopen E6's gate retrospectively.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
