@@ -1,5 +1,39 @@
 # Project Updates
 
+## 2026-10-14 11:46 EDT — A5 completed; verified for merge
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary:** Job `8089809` completed successfully with registered outcome `real_proxy_lower_bound_meets_gate`. Generated `analysis/A5-mnist-quality-proxy-audit/summary.md` records real membership/bounds and every saved arm's component rates/variance. The real-data baseline supports the quality floor; generated-image rejection remains substantial under both confidence and pixel-membership proxies.
+- **Files:** Generated summary and artifact manifest, `JOB_LOG.md` actuals, research-plan next teacher-quality study. Frozen spec and execution code unchanged; report and figure remain ignored with SHA-256 references in manifest.
+- **Provenance / completeness:** Clean executed `1a25e12`, 5,000 real development images and all 78 saved E6 units. NVIDIA Tesla V100-PCIE-16GB on `scc-q26.scc.bu.edu`; start/end 11:35:57/11:36:36 EDT, 39 seconds, `failed=0`, `exit_status=0`. No learned-model calls, sampling, training, confirmation/test reads or threshold changes.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-a5-complete-mpl .venv/bin/python -m unittest discover -s tests` — 100 passed. Compile/shell syntax/diff checks passed. Accounting agrees with saved clean context. Remote main `624bf5c`, branch `1a25e12` verified.
+- **Decision / limits:** Follow the preregistered positive-real-baseline interpretation: register a teacher-quality study with frozen classifiers/proxies and development-only selection before more response learning. Real joint quality is a conservative bound, not a measured confidence conjunction or a perceptual validity guarantee. E6 remains failed.
+- **Next step:** Merge/push A5, then specify the bounded teacher-quality study (training duration and/or sampler accuracy) before any new training or generation. No new job submitted during this check.
+
+## 2026-10-14 11:30 EDT — A5 submitted; registration before release
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary:** SCC accepted held job `8089809` (`grmd-a5`) from clean pushed implementation `acf7319`, following the user's `next` request. E6 negative results are merged; no new training or sampling submitted.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/four cores/16 GB host RAM, 15min cap, expected 1--3min. Per-batch recovery and configured begin/end/abort email.
+- **Verification / limits:** Full 100-test suite and final four audit tests passed; compile/shell/diff checks passed. Scheduler confirms project/cwd, GPU/memory/four slots/900-second cap and `mail_options=abe`. Clean source before held submission. No actual A5 evidence yet; preserve E6's negative result.
+- **Next step:** Commit/push registration, release/verify initial queue state, and await the user's requested check-in. Leave A5 branch open until complete generated audit evidence is recorded and merged.
+
+## 2026-10-14 — A5 implemented and verified; ready for SCC
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary / files:** `src/guidance_benchmark/mnist_audit.py`, `tests/test_mnist_audit.py`, `scripts/run_a5_scc.sh`; frozen audit spec. Reproduce every E6 saved unit/target/model/threshold/quality flag, decompose confidence/manifold rejection, compute real-development membership under exact E6 helpers and bound missing real joint confidence conservatively. Emit generated JSON/MD/300-dpi PNG.
+- **Recovery / provenance:** Per-real-batch atomic cache with source/spec/data/software hashes and original IDs, integrity/config rejection. Report clean Git/scheduler/hardware/modules/resources and all saved input hashes. No checkpoint loading or learned-model calls; no real confirmation/test reads.
+- **Verification:** Full supported suite 100 tests passed; final four audit tests passed after boundary validation. Tests cover rejection categories/denominators, bounds and inclusive arithmetic tolerance, cache reuse/corruption/config rejection, complete synthetic file-only audit with forbidden weight/model/confirmation calls, and saved-unit corruption. Compile, shell syntax and diff checks passed.
+- **Limits / next:** E6 remains failed; no threshold tuning or training. Submit the 15-minute-ceiling short SCC analysis (expected 1--3min), register/release the job and await requested check-in before deciding on evaluator or teacher repair.
+
+## 2026-10-14 — A5 registered; implementation pending
+
+- **Work unit / branch:** Allocate A5 / `A5-mnist-quality-proxy-audit`, clean merged main `624bf5c`.
+- **Summary / files:** User requests next stage; register `analysis/A5-mnist-quality-proxy-audit/spec.md`. Audit E6's saved rejection components and pixel-gate acceptance of real development images, without any learned-model call or threshold changes.
+- **Decision:** Missing real confidence values require bounds, not invented joint rates or independence assumptions. Preserve E6's negative gate. Interpretation chooses evaluator audit vs teacher repair vs an additional frozen real-classifier check.
+- **Budget / verification:** Short SCC numerical-analysis job, one GPU/four cores/16 GB RAM, 15min cap, expected 1--3min, checkpoints/email. Specification only; no new run yet.
+- **Next step:** Implement/test, commit clean source, submit/register/release A5, then review generated evidence before further training.
+
 ## 2026-10-14 — E6 completed and merged
 
 - **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.

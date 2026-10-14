@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8089809 — A5 MNIST quality-proxy audit
+
+- **Description:** Decompose E6 saved quality rejections and measure real development-image pixel-manifold acceptance. No learned-model calls, sampling, training or threshold changes.
+- **Branch / commits:** `A5-mnist-quality-proxy-audit`; implementation `acf7319`, clean executed HEAD `1a25e12`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-14 11:30:13 EDT via `scc1`, initially held for metadata registration.
+- **Started:** 2026-10-14 11:35:57 EDT.
+- **Ended:** 2026-10-14 11:36:36 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`).
+- **Requested resources:** 1 GPU >=16 GB, 4 CPU cores, 4 GB memory per core (16 GB total), fifteen-minute ceiling.
+- **Execution host / GPU:** `scc-q26.scc.bu.edu`; one allocated NVIDIA Tesla V100-PCIE-16GB (16,384 MiB reported).
+- **Actual runtime:** 39 seconds, scheduler start to end.
+- **Estimated duration:** 1--3 minutes after scheduling, fifteen-minute ceiling.
+- **Recovery:** Atomic per-real-image-batch caches under `results/A5-mnist-quality-proxy-audit/`, with source/spec/config/data/hash validation.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Scheduler output:** `runs/grmd-a5.o8089809`.
+- **Generated outputs:** `reports/a5-mnist-quality-proxy-audit.json`, `reports/a5-mnist-quality-proxy-audit-summary.md`, `reports/a5-mnist-quality-proxy-audit.png` (300 dpi), and real-membership cache units. Generated summary committed as `analysis/A5-mnist-quality-proxy-audit/summary.md`.
+- **Result:** `real_proxy_lower_bound_meets_gate`. See generated summary for real acceptance/bounds and every saved arm's rejection components. The registered interpretation prioritizes a new teacher-quality study with frozen evaluators. E6 remains negative; no model calls, new sampling or training occurred. Real confirmation and official/disk test archives remain unopened. Check only at user-requested check-ins.
+
 ## Job 8070857 — E6 MNIST teacher and evaluation calibration
 
 - **Description:** Train separate guidance/evaluation classifiers and RF/DDPM teachers on MNIST training-derived splits; calibrate internal digit guidance with independent quality/diversity proxies and confirm only eligible selections.
