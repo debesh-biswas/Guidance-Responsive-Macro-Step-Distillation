@@ -36,8 +36,10 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    class-control guidance calibrated before any response learning. Quality
    uses independent pixel-manifold and recognition proxies, not disk geometry
    or a claim that classifier confidence proves validity. Official tests stay
-   untouched. Before more training, audit real development-image acceptance
-   under the quality proxy and separate saved confidence/manifold rejections.
+   untouched. A5 completed the real-image and saved-rejection audit; see
+   `analysis/A5-mnist-quality-proxy-audit/summary.md`. Its real joint-quality
+   lower bound meets the fixed gate, prioritizing a new teacher-quality study
+   with frozen evaluators rather than a retrospective change to E6.
 8. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
