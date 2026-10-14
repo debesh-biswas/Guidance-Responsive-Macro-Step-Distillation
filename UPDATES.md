@@ -1,6 +1,6 @@
 # Project Updates
 
-## 2026-10-14 17:09 EDT — E7 completed; negative duration-study result
+## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`.
 - **Summary:** Job `8101277` completed with registered outcome `development_no_eligible_duration_guidance`. Both teachers completed 100 epochs and every exact EMA snapshot/unguided seed evaluation. Quality improves with duration, but all six snapshots fail the unchanged quality floor; every guidance grid prospectively skipped and no eligible selection. Generated all-family/all-epoch metrics and seed variance in `experiments/E7-mnist-longer-training/summary.md`; full paired changes in the JSON report.
@@ -8,7 +8,8 @@
 - **Provenance / completeness:** Clean executed `2d54202`; Tesla V100-SXM2-16GB on `scc-203.scc.bu.edu`, start/end 15:41:30/16:07:50 EDT, 1,580 seconds (26m20s), `failed=0`, `exit_status=0`. Verified source hashes, both 100-epoch histories, six snapshot hashes, all 18 arm-seed JSON/NPZ hashes and frozen classifier/threshold references. Selections are null; no confirmation artifacts exist. Formal run never opened confirmation; official/disk tests untouched.
 - **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-complete-mpl .venv/bin/python -m unittest discover -s tests` — 105 passed (78.825s). Compile/shell/diff checks passed; scheduler accounting matches saved clean context. Remote main `99fee6d`, experiment `2d54202` verified. Recording results used only existing text/JSON/hash reads; no new model calls or formal jobs.
 - **Decision / limits:** Duration helps these measured proxies but does not clear the registered handoff. Do not extrapolate improvement into guaranteed success or treat generation-seed variance as training replication. Preserve E6/E7 negative results and quality thresholds. Diagnose saved rejection components/images and training histories before registering an architecture/objective/sampler repair; no response training or automatic new submission.
-- **Next step:** Commit/merge completed evidence, verify main and record merge reference; next bounded work requires its own preregistered protocol. Await user's direction.
+- **Commit / merge:** Result record `67f4e71`, merge `7a7d6fe`. Main is clean and identical to the full-suite-tested experiment tree; diff checks passed. This branch follow-up records the verified merge reference and fast-forwards main.
+- **Next step:** Diagnose existing saved outputs/histories under a separately registered bounded work unit before selecting a further teacher repair. Await user's direction; no new job submitted.
 
 ## 2026-10-14 15:38 EDT — E7 submitted; registration before release
 
