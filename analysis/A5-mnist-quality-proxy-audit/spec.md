@@ -7,6 +7,9 @@ Never open real confirmation or any official/disk test archives.
 Read E6 report and all 26 development arms with noise seeds 131/137/139;
 verify unit JSON/NPZ hashes, exact targets/IDs/counts, and reproduce saved
 quality/CSR from confidence, finite-image, manifold and class flags. For every
+arm flags must match exactly; reported float32 rates allow 1e-6 rounding tolerance.
+Computed-bound threshold comparisons allow 1e-12 arithmetic rounding tolerance.
+For every
 arm/seed report confidence-pass, pixel-membership and joint-quality rates,
 confidence quantiles, four disjoint rejection categories and nonfinite count.
 Keep rejected/nonfinite images in denominators. Report mean/population std.

@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-14 — A5 implemented and verified; ready for SCC
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary / files:** `src/guidance_benchmark/mnist_audit.py`, `tests/test_mnist_audit.py`, `scripts/run_a5_scc.sh`; frozen audit spec. Reproduce every E6 saved unit/target/model/threshold/quality flag, decompose confidence/manifold rejection, compute real-development membership under exact E6 helpers and bound missing real joint confidence conservatively. Emit generated JSON/MD/300-dpi PNG.
+- **Recovery / provenance:** Per-real-batch atomic cache with source/spec/data/software hashes and original IDs, integrity/config rejection. Report clean Git/scheduler/hardware/modules/resources and all saved input hashes. No checkpoint loading or learned-model calls; no real confirmation/test reads.
+- **Verification:** Full supported suite 100 tests passed; final four audit tests passed after boundary validation. Tests cover rejection categories/denominators, bounds and inclusive arithmetic tolerance, cache reuse/corruption/config rejection, complete synthetic file-only audit with forbidden weight/model/confirmation calls, and saved-unit corruption. Compile, shell syntax and diff checks passed.
+- **Limits / next:** E6 remains failed; no threshold tuning or training. Submit the 15-minute-ceiling short SCC analysis (expected 1--3min), register/release the job and await requested check-in before deciding on evaluator or teacher repair.
+
 ## 2026-10-14 — A5 registered; implementation pending
 
 - **Work unit / branch:** Allocate A5 / `A5-mnist-quality-proxy-audit`, clean merged main `624bf5c`.
