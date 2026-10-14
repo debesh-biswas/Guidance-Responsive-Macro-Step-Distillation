@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-14 15:38 EDT — E7 submitted; registration before release
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
+- **Summary:** SCC accepted held job `8101277` (`grmd-e7`) from clean pushed implementation `3f53cd4`, under the user's approval for the longer teacher study. Preregistered spec `40e392f`; E6/A5 evidence and gates unchanged.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, estimated 20--60min after scheduling. Epoch recovery and begin/end/abort email to the configured address.
+- **Verification:** Full 105-test suite passed; final five E7 tests, compile/shell syntax/diff checks passed. Scheduler confirms project/cwd, GPU/memory/eight slots/14400-second ceiling and `mail_options=abe`. Submission timestamp verified in America/New_York. Tree clean at submission; no formal metrics yet.
+- **Next step:** Commit/push registration, release hold and verify initial queue state. Keep branch open while running and await user-requested check-in; then record actual GPU/runtime and all generated outcomes before merging. No automatic response experiment.
+
 ## 2026-10-14 — E7 implemented and verified; ready for SCC
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`; preregistration `40e392f`, current remote main verified `99fee6d`.

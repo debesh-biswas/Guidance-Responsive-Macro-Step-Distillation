@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8101277 — E7 MNIST longer teacher training
+
+- **Description:** Train RF and DDPM teachers continuously to 100 epochs; compare exact EMA snapshots at 20/50/100 with frozen E6 classifiers, samplers and quality gates. Confirm only eligible longer-training selections; no response training.
+- **Branch / commits:** `E7-mnist-longer-training`; preregistration `40e392f`, clean pushed implementation `3f53cd4`. Job registration is committed before release; executed HEAD will be read from the run context.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-14 15:37:40 EDT via `scc1`, initially held for metadata registration.
+- **Started:** Pending.
+- **Ended:** Pending.
+- **Status:** Submitted; release after registration is committed/pushed.
+- **Requested resources:** 1 GPU >=16 GB, 8 CPU cores, 4 GB memory per core (32 GB total), four-hour ceiling.
+- **Execution host / GPU:** Pending allocation; record actual model and host after completion.
+- **Actual runtime:** Pending.
+- **Estimated duration:** 20--60 minutes after scheduling; queue delay is additional.
+- **Recovery:** Atomic model/optimizer/EMA/noise/loader/global RNG recovery every epoch, retained 20/50/100 snapshots and arm-seed output caches under `results/E7-mnist-longer-training/`; source/spec/config/input/checkpoint integrity verified on resume.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu`; scheduler verifies `mail_options=abe`.
+- **Scheduler output:** `runs/grmd-e7.o8101277`.
+- **Generated outputs:** `reports/e7-mnist-longer-training.json`, `reports/e7-mnist-longer-training.md`; ignored training histories/checkpoints, arm-seed NPZ/JSON outputs, first-six grids and frozen selection. Confirmation artifacts only if development has an eligible longer-duration selection.
+- **Result:** Pending. No automatic monitoring; check at user-requested check-ins. Update actual GPU/start/end/runtime and generated result references after completion. Official tests stay untouched; no follow-on response job is authorized by this study.
+
 ## Job 8089809 — A5 MNIST quality-proxy audit
 
 - **Description:** Decompose E6 saved quality rejections and measure real development-image pixel-manifold acceptance. No learned-model calls, sampling, training or threshold changes.
