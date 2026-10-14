@@ -123,7 +123,7 @@ def main() -> None:
         sources[relative] = sha(path)
         lines += ["---", "", f"Source: [{relative}](../../{relative}).", "",
                   "\n".join("#" + line if line.startswith("#") else line for line in path.read_text().splitlines()), ""]
-    (DOCS / "RESULTS.md").write_text("\n".join(lines) + "\n")
+    (DOCS / "RESULTS.md").write_text("\n".join(lines).rstrip() + "\n")
     manifest = {"snapshot_base_commit": git("rev-parse", "HEAD"), "git_dirty_at_build": bool(git("status", "--porcelain")),
                 "generator": "scripts/build_presentation_snapshot.py", "generator_sha256": sha(Path(__file__)),
                 "model_calls": False, "jobs_submitted": False, "data_archives_opened": False,

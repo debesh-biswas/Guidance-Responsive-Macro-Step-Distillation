@@ -1,8 +1,8 @@
 {
-  "snapshot_base_commit": "e46ee20c2774547f4beb84477cf6341957b03ed1",
+  "snapshot_base_commit": "1873b6f11031caaf9918378230a9d2ca7c7aa84f",
   "git_dirty_at_build": true,
   "generator": "scripts/build_presentation_snapshot.py",
-  "generator_sha256": "a1441bd6d3aa31903fdec6c1660fa77ecfaf2f2ae68363ea66d0014ab600394b",
+  "generator_sha256": "a8e12bcf0798b8d2a76e3c70d5293bfa7b118907542dcb41cfa30b373cc3112f",
   "model_calls": false,
   "jobs_submitted": false,
   "data_archives_opened": false,
@@ -150,7 +150,7 @@
     "analysis/presentation-assets/e7_diffusion_epoch_50_examples.png": "e19afa231b10e5c00a810053821cdd17d0cf6232de4cbc0fffb9960bd29e4cf9",
     "analysis/presentation-assets/e7_diffusion_epoch_100_examples.png": "f4e5a7fc6822abbda7d946c0d93b873c0ab58d58f26560e2596d95f49437fa98"
   },
-  "results_sha256": "884f5c0b59464b86c8685052002d8b24a290163c417503928a01ef515bafe3b9",
+  "results_sha256": "fee8cf96af00995a0b262a6db9d90b4ab8c7dd41e69e61f0a8cead65693f1a19",
   "skipped": [
     "No new teacher/model samples; saved figures only.",
     "No CIFAR results or approximate-state/latency claims; those experiments do not exist."

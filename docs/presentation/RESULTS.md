@@ -381,4 +381,3 @@ Selections: `{'flow': None, 'diffusion': None}`.
 Decision: `None`.
 Variance is over generation seeds, not independent teacher-training seeds.
 No response model trained; official tests untouched.
-

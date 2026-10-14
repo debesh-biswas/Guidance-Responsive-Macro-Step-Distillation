@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-14 — W3 final formatting verification
+
+- **Work unit / branch:** W3 / `W3-presentation-through-e7`; content/assets commit `1873b6f`.
+- **Summary / files:** Normalize the generated RESULTS appendix to one final newline and regenerate its source/output manifest. The first staged diff check found an extra blank line at EOF; presentation content, metrics and PNGs are unchanged.
+- **Verification:** Builder regeneration, all 13 figure/input/output/generator hashes, local presentation links, compile and staged diff checks. No model calls, archive reads or jobs. Main and original A2 branch remain unchanged.
+- **Next step:** Push the final presentation-only correction and review CONTENT/SLIDE_OUTLINE. Experiment work stays paused; this branch remains separate.
+
 ## 2026-10-14 18:08 EDT — W3 presentation snapshot; experiments paused
 
 - **Work unit / branch:** Allocate W3 / `W3-presentation-through-e7`, from clean remote-verified main `e46ee20`. User explicitly pauses experiment work and requests a fresh presentation branch with all current content. Keep this branch separate, consistent with the user's presentation-branch preference; original `A2-presentation-figures` remains unchanged.
