@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-14 — A5 registered; implementation pending
+
+- **Work unit / branch:** Allocate A5 / `A5-mnist-quality-proxy-audit`, clean merged main `624bf5c`.
+- **Summary / files:** User requests next stage; register `analysis/A5-mnist-quality-proxy-audit/spec.md`. Audit E6's saved rejection components and pixel-gate acceptance of real development images, without any learned-model call or threshold changes.
+- **Decision:** Missing real confidence values require bounds, not invented joint rates or independence assumptions. Preserve E6's negative gate. Interpretation chooses evaluator audit vs teacher repair vs an additional frozen real-classifier check.
+- **Budget / verification:** Short SCC numerical-analysis job, one GPU/four cores/16 GB RAM, 15min cap, expected 1--3min, checkpoints/email. Specification only; no new run yet.
+- **Next step:** Implement/test, commit clean source, submit/register/release A5, then review generated evidence before further training.
+
 ## 2026-10-14 — E6 completed and merged
 
 - **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
