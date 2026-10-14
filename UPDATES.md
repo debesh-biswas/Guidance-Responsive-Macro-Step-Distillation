@@ -1,6 +1,6 @@
 # Project Updates
 
-## 2026-10-14 11:46 EDT — A5 completed; verified for merge
+## 2026-10-14 11:46 EDT — A5 completed and merged
 
 - **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
 - **Summary:** Job `8089809` completed successfully with registered outcome `real_proxy_lower_bound_meets_gate`. Generated `analysis/A5-mnist-quality-proxy-audit/summary.md` records real membership/bounds and every saved arm's component rates/variance. The real-data baseline supports the quality floor; generated-image rejection remains substantial under both confidence and pixel-membership proxies.
@@ -8,7 +8,8 @@
 - **Provenance / completeness:** Clean executed `1a25e12`, 5,000 real development images and all 78 saved E6 units. NVIDIA Tesla V100-PCIE-16GB on `scc-q26.scc.bu.edu`; start/end 11:35:57/11:36:36 EDT, 39 seconds, `failed=0`, `exit_status=0`. No learned-model calls, sampling, training, confirmation/test reads or threshold changes.
 - **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-a5-complete-mpl .venv/bin/python -m unittest discover -s tests` — 100 passed. Compile/shell syntax/diff checks passed. Accounting agrees with saved clean context. Remote main `624bf5c`, branch `1a25e12` verified.
 - **Decision / limits:** Follow the preregistered positive-real-baseline interpretation: register a teacher-quality study with frozen classifiers/proxies and development-only selection before more response learning. Real joint quality is a conservative bound, not a measured confidence conjunction or a perceptual validity guarantee. E6 remains failed.
-- **Next step:** Merge/push A5, then specify the bounded teacher-quality study (training duration and/or sampler accuracy) before any new training or generation. No new job submitted during this check.
+- **Commit / merge:** Results `849f178`, merge `2f3d560`; clean merged tree/diff verification and identical tested execution tree. This branch follow-up records the merge reference and fast-forwards main. Presentation branch remains separate.
+- **Next step:** Specify the bounded teacher-quality study (training duration and/or sampler accuracy) before any new training or generation. No new job submitted during this check.
 
 ## 2026-10-14 11:30 EDT — A5 submitted; registration before release
 
