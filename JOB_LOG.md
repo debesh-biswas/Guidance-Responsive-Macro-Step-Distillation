@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8089809 — A5 MNIST quality-proxy audit
+
+- **Description:** Decompose E6 saved quality rejections and measure real development-image pixel-manifold acceptance. No learned-model calls, sampling, training or threshold changes.
+- **Branch / implementation commit:** `A5-mnist-quality-proxy-audit` / `acf7319`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-14 11:30:13 EDT via `scc1`, initially held for metadata registration.
+- **Started / ended:** Pending.
+- **Status:** Queued (initial hold released after registration commit).
+- **Requested resources:** 1 GPU >=16 GB, 4 CPU cores, 4 GB memory per core (16 GB total), fifteen-minute ceiling.
+- **Execution host / GPU:** Pending scheduler assignment; startup inventory and report record exact hardware.
+- **Actual runtime:** Pending.
+- **Estimated duration:** 1--3 minutes after scheduling, fifteen-minute ceiling.
+- **Recovery:** Atomic per-real-image-batch caches under `results/A5-mnist-quality-proxy-audit/`, with source/spec/config/data/hash validation.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu` (`mail_options=abe`).
+- **Scheduler output:** `runs/grmd-a5.o8089809`.
+- **Expected outputs:** `reports/a5-mnist-quality-proxy-audit.json`, `reports/a5-mnist-quality-proxy-audit-summary.md`, `reports/a5-mnist-quality-proxy-audit.png` (300 dpi), and real-membership cache units.
+- **Result:** Pending. Real confirmation and official/disk test archives remain unopened. Review evidence before more teacher/evaluator training; check only at user-requested check-ins.
+
 ## Job 8070857 — E6 MNIST teacher and evaluation calibration
 
 - **Description:** Train separate guidance/evaluation classifiers and RF/DDPM teachers on MNIST training-derived splits; calibrate internal digit guidance with independent quality/diversity proxies and confirm only eligible selections.

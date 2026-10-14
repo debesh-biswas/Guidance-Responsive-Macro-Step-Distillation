@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-14 11:30 EDT — A5 submitted; registration before release
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary:** SCC accepted held job `8089809` (`grmd-a5`) from clean pushed implementation `acf7319`, following the user's `next` request. E6 negative results are merged; no new training or sampling submitted.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/four cores/16 GB host RAM, 15min cap, expected 1--3min. Per-batch recovery and configured begin/end/abort email.
+- **Verification / limits:** Full 100-test suite and final four audit tests passed; compile/shell/diff checks passed. Scheduler confirms project/cwd, GPU/memory/four slots/900-second cap and `mail_options=abe`. Clean source before held submission. No actual A5 evidence yet; preserve E6's negative result.
+- **Next step:** Commit/push registration, release/verify initial queue state, and await the user's requested check-in. Leave A5 branch open until complete generated audit evidence is recorded and merged.
+
 ## 2026-10-14 — A5 implemented and verified; ready for SCC
 
 - **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
