@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-14 — E7 implemented and verified; ready for SCC
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`; preregistration `40e392f`, current remote main verified `99fee6d`.
+- **Summary / files:** `src/guidance_benchmark/mnist_duration.py`, `tests/test_mnist_duration.py`, `scripts/run_e7_scc.sh`, README and research plan. Continuous RF/DDPM training exports exact EMA at 20/50/100; frozen E6 classifiers, threshold, input hashes, samplers and quality gates. Quality-gated development grids, deterministic longer-duration selection persisted before confirmation, fresh paired confirmation seeds 163/167/173 and target seed 1302. All failures remain reported; no response training.
+- **Recovery / provenance:** Atomic optimizer/model/EMA/noise/loader/global RNG every epoch; retained snapshot integrity checks; per-arm/seed raw outputs and JSON caches. Reject source/spec/config/data/checkpoint/selection corruption. Record hardware, scheduler/resources/modules, attempts, software and hashes; documentation-only commits can resume unchanged execution code.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-suite-mpl .venv/bin/python -m unittest discover -s tests` passed (105 tests). Final five E7 tests also passed after extra source/data-corruption coverage. Both teacher families match E6 EMA/training prefixes exactly and recover bitwise; synthetic end-to-end verifies frozen classifiers/threshold, selection-before-confirmation, fresh paired seeds, cached reuse, corruption rejection and failed-development confirmation isolation. Compile, shell syntax and diff checks passed. No separate formatting/lint/type tools configured; no dependency additions.
+- **Budget / limits:** User approved one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, expected 20--60min after scheduling; begin/end/abort email and epoch checkpoints. Formal results not yet available; generation-seed spread is not training replication. Confirmation and official tests remain untouched by formal E7 so far.
+- **Next step:** Commit/push clean source, submit held E7 on SCC, record job ID/times in JOB_LOG/UPDATES, then release and verify initial queue state. Keep branch open until complete results; no automatic monitoring or response experiment.
+
 ## 2026-10-14 — E7 registered; implementation pending
 
 - **Work unit / branch:** Allocate E7 / `E7-mnist-longer-training`, clean current main `99fee6d` verified against remote.

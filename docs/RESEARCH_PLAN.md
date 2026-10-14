@@ -40,11 +40,17 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    `analysis/A5-mnist-quality-proxy-audit/summary.md`. Its real joint-quality
    lower bound meets the fixed gate, prioritizing a new teacher-quality study
    with frozen evaluators rather than a retrospective change to E6.
-8. **Future approximate-state response:** may be registered using the
+8. **E7 — MNIST longer teacher training:** registered after A5 and user approval;
+   compare exact EMA snapshots at 20/50/100 epochs from a continuous run for
+   each family. Freeze E6 classifiers/quality gates/samplers, select on
+   development only and confirm eligible longer durations using new paired
+   generation seeds. No response training. Protocol:
+   `experiments/E7-mnist-longer-training/spec.md`.
+9. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
    confirmation. E5 does not establish absolute quality or inference speedup.
-9. **Future MNIST response and matched-cost stages:** blocked by E6's negative
+10. **Future MNIST response and matched-cost stages:** blocked by E6's negative
    calibration. Require a new passing teacher handoff and registered protocols;
    never weaken or reopen E6's gate retrospectively.
 
