@@ -4,6 +4,30 @@ An initial guidance-responsive macro-step distillation experiment: a determinist
 
 The benchmark isolates control mechanics before training a student or moving to complex images.
 
+## MNIST transition (E6)
+
+The registered [E6 protocol](experiments/E6-mnist-teacher-calibration/spec.md)
+trains separate guidance/evaluation classifiers and compares rectified-flow
+with DDPM training plus deterministic DDIM sampling. Digit-class success,
+recognition confidence, independent pixel-manifold quality/recall and diversity
+are reported separately. These are quality proxies, not a definitive validity
+checker. A response model is a later experiment, gated on teacher calibration.
+
+Prepare only the two official training resources; this downloader does not
+fetch official test files:
+
+```bash
+.venv/bin/python -m guidance_benchmark.mnist_data --output data/mnist
+qsub -P cs505am -v GRMD_REPO=/absolute/repository/path scripts/run_e6_scc.sh
+```
+
+Run heavy work on SCC only. Epoch and completed-unit checkpoints are under
+`results/E6-mnist-teacher-calibration/`; restarting the same script resumes after
+validating execution sources, the specification, configuration and inputs.
+Begin/end/abort email is enabled. Reports are generated in `reports/`, with
+raw outputs and fixed-order sample grids under the results directory. The
+official MNIST test set and disk test archives remain untouched.
+
 ## Install locally
 
 Python 3.10–3.13 is supported.

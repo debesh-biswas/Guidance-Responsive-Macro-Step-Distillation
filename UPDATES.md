@@ -1,5 +1,41 @@
 # Project Updates
 
+## 2026-10-14 — E6 completed; verified for merge
+
+- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
+- **Summary:** Job `8070857` finished successfully but failed scientific development calibration: `development_no_eligible_teacher_guidance`. Both classifiers pass; all 26 development arms/three seeds completed. Neither family satisfies quality gates. Generated table in `experiments/E6-mnist-teacher-calibration/summary.md` reports all negative results; no response model or confirmation sampling.
+- **Files:** Generated summary and small artifact manifest; `JOB_LOG.md` actuals; research-plan failure and next audit. Execution code and frozen protocol unchanged.
+- **Provenance:** Clean executed `32ababf`; A40 on `scc-218.scc.bu.edu`, Oct 13 17:54:24--18:02:38 EDT, 494 seconds, `failed=0`, `exit_status=0`. Ten epochs/classifier and twenty/teacher. Report and output hashes retained. Real confirmation archive remained unopened; official tests untouched.
+- **Verification:** Full supported suite 96 passed, compile/shell/diff checks passed; scheduler accounting and saved report agree. Remote main `5ecce5c` and branch `32ababf` verified.
+- **Decision / limits:** Do not train a MNIST response yet or interpret proxy rejection as proven illegibility. Next bounded work unit audits real development-image pixel-manifold acceptance and decomposes confidence/manifold rejection from existing generated arrays, without model calls or retraining. Preserve E6's negative gate.
+- **Next step:** Merge E6, then register A5 quality-proxy audit and submit its short SCC numerical-analysis job under the user's `next` request.
+
+## 2026-10-13 17:44 EDT — E6 submitted; metadata registration
+
+- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
+- **Summary:** Submitted held job `8070857` (`grmd-e6`) via SCC login node from clean, pushed implementation `084de5a`, under the user's `ok do all` authorization. A4 is completed/merged; no other formal run submitted in this turn.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`. One >=16 GB GPU, eight CPU cores, 32 GB host memory, 4h ceiling, provisional 20--90min runtime; configured begin/end/abort email and epoch/unit recovery.
+- **Verification:** Full suite 96 passed; compile/shell syntax/diff checks passed. Only the two official MNIST training resources downloaded; source checksums verified, separate fixed partition archives prepared. Scheduler verifies project/cwd, GPU/memory/8 slots/14400-second ceiling and `mail_options=abe`. Source clean before submission; held while job ID metadata is committed.
+- **Limits / next:** No formal E6 metrics yet. Commit/push registration, release hold, verify initial queue state, then await requested check-in. Leave branch open until complete results are recorded and reviewed against the frozen calibration gates; no automatic response run.
+
+## 2026-10-13 — E6 implemented and verified; ready for SCC
+
+- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
+- **Summary:** Implemented train-only MNIST ingestion, separate disjoint-training guidance/evaluation CNNs, RF and DDPM/50-step DDIM teachers, EMA/epoch recovery, independent pixel-manifold precision/recall and recognition proxies, fixed guidance grid, frozen selection and fresh confirmation. No MNIST model trained outside tiny synthetic tests.
+- **Files:** `mnist_data.py`, `mnist.py`, `tests/test_mnist.py`, `scripts/run_e6_scc.sh`, README and research-plan handoff. Preregistered spec `e5e310c`; clarified separate-archive isolation before formal execution, without changing splits, grid, metrics or gates.
+- **Data / provenance:** Downloaded only official training image/label gzip files and verified published MD5. Manifest records SHA-256, publisher/license uncertainty and original IDs. Fixed 50,000/5,000/5,000 training-derived partitions; all 60,000 indices exhaustive and disjoint. Separate checked train/development/confirmation archives prevent confirmation-image loading during training/selection. Neither official test files nor disk test archives opened.
+- **Verification:** Narrow MNIST suite passed; final full supported suite `MPLCONFIGDIR=/tmp/grmd-e6-mpl .venv/bin/python -m unittest discover -s tests` — 96 tests passed. Covers train-only download/checksum/IDX bounds/retry ceiling, splits/scales, RF/DDIM formulas and zero-guidance equivalence, RMS changes, neighbor self exclusion, confidence calibration, quality/class separation and nonfinite denominators, inclusive gates/ties, exact classifier and diffusion EMA/RNG epoch recovery, full synthetic save/resume, artifact/source rejection, classifier-failure gating, and no-eligible confirmation-file isolation. Compile, shell syntax and diff checks passed. No formatter/linter/type checker is configured.
+- **Budget / limits:** One >=16 GB GPU, eight cores, 32 GB RAM, 4h ceiling; provisional 20--90min. Pixel-space precision/recall and confidence are proxies, not true validity. Classifier/teacher/guidance failures remain reported and stop progression. No MNIST response model or automatic follow-on run.
+- **Next step:** Commit/push clean source, submit held E6 under the user's `ok do all` authorization, register job ID/resources/email, then release and wait for the user's check-in.
+
+## 2026-10-13 — E6 registered; implementation pending
+
+- **Work unit / branch:** Allocate E6 / `E6-mnist-teacher-calibration` from clean merged main `5ecce5c`.
+- **Summary / files:** User authorized the complete MNIST transition; register `experiments/E6-mnist-teacher-calibration/spec.md` before implementation. Train-only MNIST ingestion, disjoint guidance/evaluation classifiers, RF and DDPM/DDIM teachers, development-only guidance selection and fresh confirmation.
+- **Decisions:** Keep class success separate from independent pixel-manifold quality/recall and confidence proxies; no definitive validity claim. No torchvision dependency/test downloads. Preserve official test set and disk test archives. Publisher dataset license is unspecified; record uncertainty rather than invent one. Sources cited in spec.
+- **Budget:** One >=16 GB GPU, eight cores, 32 GB RAM, 4h ceiling, provisional 20--90min; user `ok do all` authorizes this bounded stage. Epoch/unit checkpoints, source/input validation and begin/end/abort email. No automatic response-learning run.
+- **Verification / next:** Documentation only. Implement and test frozen protocol; prepare data, commit verified source and submit SCC job with job-log registration.
+
 ## 2026-10-13 — A4 completed and merged
 
 - **Work unit / branch:** A4 / `A4-e5-saved-validity`.
