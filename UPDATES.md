@@ -1,6 +1,6 @@
 # Project Updates
 
-## 2026-10-14 — E6 completed; verified for merge
+## 2026-10-14 — E6 completed and merged
 
 - **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
 - **Summary:** Job `8070857` finished successfully but failed scientific development calibration: `development_no_eligible_teacher_guidance`. Both classifiers pass; all 26 development arms/three seeds completed. Neither family satisfies quality gates. Generated table in `experiments/E6-mnist-teacher-calibration/summary.md` reports all negative results; no response model or confirmation sampling.
@@ -8,7 +8,8 @@
 - **Provenance:** Clean executed `32ababf`; A40 on `scc-218.scc.bu.edu`, Oct 13 17:54:24--18:02:38 EDT, 494 seconds, `failed=0`, `exit_status=0`. Ten epochs/classifier and twenty/teacher. Report and output hashes retained. Real confirmation archive remained unopened; official tests untouched.
 - **Verification:** Full supported suite 96 passed, compile/shell/diff checks passed; scheduler accounting and saved report agree. Remote main `5ecce5c` and branch `32ababf` verified.
 - **Decision / limits:** Do not train a MNIST response yet or interpret proxy rejection as proven illegibility. Next bounded work unit audits real development-image pixel-manifold acceptance and decomposes confidence/manifold rejection from existing generated arrays, without model calls or retraining. Preserve E6's negative gate.
-- **Next step:** Merge E6, then register A5 quality-proxy audit and submit its short SCC numerical-analysis job under the user's `next` request.
+- **Commit / merge:** Results `8d61e62`, merge `97f6682`. Clean merged tree/diff checks and full 96-test verification passed; follow-up records the merge reference and fast-forwards main. Presentation branch remains separate.
+- **Next step:** Register A5 quality-proxy audit and submit its short SCC numerical-analysis job under the user's `next` request.
 
 ## 2026-10-13 17:44 EDT — E6 submitted; metadata registration
 
