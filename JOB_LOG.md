@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8101277 — E7 MNIST longer teacher training
+
+- **Description:** Train RF and DDPM teachers continuously to 100 epochs; compare exact EMA snapshots at 20/50/100 with frozen E6 classifiers, samplers and quality gates. Confirm only eligible longer-training selections; no response training.
+- **Branch / commits:** `E7-mnist-longer-training`; preregistration `40e392f`, implementation `3f53cd4`, clean executed HEAD `2d54202`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-14 15:37:40 EDT via `scc1`, initially held for metadata registration.
+- **Started:** 2026-10-14 15:41:30 EDT.
+- **Ended:** 2026-10-14 16:07:50 EDT.
+- **Status:** Completed successfully (`failed=0`, `exit_status=0`); scientific development gate failed.
+- **Requested resources:** 1 GPU >=16 GB, 8 CPU cores, 4 GB memory per core (32 GB total), four-hour ceiling.
+- **Execution host / GPU:** `scc-203.scc.bu.edu`; one allocated Tesla V100-SXM2-16GB (16,384 MiB). The node-level nvidia-smi listing shows four physical GPUs; the job requested/used one.
+- **Actual runtime:** 1,580 seconds (26 minutes 20 seconds), scheduler start to end.
+- **Estimated duration:** 20--60 minutes after scheduling; queue delay is additional.
+- **Recovery:** Atomic model/optimizer/EMA/noise/loader/global RNG recovery every epoch, retained 20/50/100 snapshots and arm-seed output caches under `results/E7-mnist-longer-training/`; source/spec/config/input/checkpoint integrity verified on resume.
+- **Email:** Begin, end, and abort to `dbeeby@bu.edu`; scheduler verifies `mail_options=abe`.
+- **Scheduler output:** `runs/grmd-e7.o8101277`.
+- **Generated outputs:** `reports/e7-mnist-longer-training.json`, `reports/e7-mnist-longer-training.md`; ignored training histories/checkpoints, arm-seed NPZ/JSON outputs, first-six grids and frozen selection. Confirmation artifacts only if development has an eligible longer-duration selection.
+- **Result:** `development_no_eligible_duration_guidance`. Both teachers completed 100 epochs, all six exact EMA snapshots and all 18 unguided arm-seed units. Longer duration improves the measured quality proxies, but all snapshots remain below the fixed quality floor; all guidance grids skipped and confirmation remained unopened. Generated result table: `experiments/E7-mnist-longer-training/summary.md`; hashes/paths: `experiments/E7-mnist-longer-training/manifest.md`. Official tests stay untouched; no follow-on response job submitted.
+
 ## Job 8089809 — A5 MNIST quality-proxy audit
 
 - **Description:** Decompose E6 saved quality rejections and measure real development-image pixel-manifold acceptance. No learned-model calls, sampling, training or threshold changes.

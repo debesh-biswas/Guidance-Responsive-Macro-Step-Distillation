@@ -28,6 +28,21 @@ Begin/end/abort email is enabled. Reports are generated in `reports/`, with
 raw outputs and fixed-order sample grids under the results directory. The
 official MNIST test set and disk test archives remain untouched.
 
+E6 failed its development quality gate. The registered
+[E7 duration study](experiments/E7-mnist-longer-training/spec.md) now compares
+exact EMA snapshots at 20/50/100 epochs for both teachers, keeping the E6
+classifiers, quality gates and samplers frozen. It opens confirmation only for
+an eligible longer-training selection and does not train a response model.
+
+```bash
+qsub -P cs505am -v GRMD_REPO=/absolute/repository/path scripts/run_e7_scc.sh
+```
+
+E7 keeps atomic epoch recovery and all milestone checkpoints under
+`results/E7-mnist-longer-training/`. Reports are generated at
+`reports/e7-mnist-longer-training.json` and `.md`. Estimated runtime is
+20--60 minutes after scheduling, with a four-hour limit and begin/end/abort email.
+
 ## Install locally
 
 Python 3.10–3.13 is supported.

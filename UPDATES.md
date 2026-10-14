@@ -1,5 +1,40 @@
 # Project Updates
 
+## 2026-10-14 17:09 EDT — E7 completed; negative duration-study result
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
+- **Summary:** Job `8101277` completed with registered outcome `development_no_eligible_duration_guidance`. Both teachers completed 100 epochs and every exact EMA snapshot/unguided seed evaluation. Quality improves with duration, but all six snapshots fail the unchanged quality floor; every guidance grid prospectively skipped and no eligible selection. Generated all-family/all-epoch metrics and seed variance in `experiments/E7-mnist-longer-training/summary.md`; full paired changes in the JSON report.
+- **Files:** Generated summary and SHA-256 artifact manifest, `JOB_LOG.md` actual start/end/GPU/runtime, research-plan negative result and next diagnosis. Frozen execution code/spec/config unchanged; bulky outputs and all checkpoint/recovery files remain ignored with recorded hashes.
+- **Provenance / completeness:** Clean executed `2d54202`; Tesla V100-SXM2-16GB on `scc-203.scc.bu.edu`, start/end 15:41:30/16:07:50 EDT, 1,580 seconds (26m20s), `failed=0`, `exit_status=0`. Verified source hashes, both 100-epoch histories, six snapshot hashes, all 18 arm-seed JSON/NPZ hashes and frozen classifier/threshold references. Selections are null; no confirmation artifacts exist. Formal run never opened confirmation; official/disk tests untouched.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-complete-mpl .venv/bin/python -m unittest discover -s tests` — 105 passed (78.825s). Compile/shell/diff checks passed; scheduler accounting matches saved clean context. Remote main `99fee6d`, experiment `2d54202` verified. Recording results used only existing text/JSON/hash reads; no new model calls or formal jobs.
+- **Decision / limits:** Duration helps these measured proxies but does not clear the registered handoff. Do not extrapolate improvement into guaranteed success or treat generation-seed variance as training replication. Preserve E6/E7 negative results and quality thresholds. Diagnose saved rejection components/images and training histories before registering an architecture/objective/sampler repair; no response training or automatic new submission.
+- **Next step:** Commit/merge completed evidence, verify main and record merge reference; next bounded work requires its own preregistered protocol. Await user's direction.
+
+## 2026-10-14 15:38 EDT — E7 submitted; registration before release
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
+- **Summary:** SCC accepted held job `8101277` (`grmd-e7`) from clean pushed implementation `3f53cd4`, under the user's approval for the longer teacher study. Preregistered spec `40e392f`; E6/A5 evidence and gates unchanged.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, estimated 20--60min after scheduling. Epoch recovery and begin/end/abort email to the configured address.
+- **Verification:** Full 105-test suite passed; final five E7 tests, compile/shell syntax/diff checks passed. Scheduler confirms project/cwd, GPU/memory/eight slots/14400-second ceiling and `mail_options=abe`. Submission timestamp verified in America/New_York. Tree clean at submission; no formal metrics yet.
+- **Next step:** Commit/push registration, release hold and verify initial queue state. Keep branch open while running and await user-requested check-in; then record actual GPU/runtime and all generated outcomes before merging. No automatic response experiment.
+
+## 2026-10-14 — E7 implemented and verified; ready for SCC
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`; preregistration `40e392f`, current remote main verified `99fee6d`.
+- **Summary / files:** `src/guidance_benchmark/mnist_duration.py`, `tests/test_mnist_duration.py`, `scripts/run_e7_scc.sh`, README and research plan. Continuous RF/DDPM training exports exact EMA at 20/50/100; frozen E6 classifiers, threshold, input hashes, samplers and quality gates. Quality-gated development grids, deterministic longer-duration selection persisted before confirmation, fresh paired confirmation seeds 163/167/173 and target seed 1302. All failures remain reported; no response training.
+- **Recovery / provenance:** Atomic optimizer/model/EMA/noise/loader/global RNG every epoch; retained snapshot integrity checks; per-arm/seed raw outputs and JSON caches. Reject source/spec/config/data/checkpoint/selection corruption. Record hardware, scheduler/resources/modules, attempts, software and hashes; documentation-only commits can resume unchanged execution code.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-suite-mpl .venv/bin/python -m unittest discover -s tests` passed (105 tests). Final five E7 tests also passed after extra source/data-corruption coverage. Both teacher families match E6 EMA/training prefixes exactly and recover bitwise; synthetic end-to-end verifies frozen classifiers/threshold, selection-before-confirmation, fresh paired seeds, cached reuse, corruption rejection and failed-development confirmation isolation. Compile, shell syntax and diff checks passed. No separate formatting/lint/type tools configured; no dependency additions.
+- **Budget / limits:** User approved one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, expected 20--60min after scheduling; begin/end/abort email and epoch checkpoints. Formal results not yet available; generation-seed spread is not training replication. Confirmation and official tests remain untouched by formal E7 so far.
+- **Next step:** Commit/push clean source, submit held E7 on SCC, record job ID/times in JOB_LOG/UPDATES, then release and verify initial queue state. Keep branch open until complete results; no automatic monitoring or response experiment.
+
+## 2026-10-14 — E7 registered; implementation pending
+
+- **Work unit / branch:** Allocate E7 / `E7-mnist-longer-training`, clean current main `99fee6d` verified against remote.
+- **Summary / files:** User approved the 100-epoch duration study; register `experiments/E7-mnist-longer-training/spec.md` before implementation. RF/DDPM exact EMA snapshots at 20/50/100, frozen E6 classifiers/thresholds/splits/samplers, quality-gated development guidance and fresh confirmation only after eligible longer-training selection.
+- **Decision:** Fresh epoch-20 controls share the same training prefix/device. Epochs 50/100 are repair candidates; require quality improvement and unchanged control-quality gates. No architecture/threshold tuning or automatic response run. Generation-seed variance is distinct from training replication.
+- **Budget / verification:** One GPU/eight cores/32 GB RAM, 4h cap, expected 20--60min; user approval authorizes the study. Epoch/unit recovery and email required. Specification only; no job yet.
+- **Next step:** Implement exact milestone training/evaluation, test, commit clean source and submit/register/release E7.
+
 ## 2026-10-14 11:46 EDT — A5 completed and merged
 
 - **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
