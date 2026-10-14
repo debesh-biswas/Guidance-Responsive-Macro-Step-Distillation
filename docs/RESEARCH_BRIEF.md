@@ -2,6 +2,15 @@
 
 Date reviewed: 2026-10-05
 
+Presentation update, 2026-10-14: current paper titles and venue qualifications,
+the completed evidence through E7, and the distinction between supported
+results and future claims are consolidated in
+[presentation/CONTENT.md](presentation/CONTENT.md). E5 passes only its
+fixed-policy oracle-state relative gate; E6/E7 fail MNIST teacher quality.
+Approximate-state and matched-latency benefits remain unestablished. Experiment
+work is paused for presentation preparation; the earlier review below is
+retained as a historical research-positioning record.
+
 ## Research question
 
 Can a few-step diffusion or flow student reproduce the endpoint effect of one guidance intervention applied *inside* a teacher interval that the student skips, while avoiding execution of those skipped teacher steps at inference?

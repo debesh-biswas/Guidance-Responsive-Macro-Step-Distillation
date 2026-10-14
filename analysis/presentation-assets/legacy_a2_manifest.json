@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-10-08T05:29:02.377797+00:00",
+  "work_unit": "A2-presentation-figures",
+  "commit": "796012564dec54ca14f72ee84b316314cb6e4a1c",
+  "dirty": false,
+  "figure_dpi": 300,
+  "model_runs_performed": false,
+  "test_archives_read": false,
+  "figures": [
+    {
+      "figure": "e1_metrics.png",
+      "sources": [
+        {
+          "path": "reports/e1-oracle-response.json",
+          "sha256": "308f59f761142dbb6f40c4b7182e276d8ac85b5871dd08eaf8aef487bbb87c90"
+        }
+      ],
+      "produced_by": "scripts/make_presentation_figures.py",
+      "run_provenance": {
+        "scheduler_job_id": "7899825",
+        "git_commit": "3a1e4e0689c679ab9adbb117561b4c3075d53fee",
+        "hardware": "Tesla V100-SXM2-16GB"
+      },
+      "methods": [
+        "identity",
+        "scalar",
+        "learned",
+        "oracle"
+      ],
+      "seeds": [
+        29,
+        31,
+        37
+      ],
+      "panels": [
+        "response_mse_to_oracle",
+        "constraint_satisfaction_rate",
+        "valid_image_rate"
+      ]
+    },
+    {
+      "figure": "dataset_samples.png",
+      "sources": [
+        {
+          "path": "data/benchmark/train.npz",
+          "sha256": "47a86352addaab9c2c80b71b306c18a06ab9c213142e2d5bd4d007bf617effe7"
+        }
+      ],
+      "produced_by": "scripts/make_presentation_figures.py",
+      "count": 12,
+      "selection": "first 12 rows by stored index"
+    },
+    {
+      "figure": "e1_output_examples.png",
+      "sources": [
+        {
+          "path": "reports/e1-oracle-response.png",
+          "sha256": "2cca454eb6536f1056befa93474d2af0db97e87cad17792593e71ebe2d1c06fe"
+        }
+      ],
+      "produced_by": "verbatim copy of the E1 run figure",
+      "legend": "U unguided, I identity, S scalar, O oracle, L learned; red x marks the target",
+      "run_provenance": {
+        "scheduler_job_id": "7899825",
+        "git_commit": "3a1e4e0689c679ab9adbb117561b4c3075d53fee"
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "figure": "e1_examples.png",
+      "reason": "E1 persisted only aggregate metrics; no per-sample output images or arrays were saved, so regenerating a per-row grid would require re-running the teacher and response models. The existing run figure is shipped verbatim as e1_output_examples.png instead."
+    },
+    {
+      "figure": "teacher_samples.png",
+      "reason": "No teacher sample grid was ever written to disk; producing one requires sampling."
+    }
+  ]
+}

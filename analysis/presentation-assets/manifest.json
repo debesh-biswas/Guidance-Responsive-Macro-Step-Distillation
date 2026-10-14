@@ -1,0 +1,158 @@
+{
+  "snapshot_base_commit": "e46ee20c2774547f4beb84477cf6341957b03ed1",
+  "git_dirty_at_build": true,
+  "generator": "scripts/build_presentation_snapshot.py",
+  "generator_sha256": "a1441bd6d3aa31903fdec6c1660fa77ecfaf2f2ae68363ea66d0014ab600394b",
+  "model_calls": false,
+  "jobs_submitted": false,
+  "data_archives_opened": false,
+  "figures": [
+    {
+      "figure": "dataset_samples.png",
+      "source_branch": "A2-presentation-figures",
+      "source_commit": "9c5ae97e26bdaa938bc89bfcf0c39a0e26d26314",
+      "method": "verbatim historical asset; provenance retained in legacy_a2_manifest.json"
+    },
+    {
+      "figure": "e1_metrics.png",
+      "source_branch": "A2-presentation-figures",
+      "source_commit": "9c5ae97e26bdaa938bc89bfcf0c39a0e26d26314",
+      "method": "verbatim historical asset; provenance retained in legacy_a2_manifest.json"
+    },
+    {
+      "figure": "e1_output_examples.png",
+      "source_branch": "A2-presentation-figures",
+      "source_commit": "9c5ae97e26bdaa938bc89bfcf0c39a0e26d26314",
+      "method": "verbatim historical asset; provenance retained in legacy_a2_manifest.json"
+    },
+    {
+      "figure": "e5_metrics.png",
+      "sources": [
+        "reports/e5-window-response.json"
+      ],
+      "run_commit": "8afa3940f27ff8991b037ca1c0a4d2f0a1a20492",
+      "job_id": "7999572",
+      "dpi": 300
+    },
+    {
+      "figure": "e7_quality.png",
+      "sources": [
+        "reports/e7-mnist-longer-training.json"
+      ],
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277",
+      "dpi": 300
+    },
+    {
+      "figure": "e5_saved_examples.png",
+      "sources": [
+        "reports/e5-window-response.png"
+      ],
+      "method": "verbatim saved run figure"
+    },
+    {
+      "figure": "a5_quality_audit.png",
+      "sources": [
+        "reports/a5-mnist-quality-proxy-audit.png"
+      ],
+      "method": "verbatim saved run figure"
+    },
+    {
+      "figure": "e7_flow_epoch_20_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-flow-e20-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    },
+    {
+      "figure": "e7_flow_epoch_50_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-flow-e50-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    },
+    {
+      "figure": "e7_flow_epoch_100_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-flow-e100-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    },
+    {
+      "figure": "e7_diffusion_epoch_20_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-diffusion-e20-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    },
+    {
+      "figure": "e7_diffusion_epoch_50_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-diffusion-e50-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    },
+    {
+      "figure": "e7_diffusion_epoch_100_examples.png",
+      "sources": [
+        "results/E7-mnist-longer-training/grids/development-diffusion-e100-unguided.png"
+      ],
+      "method": "verbatim first-six saved grid",
+      "run_commit": "2d5420278c8771573443e9b896babc99cc99ebbc",
+      "job_id": "8101277"
+    }
+  ],
+  "sources_sha256": {
+    "reports/e5-window-response.json": "46007151568b764196da99c050b21b278bdee00c357fa9d1dc8216c510916fa4",
+    "reports/e7-mnist-longer-training.json": "be17ccee7cdaf0469b5d598cefb8887efdc6e43c5d613affd2f7f151a480df72",
+    "reports/e5-window-response.png": "f26669dab22d9a59cc65860daa3dd349d5bb560506e5166d00475bf3459b15da",
+    "reports/a5-mnist-quality-proxy-audit.png": "b9c4a5aba7f14dce602af169f3d6eae1a721bec89e0318bb133b46c079b02618",
+    "results/E7-mnist-longer-training/grids/development-flow-e20-unguided.png": "0c555be1c4762b2ab88c9b8ae0e32a2c09d46c7a5d4ec6a73a9f72fbb9b42f9f",
+    "results/E7-mnist-longer-training/grids/development-flow-e50-unguided.png": "05552490e953932aa5b26acec6e05ae3326b4d321dffd31160c2a84fce10ea18",
+    "results/E7-mnist-longer-training/grids/development-flow-e100-unguided.png": "4d6fa10a7da6408a8f4376f4d33a6b6be7fbb6e03160a76d72c8661fc78b1e3b",
+    "results/E7-mnist-longer-training/grids/development-diffusion-e20-unguided.png": "cd2a769afeb86f9fab50055ef8a6929e4525a5d48a194c8728fad96721327f5e",
+    "results/E7-mnist-longer-training/grids/development-diffusion-e50-unguided.png": "e19afa231b10e5c00a810053821cdd17d0cf6232de4cbc0fffb9960bd29e4cf9",
+    "results/E7-mnist-longer-training/grids/development-diffusion-e100-unguided.png": "f4e5a7fc6822abbda7d946c0d93b873c0ab58d58f26560e2596d95f49437fa98",
+    "reports/e1-oracle-response.json": "308f59f761142dbb6f40c4b7182e276d8ac85b5871dd08eaf8aef487bbb87c90",
+    "analysis/A1-e1-validity-analysis/summary.md": "3fca0f79b37246f085ee90de46006daeaa5fb905bb5070e7e9c86189391066f7",
+    "experiments/E2-structure-aware-response/summary.md": "cb6160f64a90eeaf57f69164e459a64fb98d659173b930e2c266482da0196593",
+    "analysis/A3-e2-validity-analysis/summary.md": "ff8d6433baa7b82220386aaae8bbdc4d19288bb9a60ad56333a2b9dc1a2690ce",
+    "experiments/E3-teacher-guidance-calibration/summary.md": "d6cb62484f242ea57aeef6cb56a9ec4493328f4037d2d9e46ab14ea737507ab8",
+    "experiments/E4-teacher-control-headroom/summary.md": "c14d6d4b06976336e89b7a1b36a9cb9c2dcda56e12b5ee2aedc1e20ce53818c6",
+    "experiments/E5-window-response/summary.md": "4099942c6e57f60cdfb546dcb1e3e1b8d44ee09053bd4805336f2490055653d7",
+    "analysis/A4-e5-saved-validity/summary.md": "2cc2711da692984a828ac683c2c000fd167c2c7e50efbe847a32f826412868c2",
+    "experiments/E6-mnist-teacher-calibration/summary.md": "32234b64429b1b144a63c97ee3d68a69384a56d2a809dc8963e45d8ac0d93cf4",
+    "analysis/A5-mnist-quality-proxy-audit/summary.md": "c0196273d4be219d41ecf97bdc0b926713fe5f070ec9c8fc64ea190e28e382b5",
+    "experiments/E7-mnist-longer-training/summary.md": "c6de6d2d61642d60365a3378cee88e751c08bbaff4fcd9ff6f7f8dead8b320c6"
+  },
+  "outputs_sha256": {
+    "analysis/presentation-assets/dataset_samples.png": "5f91631dec6f3f136323a5a2ead3ad2c41167b9cad068ca581e559ea613fdb0b",
+    "analysis/presentation-assets/e1_metrics.png": "064a7b6dedac5d763b5c33f35ae13cf2afe501cfbf540243a99d95e4558ff7b9",
+    "analysis/presentation-assets/e1_output_examples.png": "2cca454eb6536f1056befa93474d2af0db97e87cad17792593e71ebe2d1c06fe",
+    "analysis/presentation-assets/e5_metrics.png": "313960e2cb41d91807ed342fd2983a216641b96f97a0874a22d112e7b068f4f1",
+    "analysis/presentation-assets/e7_quality.png": "fec45cc1f6cab64655033b91dbae9d12fdf9f2ad27d23fd8c79729684aba9d72",
+    "analysis/presentation-assets/e5_saved_examples.png": "f26669dab22d9a59cc65860daa3dd349d5bb560506e5166d00475bf3459b15da",
+    "analysis/presentation-assets/a5_quality_audit.png": "b9c4a5aba7f14dce602af169f3d6eae1a721bec89e0318bb133b46c079b02618",
+    "analysis/presentation-assets/e7_flow_epoch_20_examples.png": "0c555be1c4762b2ab88c9b8ae0e32a2c09d46c7a5d4ec6a73a9f72fbb9b42f9f",
+    "analysis/presentation-assets/e7_flow_epoch_50_examples.png": "05552490e953932aa5b26acec6e05ae3326b4d321dffd31160c2a84fce10ea18",
+    "analysis/presentation-assets/e7_flow_epoch_100_examples.png": "4d6fa10a7da6408a8f4376f4d33a6b6be7fbb6e03160a76d72c8661fc78b1e3b",
+    "analysis/presentation-assets/e7_diffusion_epoch_20_examples.png": "cd2a769afeb86f9fab50055ef8a6929e4525a5d48a194c8728fad96721327f5e",
+    "analysis/presentation-assets/e7_diffusion_epoch_50_examples.png": "e19afa231b10e5c00a810053821cdd17d0cf6232de4cbc0fffb9960bd29e4cf9",
+    "analysis/presentation-assets/e7_diffusion_epoch_100_examples.png": "f4e5a7fc6822abbda7d946c0d93b873c0ab58d58f26560e2596d95f49437fa98"
+  },
+  "results_sha256": "884f5c0b59464b86c8685052002d8b24a290163c417503928a01ef515bafe3b9",
+  "skipped": [
+    "No new teacher/model samples; saved figures only.",
+    "No CIFAR results or approximate-state/latency claims; those experiments do not exist."
+  ]
+}

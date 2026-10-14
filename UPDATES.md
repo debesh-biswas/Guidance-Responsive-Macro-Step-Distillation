@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-14 18:08 EDT — W3 presentation snapshot; experiments paused
+
+- **Work unit / branch:** Allocate W3 / `W3-presentation-through-e7`, from clean remote-verified main `e46ee20`. User explicitly pauses experiment work and requests a fresh presentation branch with all current content. Keep this branch separate, consistent with the user's presentation-branch preference; original `A2-presentation-figures` remains unchanged.
+- **Acceptance / scope:** Detailed presentation source answering objective/problem/deliverables, approach/input-output/datasets/metrics/baselines, literature/differences/closest works, and timeline. Consolidate all completed evidence through E7 with negative results and clear claim limits; slide outline, generated result appendix and traceable existing-output figures. No training, sampling, evaluation, new submissions or dataset/test-archive reads.
+- **Files:** `docs/presentation/{README,CONTENT,SLIDE_OUTLINE,RESULTS}.md`, `scripts/build_presentation_snapshot.py`, `analysis/presentation-assets/` (13 PNGs and manifests); root README, research brief and research-plan presentation/pause pointers. Historical A2's three PNGs and manifest copied from pinned Git commit without merging its branch. New E5 metrics/E7 quality plots read only existing JSON; A5/E5 saved figures and all six E7 first-six snapshot grids copied verbatim. All E1–E7 results and A1/A3/A4/A5 summaries retained in generated appendix.
+- **Decisions / evidence:** Present E5 as fixed-policy oracle-state success under a relative gate, with weak absolute validity and no estimated-state/speedup claim. E6/E7 remain failed. MNIST quality is a proxy, and duration variance is over generation seeds. Finalized proposal/specs preserved. Future timeline is conditional/relative because no deadline is supplied; CIFAR remains optional. Primary literature records checked; GAD's ICML 2026 label is explicitly author-supplied arXiv metadata, FMRG remains a preprint.
+- **Verification:** Builder ran successfully using existing JSON/Markdown/Git blobs/images only; source/output hashes and historical E1 source hash verified, all local presentation links resolve, new plots visually checked (300 dpi/white/readable), compile/diff checks passed. No model imports/calls, new jobs or archive reads. No behavior change to experimental pipeline; full 105-test suite already passed for source main and is not rerun for this writing/plotting unit.
+- **Next step:** Commit/push presentation branch and review CONTENT/SLIDE_OUTLINE before building the actual slides. Remain on the separate presentation branch with experiments paused; do not start another research stage without the user's instruction.
+
 ## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`.

@@ -1,5 +1,10 @@
 # Research Plan: Guidance-Responsive Macro-Step Distillation
 
+2026-10-14 presentation handoff: experiment work is paused at the user's
+request after E7. [Presentation content](presentation/CONTENT.md) consolidates
+all completed outcomes. The sequence below remains the research roadmap;
+future milestones do not authorize new runs during this pause.
+
 ## Research Sequence
 
 E1 and E2 failed their registered validity gates. E5 passed the registered
