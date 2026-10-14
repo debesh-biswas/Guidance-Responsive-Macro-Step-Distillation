@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-14 — E7 registered; implementation pending
+
+- **Work unit / branch:** Allocate E7 / `E7-mnist-longer-training`, clean current main `99fee6d` verified against remote.
+- **Summary / files:** User approved the 100-epoch duration study; register `experiments/E7-mnist-longer-training/spec.md` before implementation. RF/DDPM exact EMA snapshots at 20/50/100, frozen E6 classifiers/thresholds/splits/samplers, quality-gated development guidance and fresh confirmation only after eligible longer-training selection.
+- **Decision:** Fresh epoch-20 controls share the same training prefix/device. Epochs 50/100 are repair candidates; require quality improvement and unchanged control-quality gates. No architecture/threshold tuning or automatic response run. Generation-seed variance is distinct from training replication.
+- **Budget / verification:** One GPU/eight cores/32 GB RAM, 4h cap, expected 20--60min; user approval authorizes the study. Epoch/unit recovery and email required. Specification only; no job yet.
+- **Next step:** Implement exact milestone training/evaluation, test, commit clean source and submit/register/release E7.
+
 ## 2026-10-14 11:46 EDT — A5 completed and merged
 
 - **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
