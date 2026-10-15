@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-15 — E8 merge approved before E9 continuation
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; completed result commit `d3e8fa3`. User now authorizes fifty more epochs for both families, registered separately as E9 after merging E8.
+- **Verification:** Sequential two-core guarded full suite: 119 tests passed in84.392s. E8 negative results, frozen sources and original epoch100 artifacts retained. No additional model run or protected data access.
+- **Next:** Merge E8 into main, record merge reference, then preregister E9 exact optimizer/EMA/RNG continuation to150 in a separate branch. Twelve-hour/eight-core SCC budget and email retained; confirmation still requires separate approval.
+
 ## 2026-10-15 — E8 completed; quality improves but development gate fails
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`, current clean executed `6a95d036a1be95cd44b0707997f2fce1c885d13a`.
