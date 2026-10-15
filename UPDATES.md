@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-15 — E8 registered; implementation only, no formal run
+
+- **Work unit / branch:** Allocate E8 / `E8-mnist-capacity-teacher` from clean merged A6/main `29b4070`.
+- **Protocol:** `experiments/E8-mnist-capacity-teacher/spec.md`; pin pre-E8 paths in `frozen_paths.json`. New independent configurable base-64 residual/attention U-Net; RF/DDPM, AdamW warmup/clipping/EMA, exact milestone snapshots, fixed dev sampler selection and frozen E6 evaluator/threshold/gates. No E1–E7 path edits. Requested dimensions retained; ambiguous approximate parameter count will be replaced by exact instantiated count.
+- **Authorization / budget:** Tiny CPU synthetic smoke/tests and implementation only. User explicitly forbids SCC/full training and real confirmation/test access without asking. CLI defaults stop after dev even if passing; confirmation needs a separate approval switch. No dependencies or protected changes. Four-hour SCC script ceiling retained; estimate throughput before asking to run.
+- **Next:** Commit spec before implementation/smoke; implement/test and record exact parameter count, CPU throughput and conditional GPU-hour estimate. Stop committed on E8 branch without merging, submitting or full training.
+
 ## 2026-10-15 — A6 saved-output diagnosis complete
 
 - **Work unit / branch:** A6 / `A6-e7-quality-diagnosis`; spec `9d8f7c5`.
