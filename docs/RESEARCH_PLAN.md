@@ -64,13 +64,20 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    confirmation were skipped. New residual/attention U-Net plus AdamW and
    sampler variations are a joint repair, not an isolated capacity ablation.
    Generated evidence: `experiments/E8-mnist-capacity-teacher/summary.md`;
-   frozen protocol: `experiments/E8-mnist-capacity-teacher/spec.md`. No next
-   experiment is authorized; diagnose existing outputs before any new repair.
-10. **Future approximate-state response:** may be registered using the
+   frozen protocol: `experiments/E8-mnist-capacity-teacher/spec.md`.
+10. **E9 — exact fifty-epoch MNIST continuation:** completed; both full E8
+   recovery states continued100→150 with optimizer/EMA/RNG and other choices fixed.
+   RF passes the unguided quality/coverage gate at150, but all RF guidance settings
+   fail the combined frozen guidance gates; DDPM remains below the teacher floor.
+   Joint handoff remains negative; no real confirmation/response run. Generated
+   evidence: `experiments/E9-mnist-150-epochs/summary.md`; registered protocol:
+   `experiments/E9-mnist-150-epochs/spec.md`. Parent artifacts and E1–E8 sources
+   remain unchanged. No additional experiment is authorized.
+11. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
    confirmation. E5 does not establish absolute quality or inference speedup.
-11. **Future MNIST response and matched-cost stages:** blocked by E6's negative
+12. **Future MNIST response and matched-cost stages:** blocked by E6's negative
    calibration. Require a new passing teacher handoff and registered protocols;
    never weaken or reopen E6's gate retrospectively.
 

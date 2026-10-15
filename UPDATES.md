@@ -1,5 +1,40 @@
 # Project Updates
 
+## 2026-10-15 — E9 final merge before authorized saved-output diagnosis
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; completed result `6298854`. User requests saved-output diagnosis only.
+- **Verification:** All execution/test/helper hashes still match the124-test full-suite record; subsequent changes only results/docs. Both150-epoch histories, preserved100-epoch prefixes/controls and66 unit pairs verified. No need to repeat unchanged numerical checks.
+- **Next:** Merge completed E9, record merge reference, then allocate A7 for saved RF guidance component/paired-transition diagnosis. No new run, model/evaluator call, training or protected archive read.
+
+## 2026-10-15 — E9 completed: RF teacher passes, guidance handoff fails
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; clean executed `293247e5a6f92ba95d2b54f1bb97cb2d04b3597b`, job8131672.
+- **Outcome:** RF epoch150/100steps unguided quality 0.807333 ± 0.001886 passes teacher quality/coverage, paired quality gain +0.032667. All12 RF guidance settings fail the frozen combined gates: maximum CSR gain 0.063333 (<0.10), with quality 0.622000 at that setting. DDPM best150-epoch quality 0.776667 ± 0.008994 (100steps) stays below0.80; its guidance skipped. Run status `development_no_eligible_teacher_guidance` refers to joint handoff, not RF unguided eligibility. No real confirmation/test archives or response training.
+- **Resources / actuals:** Oct15 11:40:46–13:31:22EDT;6636s (1h50m36s), one Tesla V100-SXM2-16GB on scc-202,8cores/32GB/12h request, actual affinity/pools8 and inter-op1. Scheduler failed0/exit0; no restart required. Both trajectories reached150, preserved first100 history and full continuation state.
+- **Files / verification:** JOB_LOG actuals, generated E9 summary/result-manifest, README/research plan completed state. Saved report/selection/source hashes, both150-epoch histories, four snapshot hashes and all66 JSON/NPZ output pairs checked using file-only reads; no model/evaluator/archive decoding. Existing124-test evidence applies to unchanged execution code. No new source/dependency/gate/split changes or new run.
+- **Next:** Commit/push completed result record; leave E9 branch for review. No automatic follow-on, confirmation or threshold relaxation. Discuss a separately preregistered RF guidance diagnosis/repair before further training.
+
+## 2026-10-15 11:38 EDT — E9 submitted; register then release
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; spec `b9d6789`, tested implementation `36c3227`. User explicitly authorized fifty more epochs, both families100→150.
+- **Job / resources:** SCC accepted held `8131672` at11:38:33EDT. qstat confirms1GPU>=16GB,8cores/32GB/43200s, emailabe to configured address. JOB_LOG records submit time, checkpoint/report paths, estimate and pending actual GPU/start/end/runtime. No duplicate training job was present.
+- **Verification / limits:** Parent-only guarded preflight passes all artifact/source hashes and confirms optimizer/global39100, next101, one CUDA RNG state for both.124-test/tiny-smoke/lint evidence applies to unchanged execution code; only registration docs change. No formal training while held; real confirmation/test access remains unauthorized. Estimated2–4h after scheduling from saved E8 timings; outcome and CUDA continuation pending.
+- **Next:** Commit/push registration, verify clean tree, release8131672 and check initial scheduler state once; no continuous logs/monitoring. Keep branch/source stable while running. At user's next check-in record progress or actual completion/GPU/runtime, and report all outcomes without changing gates.
+
+## 2026-10-15 — E9 verified and ready for approved submission
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; preregistration `b9d6789`, E8 merged `2542589`/handoff `d0ed4fe`.
+- **Files / behavior:** New `capacity_extension.py` and SCC script reuse unchanged E8 training/evaluation engine through a separate bounded config and validated state-import adapter. Both full epoch100 states continue101–150 in an isolated root; current model/AdamW/EMA/RNG/global step/history preserved. Epoch100 control bytes retained; generated paired100→150 metrics and explicit parent/source/spec lineage. Atomic per-epoch recovery, idempotent import and cached replay. Default has no confirmation flag and always stops before real confirmation.
+- **Verification:** Sequential two-core full suite **124 tests passed (94.848s)**, including tiny synthetic end-to-end continuation/interruption/replay. Both-family continuation matches uninterrupted model/EMA/optimizer/RNG exactly; mismatches, corrupted parent/child fingerprints, interrupted import and CUDA RNG count rejection tested. Frozen E1–E8 paths all match. Parent-only preflight verifies both checkpoint hashes, next_epoch101, optimizer/global39100 and one CUDA RNG state. Ruff lint/format/annotation checks, compile/shell/diff pass. Full static type checker unavailable; no dependencies added. Evidence in E9 verification.json, parent-preflight.json and ignored runs/e9-verification.log.
+- **Compute / limits:** Saved E8 timings generate2.06GPU-hour unguided planning estimate;3.43 including heuristic conditional guidance allowance, on comparable V100. Plan2–4h after scheduling,12h maximum,1GPU>=16GB/8cores/32GB/email bea. Cross-GPU numerical identity, actual GPU continuation and quality improvement remain unverified. No real confirmation/test archive opened.
+- **Authorization / next:** User explicitly authorizes training fifty more epochs and prior direct SCC submissions; use verified SSH access despite stale AGENTS note that this session cannot reach SCC. Commit/push tested code, submit held, record JOB_LOG/UPDATES then release from clean tree. No continuous monitoring or automatic confirmation/submission.
+
+## 2026-10-15 — E9 preregistered: fifty-epoch exact continuation
+
+- **Work unit / branch:** Allocate E9 / `E9-mnist-150-epochs` from clean merged main `d0ed4fe`; E8 merge `2542589`.
+- **Authorization / protocol:** User authorizes both teachers100→150. Register spec before implementation/execution: preserve optimizer/model/EMA/RNG, settings, frozen E6 evaluation and paired seeds; isolated child lineage and epoch100/150 comparison. Existing E1–E8 sources and parent checkpoints remain immutable. Default stops before real confirmation even on development pass.
+- **Budget / next:** One GPU>=16GB, eight cores/32GB/12h, begin/end/abort email. Measure cost from E8 histories; initially2–4h unguided, longer if guidance is eligible. Implement/test the validated bridge sequentially at two local cores, then submit only tested clean code and register job. No confirmation/test access or dependency additions.
+
 ## 2026-10-15 — E8 merge approved before E9 continuation
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; completed result commit `d3e8fa3`. User now authorizes fifty more epochs for both families, registered separately as E9 after merging E8.

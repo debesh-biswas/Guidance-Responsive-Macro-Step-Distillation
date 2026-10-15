@@ -1,0 +1,14 @@
+{
+  "source": "reports/e8-mnist-capacity-teacher.json",
+  "source_sha256": "d4f4e2ce1294f00ceed6b1b7bfd8eea5cff0085fa62720b38e0fe09b1d53ba0a",
+  "parent_gpu": "Tesla V100-SXM2-16GB",
+  "parent_job": "8118391",
+  "additional_training_seconds": {
+    "flow": 2560.135773064685,
+    "diffusion": 2565.0280256793485
+  },
+  "unguided_planning_gpu_hours": 2.057989956516751,
+  "conditional_guidance_planning_gpu_hours": 3.428069073225263,
+  "requested_hours": 12,
+  "limitations": "V100 reference; margins heuristic, not bounds. Guidance cost unmeasured. Queue delay excluded. No confirmation."
+}

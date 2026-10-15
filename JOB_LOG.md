@@ -4,6 +4,27 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8131672 — E9 continue MNIST teachers100→150
+
+- **Description:** Continue both E8 RF/DDPM teachers for fifty additional epochs from full current-model/AdamW/EMA/RNG recovery. Preserve epoch100 control, save epoch150 and run the fixed development sampler grid with unchanged E6 evaluation/gates. No real confirmation or response training.
+- **Branch / commits:** `E9-mnist-150-epochs`; preregistration `b9d6789`, tested implementation `36c32272485dc52f5c905111efed2805f577ef68`. Clean executed HEAD `293247e5a6f92ba95d2b54f1bb97cb2d04b3597b`. Parent job8118391 / clean source6a95d03, artifacts pinned by E8 result-manifest.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-15 11:38:33 EDT via `scc1`, held while registering job metadata, then released from the clean registered tree.
+- **Started:** 2026-10-15 11:40:46 EDT.
+- **Ended:** 2026-10-15 13:31:22 EDT.
+- **Status:** Completed (`failed=0`, `exit_status=0`); no eligible teacher-and-guidance handoff.
+- **Requested resources:** 1 GPU>=16GB,8 CPU cores,4GB/core (32GB total),12h walltime (`h_rt=43200`). Actual qstat verifies all resources and parallel omp8/range8. Numerical affinity/pools <=8, inter-op1.
+- **Execution host / GPU:** `scc-202.scc.bu.edu`; one allocated Tesla V100-SXM2-16GB (16,384MiB). Node-wide listing includes four physical GPUs; job used one.
+- **Actual runtime:** 6,636seconds (1h50m36s), scheduler start to end.
+- **Estimated duration:** About2–4h after start on comparable V100; generated saved-timing planning estimates2.06GPUh unguided /3.43GPUh conditional guidance. Heuristic margins, not bounds; queue delay additional. Check in about3h after begin email or at end/abort notification.
+- **Recovery:** `results/E9-mnist-150-epochs/models/{flow,diffusion}-recovery.pt`, atomic every epoch. Validated full parent-state import starts101 without rerunning1–100; subsequent same-command submissions reuse advanced recovery and completed sampling caches. Resume validates source/spec/config/input hashes and parent lineage; incompatible state fails instead of resetting. At most unfinished epoch/unit repeats; no automatic scheduler resubmission.
+- **Email:** Begin/end/abort to `dbeeby@bu.edu`; qstat verified `mail_options=abe`.
+- **Scheduler output:** `runs/grmd-e9.o8131672`.
+- **Generated outputs:** `reports/e9-mnist-150-epochs.json/.md`; child snapshots100/150, per-seed NPZ/JSON/grid caches, paired changes and selection under ignored `results/E9-mnist-150-epochs/`. All formal outputs present; both150-epoch histories, four retained milestone hashes and all66 completed unit JSON/NPZ pairs verified.
+- **Verification:** 124 tests passed (94.848s), tiny synthetic end-to-end interruption/replay and exact continuation both families; parent preflight hashes/optimizer39100/next101 match. No real confirmation/test archives opened. Formal CUDA continuation succeeded; checkpoint/software/source provenance and eight-core affinity/pools verified. No restart required.
+
+- **Result:** RF epoch150/100steps unguided quality 0.807333 ± 0.001886 passes teacher quality/coverage, paired quality gain +0.032667. All12 RF guidance settings fail the frozen combined gates: maximum CSR gain 0.063333 (<0.10), with quality 0.622000 at that setting. DDPM best150-epoch quality 0.776667 ± 0.008994 (100steps) stays below0.80; its guidance skipped. Both selections null; no confirmation/response run. Generated evidence: `experiments/E9-mnist-150-epochs/summary.md` and `result-manifest.json`.
+
 ## Job 8118391 — E8 capacity-scaled MNIST teacher
 
 - **Description:** Train independent 6,469,889-parameter RF/DDPM teachers with AdamW, warmup/clipping/EMA; compare exact 20/50/100 snapshots and fixed dev-only Euler/DDIM grid with frozen E6 evaluation. Default execution stops before real confirmation, including after a dev pass.
