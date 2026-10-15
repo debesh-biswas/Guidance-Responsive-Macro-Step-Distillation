@@ -524,7 +524,7 @@ def diagnose(
             loaded[(None, 0.0)][0],
             loaded[(item["tau"], item["strength"])][0],
         )
-        fig, axes = plt.subplots(2, 6, figsize=(13, 4.8), facecolor="white")
+        fig, axes = plt.subplots(2, 6, figsize=(13, 6.2), facecolor="white")
         for row, arrays in enumerate((baseline, guided)):
             flags = component_flags(arrays, payload["threshold"])
             for index in range(6):
@@ -549,7 +549,7 @@ def diagnose(
                 if index == 0:
                     ax.set_ylabel("unguided" if row == 0 else "guided")
         fig.suptitle(f"{item['name']}: paired first six rows, seed131")
-        fig.tight_layout()
+        fig.tight_layout(h_pad=3)
         fig.savefig(
             output / f"{item['name']}-first-six.png", dpi=300, facecolor="white"
         )

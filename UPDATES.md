@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-15 — A7 saved diagnosis collected; final figure review
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; analysis execution `fe99436`, source tree clean before outputs; affinity/pools2.
+- **Evidence:** Read only pinned39 RF NPZ/JSON pairs, E9 report/state/manifest. All paired identities/targets/teacher hashes and reconstructed quality/CSR/components/histograms agree; no nonfinite outputs. Save report, all-setting summary, two trend/transition figures and twelve first-six paired grids.
+- **Findings:** Confidence-only is the largest lost-quality stratum averaged over settings; both confidence and membership deteriorate with strong guidance. Late weak guidance preserves quality but barely changes CSR. A near-floor float32 quality decision is disclosed; that setting independently fails CSR, so the handoff failure does not depend on rounding. No claim identifies internal gradients or proves that more training fixes this.
+- **Visual correction / next:** Increase paired-grid height/padding after review found cramped second-row labels; this changes plotting only. Commit collected evidence/code, finish current sequential verification, regenerate figures from committed clean source, then commit final manifest and merge. No models/evaluator calls in analysis, no archives/checkpoints read, no SCC/new jobs.
+
 ## 2026-10-15 — A7 file-only diagnosis implemented and verified
 
 - **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope registration `5621cff`, prior E9 merge `12fa2cc`.
