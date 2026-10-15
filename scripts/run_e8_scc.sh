@@ -3,7 +3,7 @@
 #$ -cwd
 #$ -o runs
 #$ -j y
-#$ -l h_rt=04:00:00
+#$ -l h_rt=12:00:00
 #$ -l gpus=1
 #$ -l gpu_memory=16G
 #$ -l mem_per_core=4G

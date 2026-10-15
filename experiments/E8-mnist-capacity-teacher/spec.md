@@ -105,11 +105,19 @@ Unavailable type tooling is reported; adding it requires approval.
 Estimate total compute from measured CPU throughput, separately training,
 validation, worst-case unguided/guided development and conditional confirmation.
 Any GPU-speed conversion is a stated assumption, not measured GPU throughput.
-One >=16GB GPU/eight cores/32GB host RAM, four-hour ceiling per approved SCC
+One >=16GB GPU/eight cores/32GB host RAM, twelve-hour ceiling per approved SCC
 job mirroring E7; save/resume rather than silently extending limits. Require
 approval if projected work exceeds that ceiling. Email begin/end/abort to
 configured address. `scripts/run_e8_scc.sh` must fail on dirty source and use
 checkpointed recovery; no auto-confirmation flag.
+
+Execution authorization 2026-10-15: user approved submission and requested
+using the available twelve-hour window. This resource-only update is registered
+before the held job is released; it supersedes the original four-hour planning
+cap and implementation-only stop below. BU documents twelve hours as default
+and forty-eight hours as the shared GPU maximum; live `academic-gpu` queue
+reports `h_rt=48:00:00` and includes project `cs505am`. No model, optimizer,
+selection/evaluation rule or confirmation authorization changes.
 
 User CPU-limit clarification before any formal run: never exceed eight cores.
 Run tiny checks/smoke sequentially through the two-core affinity/thread-pool

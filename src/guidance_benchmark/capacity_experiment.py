@@ -381,7 +381,7 @@ def run_capacity(
         "gpus": 1 if device.type == "cuda" else 0,
         "cores": os.environ.get("NSLOTS"),
         "host_memory_gb": 32 if device.type == "cuda" else None,
-        "walltime_seconds": 14400,
+        "walltime_seconds": 43200,
     }
     state["attempts"].append(context)
     _atomic_json(state, state_path)

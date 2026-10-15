@@ -50,11 +50,13 @@ Python/CUDA environment:
 qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation scripts/run_e8_scc.sh
 ```
 
-The script requests one >=16GB GPU, eight cores, 32GB host memory and a four-hour
+The script requests one >=16GB GPU, eight cores, 32GB host memory and a twelve-hour
 ceiling; atomic epoch recovery permits a separately approved resubmission if
 needed. Email begin/end/abort is configured. Record the returned job ID in
 JOB_LOG/UPDATES before releasing a held submission. Never run heavy work on a
-login node. The command above has NOT been executed by this work unit.
+login node. User authorized submission on 2026-10-15; job ID/status is recorded
+in JOB_LOG.md. The twelve-hour ceiling supersedes the original four-hour
+planning cap; the earlier smoke report retains its historical resource note.
 
 Default execution stops at `awaiting_confirmation_approval` after any dev pass.
 The standalone CLI exposes `--allow-confirmation` for a later explicitly

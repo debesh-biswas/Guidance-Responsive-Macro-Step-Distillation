@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8118391 — E8 capacity-scaled MNIST teacher
+
+- **Description:** Train independent 6,469,889-parameter RF/DDPM teachers with AdamW, warmup/clipping/EMA; compare exact 20/50/100 snapshots and fixed dev-only Euler/DDIM grid with frozen E6 evaluation. Default execution stops before real confirmation, including after a dev pass.
+- **Branch / commits:** `E8-mnist-capacity-teacher`; preregistration `ddafee1`, tested implementation `6db2ae1`. Pre-release follow-up records the approved twelve-hour budget, scheduler resources and job ID; executed HEAD comes from run context.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-15 02:23:41 EDT via `scc1`, initially held for registration. Initial four-hour request changed to twelve hours while held, following user steering.
+- **Started:** Pending.
+- **Ended:** Pending.
+- **Status:** Held for registration, then release after committed clean source. Scheduler verifies `hqw` before release.
+- **Requested resources:** 1 GPU >=16 GB, 8 CPU cores, 4 GB memory per core (32 GB total), twelve-hour walltime (`h_rt=43200`). CPU affinity and all numerical pools capped at eight allocated cores; PyTorch inter-op one.
+- **Execution host / GPU:** Pending allocation.
+- **Actual runtime:** Pending.
+- **Estimated duration:** Rough CPU-derived planning range 9.84--49.18 GPU-hours through worst-case development for both families, using unmeasured 10--50x GPU speed assumptions. This is not a GPU benchmark or upper bound. First job capped at twelve hours; check in about 3--4 hours after start for measured progress, or at email notification. Queue delay is additional.
+- **Recovery:** Atomic per-epoch current model/AdamW/EMA/global step/warmup/RNG/loader/noise state; milestone and completed-output integrity checks. Resume automatically when the same script is resubmitted against unchanged execution source/spec/config/inputs. At most the current unfinished epoch or sampling unit is repeated. Completed teachers/units are reused. Checkpoints: `results/E8-mnist-capacity-teacher/models/{flow,diffusion}-recovery.pt`; no automatic resubmission is configured.
+- **Email:** Begin, end and abort to `dbeeby@bu.edu`; scheduler verifies `mail_options=abe`.
+- **Scheduler output:** `runs/grmd-e8.o8118391`.
+- **Generated outputs:** `reports/e8-mnist-capacity-teacher.json/.md`; ignored model/recovery/milestone files, training histories, grids, raw unit NPZ/JSON caches and frozen selection under `results/E8-mnist-capacity-teacher/`.
+- **Result:** Pending. Official tests remain untouched; real confirmation needs separate explicit approval. No continuous monitoring; update actual start/end/GPU/runtime at user-requested check-ins.
+
 ## Job 8101277 — E7 MNIST longer teacher training
 
 - **Description:** Train RF and DDPM teachers continuously to 100 epochs; compare exact EMA snapshots at 20/50/100 with frozen E6 classifiers, samplers and quality gates. Confirm only eligible longer-training selections; no response training.

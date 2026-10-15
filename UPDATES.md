@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-15 02:27 EDT — E8 submitted held; approved twelve-hour budget
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; tested implementation `6db2ae1`, preregistration `ddafee1`.
+- **Authorization / job:** User explicitly approved submission and emphasized restartability, then requested the available twelve-hour window. SCC accepted held job `8118391` at 02:23:41 EDT; no training started during registration.
+- **Resource correction:** Original four-hour cap was a planning choice, not SCC's maximum. Official BU docs list default12h/sharedGPU48h; live `academic-gpu` queue has `h_rt=48:00:00` and includes `cs505am`. Update E8 script, pre-run compute spec, README and recorded walltime metadata to12h. An initial partial qalter replaced resource fields; restored the complete list while held. Final qstat verifies `hqw`, oneGPU>=16GB/eightcores/32GBRAM/43200s and email `abe`. No science/config/evaluator/gate changes.
+- **Files / verification:** JOB_LOG and UPDATES, `scripts/run_e8_scc.sh`, E8 spec/README, metadata-only walltime constant in `capacity_experiment.py`. Existing119-test record and all protected pre-E8 paths verified; restart tests already cover both families' optimizer/EMA/dropout/global/loader/noise RNG and mismatch/corruption rejection. Resource-only follow-up passes Ruff check/format, compile, shell syntax and diff checks; no additional training/sampling smoke repeated. Earlier generated smoke evidence retains its source hashes/historical four-hour note rather than being rewritten.
+- **Persistence / limits:** Atomic bounded epoch checkpoints and completed-unit caches; same-script resubmission validates inputs/config/source/spec and resumes. Queue `rerun=FALSE`: this is application-level restartability, not automatic scheduler relaunch. At most unfinished epoch/unit repeats. CUDA batch128 footprint and runtime remain unmeasured; future check-in uses actual progress. Real confirmation/test access remains unauthorized; default stops before confirmation.
+- **Next:** Commit/push registration/resource adjustment, release held8118391 from a clean worktree, verify initial queue state and stop monitoring. Record actual GPU/timing/results only at user-requested check-ins; leave E8 branch open.
+
 ## 2026-10-15 — E8 prepared and verified; STOP before formal training
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; preregistration `ddafee1`, A6 merged (`e7401b3`, main handoff `29b4070`). User CPU clarification applied; no formal/full training or SCC submission.
