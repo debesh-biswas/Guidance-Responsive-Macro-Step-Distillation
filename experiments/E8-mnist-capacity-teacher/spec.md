@@ -80,7 +80,9 @@ a dev pass. Emit `awaiting_confirmation_approval` with frozen selection. No real
 confirmation read is authorized by the current request. A separate explicit
 `--allow-confirmation` is required after user approval; cannot bypass dev gates.
 On approval only, use unchanged real confirmation bank and new balanced 1,000
-targets with seed 1403 and IDs `e8-confirmation-*`, paired noise 179/181/191.
+targets with the unchanged E7-planned seed 1302 and IDs `e8-confirmation-*`,
+paired noise 163/167/173. E7 never generated confirmation, so these remain
+unused confirmation seeds and preserve the user's same-seed requirement.
 Confirm only selected guided and matching unguided per eligible family; apply
 exact E6 gate. Choose passing family by guided CSR, quality, fewer sampling
 seconds, lexicographic name. Do not tune or fall back after confirmation.
@@ -108,6 +110,11 @@ job mirroring E7; save/resume rather than silently extending limits. Require
 approval if projected work exceeds that ceiling. Email begin/end/abort to
 configured address. `scripts/run_e8_scc.sh` must fail on dirty source and use
 checkpointed recovery; no auto-confirmation flag.
+
+User CPU-limit clarification before any formal run: never exceed eight cores.
+Run tiny checks/smoke sequentially through the two-core affinity/thread-pool
+guard; PyTorch inter-op is one. The SCC launcher applies the same guard up to
+the allocated slots, maximum eight. CPU/BLAS limits are recorded in context.
 
 Stop with A6 merged and E8 implementation/spec/tests/docs committed on its
 separate branch, UPDATES current. DO NOT submit jobs or perform full training.

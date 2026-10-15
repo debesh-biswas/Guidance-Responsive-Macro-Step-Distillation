@@ -29,6 +29,12 @@ Do not start an experiment implementation or run until its hypothesis, protocol,
 
 ### Compute (BU SCC)
 
+- User CPU limit: never use more than eight CPU cores total for agent work.
+  Run verification/smoke commands sequentially with a two-core affinity cap,
+  explicit BLAS/OpenMP limits and one PyTorch inter-op thread. Do not overlap
+  test and smoke processes. Formal approved jobs may use up to their allocated
+  cores, capped at eight. Use `scripts/e8_cpu_guard.py` for E8 commands.
+
 - Heavy work (training, large evaluation) runs on SCC through its batch scheduler, never on login nodes. Develop and smoke-test locally or in this session on tiny inputs only.
 - Job scripts live in `scripts/` and are versioned; each run records the scheduler job ID, requested resources (cores, GPUs, memory, walltime), loaded modules/environment, and node/GPU type alongside the usual run metadata.
 - Long or expensive jobs save atomic restart checkpoints at least once per epoch or equivalent bounded unit. Resume only after validating the checkpoint against the resolved configuration and input hashes.

@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-10-15 — E8 prepared and verified; STOP before formal training
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; preregistration `ddafee1`, A6 merged (`e7401b3`, main handoff `29b4070`). User CPU clarification applied; no formal/full training or SCC submission.
+- **Files / behavior:** New `capacity_unet.py`, `capacity_training.py`, `capacity_experiment.py`, `capacity_smoke.py`, `cpu_budget.py`; guarded check/SCC launchers, tests, spec/README/frozen paths/smoke/verification evidence, root docs and AGENTS CPU rule. No E1–E7 code-path changes; every pre-E8 manifest path verified. Default architecture has **6,469,889** trainable parameters, consistent with explicit base-64 dimensions (not a literal 510M).
+- **Protocol:** Independent RF/DDPM, AdamW lr 2e-4/warmup500/clip1/EMA.999, batch128/max100 epochs, exact20/50/100 snapshots; atomic config/source/input-validated optimizer/EMA/RNG recovery. Fixed dev-only Euler50/100 and DDIM50/100/250 selection; frozen E6 classifiers, threshold, bank and gates. Confirmation seeds/target permutation retain unused E7 plan; default stops for separate real-confirmation approval. No official tests or real confirmation read.
+- **Verification:** Final sequential TWO-CORE guarded full suite **119 tests passed (80.120s)**; guard tests verify every BLAS/OpenMP pool, Linux affinity and PyTorch inter-op1. Exact interrupted CPU resume for both families covers optimizer/warmup/EMA/dropout RNG, corruption/config/input rejection, zero-guidance/sampler equations, immutable selection/cache and approval isolation. Tiny synthetic end-to-end smoke and cached replay pass; default-size tiny CPU throughput measured only after tests exited. Ruff lint/format and annotation lint, compile/shell/diff checks pass. Full static type checker unavailable; no dependency added. Results/commands/source hashes in `verification.json` and `smoke.json`.
+- **Compute:** Latest bounded CPU extrapolation yields **9.84–49.18 conditional GPU-hours** through worst-case development for both families, assuming explicitly UNMEASURED 10–50x CPU throughput plus25% overhead. Confirmation excluded and separately estimated. Tiny-batch scaling, GPU throughput, batch128 VRAM, numerical CUDA recovery and scientific quality improvement remain unverified. Four-hour job ceiling may require separately approved validated resumes; estimate is not an upper bound.
+- **Next / stopping point:** Commit/push this separate E8 branch and stop, leaving main with merged A6. Submit command is documented but NOT executed. Ask before any SCC/full job, real confirmation, dependency/protected input/evaluator/threshold/split change or file deletion. Future checks remain sequential at two cores; approved jobs capped at eight.
+
+
+## 2026-10-15 — E8 CPU budget correction after user-reported crash
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`. User reports another session crash from excess CPU use and limits total cores to eight (allocation approximately eight/nine).
+- **Change:** New `cpu_budget.py` and `scripts/e8_cpu_guard.py` set every OpenMP/MKL/OpenBLAS/BLIS/NumExpr pool, disable nesting, use one PyTorch inter-op thread and pin all existing/future Linux threads to the allowed affinity subset. Verification/smoke use two CPUs sequentially; SCC uses allocated slots capped at eight. No overlapping test/smoke processes going forward. Persist policy in AGENTS and E8 docs/spec; E1–E7 source paths unchanged.
+- **Evidence / limits:** Guard probe confirms affinity `[0,1]`, all eight thread-count variables `2`, PyTorch intra-op `2`, inter-op `1`. Prior test/smoke overlap was too aggressive; the exact crash mechanism is not independently established. New guard tests cover pool/affinity limits and reject over-allocation. Bounded full suite is running alone; bounded smoke follows only after it exits.
+- **Next:** Finish sequential guarded verification, regenerate CPU-throughput estimate, commit/push E8 without a full training or SCC job. No protected data/evaluator changes, dependencies, or repository deletions.
+
 ## 2026-10-15 — E8 registered; implementation only, no formal run
 
 - **Work unit / branch:** Allocate E8 / `E8-mnist-capacity-teacher` from clean merged A6/main `29b4070`.
