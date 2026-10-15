@@ -50,6 +50,13 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    outputs and checkpoint histories before selecting a separately registered
    architecture/objective/sampler repair; more epochs alone have not cleared
    the teacher handoff.
+   A6 now decomposes all saved E7 outputs by confidence/membership, predicted
+   class and epoch, with fixed pass/fail grids. Both components fail across
+   represented classes; recall stays high relative to precision. This is
+   compatible with capacity/training limitations but does not isolate sampler
+   error. See `analysis/A6-e7-quality-diagnosis/summary.md`. The next repair
+   must remain a separately registered joint architecture/optimizer/sampler
+   study with the frozen evaluator and gates.
 9. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh

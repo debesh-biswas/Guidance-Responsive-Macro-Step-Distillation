@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-10-15 — A6 saved-output diagnosis complete
+
+- **Work unit / branch:** A6 / `A6-e7-quality-diagnosis`; spec `9d8f7c5`.
+- **Files / behavior:** New file-only `mnist_saved_diagnosis.py`, three static tests; generated analysis JSON/summary, source/output manifest, component/precision/recall plot and six first-pass/fail grids. All 18 E7 arrays/records and metrics reproduced with hash/config/ID checks; no dataset, checkpoint, confirmation/test or model/evaluator calls.
+- **Findings:** Both confidence and membership contribute to rejection; no nonfinite outputs. All predicted classes present with low conditional quality; no complete class collapse. Precision and confidence improve with duration while recall remains high. Full per-class counts/rates and per-seed uncertainty generated in `analysis/A6-e7-quality-diagnosis/summary.md` and `report.json`; deterministic strata include recognizable proxy-rejected digits and distorted strokes.
+- **Decision:** Capacity and optimization limitations remain plausible; existing fixed-sampler outputs cannot identify sampler causality. Retain requested base-64 architecture and frozen quality gates for the next joint repair; no evidence supports changing evaluators/thresholds/splits. Architecture parameter-count wording still ambiguous; literal specified dimensions take precedence over an approximate count unless user clarifies.
+- **Verification:** Final full suite 108 tests passed; three diagnosis tests pass. Ruff check/format, compile and diff checks pass; available Ruff binary used from shared environment. No installed mypy/pyright/ty/pytype checker found; no dependency added. Analysis records source hashes and dirty analysis working state transparently. Existing suite uses synthetic model fixtures; formal diagnosis uses only saved E7 outputs.
+- **Next:** Merge only after final full verification, record merge reference, then register E8 capacity/optimizer/sampler repair. No SCC/full job, protected change or confirmation/test access authorized.
+
+## 2026-10-15 — A6 registered; resume bounded research work
+
+- **Work unit / branch:** Allocate A6 / `A6-e7-quality-diagnosis` from clean remote-verified main `e46ee20`; presentation branch remains separate.
+- **Scope / acceptance:** User authorizes saved E7-only component/class/trend/grid diagnosis, then a separate capacity-scaled teacher implementation. Register `analysis/A6-e7-quality-diagnosis/spec.md` before analysis; all 18 units, fixed strata and integrity checks. No training, sampling, evaluator calls, data/confirmation/test reads or SCC submission in A6.
+- **Decisions / limits:** Diagnose associations without claiming capacity/sampler/training causality. Only saved prediction labels exist for generated classes. E8 architecture parameter-count text is awaiting clarification while independent A6 work proceeds.
+- **Verification / next:** Clean main/remote and existing tests inspected; no analysis executed yet. Implement/test, commit clean code, run file-only diagnosis, record results and merge A6 before starting E8. Stop before all formal/full jobs and protected changes.
+
 ## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`.
