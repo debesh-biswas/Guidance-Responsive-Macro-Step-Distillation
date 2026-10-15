@@ -1,0 +1,51 @@
+{
+  "verified_at": "2026-10-15T14:39:22.641818+00:00",
+  "preregistration_commit": "b9d6789",
+  "full_suite": {
+    "command": "MPLCONFIGDIR=/tmp/grmd-e9-full .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests",
+    "passed": 124,
+    "seconds": 94.848,
+    "log": "runs/e9-verification.log",
+    "sha256": "14db1a06f26738ba5f756aad747c74fdbf3e2122fbb9a2ac2bed5b66ad104ea9"
+  },
+  "smoke": {
+    "result": "passed within full suite",
+    "test": "ExtensionTests.test_end_to_end_interrupted_child_resume_and_cached_replay",
+    "synthetic_only": true,
+    "cores": 2,
+    "interop": 1,
+    "coverage": [
+      "both families",
+      "parent2 to child3",
+      "interrupted child recovery",
+      "cached replay without generation",
+      "confirmation reader not called",
+      "parent bytes unchanged",
+      "paired deltas"
+    ]
+  },
+  "exact_continuation": "both families: zero-tolerance model/EMA/optimizer/global/noise/loader RNG match uninterrupted tiny run",
+  "checks": {
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "annotation_lint": "passed",
+    "compile": "passed",
+    "bash_syntax": "passed",
+    "frozen_E1_E8_paths": "all matched",
+    "parent_preflight": "parent-preflight.json"
+  },
+  "full_static_type_checker": "unavailable (mypy/pyright/ty/pytype); no dependency installed",
+  "source_sha256": {
+    "src/guidance_benchmark/capacity_extension.py": "fe78f813f0e5461cddc26baa1606f1b16ead73c5fbb5a7ed718a3a277644e4f5",
+    "tests/test_capacity_extension.py": "39535297f53f9e3b1d5f78672ad679146d788570e2eb3ba260fed5ffcca0263b",
+    "scripts/run_e9_scc.sh": "5df5a5c91114fecb3ed958edb9c7d29d17e93d17a8218679c4c3688ae8271c52",
+    "experiments/E9-mnist-150-epochs/parent_preflight.py": "fd4b649963e7f30e4c4f074b5ac1cb49328cf9fb09e84169057574ac778d6c1d",
+    "experiments/E9-mnist-150-epochs/estimate.py": "73553c563bcd72f5236a8fada9dce33bf98ff8479d25530ce51a1d3a613a1888"
+  },
+  "unverified": [
+    "formal CUDA continuation and visible-device RNG compatibility until scheduled",
+    "cross-device numerical identity not guaranteed",
+    "E9 quality improvement and actual duration",
+    "conditional guidance cost"
+  ]
+}

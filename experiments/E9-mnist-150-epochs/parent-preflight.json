@@ -1,0 +1,24 @@
+{
+  "parent_commit": "6a95d036a1be95cd44b0707997f2fce1c885d13a",
+  "frozen_paths": "all matched",
+  "families": {
+    "flow": {
+      "next_epoch": 101,
+      "global_step": 39100,
+      "parameter_count": 6469889,
+      "cuda_rng_states": 1,
+      "parent_artifact_hashes": "all matched",
+      "optimizer_steps": "all 39100"
+    },
+    "diffusion": {
+      "next_epoch": 101,
+      "global_step": 39100,
+      "parameter_count": 6469889,
+      "cuda_rng_states": 1,
+      "parent_artifact_hashes": "all matched",
+      "optimizer_steps": "all 39100"
+    }
+  },
+  "torch_threads": 2,
+  "torch_interop_threads": 1
+}

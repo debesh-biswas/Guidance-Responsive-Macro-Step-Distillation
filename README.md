@@ -4,6 +4,14 @@ An initial guidance-responsive macro-step distillation experiment: a determinist
 
 The benchmark isolates control mechanics before training a student or moving to complex images.
 
+## E9: fifty more MNIST teacher epochs
+
+The [E9 protocol](experiments/E9-mnist-150-epochs/spec.md) continues both E8
+teachers from100 to150 with full optimizer/EMA/RNG recovery and unchanged frozen
+E6 evaluation. E8 and its negative results stay intact. See the [E9 run guide](experiments/E9-mnist-150-epochs/README.md)
+for submission/restart instructions. One GPU, eight cores, twelve-hour limit;
+about2–4h on a comparable V100. Real confirmation requires separate approval.
+
 ## MNIST transition (E6)
 
 The registered [E6 protocol](experiments/E6-mnist-teacher-calibration/spec.md)

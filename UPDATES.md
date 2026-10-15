@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-15 — E9 verified and ready for approved submission
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; preregistration `b9d6789`, E8 merged `2542589`/handoff `d0ed4fe`.
+- **Files / behavior:** New `capacity_extension.py` and SCC script reuse unchanged E8 training/evaluation engine through a separate bounded config and validated state-import adapter. Both full epoch100 states continue101–150 in an isolated root; current model/AdamW/EMA/RNG/global step/history preserved. Epoch100 control bytes retained; generated paired100→150 metrics and explicit parent/source/spec lineage. Atomic per-epoch recovery, idempotent import and cached replay. Default has no confirmation flag and always stops before real confirmation.
+- **Verification:** Sequential two-core full suite **124 tests passed (94.848s)**, including tiny synthetic end-to-end continuation/interruption/replay. Both-family continuation matches uninterrupted model/EMA/optimizer/RNG exactly; mismatches, corrupted parent/child fingerprints, interrupted import and CUDA RNG count rejection tested. Frozen E1–E8 paths all match. Parent-only preflight verifies both checkpoint hashes, next_epoch101, optimizer/global39100 and one CUDA RNG state. Ruff lint/format/annotation checks, compile/shell/diff pass. Full static type checker unavailable; no dependencies added. Evidence in E9 verification.json, parent-preflight.json and ignored runs/e9-verification.log.
+- **Compute / limits:** Saved E8 timings generate2.06GPU-hour unguided planning estimate;3.43 including heuristic conditional guidance allowance, on comparable V100. Plan2–4h after scheduling,12h maximum,1GPU>=16GB/8cores/32GB/email bea. Cross-GPU numerical identity, actual GPU continuation and quality improvement remain unverified. No real confirmation/test archive opened.
+- **Authorization / next:** User explicitly authorizes training fifty more epochs and prior direct SCC submissions; use verified SSH access despite stale AGENTS note that this session cannot reach SCC. Commit/push tested code, submit held, record JOB_LOG/UPDATES then release from clean tree. No continuous monitoring or automatic confirmation/submission.
+
 ## 2026-10-15 — E9 preregistered: fifty-epoch exact continuation
 
 - **Work unit / branch:** Allocate E9 / `E9-mnist-150-epochs` from clean merged main `d0ed4fe`; E8 merge `2542589`.
