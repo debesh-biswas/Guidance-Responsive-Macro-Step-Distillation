@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-15 — A6 registered; resume bounded research work
+
+- **Work unit / branch:** Allocate A6 / `A6-e7-quality-diagnosis` from clean remote-verified main `e46ee20`; presentation branch remains separate.
+- **Scope / acceptance:** User authorizes saved E7-only component/class/trend/grid diagnosis, then a separate capacity-scaled teacher implementation. Register `analysis/A6-e7-quality-diagnosis/spec.md` before analysis; all 18 units, fixed strata and integrity checks. No training, sampling, evaluator calls, data/confirmation/test reads or SCC submission in A6.
+- **Decisions / limits:** Diagnose associations without claiming capacity/sampler/training causality. Only saved prediction labels exist for generated classes. E8 architecture parameter-count text is awaiting clarification while independent A6 work proceeds.
+- **Verification / next:** Clean main/remote and existing tests inspected; no analysis executed yet. Implement/test, commit clean code, run file-only diagnosis, record results and merge A6 before starting E8. Stop before all formal/full jobs and protected changes.
+
 ## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`.
