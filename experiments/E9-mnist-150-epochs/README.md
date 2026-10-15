@@ -50,3 +50,7 @@ Restart by resubmitting the same command against unchanged clean source/spec/
 config/input files. Completed import/training/evaluation units are reused; at most
 an unfinished epoch or unit repeats. No automatic scheduler relaunch. Keep this
 branch active while the job runs. No real confirmation/test data is authorized.
+
+## Completed outcome
+
+Job8131672 completed successfully; both teachers reached150. RF passes the unguided teacher gate, but no guidance setting passes all frozen gates. DDPM remains below the unguided quality floor. See [generated results](summary.md) and [artifact hashes](result-manifest.json). No confirmation or response training occurred. Actual GPU and scheduler timing are in JOB_LOG.md. No follow-on run authorized.

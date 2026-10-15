@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-15 — E9 completed: RF teacher passes, guidance handoff fails
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; clean executed `293247e5a6f92ba95d2b54f1bb97cb2d04b3597b`, job8131672.
+- **Outcome:** RF epoch150/100steps unguided quality 0.807333 ± 0.001886 passes teacher quality/coverage, paired quality gain +0.032667. All12 RF guidance settings fail the frozen combined gates: maximum CSR gain 0.063333 (<0.10), with quality 0.622000 at that setting. DDPM best150-epoch quality 0.776667 ± 0.008994 (100steps) stays below0.80; its guidance skipped. Run status `development_no_eligible_teacher_guidance` refers to joint handoff, not RF unguided eligibility. No real confirmation/test archives or response training.
+- **Resources / actuals:** Oct15 11:40:46–13:31:22EDT;6636s (1h50m36s), one Tesla V100-SXM2-16GB on scc-202,8cores/32GB/12h request, actual affinity/pools8 and inter-op1. Scheduler failed0/exit0; no restart required. Both trajectories reached150, preserved first100 history and full continuation state.
+- **Files / verification:** JOB_LOG actuals, generated E9 summary/result-manifest, README/research plan completed state. Saved report/selection/source hashes, both150-epoch histories, four snapshot hashes and all66 JSON/NPZ output pairs checked using file-only reads; no model/evaluator/archive decoding. Existing124-test evidence applies to unchanged execution code. No new source/dependency/gate/split changes or new run.
+- **Next:** Commit/push completed result record; leave E9 branch for review. No automatic follow-on, confirmation or threshold relaxation. Discuss a separately preregistered RF guidance diagnosis/repair before further training.
+
 ## 2026-10-15 11:38 EDT — E9 submitted; register then release
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; spec `b9d6789`, tested implementation `36c3227`. User explicitly authorized fifty more epochs, both families100→150.

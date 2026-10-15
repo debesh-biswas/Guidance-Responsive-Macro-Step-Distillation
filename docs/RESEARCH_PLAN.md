@@ -65,11 +65,14 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    sampler variations are a joint repair, not an isolated capacity ablation.
    Generated evidence: `experiments/E8-mnist-capacity-teacher/summary.md`;
    frozen protocol: `experiments/E8-mnist-capacity-teacher/spec.md`.
-10. **E9 — exact fifty-epoch MNIST continuation:** preregistered and user-authorized
-   in `experiments/E9-mnist-150-epochs/spec.md`. Continue both full E8 recovery
-   states100→150 with optimizer/EMA/RNG and all other choices fixed, preserving
-   parent artifacts. Compare paired100/150 development grids with frozen E6 gates;
-   real confirmation remains separately approval-gated. No E1–E8 source changes.
+10. **E9 — exact fifty-epoch MNIST continuation:** completed; both full E8
+   recovery states continued100→150 with optimizer/EMA/RNG and other choices fixed.
+   RF passes the unguided quality/coverage gate at150, but all RF guidance settings
+   fail the combined frozen guidance gates; DDPM remains below the teacher floor.
+   Joint handoff remains negative; no real confirmation/response run. Generated
+   evidence: `experiments/E9-mnist-150-epochs/summary.md`; registered protocol:
+   `experiments/E9-mnist-150-epochs/spec.md`. Parent artifacts and E1–E8 sources
+   remain unchanged. No additional experiment is authorized.
 11. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
