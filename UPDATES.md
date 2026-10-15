@@ -1,5 +1,34 @@
 # Project Updates
 
+## 2026-10-15 — A7 complete: saved guidance tradeoff documented
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope `5621cff`, implementation `fe99436`, clean final collection `c40db4c`. No model/evaluator calls in analysis; no dataset/checkpoint/confirmation/test access or new scheduler job.
+- **Findings:** At largest-CSR setting t0.3-s0.1, CSR 0.078000→0.141333, quality 0.807333→0.622000; confidence-pass change -0.128000, membership change -0.110667. Confidence-only is the largest lost-quality stratum averaged over all settings; strong guidance harms both components. Late weak guidance preserves quality with negligible CSR gain. No nonfinite outputs. Saved endpoints do not identify an internal-gradient bug or establish more epochs as the fix. Rounding-edge quality failure disclosed separately from independently failing CSR gain; E9 frozen gates unchanged.
+- **Files:** `analysis/A7-e9-guidance-diagnosis/summary.md`, detailed per-seed/component/paired/class `report.json`, two all-setting plots, twelve fixed first-six paired grids, source/output manifest and verification.json; reusable file-only source/static tests. All39 RF saved output pairs validated against committed E9 pins; DDPM report-only context.14 PNGs at300dpi/white background; reviewed corrected target/prediction/status labels. No changes to E1–E9 execution paths. Research plan links diagnosis.
+- **Verification:** Final sequential two-core full suite **127 tests passed (105.764s)**; plot-spacing-only adjustment subsequently verified by successful clean-source file collection and visual review. Ruff lint/format/annotation and compile pass; full static type checker unavailable. Hash manifest checked for every permitted input/output; analysis started with clean source and CPU affinity2. Sample std in A7 explicitly distinguished from E9 population std.
+- **Next:** Commit final artifacts/docs and merge A7, then record merge reference and push. Stop: diagnosis saved; no automatic repair/training/guidance/confirmation run. A future change requires a separate preregistered protocol and user authorization.
+
+## 2026-10-15 — A7 saved diagnosis collected; final figure review
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; analysis execution `fe99436`, source tree clean before outputs; affinity/pools2.
+- **Evidence:** Read only pinned39 RF NPZ/JSON pairs, E9 report/state/manifest. All paired identities/targets/teacher hashes and reconstructed quality/CSR/components/histograms agree; no nonfinite outputs. Save report, all-setting summary, two trend/transition figures and twelve first-six paired grids.
+- **Findings:** Confidence-only is the largest lost-quality stratum averaged over settings; both confidence and membership deteriorate with strong guidance. Late weak guidance preserves quality but barely changes CSR. A near-floor float32 quality decision is disclosed; that setting independently fails CSR, so the handoff failure does not depend on rounding. No claim identifies internal gradients or proves that more training fixes this.
+- **Visual correction / next:** Increase paired-grid height/padding after review found cramped second-row labels; this changes plotting only. Commit collected evidence/code, finish current sequential verification, regenerate figures from committed clean source, then commit final manifest and merge. No models/evaluator calls in analysis, no archives/checkpoints read, no SCC/new jobs.
+
+## 2026-10-15 — A7 file-only diagnosis implemented and verified
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope registration `5621cff`, prior E9 merge `12fa2cc`.
+- **Files / behavior:** New `guidance_saved_diagnosis.py` and static-array tests. Pinned39 RF output pairs (three controls plus36 guided), quality-component reconstruction, fixed-seed row pairing, quality/CSR/match losses and gains, class histograms and all-setting plots/first-six grids. Frozen gate decisions use original unrounded JSON means; no model/data/checkpoint imports or reads in analysis.
+- **Verification:** Sequential two-core full suite127tests passed87.979s; final report/metadata-only refinements followed by all3 targeted tests passing0.251s. Ruff lint/format/annotation checks and compile pass. Existing full static type checker unavailable; no dependencies added. No actual output analysis executed yet.
+- **Discrepancy:** E9 spec says sample std but frozen engine computes population std. A7 explicitly uses sample std and labels original convention; preserve E9 means, artifacts and frozen decisions. Near-floor float32 rounding is reported separately from genuine CSR gate failure.
+- **Next:** Commit code, then run file-only collection from clean source under two-core guard; inspect figures, save generated evidence and limitations, commit/merge. No SCC job, training, sampling, evaluation, new settings or protected archive access.
+
+## 2026-10-15 — A7 registered: saved E9 guidance diagnosis only
+
+- **Work unit / branch:** Allocate A7 / `A7-e9-guidance-diagnosis` from clean main after E9 merge `12fa2cc1da95d86c9454b2733ddf68713f2afa96`. Completed E9 source124-test hashes verified; result branch published.
+- **Scope / acceptance:** User authorizes only saved-output diagnosis and saving findings. Register fixed all-setting RF component, paired-row transition, class and first-six grid analysis in `analysis/A7-e9-guidance-diagnosis/spec.md`. DDPM report-only context. No model/evaluator calls, new samples/training, dataset/confirmation/test/checkpoint reads or scheduler jobs.
+- **Next:** Implement/test file-only reader and reporting, commit code then collect from pinned E9 outputs under two-core guard. Save all-setting evidence/limits, verify, commit and merge A7. No new dependencies or scientific changes.
+
 ## 2026-10-15 — E9 final merge before authorized saved-output diagnosis
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; completed result `6298854`. User requests saved-output diagnosis only.

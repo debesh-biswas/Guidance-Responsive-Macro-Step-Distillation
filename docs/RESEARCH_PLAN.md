@@ -72,7 +72,11 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    Joint handoff remains negative; no real confirmation/response run. Generated
    evidence: `experiments/E9-mnist-150-epochs/summary.md`; registered protocol:
    `experiments/E9-mnist-150-epochs/spec.md`. Parent artifacts and E1–E8 sources
-   remain unchanged. No additional experiment is authorized.
+   remain unchanged. A7 diagnoses the saved RF guidance tradeoff in
+   `analysis/A7-e9-guidance-diagnosis/summary.md`: stronger guidance reduces
+   confidence and pixel membership, while late weak guidance provides little
+   control. This does not identify an internal-gradient cause or establish more
+   epochs as the remedy. No additional experiment is authorized.
 11. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
