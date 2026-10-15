@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-15 — E9 preregistered: fifty-epoch exact continuation
+
+- **Work unit / branch:** Allocate E9 / `E9-mnist-150-epochs` from clean merged main `d0ed4fe`; E8 merge `2542589`.
+- **Authorization / protocol:** User authorizes both teachers100→150. Register spec before implementation/execution: preserve optimizer/model/EMA/RNG, settings, frozen E6 evaluation and paired seeds; isolated child lineage and epoch100/150 comparison. Existing E1–E8 sources and parent checkpoints remain immutable. Default stops before real confirmation even on development pass.
+- **Budget / next:** One GPU>=16GB, eight cores/32GB/12h, begin/end/abort email. Measure cost from E8 histories; initially2–4h unguided, longer if guidance is eligible. Implement/test the validated bridge sequentially at two local cores, then submit only tested clean code and register job. No confirmation/test access or dependency additions.
+
 ## 2026-10-15 — E8 merge approved before E9 continuation
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; completed result commit `d3e8fa3`. User now authorizes fifty more epochs for both families, registered separately as E9 after merging E8.
