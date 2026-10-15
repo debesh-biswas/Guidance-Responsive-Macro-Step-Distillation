@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-15 — E9 final merge before authorized saved-output diagnosis
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; completed result `6298854`. User requests saved-output diagnosis only.
+- **Verification:** All execution/test/helper hashes still match the124-test full-suite record; subsequent changes only results/docs. Both150-epoch histories, preserved100-epoch prefixes/controls and66 unit pairs verified. No need to repeat unchanged numerical checks.
+- **Next:** Merge completed E9, record merge reference, then allocate A7 for saved RF guidance component/paired-transition diagnosis. No new run, model/evaluator call, training or protected archive read.
+
 ## 2026-10-15 — E9 completed: RF teacher passes, guidance handoff fails
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; clean executed `293247e5a6f92ba95d2b54f1bb97cb2d04b3597b`, job8131672.
