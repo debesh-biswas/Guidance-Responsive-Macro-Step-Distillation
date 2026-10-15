@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-15 11:38 EDT — E9 submitted; register then release
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; spec `b9d6789`, tested implementation `36c3227`. User explicitly authorized fifty more epochs, both families100→150.
+- **Job / resources:** SCC accepted held `8131672` at11:38:33EDT. qstat confirms1GPU>=16GB,8cores/32GB/43200s, emailabe to configured address. JOB_LOG records submit time, checkpoint/report paths, estimate and pending actual GPU/start/end/runtime. No duplicate training job was present.
+- **Verification / limits:** Parent-only guarded preflight passes all artifact/source hashes and confirms optimizer/global39100, next101, one CUDA RNG state for both.124-test/tiny-smoke/lint evidence applies to unchanged execution code; only registration docs change. No formal training while held; real confirmation/test access remains unauthorized. Estimated2–4h after scheduling from saved E8 timings; outcome and CUDA continuation pending.
+- **Next:** Commit/push registration, verify clean tree, release8131672 and check initial scheduler state once; no continuous logs/monitoring. Keep branch/source stable while running. At user's next check-in record progress or actual completion/GPU/runtime, and report all outcomes without changing gates.
+
 ## 2026-10-15 — E9 verified and ready for approved submission
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; preregistration `b9d6789`, E8 merged `2542589`/handoff `d0ed4fe`.
