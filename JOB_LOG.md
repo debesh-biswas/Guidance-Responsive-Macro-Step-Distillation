@@ -4,6 +4,25 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8118391 — E8 capacity-scaled MNIST teacher
+
+- **Description:** Train independent 6,469,889-parameter RF/DDPM teachers with AdamW, warmup/clipping/EMA; compare exact 20/50/100 snapshots and fixed dev-only Euler/DDIM grid with frozen E6 evaluation. Default execution stops before real confirmation, including after a dev pass.
+- **Branch / commits:** `E8-mnist-capacity-teacher`; preregistration `ddafee1`, tested implementation `6db2ae1`. Pre-release follow-up records the approved twelve-hour budget, scheduler resources and job ID; clean executed HEAD `6a95d036a1be95cd44b0707997f2fce1c885d13a`.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-15 02:23:41 EDT via `scc1`, initially held for registration. Initial four-hour request changed to twelve hours while held, following user steering.
+- **Started:** 2026-10-15 02:33:29 EDT.
+- **Ended:** 2026-10-15 05:47:18 EDT.
+- **Status:** Completed (`failed=0`, `exit_status=0`); scientific development gate failed.
+- **Requested resources:** 1 GPU >=16 GB, 8 CPU cores, 4 GB memory per core (32 GB total), twelve-hour walltime (`h_rt=43200`). CPU affinity and all numerical pools capped at eight allocated cores; PyTorch inter-op one.
+- **Execution host / GPU:** `scc-203.scc.bu.edu`; one allocated Tesla V100-SXM2-16GB (16,384 MiB). Node-wide listing shows four physical GPUs; one requested/used.
+- **Actual runtime:** 11,629 seconds (3h 13m 49s), scheduler start to end.
+- **Estimated duration:** Rough CPU-derived planning range 9.84--49.18 GPU-hours through worst-case development for both families, using unmeasured 10--50x GPU speed assumptions. This is not a GPU benchmark or upper bound. First job capped at twelve hours; check in about 3--4 hours after start for measured progress, or at email notification. Queue delay is additional.
+- **Recovery:** Atomic per-epoch current model/AdamW/EMA/global step/warmup/RNG/loader/noise state; milestone and completed-output integrity checks. Resume automatically when the same script is resubmitted against unchanged execution source/spec/config/inputs. At most the current unfinished epoch or sampling unit is repeated. Completed teachers/units are reused. Checkpoints: `results/E8-mnist-capacity-teacher/models/{flow,diffusion}-recovery.pt`; no automatic resubmission is configured.
+- **Email:** Begin, end and abort to `dbeeby@bu.edu`; scheduler verifies `mail_options=abe`.
+- **Scheduler output:** `runs/grmd-e8.o8118391`.
+- **Generated outputs:** `reports/e8-mnist-capacity-teacher.json/.md`; ignored model/recovery/milestone files, training histories, grids, raw unit NPZ/JSON caches and frozen selection under `results/E8-mnist-capacity-teacher/`.
+- **Result:** `development_no_eligible_teacher_guidance`. Both 100-epoch histories, six snapshots and all 45 unguided arm-seed units verified. flow epoch100/100steps quality 0.774667 ± 0.010873; diffusion epoch100/250steps quality 0.765333 ± 0.005249. Every candidate remains below 0.80 quality, so no guidance/confirmation or response training. Generated table and hashes: `experiments/E8-mnist-capacity-teacher/summary.md` and `result-manifest.json`. No restart was needed; official tests and real confirmation remain untouched.
+
 ## Job 8101277 — E7 MNIST longer teacher training
 
 - **Description:** Train RF and DDPM teachers continuously to 100 epochs; compare exact EMA snapshots at 20/50/100 with frozen E6 classifiers, samplers and quality gates. Confirm only eligible longer-training selections; no response training.

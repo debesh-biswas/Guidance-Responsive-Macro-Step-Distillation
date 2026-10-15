@@ -1,0 +1,293 @@
+{
+  "git_commit": "ddafee13e16336b4382dd76202d70c7a36df2dcd",
+  "git_dirty": true,
+  "hostname": "scc-gf3",
+  "started_at": "2026-10-15T06:15:12.873434+00:00",
+  "ended_at": "2026-10-15T06:15:24.529436+00:00",
+  "pipeline_provenance": {
+    "inputs": {
+      "synthetic": true,
+      "data_seed": 2026,
+      "classifier_seed": 1007,
+      "train_sha256": "49cb0a1a5b6764f9d0b780002ad4ccce306b707810528414895735974872ef20"
+    },
+    "architecture": {
+      "base_channels": 8,
+      "multipliers": [
+        1,
+        2
+      ],
+      "blocks_per_level": 1,
+      "dropout": 0.1,
+      "attention_heads": 4,
+      "norm_groups": 8
+    },
+    "training": {
+      "epochs": 1,
+      "milestones": [
+        1
+      ],
+      "batch_size": 10,
+      "learning_rate": 0.0002,
+      "warmup_steps": 3,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "ema_decay": 0.999,
+      "diffusion_steps": 10
+    },
+    "sampler_grid": {
+      "flow": [
+        2,
+        4
+      ],
+      "diffusion": [
+        2,
+        4
+      ]
+    },
+    "metrics_config": {
+      "classifier_epochs": 1,
+      "teacher_epochs": 1,
+      "batch_size": 10,
+      "base_channels": 8,
+      "guidance_width": 8,
+      "evaluator_width": 16,
+      "learning_rate": 0.001,
+      "ema_decay": 0.999,
+      "steps": 2,
+      "diffusion_steps": 10,
+      "reference_per_class": 1,
+      "development_count": 10,
+      "confirmation_count": 10,
+      "development_seeds": [
+        131
+      ],
+      "confirmation_seeds": [
+        163,
+        167,
+        173
+      ],
+      "guidance_times": [
+        0.5
+      ],
+      "strengths": [
+        0.005
+      ],
+      "minimum_accuracy": 0,
+      "minimum_quality": 0,
+      "minimum_class_fraction": 0,
+      "csr_gain": 0,
+      "quality_margin": 1
+    },
+    "threshold": 0.0,
+    "seeds": {
+      "initialization": 301,
+      "loader": 313,
+      "flow_noise": 307,
+      "diffusion_noise": 311,
+      "validation_noise": 401,
+      "development_targets": 1201,
+      "development_noise": [
+        131
+      ],
+      "confirmation_targets": 1302,
+      "confirmation_noise": [
+        163,
+        167,
+        173
+      ]
+    },
+    "spec_sha256": "17f715d679b8328a943c1b8b4cd1f883f6fbf1167462613d249155a9ad5f2d9f",
+    "sources": {
+      "capacity_unet": "a2971a76951afff1aff0edc5d7812c97001ebae2f733645bf1dcd27c57ce6a47",
+      "capacity_training": "fd6b07eb06b83075b1009e06dd1b7ca8f3bebaabf3058bebf913b966af41e2b4",
+      "capacity_experiment": "57cbf22ab722197d6076e3f7dfdeb8517e2317ccf995ed1604b70a6ca78ab495",
+      "cpu_budget": "9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4",
+      "mnist": "202638892292df6a0cb4c2db09b9eefe1da5263c9ee08e82a52806b44451af8b",
+      "mnist_data": "28507b156501633f9a50168cdbb17dbe282c7b2c036814072b5bb3373af91ec7",
+      "teacher": "0ceafd78d12a4050cd60df4678d63e03b3b27a96b0f8bb6c7cbcc63f1e783ec1",
+      "calibration": "235605041418b97c5ce3eb20cd688d8654baf3d0ea45471c0a9424307abf8c25",
+      "response": "dbd6a7f4f1e55751516f93b181ae058a0cc7181d2a4af6b52bfc039ce1b6a82d",
+      "cli": "ffc9c53b2d0866215c5afa04f69bf605f451543f2b039e9fcb4fbff1dccf41e4",
+      "evaluation": "7dfae2bae59c4e93222f373ae8a10c95c3fdaf0a1570ad409b4b1d6cfe61251c"
+    },
+    "device": "cpu",
+    "software": {
+      "python_version": "3.12.11",
+      "torch_version": "2.9.1+cu128",
+      "numpy_version": "2.2.6"
+    }
+  },
+  "synthetic_only": true,
+  "device": "cpu",
+  "threads": 2,
+  "cpu_budget": {
+    "cores": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "2",
+      "OMP_THREAD_LIMIT": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "BLIS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "NUMEXPR_MAX_THREADS": "2"
+    }
+  },
+  "torch_interop_threads": 1,
+  "python": "3.12.11",
+  "torch": "2.9.1+cu128",
+  "numpy": "2.2.6",
+  "machine": "x86_64",
+  "parameter_count": 6469889,
+  "pipeline_status": "awaiting_confirmation_approval",
+  "pipeline_cached_resume": true,
+  "real_archives_opened": false,
+  "formal_jobs_submitted": false,
+  "training_timings": {
+    "flow": {
+      "training_configuration": {
+        "epochs": 1,
+        "milestones": [
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0002,
+        "warmup_steps": 2,
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "diffusion_steps": 1000
+      },
+      "training_examples": 4,
+      "training_seconds": 0.49129369301954284,
+      "training_examples_per_second": 8.14176948907196,
+      "forward_examples": 6,
+      "forward_seconds": 0.1400579689652659,
+      "forward_examples_per_second": 42.839404600305095,
+      "benchmark_batch": 2,
+      "architecture": {
+        "base_channels": 64,
+        "multipliers": [
+          1,
+          2,
+          2
+        ],
+        "blocks_per_level": 2,
+        "dropout": 0.1,
+        "attention_heads": 4,
+        "norm_groups": 8
+      }
+    },
+    "diffusion": {
+      "training_configuration": {
+        "epochs": 1,
+        "milestones": [
+          1
+        ],
+        "batch_size": 2,
+        "learning_rate": 0.0002,
+        "warmup_steps": 2,
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "diffusion_steps": 1000
+      },
+      "training_examples": 4,
+      "training_seconds": 0.450746682996396,
+      "training_examples_per_second": 8.874164028028982,
+      "forward_examples": 6,
+      "forward_seconds": 0.14489024796057492,
+      "forward_examples_per_second": 41.41065450887087,
+      "benchmark_batch": 2,
+      "architecture": {
+        "base_channels": 64,
+        "multipliers": [
+          1,
+          2,
+          2
+        ],
+        "blocks_per_level": 2,
+        "dropout": 0.1,
+        "attention_heads": 4,
+        "norm_groups": 8
+      }
+    }
+  },
+  "estimates": {
+    "flow": {
+      "work": {
+        "train_examples": 5000000,
+        "validation_forward_examples": 500000,
+        "dev_unguided_forward_examples": 675000,
+        "dev_guided_forward_examples": 1818000,
+        "dev_guided_backward_equivalent_examples": 18000,
+        "confirmation_forward_examples": 603000,
+        "confirmation_backward_equivalent_examples": 3000
+      },
+      "cpu_training_hours_extrapolated": 170.58808785400794,
+      "cpu_validation_dev_hours_extrapolated": 20.021223649285577,
+      "cpu_confirmation_hours_extrapolated": 4.0123044863260775,
+      "conditional_gpu_hours_dev_10_to_50x": [
+        4.765232787582338,
+        23.82616393791169
+      ],
+      "conditional_gpu_hours_confirmation_10_to_50x": [
+        0.10030761215815193,
+        0.5015380607907597
+      ]
+    },
+    "diffusion": {
+      "work": {
+        "train_examples": 5000000,
+        "validation_forward_examples": 500000,
+        "dev_unguided_forward_examples": 1800000,
+        "dev_guided_forward_examples": 4518000,
+        "dev_guided_backward_equivalent_examples": 18000,
+        "confirmation_forward_examples": 1503000,
+        "confirmation_backward_equivalent_examples": 3000
+      },
+      "cpu_training_hours_extrapolated": 156.50926492930415,
+      "cpu_validation_dev_hours_extrapolated": 46.297771807226965,
+      "cpu_confirmation_hours_extrapolated": 10.175851979547588,
+      "conditional_gpu_hours_dev_10_to_50x": [
+        5.070175918413279,
+        25.35087959206639
+      ],
+      "conditional_gpu_hours_confirmation_10_to_50x": [
+        0.2543962994886897,
+        1.2719814974434485
+      ]
+    }
+  },
+  "conditional_gpu_hours_dev_total": [
+    9.835408705995617,
+    49.17704352997808
+  ],
+  "assumptions": [
+    "GPU throughput is NOT measured. 10\u201350x CPU throughput is an explicit planning assumption, not evidence.",
+    "Linear tiny-batch extrapolation does not measure batch-128 scaling, VRAM use, or hardware-specific kernels.",
+    "Worst-case guidance for both families; add 25% allowance for classifier, checkpoint and host overhead (unmeasured).",
+    "Four-hour script cap may require approved validated resumes; estimate is not a guaranteed upper bound.",
+    "Confirmation is conditional and excluded from dev total; no real confirmation access authorized."
+  ],
+  "sources": {
+    "capacity_unet": "a2971a76951afff1aff0edc5d7812c97001ebae2f733645bf1dcd27c57ce6a47",
+    "capacity_training": "fd6b07eb06b83075b1009e06dd1b7ca8f3bebaabf3058bebf913b966af41e2b4",
+    "capacity_experiment": "57cbf22ab722197d6076e3f7dfdeb8517e2317ccf995ed1604b70a6ca78ab495",
+    "cpu_budget": "9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4",
+    "mnist": "202638892292df6a0cb4c2db09b9eefe1da5263c9ee08e82a52806b44451af8b",
+    "mnist_data": "28507b156501633f9a50168cdbb17dbe282c7b2c036814072b5bb3373af91ec7",
+    "teacher": "0ceafd78d12a4050cd60df4678d63e03b3b27a96b0f8bb6c7cbcc63f1e783ec1",
+    "calibration": "235605041418b97c5ce3eb20cd688d8654baf3d0ea45471c0a9424307abf8c25",
+    "response": "dbd6a7f4f1e55751516f93b181ae058a0cc7181d2a4af6b52bfc039ce1b6a82d",
+    "cli": "ffc9c53b2d0866215c5afa04f69bf605f451543f2b039e9fcb4fbff1dccf41e4",
+    "evaluation": "7dfae2bae59c4e93222f373ae8a10c95c3fdaf0a1570ad409b4b1d6cfe61251c",
+    "capacity_smoke": "4e659b31192ff39b82bfe959f37fbaa1642081c0e56e2e33aa5371ddf53a2e47"
+  },
+  "elapsed_seconds": 11.964997495990247
+}

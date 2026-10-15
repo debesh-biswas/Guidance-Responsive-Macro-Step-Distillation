@@ -28,6 +28,13 @@ Begin/end/abort email is enabled. Reports are generated in `reports/`, with
 raw outputs and fixed-order sample grids under the results directory. The
 official MNIST test set and disk test archives remain untouched.
 
+E8's [capacity-teacher implementation](experiments/E8-mnist-capacity-teacher/README.md)
+was tested after the [A6 saved-output diagnosis](analysis/A6-e7-quality-diagnosis/summary.md).
+It uses a new 6,469,889-parameter U-Net and leaves all E1–E7 paths unchanged.
+Job 8118391 completed, but neither teacher passed the frozen quality floor;
+see [generated E8 results](experiments/E8-mnist-capacity-teacher/summary.md).
+Guidance and confirmation were skipped. No follow-on job is authorized.
+
 E6 failed its development quality gate. The registered
 [E7 duration study](experiments/E7-mnist-longer-training/spec.md) now compares
 exact EMA snapshots at 20/50/100 epochs for both teachers, keeping the E6

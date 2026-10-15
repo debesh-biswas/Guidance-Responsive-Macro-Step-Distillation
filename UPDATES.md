@@ -1,5 +1,54 @@
 # Project Updates
 
+## 2026-10-15 — E8 merge approved before E9 continuation
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; completed result commit `d3e8fa3`. User now authorizes fifty more epochs for both families, registered separately as E9 after merging E8.
+- **Verification:** Sequential two-core guarded full suite: 119 tests passed in84.392s. E8 negative results, frozen sources and original epoch100 artifacts retained. No additional model run or protected data access.
+- **Next:** Merge E8 into main, record merge reference, then preregister E9 exact optimizer/EMA/RNG continuation to150 in a separate branch. Twelve-hour/eight-core SCC budget and email retained; confirmation still requires separate approval.
+
+## 2026-10-15 — E8 completed; quality improves but development gate fails
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`, current clean executed `6a95d036a1be95cd44b0707997f2fce1c885d13a`.
+- **Outcome:** Job `8118391` completed successfully, scientific status `development_no_eligible_teacher_guidance`. Best development summaries generated from JSON: flow epoch100/100steps quality 0.774667 ± 0.010873; diffusion epoch100/250steps quality 0.765333 ± 0.005249. Both below unchanged0.80 floor; all guidance grids skipped, null selections, no confirmation or response run. This joint architecture/optimizer/sampler repair improves observed quality over E7, but does not isolate a causal capacity benefit or establish a passing handoff.
+- **Files / artifacts:** Generated `summary.md`, `result-manifest.json`, JOB_LOG actuals, root/E8 README and research-plan completed outcome. Full ignored report retains all15 candidates/three generation seeds, uncertainty, work/metrics and source/input/config provenance. Verified both100-epoch histories, all6 milestone hashes and all45 unit JSON/NPZ hashes. No model calls or archive decoding needed to record results.
+- **Resources / actuals:** Tesla V100-SXM2-16GB on scc-203; Oct15 02:33:29–05:47:18 EDT,11629s (3h13m49s), scheduler failed0/exit0. Actual CPU affinity8, intra-op8/inter-op1 and BLAS/OpenMP8 recorded. No twelve-hour timeout or restart required. CPU-derived forecast was conservative; use measured3.23GPU-hours for this unguided-only run, not a forecast for unexecuted guidance/confirmation.
+- **Verification / limits:** Scheduler and clean run context agree; source hashes and caches match. Existing119-test verification applies to execution code; later change only walltime metadata/request. Documentation-only result collection needs no model/test rerun. No evaluation procedure or frozen threshold/split changes. Real confirmation/test archives remain unopened.
+- **Next:** Commit/push complete negative result record on E8 for review. No automatic follow-on run, gate relaxation or new experiment. A separate preregistered diagnosis would be needed before another repair; await user's instruction. Keep branch unmerged during this results review.
+
+
+## 2026-10-15 02:27 EDT — E8 submitted held; approved twelve-hour budget
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; tested implementation `6db2ae1`, preregistration `ddafee1`.
+- **Authorization / job:** User explicitly approved submission and emphasized restartability, then requested the available twelve-hour window. SCC accepted held job `8118391` at 02:23:41 EDT; no training started during registration.
+- **Resource correction:** Original four-hour cap was a planning choice, not SCC's maximum. Official BU docs list default12h/sharedGPU48h; live `academic-gpu` queue has `h_rt=48:00:00` and includes `cs505am`. Update E8 script, pre-run compute spec, README and recorded walltime metadata to12h. An initial partial qalter replaced resource fields; restored the complete list while held. Final qstat verifies `hqw`, oneGPU>=16GB/eightcores/32GBRAM/43200s and email `abe`. No science/config/evaluator/gate changes.
+- **Files / verification:** JOB_LOG and UPDATES, `scripts/run_e8_scc.sh`, E8 spec/README, metadata-only walltime constant in `capacity_experiment.py`. Existing119-test record and all protected pre-E8 paths verified; restart tests already cover both families' optimizer/EMA/dropout/global/loader/noise RNG and mismatch/corruption rejection. Resource-only follow-up passes Ruff check/format, compile, shell syntax and diff checks; no additional training/sampling smoke repeated. Earlier generated smoke evidence retains its source hashes/historical four-hour note rather than being rewritten.
+- **Persistence / limits:** Atomic bounded epoch checkpoints and completed-unit caches; same-script resubmission validates inputs/config/source/spec and resumes. Queue `rerun=FALSE`: this is application-level restartability, not automatic scheduler relaunch. At most unfinished epoch/unit repeats. CUDA batch128 footprint and runtime remain unmeasured; future check-in uses actual progress. Real confirmation/test access remains unauthorized; default stops before confirmation.
+- **Next:** Commit/push registration/resource adjustment, release held8118391 from a clean worktree, verify initial queue state and stop monitoring. Record actual GPU/timing/results only at user-requested check-ins; leave E8 branch open.
+
+## 2026-10-15 — E8 prepared and verified; STOP before formal training
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; preregistration `ddafee1`, A6 merged (`e7401b3`, main handoff `29b4070`). User CPU clarification applied; no formal/full training or SCC submission.
+- **Files / behavior:** New `capacity_unet.py`, `capacity_training.py`, `capacity_experiment.py`, `capacity_smoke.py`, `cpu_budget.py`; guarded check/SCC launchers, tests, spec/README/frozen paths/smoke/verification evidence, root docs and AGENTS CPU rule. No E1–E7 code-path changes; every pre-E8 manifest path verified. Default architecture has **6,469,889** trainable parameters, consistent with explicit base-64 dimensions (not a literal 510M).
+- **Protocol:** Independent RF/DDPM, AdamW lr 2e-4/warmup500/clip1/EMA.999, batch128/max100 epochs, exact20/50/100 snapshots; atomic config/source/input-validated optimizer/EMA/RNG recovery. Fixed dev-only Euler50/100 and DDIM50/100/250 selection; frozen E6 classifiers, threshold, bank and gates. Confirmation seeds/target permutation retain unused E7 plan; default stops for separate real-confirmation approval. No official tests or real confirmation read.
+- **Verification:** Final sequential TWO-CORE guarded full suite **119 tests passed (80.120s)**; guard tests verify every BLAS/OpenMP pool, Linux affinity and PyTorch inter-op1. Exact interrupted CPU resume for both families covers optimizer/warmup/EMA/dropout RNG, corruption/config/input rejection, zero-guidance/sampler equations, immutable selection/cache and approval isolation. Tiny synthetic end-to-end smoke and cached replay pass; default-size tiny CPU throughput measured only after tests exited. Ruff lint/format and annotation lint, compile/shell/diff checks pass. Full static type checker unavailable; no dependency added. Results/commands/source hashes in `verification.json` and `smoke.json`.
+- **Compute:** Latest bounded CPU extrapolation yields **9.84–49.18 conditional GPU-hours** through worst-case development for both families, assuming explicitly UNMEASURED 10–50x CPU throughput plus25% overhead. Confirmation excluded and separately estimated. Tiny-batch scaling, GPU throughput, batch128 VRAM, numerical CUDA recovery and scientific quality improvement remain unverified. Four-hour job ceiling may require separately approved validated resumes; estimate is not an upper bound.
+- **Next / stopping point:** Commit/push this separate E8 branch and stop, leaving main with merged A6. Submit command is documented but NOT executed. Ask before any SCC/full job, real confirmation, dependency/protected input/evaluator/threshold/split change or file deletion. Future checks remain sequential at two cores; approved jobs capped at eight.
+
+
+## 2026-10-15 — E8 CPU budget correction after user-reported crash
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`. User reports another session crash from excess CPU use and limits total cores to eight (allocation approximately eight/nine).
+- **Change:** New `cpu_budget.py` and `scripts/e8_cpu_guard.py` set every OpenMP/MKL/OpenBLAS/BLIS/NumExpr pool, disable nesting, use one PyTorch inter-op thread and pin all existing/future Linux threads to the allowed affinity subset. Verification/smoke use two CPUs sequentially; SCC uses allocated slots capped at eight. No overlapping test/smoke processes going forward. Persist policy in AGENTS and E8 docs/spec; E1–E7 source paths unchanged.
+- **Evidence / limits:** Guard probe confirms affinity `[0,1]`, all eight thread-count variables `2`, PyTorch intra-op `2`, inter-op `1`. Prior test/smoke overlap was too aggressive; the exact crash mechanism is not independently established. New guard tests cover pool/affinity limits and reject over-allocation. Bounded full suite is running alone; bounded smoke follows only after it exits.
+- **Next:** Finish sequential guarded verification, regenerate CPU-throughput estimate, commit/push E8 without a full training or SCC job. No protected data/evaluator changes, dependencies, or repository deletions.
+
+## 2026-10-15 — E8 registered; implementation only, no formal run
+
+- **Work unit / branch:** Allocate E8 / `E8-mnist-capacity-teacher` from clean merged A6/main `29b4070`.
+- **Protocol:** `experiments/E8-mnist-capacity-teacher/spec.md`; pin pre-E8 paths in `frozen_paths.json`. New independent configurable base-64 residual/attention U-Net; RF/DDPM, AdamW warmup/clipping/EMA, exact milestone snapshots, fixed dev sampler selection and frozen E6 evaluator/threshold/gates. No E1–E7 path edits. Requested dimensions retained; ambiguous approximate parameter count will be replaced by exact instantiated count.
+- **Authorization / budget:** Tiny CPU synthetic smoke/tests and implementation only. User explicitly forbids SCC/full training and real confirmation/test access without asking. CLI defaults stop after dev even if passing; confirmation needs a separate approval switch. No dependencies or protected changes. Four-hour SCC script ceiling retained; estimate throughput before asking to run.
+- **Next:** Commit spec before implementation/smoke; implement/test and record exact parameter count, CPU throughput and conditional GPU-hour estimate. Stop committed on E8 branch without merging, submitting or full training.
+
 ## 2026-10-15 — A6 saved-output diagnosis complete
 
 - **Work unit / branch:** A6 / `A6-e7-quality-diagnosis`; spec `9d8f7c5`.
