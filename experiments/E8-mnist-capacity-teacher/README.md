@@ -1,9 +1,12 @@
-# E8 implementation handoff
+# E8 completed run and implementation handoff
 
-This is a prepared experiment, not a completed teacher repair. A6 is merged;
-E8 stays on `E8-mnist-capacity-teacher`. No full training or SCC submission is
-authorized by the implementation request. Real confirmation needs a separate
-approval even after development succeeds. Official test sets are never read.
+Job `8118391` completed both teachers and the full unguided development grid,
+but failed the registered quality floor. See [generated results](summary.md)
+and [artifact hashes](result-manifest.json). Actual runtime was 3h13m49s on one
+Tesla V100-SXM2-16GB, with eight-core affinity and inter-op one. No restart
+was needed. Neither guidance nor real confirmation was triggered. A6 is merged;
+E8 stays on `E8-mnist-capacity-teacher` for review. No further run is authorized.
+Official test sets and real confirmation remain untouched.
 
 The new `CapacityUNet` has 6,469,889 trainable parameters with the requested
 base 64, multipliers (1,2,2), two encoder ResBlocks/level and lowest-resolution

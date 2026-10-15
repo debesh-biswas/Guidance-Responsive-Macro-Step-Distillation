@@ -29,10 +29,11 @@ raw outputs and fixed-order sample grids under the results directory. The
 official MNIST test set and disk test archives remain untouched.
 
 E8's [capacity-teacher implementation](experiments/E8-mnist-capacity-teacher/README.md)
-is prepared after the [A6 saved-output diagnosis](analysis/A6-e7-quality-diagnosis/summary.md).
+was tested after the [A6 saved-output diagnosis](analysis/A6-e7-quality-diagnosis/summary.md).
 It uses a new 6,469,889-parameter U-Net and leaves all E1–E7 paths unchanged.
-No formal E8 job has been submitted. Full training and any real confirmation
-read require separate user approval; the default script stops after development.
+Job 8118391 completed, but neither teacher passed the frozen quality floor;
+see [generated E8 results](experiments/E8-mnist-capacity-teacher/summary.md).
+Guidance and confirmation were skipped. No follow-on job is authorized.
 
 E6 failed its development quality gate. The registered
 [E7 duration study](experiments/E7-mnist-longer-training/spec.md) now compares

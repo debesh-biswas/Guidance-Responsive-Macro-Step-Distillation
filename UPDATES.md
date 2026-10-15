@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-10-15 — E8 completed; quality improves but development gate fails
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`, current clean executed `6a95d036a1be95cd44b0707997f2fce1c885d13a`.
+- **Outcome:** Job `8118391` completed successfully, scientific status `development_no_eligible_teacher_guidance`. Best development summaries generated from JSON: flow epoch100/100steps quality 0.774667 ± 0.010873; diffusion epoch100/250steps quality 0.765333 ± 0.005249. Both below unchanged0.80 floor; all guidance grids skipped, null selections, no confirmation or response run. This joint architecture/optimizer/sampler repair improves observed quality over E7, but does not isolate a causal capacity benefit or establish a passing handoff.
+- **Files / artifacts:** Generated `summary.md`, `result-manifest.json`, JOB_LOG actuals, root/E8 README and research-plan completed outcome. Full ignored report retains all15 candidates/three generation seeds, uncertainty, work/metrics and source/input/config provenance. Verified both100-epoch histories, all6 milestone hashes and all45 unit JSON/NPZ hashes. No model calls or archive decoding needed to record results.
+- **Resources / actuals:** Tesla V100-SXM2-16GB on scc-203; Oct15 02:33:29–05:47:18 EDT,11629s (3h13m49s), scheduler failed0/exit0. Actual CPU affinity8, intra-op8/inter-op1 and BLAS/OpenMP8 recorded. No twelve-hour timeout or restart required. CPU-derived forecast was conservative; use measured3.23GPU-hours for this unguided-only run, not a forecast for unexecuted guidance/confirmation.
+- **Verification / limits:** Scheduler and clean run context agree; source hashes and caches match. Existing119-test verification applies to execution code; later change only walltime metadata/request. Documentation-only result collection needs no model/test rerun. No evaluation procedure or frozen threshold/split changes. Real confirmation/test archives remain unopened.
+- **Next:** Commit/push complete negative result record on E8 for review. No automatic follow-on run, gate relaxation or new experiment. A separate preregistered diagnosis would be needed before another repair; await user's instruction. Keep branch unmerged during this results review.
+
+
 ## 2026-10-15 02:27 EDT — E8 submitted held; approved twelve-hour budget
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; tested implementation `6db2ae1`, preregistration `ddafee1`.

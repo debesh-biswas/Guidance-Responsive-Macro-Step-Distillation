@@ -57,14 +57,15 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    error. See `analysis/A6-e7-quality-diagnosis/summary.md`. The next repair
    must remain a separately registered joint architecture/optimizer/sampler
    study with the frozen evaluator and gates.
-9. **E8 — capacity-scaled MNIST teacher:** registered and implemented for
-   review, with tiny synthetic CPU verification only. New configurable
-   residual/attention U-Net, AdamW warmup/clipping/EMA, dev-only sampler grid
-   and unchanged E6 evaluator/gates. Joint repair motivated by A6, not proof
-   of capacity causality. No full training/SCC submission authorized; explicit
-   approval required for real confirmation even after a dev pass. Protocol:
-   `experiments/E8-mnist-capacity-teacher/spec.md`; compute estimate and
-   verification: `experiments/E8-mnist-capacity-teacher/README.md`.
+9. **E8 — capacity-scaled MNIST teacher:** completed; negative development
+   outcome (`development_no_eligible_teacher_guidance`). Both teachers reached
+   100 epochs; all milestone/sampler candidates remain below the unchanged
+   quality floor despite substantial improvement over E7. Guidance grids and
+   confirmation were skipped. New residual/attention U-Net plus AdamW and
+   sampler variations are a joint repair, not an isolated capacity ablation.
+   Generated evidence: `experiments/E8-mnist-capacity-teacher/summary.md`;
+   frozen protocol: `experiments/E8-mnist-capacity-teacher/spec.md`. No next
+   experiment is authorized; diagnose existing outputs before any new repair.
 10. **Future approximate-state response:** may be registered using the
    frozen passing E5 model, but defer it during the MNIST transition. Any
    subsequent model tuning requires development-only selection and fresh
