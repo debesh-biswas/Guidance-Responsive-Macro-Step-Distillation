@@ -7,7 +7,8 @@
 - **Findings:** Both confidence and membership contribute to rejection; no nonfinite outputs. All predicted classes present with low conditional quality; no complete class collapse. Precision and confidence improve with duration while recall remains high. Full per-class counts/rates and per-seed uncertainty generated in `analysis/A6-e7-quality-diagnosis/summary.md` and `report.json`; deterministic strata include recognizable proxy-rejected digits and distorted strokes.
 - **Decision:** Capacity and optimization limitations remain plausible; existing fixed-sampler outputs cannot identify sampler causality. Retain requested base-64 architecture and frozen quality gates for the next joint repair; no evidence supports changing evaluators/thresholds/splits. Architecture parameter-count wording still ambiguous; literal specified dimensions take precedence over an approximate count unless user clarifies.
 - **Verification:** Final full suite 108 tests passed; three diagnosis tests pass. Ruff check/format, compile and diff checks pass; available Ruff binary used from shared environment. No installed mypy/pyright/ty/pytype checker found; no dependency added. Analysis records source hashes and dirty analysis working state transparently. Existing suite uses synthetic model fixtures; formal diagnosis uses only saved E7 outputs.
-- **Next:** Merge only after final full verification, record merge reference, then register E8 capacity/optimizer/sampler repair. No SCC/full job, protected change or confirmation/test access authorized.
+- **Commit / merge:** Results `21101ee`, merge `e7401b3`; clean main is identical to the full-suite-tested A6 tree. This branch follow-up records the verified merge reference and fast-forwards main.
+- **Next:** Register E8 capacity/optimizer/sampler repair. No SCC/full job, protected change or confirmation/test access authorized.
 
 ## 2026-10-15 — A6 registered; resume bounded research work
 
