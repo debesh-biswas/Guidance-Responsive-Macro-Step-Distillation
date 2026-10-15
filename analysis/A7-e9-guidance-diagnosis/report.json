@@ -6606,9 +6606,9 @@
     }
   ],
   "std_convention": "sample (ddof=1); original E9 engine uses population std, means and gates unchanged",
-  "analysis_commit": "fe994362fdbd629e2dfc70509288070475400d69",
+  "analysis_commit": "c40db4ce32665a6ed11a2c3150bb1d25676aa698",
   "git_dirty_before_outputs": false,
-  "started_at": "2026-10-15T18:27:42.303084+00:00",
+  "started_at": "2026-10-15T18:32:15.814806+00:00",
   "software": {
     "python": "3.12.11",
     "numpy": "2.2.6",
@@ -6626,10 +6626,10 @@
   },
   "git_dirty_after_figures": true,
   "source_sha256": {
-    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/guidance_saved_diagnosis.py": "2779d50431805f6e9eb1baacb3fee6fb904e833388bd9824f5d8167852e05ff5",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/guidance_saved_diagnosis.py": "a05f0c91baee18dc4e6dc8266029ed465132cf4477ca301fba0fe99d190d3187",
     "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/mnist_saved_diagnosis.py": "aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719"
   },
-  "ended_at": "2026-10-15T18:27:54.020311+00:00",
+  "ended_at": "2026-10-15T18:32:28.567429+00:00",
   "spec_sha256": "5792b2d3f1901a05fba4cc13ebff1579ffb5c5e701065771345d566adac15548",
   "grid_rows": {
     "t0.3-s0.005": [

@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-10-15T18:33:29.450488+00:00",
+  "full_suite": {
+    "passed": 127,
+    "seconds": 105.764,
+    "command": "MPLCONFIGDIR=/tmp/grmd-a7-final .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests",
+    "log": "runs/a7-verification.log",
+    "log_sha256": "a6851a02cfd95818442d8012d70f6cffbcad4cf47d70a760b4ab051cdf908cab"
+  },
+  "file_analysis_command": "MPLCONFIGDIR=/tmp/grmd-a7-analysis .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.guidance_saved_diagnosis",
+  "checks": {
+    "39_unit_pairs": "all pins/config/metrics/targets/IDs checked",
+    "input_output_manifest": "all hashes verified",
+    "PNG_count": 14,
+    "visual_review": "paired target/prediction/status labels readable after spacing adjustment",
+    "nonfinite_rate": "zero in all saved RF settings",
+    "source_clean_at_analysis_start": true,
+    "ruff_lint_format_annotation": "passed",
+    "full_static_type_checker": "unavailable; no dependency installed"
+  },
+  "source_sha256": "a05f0c91baee18dc4e6dc8266029ed465132cf4477ca301fba0fe99d190d3187",
+  "scope": "File-only analysis; existing suite uses synthetic fixtures. No real dataset/checkpoint/confirmation/test/model/evaluator reads or calls in collection; no scheduler job."
+}

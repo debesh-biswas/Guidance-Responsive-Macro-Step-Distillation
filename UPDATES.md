@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-15 — A7 complete: saved guidance tradeoff documented
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope `5621cff`, implementation `fe99436`, clean final collection `c40db4c`. No model/evaluator calls in analysis; no dataset/checkpoint/confirmation/test access or new scheduler job.
+- **Findings:** At largest-CSR setting t0.3-s0.1, CSR 0.078000→0.141333, quality 0.807333→0.622000; confidence-pass change -0.128000, membership change -0.110667. Confidence-only is the largest lost-quality stratum averaged over all settings; strong guidance harms both components. Late weak guidance preserves quality with negligible CSR gain. No nonfinite outputs. Saved endpoints do not identify an internal-gradient bug or establish more epochs as the fix. Rounding-edge quality failure disclosed separately from independently failing CSR gain; E9 frozen gates unchanged.
+- **Files:** `analysis/A7-e9-guidance-diagnosis/summary.md`, detailed per-seed/component/paired/class `report.json`, two all-setting plots, twelve fixed first-six paired grids, source/output manifest and verification.json; reusable file-only source/static tests. All39 RF saved output pairs validated against committed E9 pins; DDPM report-only context.14 PNGs at300dpi/white background; reviewed corrected target/prediction/status labels. No changes to E1–E9 execution paths. Research plan links diagnosis.
+- **Verification:** Final sequential two-core full suite **127 tests passed (105.764s)**; plot-spacing-only adjustment subsequently verified by successful clean-source file collection and visual review. Ruff lint/format/annotation and compile pass; full static type checker unavailable. Hash manifest checked for every permitted input/output; analysis started with clean source and CPU affinity2. Sample std in A7 explicitly distinguished from E9 population std.
+- **Next:** Commit final artifacts/docs and merge A7, then record merge reference and push. Stop: diagnosis saved; no automatic repair/training/guidance/confirmation run. A future change requires a separate preregistered protocol and user authorization.
+
 ## 2026-10-15 — A7 saved diagnosis collected; final figure review
 
 - **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; analysis execution `fe99436`, source tree clean before outputs; affinity/pools2.
