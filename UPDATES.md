@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-15 — A7 file-only diagnosis implemented and verified
+
+- **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope registration `5621cff`, prior E9 merge `12fa2cc`.
+- **Files / behavior:** New `guidance_saved_diagnosis.py` and static-array tests. Pinned39 RF output pairs (three controls plus36 guided), quality-component reconstruction, fixed-seed row pairing, quality/CSR/match losses and gains, class histograms and all-setting plots/first-six grids. Frozen gate decisions use original unrounded JSON means; no model/data/checkpoint imports or reads in analysis.
+- **Verification:** Sequential two-core full suite127tests passed87.979s; final report/metadata-only refinements followed by all3 targeted tests passing0.251s. Ruff lint/format/annotation checks and compile pass. Existing full static type checker unavailable; no dependencies added. No actual output analysis executed yet.
+- **Discrepancy:** E9 spec says sample std but frozen engine computes population std. A7 explicitly uses sample std and labels original convention; preserve E9 means, artifacts and frozen decisions. Near-floor float32 rounding is reported separately from genuine CSR gate failure.
+- **Next:** Commit code, then run file-only collection from clean source under two-core guard; inspect figures, save generated evidence and limitations, commit/merge. No SCC job, training, sampling, evaluation, new settings or protected archive access.
+
 ## 2026-10-15 — A7 registered: saved E9 guidance diagnosis only
 
 - **Work unit / branch:** Allocate A7 / `A7-e9-guidance-diagnosis` from clean main after E9 merge `12fa2cc1da95d86c9454b2733ddf68713f2afa96`. Completed E9 source124-test hashes verified; result branch published.
