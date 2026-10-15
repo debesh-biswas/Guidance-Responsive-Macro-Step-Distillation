@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-15 — A7 registered: saved E9 guidance diagnosis only
+
+- **Work unit / branch:** Allocate A7 / `A7-e9-guidance-diagnosis` from clean main after E9 merge `12fa2cc1da95d86c9454b2733ddf68713f2afa96`. Completed E9 source124-test hashes verified; result branch published.
+- **Scope / acceptance:** User authorizes only saved-output diagnosis and saving findings. Register fixed all-setting RF component, paired-row transition, class and first-six grid analysis in `analysis/A7-e9-guidance-diagnosis/spec.md`. DDPM report-only context. No model/evaluator calls, new samples/training, dataset/confirmation/test/checkpoint reads or scheduler jobs.
+- **Next:** Implement/test file-only reader and reporting, commit code then collect from pinned E9 outputs under two-core guard. Save all-setting evidence/limits, verify, commit and merge A7. No new dependencies or scientific changes.
+
 ## 2026-10-15 — E9 final merge before authorized saved-output diagnosis
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; completed result `6298854`. User requests saved-output diagnosis only.
