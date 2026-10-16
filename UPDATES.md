@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-16 — REFACTOR2 merged and verified
+
+- **Work unit / branch:** `REFACTOR2-repo-layout`; user-approved merge `f7e256d4b6ceef06578f5479c5b19017d7a8629a` of reviewed branch `120c6fd` (result `1a053e4`).
+- **Verification:** Main tree exactly matches the reviewed/verified unit tree; diff check passes and all129-test execution-source hashes remain unchanged. Existing lint/format/two-track numerical equivalence evidence applies; no unnecessary numerical rerun for a documentation-only approval/merge.
+- **Next:** Fast-forward this merge-reference handoff to main and publish both branches. Start DOC1 from clean updated main; retain tags, all artifacts and presentation branch. No SCC submission or protected data access.
+
 ## 2026-10-16 — REFACTOR2 merge approved
 
 - **Work unit / branch:** `REFACTOR2-repo-layout`; reviewed result `1a053e4`. User explicitly approves the required merge stop.
