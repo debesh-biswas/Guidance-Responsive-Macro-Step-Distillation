@@ -1,5 +1,7 @@
 # E7: Longer MNIST Teacher Training
 
+STATUS: closed-negative
+
 Status: **development_no_eligible_duration_guidance**.
 
 Exact EMA snapshots share a continuous training prefix. Evaluators/quality gates are frozen.

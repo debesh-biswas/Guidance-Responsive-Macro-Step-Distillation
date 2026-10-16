@@ -1,5 +1,7 @@
 # A5: MNIST Quality-Proxy Audit
 
+STATUS: completed
+
 Outcome: **real_proxy_lower_bound_meets_gate**.
 
 Real pixel membership: 0.891800; Wilson 95%: `[0.8828871210478253, 0.900111307708028]`.

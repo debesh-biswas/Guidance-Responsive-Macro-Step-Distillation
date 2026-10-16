@@ -1,5 +1,7 @@
 # E2: Structure-Aware Oracle-State Response
 
+STATUS: completed
+
 ## Motivation and Hypothesis
 
 E1 reduced response MSE and improved constraint satisfaction over the fitted

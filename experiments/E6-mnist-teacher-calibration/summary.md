@@ -1,5 +1,7 @@
 # E6: MNIST Teacher Calibration
 
+STATUS: closed-negative
+
 Status: **development_no_eligible_teacher_guidance**.
 
 Quality and CSR are proxies, not ground-truth image validity.

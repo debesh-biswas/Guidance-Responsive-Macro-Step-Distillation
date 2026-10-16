@@ -1,5 +1,7 @@
 # A3: E2 Residual Validity Analysis
 
+STATUS: completed
+
 This summary is generated from `reports/a3-e2-validity.json`.
 
 ## Aggregate E2 Replay

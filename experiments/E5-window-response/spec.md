@@ -1,5 +1,7 @@
 # E5: Oracle-State Response to a Hidden Guidance Window
 
+STATUS: completed
+
 ## Hypothesis and Scope
 
 E4 job 7975143 found useful teacher control with the long window (see its

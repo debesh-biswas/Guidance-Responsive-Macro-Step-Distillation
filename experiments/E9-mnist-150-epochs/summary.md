@@ -1,5 +1,7 @@
 # E9: MNIST teacher continuation to 150 epochs
 
+STATUS: closed-negative
+
 Status: **development_no_eligible_teacher_guidance**.
 Trainable parameters: 6469889.
 

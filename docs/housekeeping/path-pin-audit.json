@@ -1,0 +1,665 @@
+{
+  "base_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
+  "matches": [
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/report.json",
+      "line": 13,
+      "text": "\"source_sha256\": \"aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719\","
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/report.json",
+      "line": 6628,
+      "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/verification.json",
+      "line": 21,
+      "text": "\"source_sha256\": \"a05f0c91baee18dc4e6dc8266029ed465132cf4477ca301fba0fe99d190d3187\","
+    },
+    {
+      "path": "docs/PROPOSAL.md",
+      "line": 113,
+      "text": "and checkpoint hashes, dependency versions, hardware, scheduler resources, and"
+    },
+    {
+      "path": "docs/RESEARCH_PLAN.md",
+      "line": 74,
+      "text": "`experiments/E9-mnist-150-epochs/spec.md`. Parent artifacts and E1\u2013E8 sources"
+    },
+    {
+      "path": "docs/RESEARCH_PLAN.md",
+      "line": 244,
+      "text": "experiment rather than silently increasing resources."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1033,
+      "text": "source = Path(__file__)"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1040,
+      "text": "name: file_sha256(source.with_name(f\"{name}.py\"))"
+    },
+    {
+      "path": "experiments/E3-teacher-guidance-calibration/spec.md",
+      "line": 151,
+      "text": "software versions, deterministic settings, scheduler job/resources, environment,"
+    },
+    {
+      "path": "experiments/E4-teacher-control-headroom/spec.md",
+      "line": 227,
+      "text": "job/resources, host/GPU, and UTC start/end. Runtime artifacts remain ignored."
+    },
+    {
+      "path": "experiments/E4-teacher-control-headroom/spec.md",
+      "line": 231,
+      "text": "- **Resources:** one SCC GPU >=16 GB, four CPU cores, 32 GB host memory, a"
+    },
+    {
+      "path": "experiments/E5-window-response/spec.md",
+      "line": 119,
+      "text": "source/spec/dataset/checkpoint hashes, all seeds, hardware, scheduler resources,"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "line": 141,
+      "text": "software, loaded environment, hardware, scheduler job/resources, clean Git,"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "line": 153,
+      "text": "## Sources and Licensing"
+    },
+    {
+      "path": "experiments/E7-mnist-longer-training/spec.md",
+      "line": 91,
+      "text": "configuration, software, clean Git, scheduler/modules/resources, hardware,"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/README.md",
+      "line": 21,
+      "text": "exact per-epoch atomic recovery with fingerprint and snapshot integrity."
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/result-manifest.json",
+      "line": 33,
+      "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 101,
+      "text": "\"sources\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 278,
+      "text": "\"sources\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/spec.md",
+      "line": 44,
+      "text": "integrity validated before resume. Record each attempt, hardware, resources,"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 26,
+      "text": "\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/README.md",
+      "line": 11,
+      "text": "intent manifests explain fingerprint transition; original files untouched."
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/compute-estimate.json",
+      "line": 2,
+      "text": "\"source\": \"reports/e8-mnist-capacity-teacher.json\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/compute-estimate.json",
+      "line": 3,
+      "text": "\"source_sha256\": \"d4f4e2ce1294f00ceed6b1b7bfd8eea5cff0085fa62720b38e0fe09b1d53ba0a\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 59,
+      "text": "\"source\": str(source),"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 60,
+      "text": "\"source_sha256\": hashlib.sha256(source.read_bytes()).hexdigest(),"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 20,
+      "text": "\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\": \"8e65ea8a6edc64eb4e5e8e17a70ca9eac9ccd976c88caef0a54638531c73b567\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent-preflight.json",
+      "line": 3,
+      "text": "\"frozen_paths\": \"all matched\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 4,
+      "text": "from guidance_benchmark.capacity_experiment import verify_legacy_paths, source_hashes"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 11,
+      "text": "verify_legacy_paths(base / \"frozen_paths.json\")"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 15,
+      "text": "assert m[\"source_sha256\"] == source_hashes()"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 22,
+      "text": "\"frozen_paths\": \"all matched\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 46,
+      "text": "saved[\"fingerprint\"]"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 47,
+      "text": "== metadata[\"fingerprint\"]"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 48,
+      "text": "== r[\"training\"][family][\"fingerprint\"]"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/result-manifest.json",
+      "line": 33,
+      "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/result-manifest.json",
+      "line": 46,
+      "text": "\"extension_source_sha256\": \"fe78f813f0e5461cddc26baa1606f1b16ead73c5fbb5a7ed718a3a277644e4f5\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "line": 30,
+      "text": "fingerprint, epochs and source/software/config/input compatibility BEFORE"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "line": 31,
+      "text": "importing state. Child fingerprints explicitly add immutable parent lineage and"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "line": 32,
+      "text": "E9 source/spec hashes; the original E8 fingerprint is never edited in place."
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 38,
+      "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "scripts/e8_cpu_guard.py",
+      "line": 17,
+      "text": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 38,
+      "text": "with path.open(\"rb\") as source:"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 574,
+      "text": "source_path = Path(__file__)"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 582,
+      "text": "\"teacher\": file_sha256(source_path.with_name(\"teacher.py\")),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 583,
+      "text": "\"cli\": file_sha256(source_path.with_name(\"cli.py\")),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 60,
+      "text": "def verify_legacy_paths(manifest: Path) -> None:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 81,
+      "text": "file_hash(Path(__file__).with_name(name + \".py\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 82,
+      "text": "!= e6[\"provenance\"][\"sources\"][name]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 266,
+      "text": "def source_hashes() -> dict[str, str]:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 280,
+      "text": "return {name: file_hash(Path(__file__).with_name(name + \".py\")) for name in names}"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 317,
+      "text": "raise ValueError(\"formal E8 requires clean source\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 341,
+      "text": "\"sources\": source_hashes(),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 380,
+      "text": "context[\"resources\"] = {"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 770,
+      "text": "verify_legacy_paths(base / \"frozen_paths.json\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 23,
+      "text": "source_hashes,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 24,
+      "text": "verify_legacy_paths,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 109,
+      "text": "\"sources\": source_hashes(),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 129,
+      "text": "manifest[\"source_sha256\"] != source_hashes()"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 150,
+      "text": "\"extension_source_sha256\": file_hash(Path(__file__)),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 179,
+      "text": "original_fingerprint = normalized("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 191,
+      "text": "saved[\"fingerprint\"] != original_fingerprint"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 192,
+      "text": "or metadata[\"fingerprint\"] != original_fingerprint"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 203,
+      "text": "raise ValueError(\"E9 parent recovery fingerprint/history/step mismatch\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 209,
+      "text": "fingerprint = normalized("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 210,
+      "text": "original_fingerprint | {\"training\": knobs, \"provenance\": provenance}"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 216,
+      "text": "intent = {\"fingerprint\": fingerprint, \"lineage\": lineage, \"family\": family}"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 240,
+      "text": "child[\"fingerprint\"] != fingerprint"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 243,
+      "text": "raise ValueError(\"E9 child recovery fingerprint/epoch mismatch\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 246,
+      "text": "saved[\"fingerprint\"] = fingerprint"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 370,
+      "text": "verify_legacy_paths(BASE / \"frozen_paths.json\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 23,
+      "text": "source_hashes,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 24,
+      "text": "verify_legacy_paths,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 98,
+      "text": "verify_legacy_paths(Path(\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 246,
+      "text": "\"sources\": source_hashes()"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 249,
+      "text": "Path(__file__).read_bytes()"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 97,
+      "text": "fingerprint = normalized("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 118,
+      "text": "if metadata[\"fingerprint\"] != fingerprint:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 153,
+      "text": "if saved[\"fingerprint\"] != fingerprint:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 246,
+      "text": "\"fingerprint\": fingerprint,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 258,
+      "text": "\"fingerprint\": fingerprint,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 279,
+      "text": "\"fingerprint\": fingerprint,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 24,
+      "text": "with path.open(\"rb\") as source:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 433,
+      "text": "\"scalar_fit_source\": scalar_fit_source,"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 568,
+      "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 569,
+      "text": "str(Path(__file__)): digest(Path(__file__)),"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 570,
+      "text": "str(Path(__file__).with_name(\"mnist_saved_diagnosis.py\")): digest("
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 571,
+      "text": "Path(__file__).with_name(\"mnist_saved_diagnosis.py\")"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 350,
+      "text": "source = Path(__file__)"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 357,
+      "text": "name: file_sha256(source.with_name(f\"{name}.py\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 545,
+      "text": "fresh = confirmation_targets.with_name(confirmation_targets.name + \".fresh.npz\")"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 450,
+      "text": "context[\"resources\"] = {\"gpu_count\": 1, \"cores\": 8, \"host_memory_gb\": 32, \"walltime_seconds\": 14400}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 471,
+      "text": "\"sources\": {name: file_hash(Path(__file__).with_name(name + \".py\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 174,
+      "text": "context[\"resources\"] = {\"gpu_count\": 1, \"cores\": 4, \"host_memory_gb\": 16, \"walltime_seconds\": 900}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 182,
+      "text": "if file_hash(Path(__file__).with_name(name + \".py\")) != e6[\"provenance\"][\"sources\"][name]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 202,
+      "text": "source_hashes = {name: file_hash(Path(__file__).with_name(name + \".py\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 204,
+      "text": "config = {\"input_sha256\": input_hashes, \"source_sha256\": source_hashes, \"spec_sha256\": file_hash(spec),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 27,
+      "text": "with path.open(\"rb\") as source:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 37,
+      "text": "with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as source:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 54,
+      "text": "\"\"\"Allow only the two training resources, with bounded retry and checksum validation.\"\"\""
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 56,
+      "text": "raise ValueError(\"only official MNIST training resources are allowed\")"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 133,
+      "text": "\"source_sha256\": {name: file_hash(path) for name, path in files.items()},"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 197,
+      "text": "context[\"resources\"] = {\"gpu_count\": 1, \"cores\": 8, \"host_memory_gb\": 32, \"walltime_seconds\": 14400}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 205,
+      "text": "if file_hash(Path(__file__).with_name(name + \".py\")) != e6[\"provenance\"][\"sources\"][name]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 227,
+      "text": "\"sources\": {name: file_hash(Path(__file__).with_name(name + \".py\")) for name in"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 371,
+      "text": "\"source_sha256\": digest(Path(__file__)),"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 48,
+      "text": "sources = {str(report_path): digest(report_path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 56,
+      "text": "sources[str(unit)] = digest(unit)"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 57,
+      "text": "sources[str(metadata_path)] = digest(metadata_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 90,
+      "text": "return {\"source_job\": 7999572, \"source_commit\": report[\"git_commit\"], \"source_sha256\": sources,"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 212,
+      "text": "temporary = path.with_name(path.stem + \".pending.npz\")"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 323,
+      "text": "\"source_sha256\": {name: file_sha256(Path(__file__).with_name(name + \".py\"))"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "line": 82,
+      "text": "with diagnostics.open(newline=\"\") as source:"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 19,
+      "text": "source_hashes,"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 20,
+      "text": "verify_legacy_paths,"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 64,
+      "text": "\"source_sha256\": source_hashes(),"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 107,
+      "text": "verify_legacy_paths(extension.BASE / \"frozen_paths.json\")"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 126,
+      "text": "imported[\"fingerprint\"][\"provenance\"][\"inputs\"],"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 145,
+      "text": "provenance=imported[\"fingerprint\"][\"provenance\"],"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 273,
+      "text": "with self.assertRaisesRegex(ValueError, \"fingerprint\"):"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 275,
+      "text": "with patch.object(extension, \"source_hashes\", return_value={}):"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 276,
+      "text": "with self.assertRaisesRegex(ValueError, \"source\"):"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 294,
+      "text": "saved[\"fingerprint\"][\"training\"][\"epochs\"] = 99"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 296,
+      "text": "with self.assertRaisesRegex(ValueError, \"fingerprint\"):"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 19,
+      "text": "verify_legacy_paths,"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 192,
+      "text": "verify_legacy_paths("
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 193,
+      "text": "Path(\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\")"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 222,
+      "text": "provenance={\"source\": \"fixed\"},"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 243,
+      "text": "with self.assertRaisesRegex(ValueError, \"configuration/input/source\"):"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 297,
+      "text": "with self.assertRaisesRegex(ValueError, \"configuration/input/source\"):"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 233,
+      "text": "with analysis_csv.open(newline=\"\") as source:"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 36,
+      "text": "def test_only_training_resources_can_be_downloaded_and_retry_is_bounded(self):"
+    }
+  ]
+}

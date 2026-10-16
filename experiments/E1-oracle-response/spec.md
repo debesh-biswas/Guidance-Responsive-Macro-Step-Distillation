@@ -1,5 +1,7 @@
 # E1: Oracle-State Response Learning
 
+STATUS: completed
+
 ## Hypothesis
 
 A compact model given the true pre-intervention teacher state and applied

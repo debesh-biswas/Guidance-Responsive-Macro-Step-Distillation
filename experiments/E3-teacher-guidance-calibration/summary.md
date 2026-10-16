@@ -1,5 +1,7 @@
 # E3: Teacher Guidance Calibration
 
+STATUS: completed
+
 Status: **confirmation_passed**.
 
 ## Development Selection

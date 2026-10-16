@@ -1,5 +1,7 @@
 # A4: E5 Saved Validity Diagnosis
 
+STATUS: completed
+
 No model calls or evaluator reruns. All three saved confirmation seeds verified.
 
 | Method | Validity mean ± std |

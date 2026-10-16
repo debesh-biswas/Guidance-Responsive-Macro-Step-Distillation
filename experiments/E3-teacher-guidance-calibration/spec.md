@@ -1,5 +1,7 @@
 # E3: Teacher Guidance Calibration
 
+STATUS: completed
+
 ## Status and Motivation
 
 Pre-run specification; implementation is complete and formal execution is pending.

@@ -1,5 +1,7 @@
 # E8: Capacity-scaled MNIST teacher repair
 
+STATUS: closed-negative
+
 Registered before implementation, smoke tests or formal runs. A6 is merged
 (`e7401b3`, handoff `29b4070`). All E6/E7 negative outcomes remain frozen.
 

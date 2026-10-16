@@ -1,5 +1,7 @@
 # A7: saved E9 RF guidance diagnosis
 
+STATUS: completed
+
 ## Findings
 
 The RF unguided teacher passes; none of the saved guidance settings passes the combined guidance gates.

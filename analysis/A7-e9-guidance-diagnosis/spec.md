@@ -1,5 +1,7 @@
 # A7: saved E9 RF guidance diagnosis
 
+STATUS: completed
+
 ## Scope and acceptance
 
 File-only descriptive diagnosis of E9 job8131672's saved RF epoch150/100-step

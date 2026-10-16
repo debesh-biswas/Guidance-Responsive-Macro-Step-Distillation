@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-10-16 — REFACTOR2 implementation ready for final numerical comparison
+
+- **Work unit / branch:** `REFACTOR2-repo-layout`; base/tag `repo/pre-layout` at `d9b7272`. Historical annotated tags E1–E9 and A1/A3–A7 created before moves; A4/A6 source-snapshot caveats and skipped A2 documented. Root user task file retained unchanged.
+- **Changes:** Shared device/model/persistence/provenance/plotting/statistics exports in core; disk reference code retained as disk; MNIST modules/tests under legacy/mnist; thin public CLI and root CPU guard retained. Archived job scripts name historical tags and stop before input/environment access. Closed formal loaders/commands reject relocated sources; fresh synthetic source lookup resolves new paths. No hash pins or registered metrics/seeds/gates changed.
+- **Records:** Only STATUS headers added to experiment/analysis specs/summaries; 74 historical records audited (JSON/PNGs unchanged). Superseded plans moved unchanged to docs/archive. README/STAGES/packaging map updated; full inventory, path-pin audit, relocations and reproduction guide saved. Original frozen checks now additionally verify original Git blobs and reject the relocated tree; assertions not weakened.
+- **Verification:** Sequential two-core suite129 passed107.906s after fixing two relocated test imports; subsequent formal-boundary/helper argument-parser additions pass both entrypoint tests1.657s. Ruff lint/format pass for src/tests/scripts/experiments. Final full-suite rerun and identical-driver pre/post numeric comparisons still pending; no type-checker dependency installed. No real archives/models, formal training or SCC jobs used.
+- **Next:** Commit implementation, run final sequential verification/smokes from committed source and save hashes/results, then push review branch/tags. STOP before merge for user approval; DOC1/M2/E10 remain unstarted.
+
+## 2026-10-16 — REFACTOR2 allocated: behavior-preserving layout and historical reproduction
+
+- **Work unit / branch:** Allocate `REFACTOR2-repo-layout` from remote-verified main `d9b7272`; user task file preserved. Earlier interrupted sessions left only inventory drafts; no scientific run or source move completed.
+- **Scope / acceptance:** Inventory all requested files/import and job edges, tag completed historical runs before moves, organize core/disk/legacy MNIST, preserve artifacts and frozen pins, maintain entrypoints and tiny pipelines, run full sequential two-core verification. Stop before merge for explicit review; do not start DOC1/M2/E10 yet.
+- **Files / decisions:** `docs/housekeeping/` inventory and review, `docs/REPRODUCING.md`, source/scripts/tests layout, archive superseded plans, README/STAGES/package metadata. Historical pins must reject relocated sources. No dependencies, heavy jobs, model downloads or protected data access.
+- **Tag caveat:** A4/A6 lack clean execution snapshots in UPDATES: use explicitly labeled result/source snapshots, never invent execution commits. A2 is an abandoned presentation allocation and is skipped. Historical reproducibility limitations remain disclosed.
+- **Next:** Finish pre-move tiny synthetic baseline checks, move code/imports with documented shared exports, verify unchanged numerical hashes/full suite and commit/push review branch. User must approve the merge per the supplied task STOP marker.
+
 ## 2026-10-15 — A7 complete: saved guidance tradeoff documented
 
 - **Work unit / branch:** A7 / `A7-e9-guidance-diagnosis`; scope `5621cff`, implementation `fe99436`, clean final collection `c40db4c`. No model/evaluator calls in analysis; no dataset/checkpoint/confirmation/test access or new scheduler job.
