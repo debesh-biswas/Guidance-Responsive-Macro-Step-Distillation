@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-10-16 — DOC1 verified: MNIST track closure documented
+
+- **Work unit / branch:** `DOC1-close-mnist-track`, clean base `bb2404d`; docs-only acceptance met.
+- **Files / outcome:** `docs/decisions/0001-close-mnist-track.md`, research-plan closed MNIST sequence/PixArt spec-pending stage, STAGES disk Stage4 complete through E5 and real-image Stage4 pending PixArt. Decision preserves E9 RF unguided pass versus failed guidance, DDPM failure, all earlier negatives, E9 preregistration, original population/sample std discrepancy and bounded reopening conditions.
+- **Verification:** Under sequential two-core guard,17 copied numerical rows exactly match committed summaries, seven source SHA-256 values match current and base Git blobs, all local document links resolve, diff check passes. Source/tests/scripts and experiment/analysis records are byte-identical to the reviewed merged baseline; existing full129-test/Ruff evidence remains valid. No code changes or unnecessary model/test reruns for this docs-only unit. No existing archive/weight reads, dependencies or scheduler jobs.
+- **Next:** Commit and merge DOC1 as authorized, verify identical main tree, record merge reference and publish. Before M2, obtain the task's required GAD background notes (named reports file and research_notes directory absent; broader Markdown filename search found neither) and the user-provided HF_HOME path. An asynchronous text question is pending; M2 has not started and no download/run is authorized by this docs merge.
+
+## 2026-10-16 — DOC1 allocated: close MNIST and record the next real-image stage
+
+- **Work unit / branch:** Allocate `DOC1-close-mnist-track` from clean published main `bb2404d`, after approved REFACTOR2 merge `f7e256d` and verified handoff.
+- **Scope / acceptance:** Docs only: decision0001 covers E6–E9/A5–A7 with programmatically copied committed-report rows, preserves the RF teacher versus guidance distinction, E9 preregistration and population/sample std disclosure, reasons for moving to PixArt and bounded reopening conditions. Research plan closes MNIST and marks PixArt spec pending; STAGES marks disk Stage4 complete via E5 and real-image Stage4 pending PixArt headroom.
+- **Preservation:** No code, experiment/analysis artifacts, evaluators, thresholds, splits, dependencies or jobs changed. Source digests in decision record; no model/runtime archive/confirmation/test reads.
+- **Next:** Check every copied row/source digest, Markdown links, unchanged code and diff; retain the existing129-test evidence for byte-identical code, commit/merge/publish this docs-only unit. M2 awaits the named background notes/cache location and its own unit.
+
 ## 2026-10-16 — REFACTOR2 merged and verified
 
 - **Work unit / branch:** `REFACTOR2-repo-layout`; user-approved merge `f7e256d4b6ceef06578f5479c5b19017d7a8629a` of reviewed branch `120c6fd` (result `1a053e4`).
