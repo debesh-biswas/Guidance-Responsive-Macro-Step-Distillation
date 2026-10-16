@@ -52,6 +52,14 @@ def main() -> None:
         for p in files
         if p.startswith("src/") and p.endswith(".py")
     }
+    # unittest historically imports flat test helpers both with and without
+    # the tests package prefix; include both spellings as static edges.
+    import_names = {path: {name} for path, name in modules.items()}
+    for path in files:
+        if path.endswith(".py") and not path.startswith("src/"):
+            import_names[path] = {str(Path(path).with_suffix("")).replace("/", ".")}
+            if path.startswith("tests/"):
+                import_names[path].add(Path(path).stem)
     imports: dict[str, set[str]] = {p: set() for p in files}
     refs: dict[str, set[str]] = {p: set() for p in files}
     for path, text in texts.items():
@@ -61,12 +69,17 @@ def main() -> None:
                     name = ("guidance_benchmark." if node.level else "") + (
                         node.module or ""
                     )
-                    imports[path].update(p for p, mod in modules.items() if mod == name)
+                    imports[path].update(
+                        p
+                        for p, names in import_names.items()
+                        if name in names
+                        or any(name + "." + item.name in names for item in node.names)
+                    )
                 elif isinstance(node, ast.Import):
                     imports[path].update(
                         p
-                        for p, mod in modules.items()
-                        if any(mod == item.name for item in node.names)
+                        for p, names in import_names.items()
+                        if any(item.name in names for item in node.names)
                     )
         for other in files:
             if other != path and (
@@ -189,7 +202,7 @@ def main() -> None:
     (out / "tree-before.txt").write_text("\n".join(files) + "\n")
     sensitive = []
     pattern = re.compile(
-        r'source_hash|source_sha|frozen_paths|verify_legacy|fingerprint|with_name|__file__|source[s"\x27:]|protected',
+        r'source_hash|source_sha|frozen_paths|verify_legacy|fingerprint|with_name|__file__|source[s"\x27:]|protected|sha256|file_hash|resume|"(?:src|scripts|tests|docs|experiments)/',
         re.I,
     )
     for path, text in texts.items():

@@ -6,6 +6,8 @@ import argparse
 import hashlib
 import importlib
 import json
+import platform
+from datetime import datetime, timezone
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,7 @@ def main() -> None:
     parser.add_argument("--track", choices=["disk", "mnist"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    started = datetime.now(timezone.utc).isoformat()
     digest = hashlib.sha256()
 
     def record(value: Any) -> None:
@@ -87,7 +90,7 @@ def main() -> None:
         prediction = predictor(
             torch.stack([pairs["state"], pairs["delta"]], dim=1), torch.full((2,), 0.5)
         )
-        mse = (prediction - pairs["response"]).square().mean()
+        mse = (prediction[:, 0] - pairs["response"]).square().mean()
         mse.backward()
         optimizer.step()
         predicted = response.predict_response(
@@ -165,6 +168,26 @@ def main() -> None:
                 "torch_threads": torch.get_num_threads(),
                 "torch_interop_threads": torch.get_num_interop_threads(),
                 "synthetic_only": True,
+                "started_at": started,
+                "ended_at": datetime.now(timezone.utc).isoformat(),
+                "software": {
+                    "python": platform.python_version(),
+                    "torch": str(torch.__version__),
+                    "numpy": np.__version__,
+                },
+                "seeds": {"model": 17, "flow_batch": 19, "teacher_noise": 29}
+                if args.track == "disk"
+                else {
+                    "data": 2026,
+                    "classifier": 1007,
+                    "initialization": 301,
+                    "loader": 313,
+                    "noise_rf": 307,
+                    "noise_ddpm": 311,
+                    "generation": 131,
+                    "target": 1201,
+                },
+                "device": "cpu",
             },
             indent=2,
         )

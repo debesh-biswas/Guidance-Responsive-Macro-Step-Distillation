@@ -3,13 +3,48 @@
   "matches": [
     {
       "path": "analysis/A6-e7-quality-diagnosis/report.json",
+      "line": 12,
+      "text": "\"spec_sha256\": \"8b61503e9a31561130d6d0c44980ebf0ba45b4e87115346e61b65be1e5efcc02\","
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/report.json",
       "line": 13,
       "text": "\"source_sha256\": \"aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719\","
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/report.json",
+      "line": 14,
+      "text": "\"input_sha256\": {"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/manifest.json",
+      "line": 5,
+      "text": "\"experiments/E9-mnist-150-epochs/result-manifest.json\": \"658ab9cb81118ce7959bea1b11ca0312ce86334941dc5a2642efee7eed748ff3\","
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/report.json",
+      "line": 11,
+      "text": "\"input_sha256\": {"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/report.json",
+      "line": 14,
+      "text": "\"experiments/E9-mnist-150-epochs/result-manifest.json\": \"658ab9cb81118ce7959bea1b11ca0312ce86334941dc5a2642efee7eed748ff3\","
     },
     {
       "path": "analysis/A7-e9-guidance-diagnosis/report.json",
       "line": 6628,
       "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/report.json",
+      "line": 6633,
+      "text": "\"spec_sha256\": \"5792b2d3f1901a05fba4cc13ebff1579ffb5c5e701065771345d566adac15548\","
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/verification.json",
+      "line": 8,
+      "text": "\"log_sha256\": \"a6851a02cfd95818442d8012d70f6cffbcad4cf47d70a760b4ab051cdf908cab\""
     },
     {
       "path": "analysis/A7-e9-guidance-diagnosis/verification.json",
@@ -33,13 +68,168 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 151,
+      "text": "from guidance_benchmark.calibration import file_sha256"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 169,
+      "text": "report.write_text(json.dumps({\"checkpoint_sha256\": file_sha256(checkpoint)}) + \"\\n\")"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 770,
+      "text": "- From `calibration.py`: `_aggregate`, `_atomic_json`, `_atomic_npz`, `_atomic_text`, `_complete_unit`, `_manifest`, `_paired_transitions`, `_read_unit`, `_unit_summary`, `_validate_target_archive`, `_work_counts`, `file_sha256`. These are E3's tested helpers. The unit-record keys `summary`, `seed`, `teacher_forward_evaluations_per_sample`, and `teacher_backward_evaluations_per_sample` must match what those helpers read."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 845,
+      "text": "resumed = run_headroom(**self.arguments, minimum_validity=0.0)"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 847,
+      "text": "self.assertEqual(resumed[\"outcome\"], report[\"outcome\"])"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 848,
+      "text": "self.assertEqual((self.root / \"summary.md\").read_text(), render_e4_summary_markdown(resumed))"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 911,
+      "text": "file_sha256,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1005,
+      "text": "\"\"\"Run or resume the registered E4 development sweep, group selection, and confirmation.\"\"\""
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1023,
+      "text": "teacher_hash = file_sha256(teacher_checkpoint)"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1024,
+      "text": "if teacher_hash != teacher_record.get(\"checkpoint_sha256\"):"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
       "line": 1033,
       "text": "source = Path(__file__)"
     },
     {
       "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1038,
+      "text": "\"spec_sha256\": file_sha256(spec_path),"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1039,
+      "text": "\"implementation_sha256\": {"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
       "line": 1040,
       "text": "name: file_sha256(source.with_name(f\"{name}.py\"))"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1043,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1044,
+      "text": "\"teacher_report_sha256\": file_sha256(teacher_report),"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1045,
+      "text": "\"development_targets_sha256\": file_sha256(development_targets),"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1099,
+      "text": "_log(unit_id, \"completed\", sha256=manifest[\"completed\"][unit_id][\"sha256\"])"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1143,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1145,
+      "text": "\"development_targets_sha256\": config[\"development_targets_sha256\"],"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1147,
+      "text": "\"confirmation_targets_sha256\": None,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1163,
+      "text": "\"recovery_manifest_sha256\": file_sha256(manifest_path),"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1178,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1196,
+      "text": "confirmation_hash = file_sha256(confirmation_targets)"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1197,
+      "text": "saved_hash = manifest.get(\"confirmation_targets_sha256\")"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1201,
+      "text": "manifest[\"confirmation_targets_sha256\"] = confirmation_hash"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1224,
+      "text": "\"confirmation_targets_sha256\": confirmation_hash,"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1226,
+      "text": "\"selection_record_sha256\": file_sha256(selection_path),"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1447,
+      "text": "headroom = commands.add_parser(\"run-e4-headroom\", help=\"run or resume the registered E4 teacher control-headroom study\")"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1456,
+      "text": "headroom.add_argument(\"--spec\", type=Path, default=Path(\"experiments/E4-teacher-control-headroom/spec.md\"))"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "line": 1474,
+      "text": "summarize_e4.add_argument(\"--output\", type=Path, default=Path(\"experiments/E4-teacher-control-headroom/summary.md\"))"
+    },
+    {
+      "path": "experiments/E3-teacher-guidance-calibration/spec.md",
+      "line": 93,
+      "text": "failure and may resume only the same frozen protocol."
+    },
+    {
+      "path": "experiments/E3-teacher-guidance-calibration/spec.md",
+      "line": 142,
+      "text": "Resume validates config, specification and implementation identity, input"
     },
     {
       "path": "experiments/E3-teacher-guidance-calibration/spec.md",
@@ -57,14 +247,44 @@
       "text": "- **Resources:** one SCC GPU >=16 GB, four CPU cores, 32 GB host memory, a"
     },
     {
+      "path": "experiments/E4-teacher-control-headroom/spec.md",
+      "line": 250,
+      "text": "- resume and hash rejection;"
+    },
+    {
       "path": "experiments/E5-window-response/spec.md",
       "line": 119,
       "text": "source/spec/dataset/checkpoint hashes, all seeds, hardware, scheduler resources,"
     },
     {
+      "path": "experiments/E5-window-response/spec.md",
+      "line": 120,
+      "text": "environment and UTC times. Resume permits documentation-only commit changes"
+    },
+    {
+      "path": "experiments/E5-window-response/spec.md",
+      "line": 122,
+      "text": "record each resumed attempt's Git state. No heavy work on login nodes."
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "line": 134,
+      "text": "sampling/evaluation arm-seed unit. Resume validates source/spec/configuration,"
+    },
+    {
       "path": "experiments/E6-mnist-teacher-calibration/spec.md",
       "line": 141,
       "text": "software, loaded environment, hardware, scheduler job/resources, clean Git,"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "line": 147,
+      "text": "resume and input/source/hash rejection, RF/DDIM equations and zero-guidance"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "line": 151,
+      "text": "end-to-end including save/resume, compile, shell syntax, full supported suite."
     },
     {
       "path": "experiments/E6-mnist-teacher-calibration/spec.md",
@@ -77,14 +297,334 @@
       "text": "configuration, software, clean Git, scheduler/modules/resources, hardware,"
     },
     {
+      "path": "experiments/E7-mnist-longer-training/spec.md",
+      "line": 104,
+      "text": "confirmation isolation; tiny end-to-end save/resume; full suite/compile/shell."
+    },
+    {
       "path": "experiments/E8-mnist-capacity-teacher/README.md",
       "line": 21,
       "text": "exact per-epoch atomic recovery with fingerprint and snapshot integrity."
     },
     {
+      "path": "experiments/E8-mnist-capacity-teacher/README.md",
+      "line": 30,
+      "text": "zero-guidance, exact resume/mismatch rejection, selection/cache/approval gates,"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 2,
+      "text": "\"experiments/E1-oracle-response/spec.md\": \"d48072b8540913961b3fedc9132aa97bc3c87bad20913fc2438769fed1de8822\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 3,
+      "text": "\"experiments/E2-structure-aware-response/spec.md\": \"e1bf7f54d88a7306841cb57a0dd6db9cc49464a8f7f1c5448bb9acf6bf3e3b2d\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 4,
+      "text": "\"experiments/E2-structure-aware-response/summary.md\": \"cb6160f64a90eeaf57f69164e459a64fb98d659173b930e2c266482da0196593\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 5,
+      "text": "\"experiments/E3-teacher-guidance-calibration/spec.md\": \"6b8da5a4ece130db7351dfbf9063d38c9d8062394980072a8db32685b533c992\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 6,
+      "text": "\"experiments/E3-teacher-guidance-calibration/summary.md\": \"d6cb62484f242ea57aeef6cb56a9ec4493328f4037d2d9e46ab14ea737507ab8\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 7,
+      "text": "\"experiments/E4-teacher-control-headroom/manifest.md\": \"12154b75ce3c4daaab0fd840ad00bb3a5784356fdc3e2afc0e31d5c003a1d7a3\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 8,
+      "text": "\"experiments/E4-teacher-control-headroom/spec.md\": \"bfa09ee9ca1cca12589df0a54b1f16d99b9b0e4603b4e3b065c4f54395a2f33f\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 9,
+      "text": "\"experiments/E4-teacher-control-headroom/summary.md\": \"c14d6d4b06976336e89b7a1b36a9cb9c2dcda56e12b5ee2aedc1e20ce53818c6\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 10,
+      "text": "\"experiments/E5-window-response/manifest.md\": \"05ca7b6a16dc0c919909012fab47854997923153c00145c4ae0f09ff526c89ad\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 11,
+      "text": "\"experiments/E5-window-response/spec.md\": \"6876568b4e674ef479ff1168832b9d36c5f30459412befc066072eb01774f3ea\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 12,
+      "text": "\"experiments/E5-window-response/summary.md\": \"4099942c6e57f60cdfb546dcb1e3e1b8d44ee09053bd4805336f2490055653d7\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 13,
+      "text": "\"experiments/E6-mnist-teacher-calibration/manifest.md\": \"f89773c42eb997454396ab0a3fbf9e482e7885cc317826ab3c63d58449fb3bdb\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 14,
+      "text": "\"experiments/E6-mnist-teacher-calibration/spec.md\": \"1f0d430f12253724796559b02832e8a6ac9303d74f1faa3f014ce4aea6ee3e2c\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 15,
+      "text": "\"experiments/E6-mnist-teacher-calibration/summary.md\": \"32234b64429b1b144a63c97ee3d68a69384a56d2a809dc8963e45d8ac0d93cf4\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 16,
+      "text": "\"experiments/E7-mnist-longer-training/manifest.md\": \"73cf2a86bc23c9fd0db6064071a9d59d88205b3e839b1a6a557e30ca7796910d\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 17,
+      "text": "\"experiments/E7-mnist-longer-training/spec.md\": \"df296e8b7733a7a7d6aba15c188563e15570b6b0e96114f9e796715e8240579c\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 18,
+      "text": "\"experiments/E7-mnist-longer-training/summary.md\": \"c6de6d2d61642d60365a3378cee88e751c08bbaff4fcd9ff6f7f8dead8b320c6\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 19,
+      "text": "\"scripts/run_a1_scc.sh\": \"064e4b69c199a8d81607d02b0ec9bdd5109bbad0d57a2cfc88c65c1b54da8881\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 20,
+      "text": "\"scripts/run_a3_scc.sh\": \"4bfd50c5dfb60d6f8c067a5cda6f45f52819022f7f0c50ba1d0d4c85c0fd22c1\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 21,
+      "text": "\"scripts/run_a5_scc.sh\": \"f136b4d66d612151eac0af4f6a8538c9f560eabffb8f51a2572a1c1bc5a39226\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 22,
+      "text": "\"scripts/run_e1_scc.sh\": \"1b36e36d3b97acd484330f0158c6ee2c7e82eee0f76328e5590b02f743f32f4f\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 23,
+      "text": "\"scripts/run_e2_scc.sh\": \"2df08c28daa73c27fa726ca1d1dd6cd62c1c008e61ff465886efc879e9c6ab90\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 24,
+      "text": "\"scripts/run_e3_scc.sh\": \"27540748ed1d1770fb4b6aea7bcf63c891d08aecf0e96747a705e4e16a6f3734\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 25,
+      "text": "\"scripts/run_e4_scc.sh\": \"241c2767c3effe60c0d74bd35ecdae34138d1335226991318f629bbca89640ea\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 26,
+      "text": "\"scripts/run_e5_scc.sh\": \"35ab4d8ad32c7ab0c58beb4f38b36776b9ffb037ed3da05de4748dbfddd6659c\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 27,
+      "text": "\"scripts/run_e6_scc.sh\": \"2dc88b4242af0a444b608801456752b5463eacc3f2edac768eaf4d1bae13dd8b\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 28,
+      "text": "\"scripts/run_e7_scc.sh\": \"690c799cc74672a066abe86a84e6bf223eb682db1237e4546673dd543e7dacbe\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 29,
+      "text": "\"src/guidance_benchmark/__init__.py\": \"89ea640c73dc32785f9914c1e1c3c42d14bef98e6b25d5f11334fe55bbf074cf\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 30,
+      "text": "\"src/guidance_benchmark/analysis.py\": \"c020b6838c29fdabf3fbed8b08a913572c01b9686f5971066d23f067b68ba39f\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 31,
+      "text": "\"src/guidance_benchmark/calibration.py\": \"235605041418b97c5ce3eb20cd688d8654baf3d0ea45471c0a9424307abf8c25\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 32,
+      "text": "\"src/guidance_benchmark/cli.py\": \"ffc9c53b2d0866215c5afa04f69bf605f451543f2b039e9fcb4fbff1dccf41e4\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 33,
+      "text": "\"src/guidance_benchmark/control.py\": \"d705f1c189c297bc9ba58ef7fb67cf8935ad75dd36dc898c206eea9599c66c5c\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 34,
+      "text": "\"src/guidance_benchmark/data.py\": \"eec3599cb479e0d1756271faadcd34c9e668e8e220d5206cad143b6bba8d749a\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 35,
+      "text": "\"src/guidance_benchmark/evaluation.py\": \"7dfae2bae59c4e93222f373ae8a10c95c3fdaf0a1570ad409b4b1d6cfe61251c\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 36,
+      "text": "\"src/guidance_benchmark/guidance.py\": \"b7a511ee407cf7cbeb2149ef27e269dc8f4eb25af405172589dcab1617f830ba\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 37,
+      "text": "\"src/guidance_benchmark/headroom.py\": \"9123f267a9733f263f22894a3b25d951f47d2b2fed78a362aa7b8fc47c2db2ce\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 38,
+      "text": "\"src/guidance_benchmark/mnist.py\": \"202638892292df6a0cb4c2db09b9eefe1da5263c9ee08e82a52806b44451af8b\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 39,
+      "text": "\"src/guidance_benchmark/mnist_audit.py\": \"e8b07a17e0a943dba1fb7f65d8b016633afbb71ae4b752ce650c05616fe46315\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 40,
+      "text": "\"src/guidance_benchmark/mnist_data.py\": \"28507b156501633f9a50168cdbb17dbe282c7b2c036814072b5bb3373af91ec7\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 41,
+      "text": "\"src/guidance_benchmark/mnist_duration.py\": \"67dda4d2353efdb48cea49e9573eae8d679620b87a8b54eb6c84de8f33509cd6\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 42,
+      "text": "\"src/guidance_benchmark/mnist_saved_diagnosis.py\": \"aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 43,
+      "text": "\"src/guidance_benchmark/response.py\": \"dbd6a7f4f1e55751516f93b181ae058a0cc7181d2a4af6b52bfc039ce1b6a82d\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 44,
+      "text": "\"src/guidance_benchmark/saved_validity.py\": \"28ac1fa355be81db18f6bd079fc335f5054df6cc7454c3d71a76f6e68600adf7\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 45,
+      "text": "\"src/guidance_benchmark/teacher.py\": \"0ceafd78d12a4050cd60df4678d63e03b3b27a96b0f8bb6c7cbcc63f1e783ec1\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 46,
+      "text": "\"src/guidance_benchmark/window_response.py\": \"f52cf96c2bc54bcbebcfa13074222c605900a180f196957b42582783d31e3ff8\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 47,
+      "text": "\"tests/test_analysis.py\": \"aae30fbd4298b28e91128d30f84608974340be00273cd7969503009209057558\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 48,
+      "text": "\"tests/test_benchmark.py\": \"c94144cd95e861a3f70ea3ee5efa43596b8e2b0df275a32fc305b3525549f9e6\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 49,
+      "text": "\"tests/test_calibration.py\": \"9573fcd6955de2dade5a8fac2c1d7aa8a602e3fef43e6d2aa02966d4f11cfe0b\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 50,
+      "text": "\"tests/test_control.py\": \"fd084baedb141f209588a02f4fde74c89e7c28705e0f23dfeef17fbc707ea13b\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 51,
+      "text": "\"tests/test_e2.py\": \"70abf08a859e64c4362ddde9c0505b731fc75e297649206fa09e2ebba77287bf\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 52,
+      "text": "\"tests/test_headroom.py\": \"19cc0e8246e06189522d98f7fae031fcf9e30fbb616d9bf992376ef689892802\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 53,
+      "text": "\"tests/test_mnist.py\": \"d79882bef491479fcf322291829e015fe291315edaf7aabcc548cdfea5c95ab9\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 54,
+      "text": "\"tests/test_mnist_audit.py\": \"5f86199d15bf7a99de618e3a149aeb4e9a5ab3b237dd358138771daea00a63d7\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 55,
+      "text": "\"tests/test_mnist_duration.py\": \"a3fd4a680042b58b66386cd66833244a0baef2c571fceb4aaf842c7f218ac93f\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 56,
+      "text": "\"tests/test_mnist_saved_diagnosis.py\": \"4de51e22eed9411c5aea52cc44114bf269b390dc807a140f1432dc3ab5254a87\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 57,
+      "text": "\"tests/test_response.py\": \"1f4982b43b571bd8ae941d476c5e3fa5007119b49c2cd52e020ffb860855f141\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 58,
+      "text": "\"tests/test_saved_validity.py\": \"0b0ad687bdf9a289be4cd58c5ddf0b815c831085819a6db226d5be74d33ddbff\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 59,
+      "text": "\"tests/test_teacher.py\": \"dd559bedb9c0996ada781a9a22ee8cde6602ab077cd9f15cd7b522421da7dfca\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "line": 60,
+      "text": "\"tests/test_window_response.py\": \"13a0ab9d584a5c06a63946d5226e603a1b5999fcd7cb6da076ee9ac9540972a4\""
+    },
+    {
       "path": "experiments/E8-mnist-capacity-teacher/result-manifest.json",
       "line": 33,
       "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/result-manifest.json",
+      "line": 46,
+      "text": "\"artifact_sha256\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 12,
+      "text": "\"train_sha256\": \"49cb0a1a5b6764f9d0b780002ad4ccce306b707810528414895735974872ef20\""
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 100,
+      "text": "\"spec_sha256\": \"17f715d679b8328a943c1b8b4cd1f883f6fbf1167462613d249155a9ad5f2d9f\","
     },
     {
       "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
@@ -93,8 +633,28 @@
     },
     {
       "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 148,
+      "text": "\"pipeline_cached_resume\": true,"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "line": 275,
+      "text": "\"Four-hour script cap may require approved validated resumes; estimate is not a guaranteed upper bound.\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
       "line": 278,
       "text": "\"sources\": {"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.md",
+      "line": 4,
+      "text": "Tiny end-to-end status: `awaiting_confirmation_approval`; cached resume identical."
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.md",
+      "line": 17,
+      "text": "- Four-hour script cap may require approved validated resumes; estimate is not a guaranteed upper bound."
     },
     {
       "path": "experiments/E8-mnist-capacity-teacher/spec.md",
@@ -102,14 +662,114 @@
       "text": "integrity validated before resume. Record each attempt, hardware, resources,"
     },
     {
+      "path": "experiments/E8-mnist-capacity-teacher/spec.md",
+      "line": 96,
+      "text": "and dropout training determinism, exact interrupted resume including optimizer,"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/spec.md",
+      "line": 109,
+      "text": "job mirroring E7; save/resume rather than silently extending limits. Require"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 5,
+      "text": "\"test_log_sha256\": \"4373f68914a695400d76e73435320d820c8768958b91d4d10cf43909b2e45338\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 7,
+      "text": "\"smoke_sha256\": \"8558e722c27376a836fb4b5ea84adf0f50d08dca029a8dfdc1fd8094edd41651\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 8,
+      "text": "\"cpu_guard_sha256\": \"c202874f61b90dba3a51528dc89241a26a0392104fec20cd0775bbc842b636d7\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 24,
+      "text": "\"docs/RESEARCH_PLAN.md\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 25,
+      "text": "\"experiments/E8-mnist-capacity-teacher/README.md\","
+    },
+    {
       "path": "experiments/E8-mnist-capacity-teacher/verification.json",
       "line": 26,
       "text": "\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\","
     },
     {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 27,
+      "text": "\"experiments/E8-mnist-capacity-teacher/smoke.json\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 28,
+      "text": "\"experiments/E8-mnist-capacity-teacher/smoke.md\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 29,
+      "text": "\"experiments/E8-mnist-capacity-teacher/spec.md\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 30,
+      "text": "\"scripts/e8_cpu_guard.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 31,
+      "text": "\"scripts/run_e8_scc.sh\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 32,
+      "text": "\"src/guidance_benchmark/capacity_experiment.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 33,
+      "text": "\"src/guidance_benchmark/capacity_smoke.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 34,
+      "text": "\"src/guidance_benchmark/capacity_training.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 35,
+      "text": "\"src/guidance_benchmark/capacity_unet.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 36,
+      "text": "\"src/guidance_benchmark/cpu_budget.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 37,
+      "text": "\"tests/test_capacity_teacher.py\","
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "line": 38,
+      "text": "\"tests/test_cpu_budget.py\""
+    },
+    {
       "path": "experiments/E9-mnist-150-epochs/README.md",
       "line": 11,
       "text": "intent manifests explain fingerprint transition; original files untouched."
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/README.md",
+      "line": 34,
+      "text": "interrupted child resume, immutable parent checks and cached replay. No real"
     },
     {
       "path": "experiments/E9-mnist-150-epochs/compute-estimate.json",
@@ -123,6 +783,21 @@
     },
     {
       "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 15,
+      "text": "Path(\"experiments/E8-mnist-capacity-teacher/result-manifest.json\").read_text()"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 18,
+      "text": "hashlib.sha256(source.read_bytes()).hexdigest()"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 19,
+      "text": "!= manifest[\"artifact_sha256\"][str(source)]"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
       "line": 59,
       "text": "\"source\": str(source),"
     },
@@ -132,9 +807,389 @@
       "text": "\"source_sha256\": hashlib.sha256(source.read_bytes()).hexdigest(),"
     },
     {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "line": 78,
+      "text": "target = Path(\"experiments/E9-mnist-150-epochs/compute-estimate.json\")"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 2,
+      "text": "\"experiments/E1-oracle-response/spec.md\": \"d48072b8540913961b3fedc9132aa97bc3c87bad20913fc2438769fed1de8822\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 3,
+      "text": "\"experiments/E2-structure-aware-response/spec.md\": \"e1bf7f54d88a7306841cb57a0dd6db9cc49464a8f7f1c5448bb9acf6bf3e3b2d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 4,
+      "text": "\"experiments/E2-structure-aware-response/summary.md\": \"cb6160f64a90eeaf57f69164e459a64fb98d659173b930e2c266482da0196593\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 5,
+      "text": "\"experiments/E3-teacher-guidance-calibration/spec.md\": \"6b8da5a4ece130db7351dfbf9063d38c9d8062394980072a8db32685b533c992\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 6,
+      "text": "\"experiments/E3-teacher-guidance-calibration/summary.md\": \"d6cb62484f242ea57aeef6cb56a9ec4493328f4037d2d9e46ab14ea737507ab8\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 7,
+      "text": "\"experiments/E4-teacher-control-headroom/manifest.md\": \"12154b75ce3c4daaab0fd840ad00bb3a5784356fdc3e2afc0e31d5c003a1d7a3\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 8,
+      "text": "\"experiments/E4-teacher-control-headroom/spec.md\": \"bfa09ee9ca1cca12589df0a54b1f16d99b9b0e4603b4e3b065c4f54395a2f33f\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 9,
+      "text": "\"experiments/E4-teacher-control-headroom/summary.md\": \"c14d6d4b06976336e89b7a1b36a9cb9c2dcda56e12b5ee2aedc1e20ce53818c6\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 10,
+      "text": "\"experiments/E5-window-response/manifest.md\": \"05ca7b6a16dc0c919909012fab47854997923153c00145c4ae0f09ff526c89ad\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 11,
+      "text": "\"experiments/E5-window-response/spec.md\": \"6876568b4e674ef479ff1168832b9d36c5f30459412befc066072eb01774f3ea\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 12,
+      "text": "\"experiments/E5-window-response/summary.md\": \"4099942c6e57f60cdfb546dcb1e3e1b8d44ee09053bd4805336f2490055653d7\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 13,
+      "text": "\"experiments/E6-mnist-teacher-calibration/manifest.md\": \"f89773c42eb997454396ab0a3fbf9e482e7885cc317826ab3c63d58449fb3bdb\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 14,
+      "text": "\"experiments/E6-mnist-teacher-calibration/spec.md\": \"1f0d430f12253724796559b02832e8a6ac9303d74f1faa3f014ce4aea6ee3e2c\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 15,
+      "text": "\"experiments/E6-mnist-teacher-calibration/summary.md\": \"32234b64429b1b144a63c97ee3d68a69384a56d2a809dc8963e45d8ac0d93cf4\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 16,
+      "text": "\"experiments/E7-mnist-longer-training/manifest.md\": \"73cf2a86bc23c9fd0db6064071a9d59d88205b3e839b1a6a557e30ca7796910d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 17,
+      "text": "\"experiments/E7-mnist-longer-training/spec.md\": \"df296e8b7733a7a7d6aba15c188563e15570b6b0e96114f9e796715e8240579c\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 18,
+      "text": "\"experiments/E7-mnist-longer-training/summary.md\": \"c6de6d2d61642d60365a3378cee88e751c08bbaff4fcd9ff6f7f8dead8b320c6\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 19,
+      "text": "\"experiments/E8-mnist-capacity-teacher/README.md\": \"0d268ebeea13d3cb8574d0ebe9cfed82df5ca0bea1ae65169f07fd3381ef39fc\","
+    },
+    {
       "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
       "line": 20,
       "text": "\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\": \"8e65ea8a6edc64eb4e5e8e17a70ca9eac9ccd976c88caef0a54638531c73b567\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 21,
+      "text": "\"experiments/E8-mnist-capacity-teacher/result-manifest.json\": \"f1475f4377bf1da5d963dd5981801a1212f7e76747b558d7482a79c2d9a5b97d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 22,
+      "text": "\"experiments/E8-mnist-capacity-teacher/smoke.json\": \"8558e722c27376a836fb4b5ea84adf0f50d08dca029a8dfdc1fd8094edd41651\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 23,
+      "text": "\"experiments/E8-mnist-capacity-teacher/smoke.md\": \"5c9737ffaa589846112048b55bbeee611a01a4c2f69c93fe9f0e3a29e33c0e3d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 24,
+      "text": "\"experiments/E8-mnist-capacity-teacher/spec.md\": \"0c7c91ef3ea52ebff3075cddc411202bdee25f48fd727a8c79de2e1e230168e4\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 25,
+      "text": "\"experiments/E8-mnist-capacity-teacher/summary.md\": \"2bab3b3aa365d274137a25295837630b0009b050506af30ee9f33e16703576e9\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 26,
+      "text": "\"experiments/E8-mnist-capacity-teacher/verification.json\": \"68a39065901b5216d546a66358009c712079fe97c65a1be3152c450e6ca18fda\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 27,
+      "text": "\"scripts/e8_cpu_guard.py\": \"c202874f61b90dba3a51528dc89241a26a0392104fec20cd0775bbc842b636d7\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 28,
+      "text": "\"scripts/run_a1_scc.sh\": \"064e4b69c199a8d81607d02b0ec9bdd5109bbad0d57a2cfc88c65c1b54da8881\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 29,
+      "text": "\"scripts/run_a3_scc.sh\": \"4bfd50c5dfb60d6f8c067a5cda6f45f52819022f7f0c50ba1d0d4c85c0fd22c1\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 30,
+      "text": "\"scripts/run_a5_scc.sh\": \"f136b4d66d612151eac0af4f6a8538c9f560eabffb8f51a2572a1c1bc5a39226\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 31,
+      "text": "\"scripts/run_e1_scc.sh\": \"1b36e36d3b97acd484330f0158c6ee2c7e82eee0f76328e5590b02f743f32f4f\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 32,
+      "text": "\"scripts/run_e2_scc.sh\": \"2df08c28daa73c27fa726ca1d1dd6cd62c1c008e61ff465886efc879e9c6ab90\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 33,
+      "text": "\"scripts/run_e3_scc.sh\": \"27540748ed1d1770fb4b6aea7bcf63c891d08aecf0e96747a705e4e16a6f3734\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 34,
+      "text": "\"scripts/run_e4_scc.sh\": \"241c2767c3effe60c0d74bd35ecdae34138d1335226991318f629bbca89640ea\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 35,
+      "text": "\"scripts/run_e5_scc.sh\": \"35ab4d8ad32c7ab0c58beb4f38b36776b9ffb037ed3da05de4748dbfddd6659c\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 36,
+      "text": "\"scripts/run_e6_scc.sh\": \"2dc88b4242af0a444b608801456752b5463eacc3f2edac768eaf4d1bae13dd8b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 37,
+      "text": "\"scripts/run_e7_scc.sh\": \"690c799cc74672a066abe86a84e6bf223eb682db1237e4546673dd543e7dacbe\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 38,
+      "text": "\"scripts/run_e8_scc.sh\": \"c6cff41d30a7b0b3c99967be050939a243983f246b5a9106173ce2734d48d182\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 39,
+      "text": "\"src/guidance_benchmark/__init__.py\": \"89ea640c73dc32785f9914c1e1c3c42d14bef98e6b25d5f11334fe55bbf074cf\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 40,
+      "text": "\"src/guidance_benchmark/analysis.py\": \"c020b6838c29fdabf3fbed8b08a913572c01b9686f5971066d23f067b68ba39f\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 41,
+      "text": "\"src/guidance_benchmark/calibration.py\": \"235605041418b97c5ce3eb20cd688d8654baf3d0ea45471c0a9424307abf8c25\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 42,
+      "text": "\"src/guidance_benchmark/capacity_experiment.py\": \"6ef51b5a420dbfbb647c830094e117f7f5e36c7815626d9c2fd433525d5ac83b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 43,
+      "text": "\"src/guidance_benchmark/capacity_smoke.py\": \"4e659b31192ff39b82bfe959f37fbaa1642081c0e56e2e33aa5371ddf53a2e47\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 44,
+      "text": "\"src/guidance_benchmark/capacity_training.py\": \"fd6b07eb06b83075b1009e06dd1b7ca8f3bebaabf3058bebf913b966af41e2b4\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 45,
+      "text": "\"src/guidance_benchmark/capacity_unet.py\": \"a2971a76951afff1aff0edc5d7812c97001ebae2f733645bf1dcd27c57ce6a47\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 46,
+      "text": "\"src/guidance_benchmark/cli.py\": \"ffc9c53b2d0866215c5afa04f69bf605f451543f2b039e9fcb4fbff1dccf41e4\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 47,
+      "text": "\"src/guidance_benchmark/control.py\": \"d705f1c189c297bc9ba58ef7fb67cf8935ad75dd36dc898c206eea9599c66c5c\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 48,
+      "text": "\"src/guidance_benchmark/cpu_budget.py\": \"9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 49,
+      "text": "\"src/guidance_benchmark/data.py\": \"eec3599cb479e0d1756271faadcd34c9e668e8e220d5206cad143b6bba8d749a\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 50,
+      "text": "\"src/guidance_benchmark/evaluation.py\": \"7dfae2bae59c4e93222f373ae8a10c95c3fdaf0a1570ad409b4b1d6cfe61251c\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 51,
+      "text": "\"src/guidance_benchmark/guidance.py\": \"b7a511ee407cf7cbeb2149ef27e269dc8f4eb25af405172589dcab1617f830ba\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 52,
+      "text": "\"src/guidance_benchmark/headroom.py\": \"9123f267a9733f263f22894a3b25d951f47d2b2fed78a362aa7b8fc47c2db2ce\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 53,
+      "text": "\"src/guidance_benchmark/mnist.py\": \"202638892292df6a0cb4c2db09b9eefe1da5263c9ee08e82a52806b44451af8b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 54,
+      "text": "\"src/guidance_benchmark/mnist_audit.py\": \"e8b07a17e0a943dba1fb7f65d8b016633afbb71ae4b752ce650c05616fe46315\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 55,
+      "text": "\"src/guidance_benchmark/mnist_data.py\": \"28507b156501633f9a50168cdbb17dbe282c7b2c036814072b5bb3373af91ec7\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 56,
+      "text": "\"src/guidance_benchmark/mnist_duration.py\": \"67dda4d2353efdb48cea49e9573eae8d679620b87a8b54eb6c84de8f33509cd6\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 57,
+      "text": "\"src/guidance_benchmark/mnist_saved_diagnosis.py\": \"aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 58,
+      "text": "\"src/guidance_benchmark/response.py\": \"dbd6a7f4f1e55751516f93b181ae058a0cc7181d2a4af6b52bfc039ce1b6a82d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 59,
+      "text": "\"src/guidance_benchmark/saved_validity.py\": \"28ac1fa355be81db18f6bd079fc335f5054df6cc7454c3d71a76f6e68600adf7\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 60,
+      "text": "\"src/guidance_benchmark/teacher.py\": \"0ceafd78d12a4050cd60df4678d63e03b3b27a96b0f8bb6c7cbcc63f1e783ec1\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 61,
+      "text": "\"src/guidance_benchmark/window_response.py\": \"f52cf96c2bc54bcbebcfa13074222c605900a180f196957b42582783d31e3ff8\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 62,
+      "text": "\"tests/test_analysis.py\": \"aae30fbd4298b28e91128d30f84608974340be00273cd7969503009209057558\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 63,
+      "text": "\"tests/test_benchmark.py\": \"c94144cd95e861a3f70ea3ee5efa43596b8e2b0df275a32fc305b3525549f9e6\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 64,
+      "text": "\"tests/test_calibration.py\": \"9573fcd6955de2dade5a8fac2c1d7aa8a602e3fef43e6d2aa02966d4f11cfe0b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 65,
+      "text": "\"tests/test_capacity_teacher.py\": \"a0ced59463f5b07d0741cc4b2d735ea56ec29f75c219e1599ed2870bf55f2b45\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 66,
+      "text": "\"tests/test_control.py\": \"fd084baedb141f209588a02f4fde74c89e7c28705e0f23dfeef17fbc707ea13b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 67,
+      "text": "\"tests/test_cpu_budget.py\": \"1637362e14fa37cb962b64309dc5773b89d572f1cfda5c1b885df1249ff8cf63\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 68,
+      "text": "\"tests/test_e2.py\": \"70abf08a859e64c4362ddde9c0505b731fc75e297649206fa09e2ebba77287bf\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 69,
+      "text": "\"tests/test_headroom.py\": \"19cc0e8246e06189522d98f7fae031fcf9e30fbb616d9bf992376ef689892802\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 70,
+      "text": "\"tests/test_mnist.py\": \"d79882bef491479fcf322291829e015fe291315edaf7aabcc548cdfea5c95ab9\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 71,
+      "text": "\"tests/test_mnist_audit.py\": \"5f86199d15bf7a99de618e3a149aeb4e9a5ab3b237dd358138771daea00a63d7\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 72,
+      "text": "\"tests/test_mnist_duration.py\": \"a3fd4a680042b58b66386cd66833244a0baef2c571fceb4aaf842c7f218ac93f\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 73,
+      "text": "\"tests/test_mnist_saved_diagnosis.py\": \"4de51e22eed9411c5aea52cc44114bf269b390dc807a140f1432dc3ab5254a87\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 74,
+      "text": "\"tests/test_response.py\": \"1f4982b43b571bd8ae941d476c5e3fa5007119b49c2cd52e020ffb860855f141\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 75,
+      "text": "\"tests/test_saved_validity.py\": \"0b0ad687bdf9a289be4cd58c5ddf0b815c831085819a6db226d5be74d33ddbff\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 76,
+      "text": "\"tests/test_teacher.py\": \"dd559bedb9c0996ada781a9a22ee8cde6602ab077cd9f15cd7b522421da7dfca\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "line": 77,
+      "text": "\"tests/test_window_response.py\": \"13a0ab9d584a5c06a63946d5226e603a1b5999fcd7cb6da076ee9ac9540972a4\""
     },
     {
       "path": "experiments/E9-mnist-150-epochs/parent-preflight.json",
@@ -148,8 +1203,23 @@
     },
     {
       "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 7,
+      "text": "from guidance_benchmark.mnist_data import file_hash"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 10,
+      "text": "base = Path(\"experiments/E9-mnist-150-epochs\")"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
       "line": 11,
       "text": "verify_legacy_paths(base / \"frozen_paths.json\")"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 13,
+      "text": "Path(\"experiments/E8-mnist-capacity-teacher/result-manifest.json\").read_text()"
     },
     {
       "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
@@ -160,6 +1230,11 @@
       "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
       "line": 22,
       "text": "\"frozen_paths\": \"all matched\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "line": 40,
+      "text": "assert file_hash(path) == m[\"artifact_sha256\"][str(path)]"
     },
     {
       "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
@@ -187,6 +1262,16 @@
       "text": "\"extension_source_sha256\": \"fe78f813f0e5461cddc26baa1606f1b16ead73c5fbb5a7ed718a3a277644e4f5\","
     },
     {
+      "path": "experiments/E9-mnist-150-epochs/result-manifest.json",
+      "line": 47,
+      "text": "\"artifact_sha256\": {"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "line": 23,
+      "text": "- RF and DDPM each resume epochs101\u2013150, same ordered train/dev splits, hashes,"
+    },
+    {
       "path": "experiments/E9-mnist-150-epochs/spec.md",
       "line": 30,
       "text": "fingerprint, epochs and source/software/config/input compatibility BEFORE"
@@ -202,9 +1287,49 @@
       "text": "E9 source/spec hashes; the original E8 fingerprint is never edited in place."
     },
     {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "line": 74,
+      "text": "resume after child interruption; reject config/input/source/parent corruption and"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 9,
+      "text": "\"sha256\": \"14db1a06f26738ba5f756aad747c74fdbf3e2122fbb9a2ac2bed5b66ad104ea9\""
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 13,
+      "text": "\"test\": \"ExtensionTests.test_end_to_end_interrupted_child_resume_and_cached_replay\","
+    },
+    {
       "path": "experiments/E9-mnist-150-epochs/verification.json",
       "line": 38,
       "text": "\"source_sha256\": {"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 39,
+      "text": "\"src/guidance_benchmark/capacity_extension.py\": \"fe78f813f0e5461cddc26baa1606f1b16ead73c5fbb5a7ed718a3a277644e4f5\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 40,
+      "text": "\"tests/test_capacity_extension.py\": \"39535297f53f9e3b1d5f78672ad679146d788570e2eb3ba260fed5ffcca0263b\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 41,
+      "text": "\"scripts/run_e9_scc.sh\": \"5df5a5c91114fecb3ed958edb9c7d29d17e93d17a8218679c4c3688ae8271c52\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 42,
+      "text": "\"experiments/E9-mnist-150-epochs/parent_preflight.py\": \"fd4b649963e7f30e4c4f074b5ac1cb49328cf9fb09e84169057574ac778d6c1d\","
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "line": 43,
+      "text": "\"experiments/E9-mnist-150-epochs/estimate.py\": \"73553c563bcd72f5236a8fada9dce33bf98ff8479d25530ce51a1d3a613a1888\""
     },
     {
       "path": "scripts/e8_cpu_guard.py",
@@ -213,13 +1338,63 @@
     },
     {
       "path": "src/guidance_benchmark/calibration.py",
+      "line": 35,
+      "text": "def file_sha256(path: Path) -> str:"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 37,
+      "text": "digest = hashlib.sha256()"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
       "line": 38,
       "text": "with path.open(\"rb\") as source:"
     },
     {
       "path": "src/guidance_benchmark/calibration.py",
+      "line": 334,
+      "text": "if not unit_path.exists() or file_sha256(unit_path) != record[\"sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 346,
+      "text": "\"sha256\": file_sha256(unit_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 547,
+      "text": "\"\"\"Run or resume the registered development sweep and gated confirmation.\"\"\""
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 562,
+      "text": "teacher_hash = file_sha256(teacher_checkpoint)"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 563,
+      "text": "if teacher_hash != teacher_record.get(\"checkpoint_sha256\"):"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
       "line": 574,
       "text": "source_path = Path(__file__)"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 579,
+      "text": "\"spec_sha256\": file_sha256(spec_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 580,
+      "text": "\"implementation_sha256\": {"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 581,
+      "text": "\"calibration\": file_sha256(source_path),"
     },
     {
       "path": "src/guidance_benchmark/calibration.py",
@@ -232,9 +1407,104 @@
       "text": "\"cli\": file_sha256(source_path.with_name(\"cli.py\")),"
     },
     {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 585,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 586,
+      "text": "\"teacher_report_sha256\": file_sha256(teacher_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 587,
+      "text": "\"development_targets_sha256\": file_sha256(development_targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 703,
+      "text": "\"sha256\": manifest[\"completed\"][unit_id][\"sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 784,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 785,
+      "text": "\"teacher_report_sha256\": file_sha256(teacher_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 787,
+      "text": "\"development_targets_sha256\": file_sha256(development_targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 789,
+      "text": "\"confirmation_targets_sha256\": None,"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 801,
+      "text": "\"recovery_manifest_sha256\": file_sha256(manifest_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 817,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 842,
+      "text": "confirmation_hash = file_sha256(confirmation_targets)"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 843,
+      "text": "saved_confirmation_hash = manifest.get(\"confirmation_targets_sha256\")"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 847,
+      "text": "manifest[\"confirmation_targets_sha256\"] = confirmation_hash"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 917,
+      "text": "\"confirmation_targets_sha256\": confirmation_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 919,
+      "text": "\"selection_record_sha256\": file_sha256(selection_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "line": 931,
+      "text": "\"recovery_manifest_sha256\": file_sha256(manifest_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 43,
+      "text": "from .mnist_data import file_hash, split_indices"
+    },
+    {
       "path": "src/guidance_benchmark/capacity_experiment.py",
       "line": 60,
       "text": "def verify_legacy_paths(manifest: Path) -> None:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 62,
+      "text": "if file_hash(Path(relative)) != expected:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 71,
+      "text": "if file_hash(manifest_path) != e6[\"provenance\"][\"manifest_sha256\"]:"
     },
     {
       "path": "src/guidance_benchmark/capacity_experiment.py",
@@ -245,6 +1515,41 @@
       "path": "src/guidance_benchmark/capacity_experiment.py",
       "line": 82,
       "text": "!= e6[\"provenance\"][\"sources\"][name]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 88,
+      "text": "hashes[role] = file_hash(path)"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 111,
+      "text": "file_hash(path) != e6[\"provenance\"][\"split_sha256\"][name]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 112,
+      "text": "or file_hash(path) != manifest[\"split_sha256\"][name]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 134,
+      "text": "\"e6_report_sha256\": file_hash(e6_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 135,
+      "text": "\"manifest_sha256\": file_hash(manifest_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 136,
+      "text": "\"split_sha256\": e6[\"provenance\"][\"split_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 137,
+      "text": "\"classifiers_sha256\": hashes,"
     },
     {
       "path": "src/guidance_benchmark/capacity_experiment.py",
@@ -263,6 +1568,11 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 340,
+      "text": "\"spec_sha256\": file_hash(spec),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
       "line": 341,
       "text": "\"sources\": source_hashes(),"
     },
@@ -270,6 +1580,56 @@
       "path": "src/guidance_benchmark/capacity_experiment.py",
       "line": 380,
       "text": "context[\"resources\"] = {"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 449,
+      "text": "teacher_hash = histories[family][\"snapshots\"][str(epoch)][\"sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 450,
+      "text": "if file_hash(path) != teacher_hash:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 471,
+      "text": "\"teacher_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 472,
+      "text": "\"target_sha256\": hashlib.sha256(targets.tobytes()).hexdigest(),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 476,
+      "text": "if file_hash(metadata_path) != state[\"completed\"][key]:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 481,
+      "text": "or file_hash(path) != unit[\"artifact_sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 551,
+      "text": "\"artifact_sha256\": file_hash(path),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 554,
+      "text": "state[\"completed\"][key] = file_hash(metadata_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 644,
+      "text": "report[\"selection_sha256\"] = file_hash(selection_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "line": 769,
+      "text": "base = Path(\"experiments/E8-mnist-capacity-teacher\")"
     },
     {
       "path": "src/guidance_benchmark/capacity_experiment.py",
@@ -288,6 +1648,26 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 29,
+      "text": "from .mnist_data import file_hash"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 34,
+      "text": "BASE = Path(\"experiments/E9-mnist-150-epochs\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 61,
+      "text": "expected = manifest[\"artifact_sha256\"].get(str(path))"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 62,
+      "text": "if expected is None or not path.is_file() or file_hash(path) != expected:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
       "line": 109,
       "text": "\"sources\": source_hashes(),"
     },
@@ -298,13 +1678,38 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 148,
+      "text": "\"parent_manifest_sha256\": file_hash(parent_manifest),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 149,
+      "text": "\"parent_report_sha256\": file_hash(parent_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
       "line": 150,
       "text": "\"extension_source_sha256\": file_hash(Path(__file__)),"
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 169,
+      "text": "\"spec_sha256\": file_hash(spec),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
       "line": 179,
       "text": "original_fingerprint = normalized("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 185,
+      "text": "\"train_sha256\": array_hash(inputs.train[\"images\"]),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 186,
+      "text": "\"dev_sha256\": array_hash(inputs.development[\"images\"]),"
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
@@ -323,6 +1728,11 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 206,
+      "text": "if checked_artifact(snapshot, manifest) != record[\"sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
       "line": 209,
       "text": "fingerprint = normalized("
     },
@@ -335,6 +1745,11 @@
       "path": "src/guidance_benchmark/capacity_extension.py",
       "line": 216,
       "text": "intent = {\"fingerprint\": fingerprint, \"lineage\": lineage, \"family\": family}"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 226,
+      "text": "if file_hash(snapshot_path) != file_hash(source_snapshot):"
     },
     {
       "path": "src/guidance_benchmark/capacity_extension.py",
@@ -357,6 +1772,11 @@
       "text": "verify_legacy_paths(BASE / \"frozen_paths.json\")"
     },
     {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "line": 384,
+      "text": "\"experiments/E8-mnist-capacity-teacher/result-manifest.json\""
+    },
+    {
       "path": "src/guidance_benchmark/capacity_smoke.py",
       "line": 23,
       "text": "source_hashes,"
@@ -368,8 +1788,33 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 77,
+      "text": "\"train_sha256\": hashlib.sha256(train[\"images\"].tobytes()).hexdigest(),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
       "line": 98,
       "text": "verify_legacy_paths(Path(\"experiments/E8-mnist-capacity-teacher/frozen_paths.json\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 103,
+      "text": "spec = Path(\"experiments/E8-mnist-capacity-teacher/spec.md\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 127,
+      "text": "raise AssertionError(\"smoke pipeline/resume/approval mismatch\")"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 233,
+      "text": "\"pipeline_cached_resume\": True,"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 243,
+      "text": "\"Four-hour script cap may require approved validated resumes; estimate is not a guaranteed upper bound.\","
     },
     {
       "path": "src/guidance_benchmark/capacity_smoke.py",
@@ -378,13 +1823,53 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 248,
+      "text": "\"capacity_smoke\": hashlib.sha256("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
       "line": 249,
       "text": "Path(__file__).read_bytes()"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 259,
+      "text": "f\"Tiny end-to-end status: `{payload['pipeline_status']}`; cached resume identical.\","
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "line": 291,
+      "text": "default=Path(\"experiments/E8-mnist-capacity-teacher/smoke.json\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 22,
+      "text": "from .mnist_data import file_hash"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 79,
+      "text": "return hashlib.sha256(value.tobytes()).hexdigest()"
     },
     {
       "path": "src/guidance_benchmark/capacity_training.py",
       "line": 97,
       "text": "fingerprint = normalized("
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 103,
+      "text": "\"train_sha256\": array_hash(train_raw),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 104,
+      "text": "\"dev_sha256\": array_hash(dev_raw),"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 113,
+      "text": "if not path.exists() or file_hash(path) != record[\"sha256\"]:"
     },
     {
       "path": "src/guidance_benchmark/capacity_training.py",
@@ -403,6 +1888,11 @@
     },
     {
       "path": "src/guidance_benchmark/capacity_training.py",
+      "line": 255,
+      "text": "snapshots[str(epoch)] = {\"sha256\": file_hash(path), \"metrics\": history[-1]}"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
       "line": 258,
       "text": "\"fingerprint\": fingerprint,"
     },
@@ -413,13 +1903,303 @@
     },
     {
       "path": "src/guidance_benchmark/cli.py",
+      "line": 22,
+      "text": "def _sha256(path: Path) -> str:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 23,
+      "text": "digest = hashlib.sha256()"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
       "line": 24,
       "text": "with path.open(\"rb\") as source:"
     },
     {
       "path": "src/guidance_benchmark/cli.py",
+      "line": 135,
+      "text": "\"checkpoint_sha256\": _sha256(args.checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 136,
+      "text": "\"dataset_manifest_sha256\": _sha256(manifest) if manifest.exists() else None,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 219,
+      "text": "\"teacher_checkpoint_sha256\": _sha256(args.teacher_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 221,
+      "text": "\"response_checkpoint_sha256\": _sha256(args.checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 222,
+      "text": "\"dataset_manifest_sha256\": _sha256(manifest) if manifest.exists() else None,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 414,
+      "text": "\"checkpoint_sha256\": _sha256(args.checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 416,
+      "text": "\"response_checkpoint_sha256\": _sha256(args.response_checkpoint) if args.response_checkpoint else None,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 417,
+      "text": "\"targets_sha256\": _sha256(args.targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 418,
+      "text": "\"dataset_manifest_sha256\": ("
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 419,
+      "text": "_sha256(args.targets.parent / \"manifest.json\")"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
       "line": 433,
       "text": "\"scalar_fit_source\": scalar_fit_source,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 633,
+      "text": "\"reference_report_sha256\": _sha256(args.reference_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 646,
+      "text": "\"teacher_checkpoint_sha256\": _sha256(args.teacher_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 648,
+      "text": "\"response_checkpoint_sha256\": _sha256(args.response_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 650,
+      "text": "\"targets_sha256\": _sha256(args.targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 651,
+      "text": "\"dataset_manifest_sha256\": _sha256(args.targets.parent / \"manifest.json\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 702,
+      "text": "if _sha256(args.teacher_checkpoint) != training_report[\"teacher_checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 704,
+      "text": "if _sha256(args.response_checkpoint) != training_report[\"response_checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 806,
+      "text": "\"reference_report_sha256\": _sha256(args.reference_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 820,
+      "text": "\"teacher_checkpoint_sha256\": _sha256(args.teacher_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 822,
+      "text": "\"response_checkpoint_sha256\": _sha256(args.response_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 824,
+      "text": "\"training_report_sha256\": _sha256(args.training_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 826,
+      "text": "\"targets_sha256\": _sha256(args.targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 827,
+      "text": "\"dataset_manifest_sha256\": _sha256(args.targets.parent / \"manifest.json\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 879,
+      "text": "expected_teacher_hash = teacher_report[\"checkpoint_sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 880,
+      "text": "actual_teacher_hash = _sha256(args.teacher_checkpoint)"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 911,
+      "text": "\"teacher_checkpoint_sha256\": actual_teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 912,
+      "text": "\"teacher_report_sha256\": _sha256(args.teacher_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 914,
+      "text": "\"response_checkpoint_sha256\": ("
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 915,
+      "text": "_sha256(args.checkpoint) if metadata[\"selected\"] else None"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 918,
+      "text": "\"recovery_checkpoint_sha256\": _sha256(args.recovery_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 919,
+      "text": "\"dataset_manifest_sha256\": _sha256(manifest),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 956,
+      "text": "if _sha256(args.teacher_checkpoint) != training_report[\"teacher_checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 958,
+      "text": "if _sha256(args.structured_checkpoint) != training_report[\"response_checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 961,
+      "text": "if _sha256(args.e1_checkpoint) != e1_report[\"response_checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1092,
+      "text": "\"teacher_checkpoint_sha256\": _sha256(args.teacher_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1094,
+      "text": "\"e1_checkpoint_sha256\": _sha256(args.e1_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1095,
+      "text": "\"e1_report_sha256\": _sha256(args.e1_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1097,
+      "text": "\"structured_checkpoint_sha256\": _sha256(args.structured_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1098,
+      "text": "\"training_report_sha256\": _sha256(args.training_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1100,
+      "text": "\"confirmation_targets_sha256\": _sha256(args.targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1454,
+      "text": "\"--output\", type=Path, default=Path(\"experiments/E2-structure-aware-response/summary.md\")"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1460,
+      "text": "help=\"run or resume the registered E3 teacher-guidance calibration\","
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1501,
+      "text": "default=Path(\"experiments/E3-teacher-guidance-calibration/spec.md\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1538,
+      "text": "default=Path(\"experiments/E3-teacher-guidance-calibration/summary.md\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1544,
+      "text": "help=\"run or resume the registered E4 teacher control-headroom study\","
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1579,
+      "text": "default=Path(\"experiments/E4-teacher-control-headroom/spec.md\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "line": 1619,
+      "text": "default=Path(\"experiments/E4-teacher-control-headroom/summary.md\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/data.py",
+      "line": 56,
+      "text": "return {hashlib.sha256(image.tobytes()).hexdigest() for image in images}"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 120,
+      "text": "if digest(path) != record[\"artifact_sha256\"] or digest(path) != pins[str(path)]:"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 133,
+      "text": "if digest_bytes(arrays[\"targets\"]) != expected_config[\"target_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 161,
+      "text": "return hashlib.sha256(value.tobytes()).hexdigest()"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 167,
+      "text": "pins = json.loads(manifest_path.read_text())[\"artifact_sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 224,
+      "text": "\"teacher_sha256\": report[\"training\"][\"flow\"][\"snapshots\"][\"150\"]["
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 225,
+      "text": "\"sha256\""
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 227,
+      "text": "\"target_sha256\": unit[\"config\"][\"target_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 297,
+      "text": "\"input_sha256\": hashes,"
     },
     {
       "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
@@ -442,9 +2222,54 @@
       "text": "Path(__file__).with_name(\"mnist_saved_diagnosis.py\")"
     },
     {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 575,
+      "text": "\"spec_sha256\": digest(spec),"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 588,
+      "text": "json.dumps({\"inputs\": payload[\"input_sha256\"], \"outputs\": outputs}, indent=2)"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "line": 599,
+      "text": "Path(\"experiments/E9-mnist-150-epochs/result-manifest.json\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 29,
+      "text": "file_sha256,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 316,
+      "text": "\"\"\"Run or resume the registered E4 development sweep, group selection, and confirmation.\"\"\""
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 338,
+      "text": "teacher_hash = file_sha256(teacher_checkpoint)"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 339,
+      "text": "if teacher_hash != teacher_record.get(\"checkpoint_sha256\"):"
+    },
+    {
       "path": "src/guidance_benchmark/headroom.py",
       "line": 350,
       "text": "source = Path(__file__)"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 355,
+      "text": "\"spec_sha256\": file_sha256(spec_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 356,
+      "text": "\"implementation_sha256\": {"
     },
     {
       "path": "src/guidance_benchmark/headroom.py",
@@ -453,8 +2278,93 @@
     },
     {
       "path": "src/guidance_benchmark/headroom.py",
+      "line": 360,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 361,
+      "text": "\"teacher_report_sha256\": file_sha256(teacher_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 362,
+      "text": "\"development_targets_sha256\": file_sha256(development_targets),"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 441,
+      "text": "_log(unit_id, \"completed\", sha256=manifest[\"completed\"][unit_id][\"sha256\"])"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 492,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 494,
+      "text": "\"development_targets_sha256\": config[\"development_targets_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 496,
+      "text": "\"confirmation_targets_sha256\": None,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 515,
+      "text": "\"recovery_manifest_sha256\": file_sha256(manifest_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 532,
+      "text": "\"teacher_checkpoint_sha256\": teacher_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
       "line": 545,
       "text": "fresh = confirmation_targets.with_name(confirmation_targets.name + \".fresh.npz\")"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 564,
+      "text": "confirmation_hash = file_sha256(confirmation_targets)"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 565,
+      "text": "saved_hash = manifest.get(\"confirmation_targets_sha256\")"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 569,
+      "text": "manifest[\"confirmation_targets_sha256\"] = confirmation_hash"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 600,
+      "text": "\"confirmation_targets_sha256\": confirmation_hash,"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "line": 602,
+      "text": "\"selection_record_sha256\": file_sha256(selection_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 22,
+      "text": "from .mnist_data import file_hash, split_indices"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 150,
+      "text": "if metadata[\"provenance\"] != provenance or file_hash(checkpoint) != metadata[\"checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 247,
+      "text": "\"checkpoint_sha256\": file_hash(checkpoint), \"train_count\": len(train_raw), \"seed\": seed}"
     },
     {
       "path": "src/guidance_benchmark/mnist.py",
@@ -463,8 +2373,103 @@
     },
     {
       "path": "src/guidance_benchmark/mnist.py",
+      "line": 458,
+      "text": "if \"split_sha256\" not in manifest or manifest[\"official_test_downloaded\"] is not False:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 468,
+      "text": "\"manifest_sha256\": file_hash(data_root / \"manifest.json\"), \"archive_sha256\": manifest[\"archive_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 469,
+      "text": "\"split_sha256\": manifest[\"split_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 470,
+      "text": "\"spec_sha256\": file_hash(spec_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
       "line": 471,
       "text": "\"sources\": {name: file_hash(Path(__file__).with_name(name + \".py\"))"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 490,
+      "text": "if file_hash(path) != manifest[\"split_sha256\"][name]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 535,
+      "text": "model_hashes = {name: record[\"checkpoint_sha256\"] for name, record in records.items()}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 552,
+      "text": "if not record_path.exists() or file_hash(record_path) != state[\"completed\"][key]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 555,
+      "text": "if unit[\"config\"] != unit_config or not unit_path.exists() or file_hash(unit_path) != unit[\"artifact_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 571,
+      "text": "unit = {\"config\": unit_config, \"metrics\": metrics, \"artifact_sha256\": file_hash(unit_path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 573,
+      "text": "state[\"completed\"][key] = file_hash(record_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 630,
+      "text": "report[\"selection_sha256\"] = file_hash(selection_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "line": 646,
+      "text": "spec_path=Path(\"experiments/E6-mnist-teacher-calibration/spec.md\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 18,
+      "text": "from .mnist_data import file_hash"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 71,
+      "text": "if file_hash(record_path) != state[\"completed\"][key]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 74,
+      "text": "if file_hash(path) != unit[\"artifact_sha256\"] or unit[\"metrics\"] != arm[\"per_seed\"][seed_index]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 84,
+      "text": "hashes[str(path)] = file_hash(path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 85,
+      "text": "hashes[str(record_path)] = file_hash(record_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 125,
+      "text": "if not unit.exists() or file_hash(unit) != state[\"completed\"][str(start)]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 138,
+      "text": "state[\"completed\"][str(start)] = file_hash(unit)"
     },
     {
       "path": "src/guidance_benchmark/mnist_audit.py",
@@ -478,6 +2483,26 @@
     },
     {
       "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 185,
+      "text": "if file_hash(manifest_path) != e6[\"provenance\"][\"manifest_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 189,
+      "text": "input_hashes = {str(e6_path): file_hash(e6_path), str(manifest_path): file_hash(manifest_path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 192,
+      "text": "digest = file_hash(path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 193,
+      "text": "if digest != e6[\"provenance\"][\"split_sha256\"][split] or digest != manifest[\"split_sha256\"][split]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
       "line": 202,
       "text": "source_hashes = {name: file_hash(Path(__file__).with_name(name + \".py\"))"
     },
@@ -485,6 +2510,21 @@
       "path": "src/guidance_benchmark/mnist_audit.py",
       "line": 204,
       "text": "config = {\"input_sha256\": input_hashes, \"source_sha256\": source_hashes, \"spec_sha256\": file_hash(spec),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "line": 217,
+      "text": "\"saved_unit_sha256\": unit_hashes, \"saved_components\": components_by_arm,"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 25,
+      "text": "def file_hash(path: Path) -> str:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 26,
+      "text": "digest = hashlib.sha256()"
     },
     {
       "path": "src/guidance_benchmark/mnist_data.py",
@@ -508,8 +2548,43 @@
     },
     {
       "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 127,
+      "text": "split_hashes[name] = file_hash(path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
       "line": 133,
       "text": "\"source_sha256\": {name: file_hash(path) for name, path in files.items()},"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 134,
+      "text": "\"archive_sha256\": file_hash(archive), \"count\": len(images), \"split_seed\": 2026,"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 135,
+      "text": "\"split_sha256\": split_hashes,"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "line": 143,
+      "text": "legacy = {key: value for key, value in manifest.items() if key != \"split_sha256\"}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 23,
+      "text": "from .mnist_data import file_hash, split_indices"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 46,
+      "text": "if not path.exists() or file_hash(path) != record[\"sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 121,
+      "text": "snapshots[str(epoch)] = {\"sha256\": file_hash(path), \"metrics\": history[-1]}"
     },
     {
       "path": "src/guidance_benchmark/mnist_duration.py",
@@ -523,8 +2598,123 @@
     },
     {
       "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 208,
+      "text": "if file_hash(manifest_path) != e6[\"provenance\"][\"manifest_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 219,
+      "text": "classifier_hashes[role] = file_hash(path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 223,
+      "text": "\"config\": asdict(config), \"milestones\": milestones, \"e6_report_sha256\": file_hash(e6_path),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 224,
+      "text": "\"data_manifest_sha256\": file_hash(manifest_path), \"split_sha256\": e6[\"provenance\"][\"split_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 225,
+      "text": "\"classifier_sha256\": classifier_hashes, \"confidence_threshold\": e6[\"confidence_threshold\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 226,
+      "text": "\"spec_sha256\": file_hash(spec), \"device\": str(device),"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
       "line": 227,
       "text": "\"sources\": {name: file_hash(Path(__file__).with_name(name + \".py\")) for name in"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 243,
+      "text": "if file_hash(path) != provenance[\"split_sha256\"][name]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 277,
+      "text": "snapshot_hash = histories[family][\"snapshots\"][str(epoch)][\"sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 278,
+      "text": "if file_hash(model_path) != snapshot_hash:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 293,
+      "text": "\"teacher_sha256\": snapshot_hash, \"classifier_sha256\": classifier_hashes, \"threshold\": threshold}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 295,
+      "text": "if file_hash(metadata_path) != state[\"completed\"][key]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 298,
+      "text": "if unit[\"config\"] != unit_config or file_hash(path) != unit[\"artifact_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 314,
+      "text": "unit = {\"config\": unit_config, \"metrics\": metrics, \"artifact_sha256\": file_hash(path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 316,
+      "text": "state[\"completed\"][key] = file_hash(metadata_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 390,
+      "text": "report[\"confirmation_targets_sha256\"] = file_hash(target_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 391,
+      "text": "report[\"selection_sha256\"] = file_hash(selection_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "line": 410,
+      "text": "spec=Path(\"experiments/E7-mnist-longer-training/spec.md\"), device_name=args.device, require_clean=True)"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 21,
+      "text": "return hashlib.sha256(path.read_bytes()).hexdigest()"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 111,
+      "text": "digest(path) != unit[\"artifact_sha256\"]"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 125,
+      "text": "\"classifier_sha256\": report[\"provenance\"][\"classifier_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 126,
+      "text": "\"teacher_sha256\": report[\"training\"][family][\"snapshots\"]["
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 128,
+      "text": "][\"sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 370,
+      "text": "\"spec_sha256\": digest(spec),"
     },
     {
       "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
@@ -532,9 +2722,74 @@
       "text": "\"source_sha256\": digest(Path(__file__)),"
     },
     {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 372,
+      "text": "\"input_sha256\": hashes | {str(report_path): digest(report_path)},"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "line": 386,
+      "text": "json.dumps({\"inputs\": payload[\"input_sha256\"], \"outputs\": outputs}, indent=2)"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 19,
+      "text": "def _file_sha256(path: Path) -> str:"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 20,
+      "text": "digest = hashlib.sha256()"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 109,
+      "text": "\"train_sha256\": _file_sha256(data_dir / \"train.npz\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 110,
+      "text": "\"validation_sha256\": _file_sha256(data_dir / \"validation_targets.npz\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 111,
+      "text": "\"teacher_checkpoint_sha256\": _file_sha256(teacher_checkpoint),"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 199,
+      "text": "resume_candidate_index = int(recovery[\"candidate_index\"]) if recovery is not None else 0"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 202,
+      "text": "if candidate_index < resume_candidate_index:"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 216,
+      "text": "if recovery is not None and candidate_index == resume_candidate_index:"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "line": 374,
+      "text": "\"resumed_from_recovery\": recovery is not None,"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 16,
+      "text": "return hashlib.sha256(path.read_bytes()).hexdigest()"
+    },
+    {
       "path": "src/guidance_benchmark/saved_validity.py",
       "line": 48,
       "text": "sources = {str(report_path): digest(report_path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "line": 54,
+      "text": "if digest(unit) != metadata[\"artifact_sha256\"] or metadata[\"run\"] != run:"
     },
     {
       "path": "src/guidance_benchmark/saved_validity.py",
@@ -553,8 +2808,53 @@
     },
     {
       "path": "src/guidance_benchmark/window_response.py",
+      "line": 17,
+      "text": "from .calibration import _atomic_json, _atomic_npz, _atomic_text, file_sha256"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 158,
+      "text": "\"targets_sha256\": hashlib.sha256(values.tobytes()).hexdigest(),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 159,
+      "text": "\"ids_sha256\": hashlib.sha256(ids.astype(\"U\").tobytes()).hexdigest(),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 177,
+      "text": "if not unit.exists() or file_sha256(unit) != manifest[\"completed\"][key]:"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 192,
+      "text": "manifest[\"completed\"][key] = file_sha256(unit)"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
       "line": 212,
       "text": "temporary = path.with_name(path.stem + \".pending.npz\")"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 316,
+      "text": "teacher_hash = file_sha256(teacher_checkpoint)"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 317,
+      "text": "if teacher_hash != json.loads(teacher_report.read_text()).get(\"checkpoint_sha256\"):"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 321,
+      "text": "\"teacher_sha256\": teacher_hash, \"teacher_report_sha256\": file_sha256(teacher_report),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 322,
+      "text": "\"spec_sha256\": file_sha256(spec_path),"
     },
     {
       "path": "src/guidance_benchmark/window_response.py",
@@ -562,9 +2862,104 @@
       "text": "\"source_sha256\": {name: file_sha256(Path(__file__).with_name(name + \".py\"))"
     },
     {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 325,
+      "text": "\"train_sha256\": file_sha256(data_dir / \"train.npz\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 326,
+      "text": "\"validation_sha256\": file_sha256(data_dir / \"validation_targets.npz\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 327,
+      "text": "\"dataset_manifest_sha256\": file_sha256(data_dir / \"manifest.json\"),"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 371,
+      "text": "\"checkpoint_sha256\": file_sha256(checkpoint) if metadata[\"selected\"] else None}"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 378,
+      "text": "if not checkpoint.exists() or file_sha256(checkpoint) != training[\"checkpoint_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 381,
+      "text": "\"checkpoint_sha256\": training[\"checkpoint_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 382,
+      "text": "\"training_report_sha256\": file_sha256(training_path)}"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 387,
+      "text": "report[\"confirmation_targets_sha256\"] = file_sha256(targets_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 388,
+      "text": "report[\"selection_sha256\"] = file_sha256(selection_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 406,
+      "text": "unit_config = {\"selection_sha256\": report[\"selection_sha256\"],"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 407,
+      "text": "\"targets_sha256\": report[\"confirmation_targets_sha256\"], \"seed\": seed}"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 410,
+      "text": "if saved[\"config\"] != unit_config or not unit_path.exists() or file_sha256(unit_path) != saved[\"artifact_sha256\"]:"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 417,
+      "text": "_atomic_json({\"config\": unit_config, \"artifact_sha256\": file_sha256(unit_path), \"run\": run}, result_path)"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "line": 458,
+      "text": "spec_path=Path(\"experiments/E5-window-response/spec.md\"), device_name=args.device,"
+    },
+    {
       "path": "tests/test_analysis.py",
       "line": 82,
       "text": "with diagnostics.open(newline=\"\") as source:"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "line": 11,
+      "text": "file_sha256,"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "line": 83,
+      "text": "json.dumps({\"checkpoint_sha256\": file_sha256(checkpoint)}) + \"\\n\""
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "line": 164,
+      "text": "resumed = run_calibration(**arguments)"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "line": 166,
+      "text": "self.assertEqual(resumed[\"decision_rule\"], report[\"decision_rule\"])"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "line": 169,
+      "text": "(root / \"summary.md\").read_text(), render_summary_markdown(resumed)"
     },
     {
       "path": "tests/test_capacity_extension.py",
@@ -578,8 +2973,28 @@
     },
     {
       "path": "tests/test_capacity_extension.py",
+      "line": 29,
+      "text": "from guidance_benchmark.mnist_data import file_hash"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
       "line": 64,
       "text": "\"source_sha256\": source_hashes(),"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 66,
+      "text": "\"artifact_sha256\": {"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 67,
+      "text": "str(path): file_hash(path) for path in artifacts"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 72,
+      "text": "cls.parent_hashes = {str(path): file_hash(path) for path in artifacts}"
     },
     {
       "path": "tests/test_capacity_extension.py",
@@ -595,6 +3010,31 @@
       "path": "tests/test_capacity_extension.py",
       "line": 145,
       "text": "provenance=imported[\"fingerprint\"][\"provenance\"],"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 176,
+      "text": "before = file_hash(path)"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 178,
+      "text": "self.assertEqual(file_hash(path), before)"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 180,
+      "text": "{path: file_hash(Path(path)) for path in self.parent_hashes},"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 198,
+      "text": "def test_end_to_end_interrupted_child_resume_and_cached_replay(self) -> None:"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "line": 253,
+      "text": "{path: file_hash(Path(path)) for path in self.parent_hashes},"
     },
     {
       "path": "tests/test_capacity_extension.py",
@@ -622,9 +3062,19 @@
       "text": "with self.assertRaisesRegex(ValueError, \"fingerprint\"):"
     },
     {
+      "path": "tests/test_capacity_extension.py",
+      "line": 300,
+      "text": "manifest[\"artifact_sha256\"][str(self.parent_report)] = \"bad\""
+    },
+    {
       "path": "tests/test_capacity_teacher.py",
       "line": 19,
       "text": "verify_legacy_paths,"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 78,
+      "text": "\"train_hash\": hashlib.sha256(train[\"images\"].tobytes()).hexdigest(),"
     },
     {
       "path": "tests/test_capacity_teacher.py",
@@ -638,8 +3088,18 @@
     },
     {
       "path": "tests/test_capacity_teacher.py",
+      "line": 215,
+      "text": "def test_both_families_exact_dropout_optimizer_ema_resume(self):"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
       "line": 222,
       "text": "provenance={\"source\": \"fixed\"},"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 241,
+      "text": "family, raw, raw, root=root / family / \"resume\", **common"
     },
     {
       "path": "tests/test_capacity_teacher.py",
@@ -648,8 +3108,118 @@
     },
     {
       "path": "tests/test_capacity_teacher.py",
+      "line": 248,
+      "text": "root=root / family / \"resume\","
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 255,
+      "text": "family, raw, raw, root=root / family / \"resume\", **common"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 266,
+      "text": "root / family / \"resume\" / f\"{family}-recovery.pt\","
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
       "line": 297,
       "text": "with self.assertRaisesRegex(ValueError, \"configuration/input/source\"):"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 299,
+      "text": "family, altered, raw, root=root / family / \"resume\", **common"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 301,
+      "text": "snapshot = root / family / \"resume\" / f\"{family}-epoch-1.pt\""
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 305,
+      "text": "family, raw, raw, root=root / family / \"resume\", **common"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 335,
+      "text": "def test_end_to_end_approval_isolation_cached_resume_and_corruption(self):"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 346,
+      "text": "resumed = run_capacity(inputs, **args)"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "line": 347,
+      "text": "self.assertEqual(report[\"development\"], resumed[\"development\"])"
+    },
+    {
+      "path": "tests/test_control.py",
+      "line": 27,
+      "text": "from guidance_benchmark.calibration import file_sha256"
+    },
+    {
+      "path": "tests/test_control.py",
+      "line": 45,
+      "text": "report.write_text(json.dumps({\"checkpoint_sha256\": file_sha256(checkpoint)}) + \"\\n\")"
+    },
+    {
+      "path": "tests/test_cpu_budget.py",
+      "line": 22,
+      "text": "[sys.executable, \"scripts/e8_cpu_guard.py\", \"--cores\", \"2\", \"--probe\"],"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 18,
+      "text": "def _sha256(path: Path) -> str:"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 19,
+      "text": "return hashlib.sha256(path.read_bytes()).hexdigest()"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 82,
+      "text": "def test_interrupted_training_resumes_exactly_and_rejects_config_changes(self):"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 127,
+      "text": "root / \"resumed.pt\","
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 132,
+      "text": "resumed = train_structure_aware_response("
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 135,
+      "text": "root / \"resumed.pt\","
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 145,
+      "text": "self.assertTrue(resumed[\"resumed_from_recovery\"])"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 146,
+      "text": "self.assertEqual(resumed[\"candidate_histories\"], uninterrupted[\"candidate_histories\"])"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 195,
+      "text": "\"teacher_checkpoint_sha256\": _sha256(teacher),"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "line": 196,
+      "text": "\"response_checkpoint_sha256\": _sha256(structured),"
     },
     {
       "path": "tests/test_e2.py",
@@ -657,9 +3227,314 @@
       "text": "with analysis_csv.open(newline=\"\") as source:"
     },
     {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "line": 120,
+      "text": "\"training\": {\"flow\": {\"snapshots\": {\"150\": {\"sha256\": \"teacher\"}}}},"
+    },
+    {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "line": 167,
+      "text": "\"teacher_sha256\": \"teacher\","
+    },
+    {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "line": 168,
+      "text": "\"target_sha256\": digest_bytes(a[\"targets\"]),"
+    },
+    {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "line": 173,
+      "text": "\"artifact_sha256\": digest(path),"
+    },
+    {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "line": 185,
+      "text": "manifest_path.write_text(json.dumps({\"artifact_sha256\": pins}))"
+    },
+    {
+      "path": "tests/test_headroom.py",
+      "line": 182,
+      "text": "resumed = run_headroom(**self.arguments, minimum_validity=0.0)"
+    },
+    {
+      "path": "tests/test_headroom.py",
+      "line": 184,
+      "text": "self.assertEqual(resumed[\"outcome\"], report[\"outcome\"])"
+    },
+    {
+      "path": "tests/test_headroom.py",
+      "line": 185,
+      "text": "self.assertEqual((self.root / \"summary.md\").read_text(), render_e4_summary_markdown(resumed))"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 21,
+      "text": "from guidance_benchmark.mnist_data import fetch_train_file, file_hash, parse_idx, split_indices"
+    },
+    {
       "path": "tests/test_mnist.py",
       "line": 36,
       "text": "def test_only_training_resources_can_be_downloaded_and_retry_is_bounded(self):"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 178,
+      "text": "split_hashes[name] = file_hash(path)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 179,
+      "text": "manifest = {\"archive_sha256\": file_hash(archive), \"official_test_downloaded\": False,"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 180,
+      "text": "\"count\": 100, \"indices\": indices, \"split_sha256\": split_hashes}"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 189,
+      "text": "def test_exact_epoch_resume_and_configuration_rejection(self):"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 206,
+      "text": "fit_model(\"guidance\", raw, labels, raw, labels, root=root / \"resumed\", **common)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 207,
+      "text": "resumed, metadata = fit_model(\"guidance\", raw, labels, raw, labels, root=root / \"resumed\", **common)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 211,
+      "text": "torch.testing.assert_close(resumed.state_dict()[name], value, rtol=0, atol=0)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 213,
+      "text": "fit_model(\"guidance\", raw, labels, raw, labels, root=root / \"resumed\","
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 216,
+      "text": "def test_complete_synthetic_pipeline_and_resume_without_model_work(self):"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 225,
+      "text": "resumed = run_mnist(**args)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 226,
+      "text": "self.assertEqual(resumed[\"confirmation\"], report[\"confirmation\"])"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 253,
+      "text": "def test_diffusion_ema_and_noise_rng_resume_exactly(self):"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 270,
+      "text": "fit_model(\"diffusion\", raw, labels, raw, labels, root=root / \"resumed\", **common)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 271,
+      "text": "resumed, metadata = fit_model(\"diffusion\", raw, labels, raw, labels, root=root / \"resumed\", **common)"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "line": 275,
+      "text": "torch.testing.assert_close(resumed.state_dict()[name], value, rtol=0, atol=0)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 17,
+      "text": "def test_both_families_match_e6_prefix_and_resume_exactly(self):"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 36,
+      "text": "resume_root = root / family / \"resumed\""
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 46,
+      "text": "duration.train_snapshots(family, raw, raw, root=resume_root, milestones=(1, 2), **common)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 47,
+      "text": "actual = duration.train_snapshots(family, raw, raw, root=resume_root, milestones=(1, 2), **common)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 50,
+      "text": "saved = torch.load(resume_root / f\"{family}-epoch-{epoch}.pt\", weights_only=True)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 55,
+      "text": "duration.train_snapshots(family, raw, raw, root=resume_root, milestones=(1, 2),"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 57,
+      "text": "(resume_root / f\"{family}-epoch-1.pt\").write_bytes(b\"broken\")"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 59,
+      "text": "duration.train_snapshots(family, raw, raw, root=resume_root, milestones=(1, 2), **common)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 105,
+      "text": "resumed = duration.run_duration(**args)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 106,
+      "text": "self.assertEqual(resumed[\"development\"], report[\"development\"])"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 110,
+      "text": "self.assertEqual(report[\"provenance\"][\"classifier_sha256\"],"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 143,
+      "text": "resumed = duration.run_duration(**args)"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 144,
+      "text": "self.assertEqual(report[\"confirmation\"], resumed[\"confirmation\"])"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 166,
+      "text": "original_hash = duration.file_hash"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "line": 167,
+      "text": "with patch.object(duration, \"file_hash\", side_effect=lambda path: \"changed\" if path.name == \"mnist.py\" else original_hash(path)):"
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "line": 55,
+      "text": "\"classifier_sha256\": {\"frozen\": \"hash\"},"
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "line": 70,
+      "text": "\"sha256\": \"teacher\""
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "line": 105,
+      "text": "\"classifier_sha256\": provenance[\"classifier_sha256\"],"
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "line": 106,
+      "text": "\"teacher_sha256\": \"teacher\","
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "line": 114,
+      "text": "\"artifact_sha256\": digest(path),"
+    },
+    {
+      "path": "tests/test_saved_validity.py",
+      "line": 28,
+      "text": "unit.with_suffix(\".json\").write_text(json.dumps({\"artifact_sha256\": \"wrong\", \"run\": runs[0]}))"
+    },
+    {
+      "path": "tests/test_saved_validity.py",
+      "line": 47,
+      "text": "unit.with_suffix(\".json\").write_text(json.dumps({\"artifact_sha256\": digest(unit), \"run\": runs[0]}))"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 11,
+      "text": "from guidance_benchmark.calibration import file_sha256"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 63,
+      "text": "def test_batch_interruption_resumes_and_rejects_changed_inputs_and_corruption(self):"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 83,
+      "text": "resumed = cache(self.model, **self.common)"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 86,
+      "text": "torch.testing.assert_close(resumed[name], expected[name], rtol=0, atol=0)"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 146,
+      "text": "report.write_text(json.dumps({\"checkpoint_sha256\": file_sha256(checkpoint)}))"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 160,
+      "text": "def test_real_training_no_eligible_stops_before_confirmation_and_resumes(self):"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 178,
+      "text": "resumed = run_window_response(**args)"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 179,
+      "text": "self.assertEqual(resumed[\"status\"], report[\"status\"])"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 180,
+      "text": "self.assertEqual(len(resumed[\"attempts\"]), 2)"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 204,
+      "text": "resumed = run_window_response(**args)"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 205,
+      "text": "self.assertEqual(resumed[\"aggregate\"], report[\"aggregate\"])"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 216,
+      "text": "args[\"teacher_report\"].write_text('{\"checkpoint_sha256\": \"wrong\"}')"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 219,
+      "text": "args[\"teacher_report\"].write_text(json.dumps({\"checkpoint_sha256\": file_sha256(args[\"teacher_checkpoint\"])}))"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 243,
+      "text": "resumed = train_structure_aware_response(args[\"data_dir\"], args[\"teacher_checkpoint\"], args[\"checkpoint\"],"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "line": 247,
+      "text": "self.assertEqual(resumed[\"candidate_histories\"], baseline[\"candidate_histories\"])"
     }
   ]
 }

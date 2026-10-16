@@ -1,0 +1,187 @@
+{
+  "python": "3.12.11",
+  "hardware": "x86_64",
+  "purpose": "Tiny synthetic numerical equivalence, not scientific evidence; no existing runtime data/weights read. Numerical digests cover arrays, model state/RNG/history and metrics; timings/provenance excluded. Each child caps affinity/pools2, interop1; children run sequentially.",
+  "records": [
+    {
+      "track": "disk",
+      "phase": "before",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv/bin/python",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/scripts/layout_smoke.py",
+        "--track",
+        "disk",
+        "--output",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-disk-before.json"
+      ],
+      "cwd": "/tmp/grmd-refactor2-before",
+      "git_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
+      "git_dirty": false,
+      "started_at": "2026-10-16T23:14:12.292698+00:00",
+      "ended_at": "2026-10-16T23:14:17.388352+00:00",
+      "elapsed_seconds": 5.095662896987051,
+      "returncode": 0,
+      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
+      "output_sha256": "3c97caa5fc21905f4bf904f08fea201aad11e1f306386f32e4a503f8147b9035",
+      "result": {
+        "track": "disk",
+        "numerical_sha256": "b516b04c0f67c35a8f44bcc43cc8adaefaa7e0148fc34a54d25ed6a0395d56aa",
+        "cpu_budget": {
+          "cores": 2,
+          "affinity": [
+            0,
+            1
+          ],
+          "thread_environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_THREAD_LIMIT": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+            "BLIS_NUM_THREADS": "2",
+            "VECLIB_MAXIMUM_THREADS": "2",
+            "NUMEXPR_NUM_THREADS": "2",
+            "NUMEXPR_MAX_THREADS": "2"
+          }
+        },
+        "torch_threads": 2,
+        "torch_interop_threads": 1,
+        "synthetic_only": true
+      }
+    },
+    {
+      "track": "disk",
+      "phase": "after",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv/bin/python",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/scripts/layout_smoke.py",
+        "--track",
+        "disk",
+        "--output",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-disk-after.json"
+      ],
+      "cwd": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+      "git_commit": "0219e64c2af9c4ea5f537314f2b0dd39131bcc66",
+      "git_dirty": true,
+      "started_at": "2026-10-16T23:14:17.390634+00:00",
+      "ended_at": "2026-10-16T23:14:21.777497+00:00",
+      "elapsed_seconds": 4.386863245046698,
+      "returncode": 0,
+      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
+      "output_sha256": "3c97caa5fc21905f4bf904f08fea201aad11e1f306386f32e4a503f8147b9035",
+      "result": {
+        "track": "disk",
+        "numerical_sha256": "b516b04c0f67c35a8f44bcc43cc8adaefaa7e0148fc34a54d25ed6a0395d56aa",
+        "cpu_budget": {
+          "cores": 2,
+          "affinity": [
+            0,
+            1
+          ],
+          "thread_environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_THREAD_LIMIT": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+            "BLIS_NUM_THREADS": "2",
+            "VECLIB_MAXIMUM_THREADS": "2",
+            "NUMEXPR_NUM_THREADS": "2",
+            "NUMEXPR_MAX_THREADS": "2"
+          }
+        },
+        "torch_threads": 2,
+        "torch_interop_threads": 1,
+        "synthetic_only": true
+      }
+    },
+    {
+      "track": "mnist",
+      "phase": "before",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv/bin/python",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/scripts/layout_smoke.py",
+        "--track",
+        "mnist",
+        "--output",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-mnist-before.json"
+      ],
+      "cwd": "/tmp/grmd-refactor2-before",
+      "git_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
+      "git_dirty": false,
+      "started_at": "2026-10-16T23:14:21.778465+00:00",
+      "ended_at": "2026-10-16T23:14:27.962057+00:00",
+      "elapsed_seconds": 6.1836034210864455,
+      "returncode": 0,
+      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
+      "output_sha256": "4ad5f4ad1000099cf3c9d4e10563340a7ca2f2d1b61388adc7f1fce627e4b2bc",
+      "result": {
+        "track": "mnist",
+        "numerical_sha256": "f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc",
+        "cpu_budget": {
+          "cores": 2,
+          "affinity": [
+            0,
+            1
+          ],
+          "thread_environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_THREAD_LIMIT": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+            "BLIS_NUM_THREADS": "2",
+            "VECLIB_MAXIMUM_THREADS": "2",
+            "NUMEXPR_NUM_THREADS": "2",
+            "NUMEXPR_MAX_THREADS": "2"
+          }
+        },
+        "torch_threads": 2,
+        "torch_interop_threads": 1,
+        "synthetic_only": true
+      }
+    },
+    {
+      "track": "mnist",
+      "phase": "after",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv/bin/python",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/scripts/layout_smoke.py",
+        "--track",
+        "mnist",
+        "--output",
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-mnist-after.json"
+      ],
+      "cwd": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+      "git_commit": "0219e64c2af9c4ea5f537314f2b0dd39131bcc66",
+      "git_dirty": true,
+      "started_at": "2026-10-16T23:14:27.963710+00:00",
+      "ended_at": "2026-10-16T23:14:33.753954+00:00",
+      "elapsed_seconds": 5.790251618018374,
+      "returncode": 0,
+      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
+      "output_sha256": "4ad5f4ad1000099cf3c9d4e10563340a7ca2f2d1b61388adc7f1fce627e4b2bc",
+      "result": {
+        "track": "mnist",
+        "numerical_sha256": "f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc",
+        "cpu_budget": {
+          "cores": 2,
+          "affinity": [
+            0,
+            1
+          ],
+          "thread_environment": {
+            "OMP_NUM_THREADS": "2",
+            "OMP_THREAD_LIMIT": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+            "BLIS_NUM_THREADS": "2",
+            "VECLIB_MAXIMUM_THREADS": "2",
+            "NUMEXPR_NUM_THREADS": "2",
+            "NUMEXPR_MAX_THREADS": "2"
+          }
+        },
+        "torch_threads": 2,
+        "torch_interop_threads": 1,
+        "synthetic_only": true
+      }
+    }
+  ]
+}

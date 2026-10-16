@@ -2767,7 +2767,9 @@
       "path": "tests/test_capacity_teacher.py",
       "classification": "mnist-legacy",
       "reason": "Script entrypoint or directly imported test modules",
-      "imports_it": [],
+      "imports_it": [
+        "tests/test_capacity_extension.py"
+      ],
       "literal_references": [
         "experiments/E8-mnist-capacity-teacher/README.md",
         "experiments/E8-mnist-capacity-teacher/verification.json",
@@ -2790,7 +2792,9 @@
       "path": "tests/test_control.py",
       "classification": "disk",
       "reason": "Script entrypoint or directly imported test modules",
-      "imports_it": [],
+      "imports_it": [
+        "tests/test_headroom.py"
+      ],
       "literal_references": [
         "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
         "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
@@ -2885,7 +2889,10 @@
       "path": "tests/test_mnist.py",
       "classification": "mnist-legacy",
       "reason": "Script entrypoint or directly imported test modules",
-      "imports_it": [],
+      "imports_it": [
+        "tests/test_mnist_audit.py",
+        "tests/test_mnist_duration.py"
+      ],
       "literal_references": [
         "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
         "experiments/E9-mnist-150-epochs/frozen_paths.json"

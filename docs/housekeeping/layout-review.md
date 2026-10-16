@@ -28,3 +28,45 @@ Shared exports in initially mixed disk modules are extracted without changing th
 ## Reproduction tag limitations
 
 UPDATES identifies clean executed commits for E1–E9, A1/A3/A5/A7. E1 also documents its initial scheduler-log dirty-state caveat. A4 has only a result/source snapshot; A6 ran with a dirty implementation not present at its recorded analysis HEAD. Tag A4/A6 to their UPDATES-listed result/source snapshots, explicitly labeled as such. Do not claim those two tags identify a clean historical execution, and do not tag A6's spec-only HEAD as executable code. A2 was allocated to an abandoned presentation-assets branch, not a completed analysis, so no final tag is created. See REPRODUCING.md for exact commands and caveats.
+
+## Before and after
+
+| Before | After | Reason |
+|---|---|---|
+| 25 modules together under `guidance_benchmark/` | Thin `cli.py`; `core/`, `disk/`, `legacy/mnist/` | Track ownership visible without discarding history |
+| Shared exports embedded in disk orchestration | `core/devices.py`, `models.py`, `io.py`, `runtime.py`, `plotting.py`, `statistics.py` | Import graph shows use by disk and MNIST |
+| `scripts/run_e1..e9`, `run_a1/a3/a5` | `scripts/legacy/` | Immutable historical protocols; scripts stop and name tags |
+| `scripts/e8_cpu_guard.py` | Same public script, core policy implementation | AGENTS.md explicitly requires this path; also used for disk and whole-suite checks |
+| No active-script boundary | Empty tracked `scripts/active/` | Reserved for a later, separately started PixArt unit |
+| Flat tests | `tests/core`, `tests/disk`, `tests/legacy/mnist` | Same 127 checks plus two new import/entrypoint tests |
+| Historical experiment/analysis records | Same paths with STATUS headers only | Preserve all scientific content and generated artifact bytes |
+| Superseded tasks/superpowers plans | `docs/archive/`, contents unchanged | Proposal/research plan and registered specs supersede them |
+
+The [complete before](tree-before.txt) and [after](tree-after.txt) file trees,
+[all-file classification table](inventory-before.md) and
+[exact old/new module/export map](relocations.json) are the reviewable inventory.
+A code-only import closure is conservative: importing the disk CLI makes every
+handler potentially reachable, so job lists do not claim every arm executes
+every reachable module. The line-by-line [path/pin audit](path-pin-audit.json)
+records source-fingerprint, resume, source-path and protected-list occurrences.
+No files are labeled dead merely because their entrypoint is a script.
+
+## Explicit deviations and limits
+
+- Preserve the root CPU guard path rather than moving the launcher into legacy:
+  this is shared infrastructure required by the current AGENTS CPU rule.
+- A4/A6 final tags are honest source/result snapshots, not fabricated clean-run
+  commits; see the historical limitations above and REPRODUCING.md.
+- Packaging keeps its original recursive `src/guidance_benchmark` wheel root:
+  it already includes the new subpackages. Description/comment document them;
+  changing the build backend or dependencies is unnecessary.
+- Imports and Ruff formatting change execution-source digests, as expected.
+  Old pin maps are unedited; live historical runs must use their tagged layout.
+- The original plans and scientific records are retained. New STATUS headers
+  intentionally change spec/summary hashes, so original hashes require the tag.
+- Full static typing is limited to installed tooling; do not add dependencies
+  just for this refactor. Numerical identity is checked on tiny deterministic
+  CPU fixtures, not asserted for cross-hardware formal re-executions.
+
+Final verification details will be saved in `verification.json`. **STOP remains
+in force before merging this branch.** DOC1, M2 and E10 have not started.

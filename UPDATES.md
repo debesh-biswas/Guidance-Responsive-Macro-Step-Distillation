@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-16 — REFACTOR2 final code verification and comparison-driver cleanup
+
+- **Work unit / branch:** `REFACTOR2-repo-layout`, implementation `0219e64`; no merge and no later unit started.
+- **Verification:** Final sequential two-core full suite **129 passed in102.328s**, including package imports, all help parsers, archived helper help, early closed-run rejection before archive/weight access, original frozen-blob validation and live-tree rejection. Prior comparison matched disk and MNIST numerical digests at the exact detached pre-layout tag and modern tree.
+- **Final cleanup:** Restore original executable bits on relocated scripts. Refine the standalone comparison fixture to use the correct response channel axis and record UTC/software/seeds; rerun both old/new comparisons with the identical final driver before collecting final evidence. Broaden inventory to include flat/package test-helper imports and source-pin occurrences; no numerical package changes after the full suite. Ruff/compile pass.
+- **Records / limits:** Readme/reproduction/review tables document all paths, tags and A4/A6 limitations. All original non-Python historical records remain unchanged except requested STATUS headers. No runtime data/checkpoint read, new dependency, SCC job or scientific threshold change.
+- **Next:** Commit this verification-tool/metadata cleanup, perform the final sequential comparisons/static/artifact checks, save verification.json, commit/push branch plus tags, and STOP for merge review as requested in the task file.
+
 ## 2026-10-16 — REFACTOR2 implementation ready for final numerical comparison
 
 - **Work unit / branch:** `REFACTOR2-repo-layout`; base/tag `repo/pre-layout` at `d9b7272`. Historical annotated tags E1–E9 and A1/A3–A7 created before moves; A4/A6 source-snapshot caveats and skipped A2 documented. Root user task file retained unchanged.
