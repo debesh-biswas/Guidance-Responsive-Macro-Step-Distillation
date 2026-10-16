@@ -1,6 +1,6 @@
 # Guidance-Responsive Distillation: Project Stages
 
-Repository tracks: shared `core/`, reference `disk/`, and closed-study `legacy/mnist/`. PixArt setup/spec is pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
+Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt is the next real-image track; setup/spec is pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
 
 This is the rough order of work. Use Plan mode later to turn each stage into a detailed plan. The original concept is in [Writeup.md](Writeup.md).
 
@@ -17,6 +17,16 @@ This is the rough order of work. Use Plan mode later to turn each stage into a d
 **Status: complete.** The 20-epoch MPS teacher produced 98.4% valid disks, full 5×5 supported-grid coverage, and a mean disk IoU of 0.978. Across three disjoint validation runs of 128 targets, the oracle intervention raised mean CSR from 3.1% to 5.7% and reduced mean valid-image position error from 0.273 to 0.221, with validity changing from 96.6% to 94.5%. A fitted scalar response retained 91.9% validity but reached only 3.4% CSR; direct identity correction reduced validity to 81.0%. The oracle effect is repeatable but variable, and simple endpoint corrections do not reproduce it.
 
 ## 4. Test the idea with the true intermediate state
+
+**Disks: complete via [E5](experiments/E5-window-response/summary.md).** The
+registered response-MSE/CSR/relative-validity gate passed for a fixed hidden
+window. Absolute validity remains weak; this is mechanism evidence, not a
+practical inference-speedup claim. Earlier E1/E2 negative gates remain unchanged.
+
+**Real images: PixArt track, spec pending.** MNIST's prerequisite teacher/guidance
+handoff closed-negative before a response model could be trained. Prepare M2
+and test teacher layout-control headroom first; only then register the real-image
+oracle-state response comparison. State approximation remains a later stage.
 
 Give the response model the teacher's actual intermediate state and guidance. Test whether learning the intervention's effect beats no correction and simple identity or scalar corrections. This isolates the core mechanism before introducing approximation errors.
 

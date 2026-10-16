@@ -2,11 +2,18 @@
 
 ## Research Sequence
 
-E1 and E2 failed their registered validity gates. E5 passed the registered
-oracle-state response gate for a fixed guidance-window policy. This permits
-registration of approximate-state work, but its absolute image validity remains
-weak. A4 diagnosed the saved shape failures. The user now prioritizes MNIST
-teacher/evaluator calibration before more disk tuning or state approximation.
+E1 and E2 failed their registered validity gates. E5 completed the disk
+oracle-state response gate for a fixed hidden guidance window; absolute disk
+validity remains weak. The MNIST stages and their saved-output analyses are now
+**closed-negative** as a track. E9's RF unguided teacher passes, but its guidance
+handoff fails; DDPM remains below the teacher floor. See
+[decision 0001](decisions/0001-close-mnist-track.md) for evidence, the disclosed
+standard-deviation discrepancy and explicit reopening conditions.
+
+The next active direction is **PixArt-α real-image layout guidance — spec pending**.
+M2 setup/timing must precede a registered teacher headroom gate; a real-image
+oracle-state response study follows only if that gate passes. No new scientific
+run or confirmation access is authorized by this roadmap.
 
 1. **E1 — oracle-state response:** completed; failed validity.
 2. **E2 — structure-aware response:** completed; failed validity.
@@ -27,7 +34,7 @@ teacher/evaluator calibration before more disk tuning or state approximation.
 6. **A4 — saved E5 validity diagnosis:** completed without model calls. Disk
    IoU is the sole dominant saved failure flag. See
    `analysis/A4-e5-saved-validity/summary.md`; E5 remains passed.
-7. **E6 — MNIST teacher/evaluator calibration:** completed; negative development
+7. **E6 — MNIST teacher/evaluator calibration:** closed-negative; development
    outcome (`development_no_eligible_teacher_guidance`). Both classifiers pass
    accuracy; neither teacher/guidance family passes quality. Full results in
    `experiments/E6-mnist-teacher-calibration/summary.md`; frozen protocol in
@@ -38,26 +45,25 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    or a claim that classifier confidence proves validity. Official tests stay
    untouched. A5 completed the real-image and saved-rejection audit; see
    `analysis/A5-mnist-quality-proxy-audit/summary.md`. Its real joint-quality
-   lower bound meets the fixed gate, prioritizing a new teacher-quality study
-   with frozen evaluators rather than a retrospective change to E6.
-8. **E7 — MNIST longer teacher training:** completed; negative development
+   lower bound meets the fixed gate; the later teacher studies retained frozen
+   evaluators. A5 is complete; this track is now closed under decision0001.
+8. **E7 — MNIST longer teacher training:** closed-negative; development
    outcome (`development_no_eligible_duration_guidance`). Both families improve
    with training duration but all exact 20/50/100 EMA snapshots fail the frozen
    quality floor. All guidance grids were prospectively skipped; confirmation
    remained unopened and no response model trained. Generated evidence:
    `experiments/E7-mnist-longer-training/summary.md`; frozen protocol:
-   `experiments/E7-mnist-longer-training/spec.md`. Next diagnose the saved
-   outputs and checkpoint histories before selecting a separately registered
-   architecture/objective/sampler repair; more epochs alone have not cleared
-   the teacher handoff.
+   `experiments/E7-mnist-longer-training/spec.md`. A6 completed the saved-output
+   diagnosis before the E8 repair; no further
+   repair is scheduled under the closed-track decision.
    A6 now decomposes all saved E7 outputs by confidence/membership, predicted
    class and epoch, with fixed pass/fail grids. Both components fail across
    represented classes; recall stays high relative to precision. This is
    compatible with capacity/training limitations but does not isolate sampler
-   error. See `analysis/A6-e7-quality-diagnosis/summary.md`. The next repair
-   must remain a separately registered joint architecture/optimizer/sampler
-   study with the frozen evaluator and gates.
-9. **E8 — capacity-scaled MNIST teacher:** completed; negative development
+   error. See `analysis/A6-e7-quality-diagnosis/summary.md`. A6 is complete; E8
+   subsequently tested a separately registered joint repair.
+   No further MNIST study is scheduled.
+9. **E8 — capacity-scaled MNIST teacher:** closed-negative; development
    outcome (`development_no_eligible_teacher_guidance`). Both teachers reached
    100 epochs; all milestone/sampler candidates remain below the unchanged
    quality floor despite substantial improvement over E7. Guidance grids and
@@ -65,7 +71,7 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    sampler variations are a joint repair, not an isolated capacity ablation.
    Generated evidence: `experiments/E8-mnist-capacity-teacher/summary.md`;
    frozen protocol: `experiments/E8-mnist-capacity-teacher/spec.md`.
-10. **E9 — exact fifty-epoch MNIST continuation:** completed; both full E8
+10. **E9 — exact fifty-epoch MNIST continuation:** closed-negative; both full E8
    recovery states continued100→150 with optimizer/EMA/RNG and other choices fixed.
    RF passes the unguided quality/coverage gate at150, but all RF guidance settings
    fail the combined frozen guidance gates; DDPM remains below the teacher floor.
@@ -77,13 +83,19 @@ teacher/evaluator calibration before more disk tuning or state approximation.
    confidence and pixel membership, while late weak guidance provides little
    control. This does not identify an internal-gradient cause or establish more
    epochs as the remedy. No additional experiment is authorized.
-11. **Future approximate-state response:** may be registered using the
-   frozen passing E5 model, but defer it during the MNIST transition. Any
-   subsequent model tuning requires development-only selection and fresh
-   confirmation. E5 does not establish absolute quality or inference speedup.
-12. **Future MNIST response and matched-cost stages:** blocked by E6's negative
-   calibration. Require a new passing teacher handoff and registered protocols;
-   never weaken or reopen E6's gate retrospectively.
+11. **Future approximate-state response:** the passing disk E5 remains the
+   reference mechanism. Defer approximation while establishing real-image
+   headroom and an oracle-state response result. E5 does not establish absolute
+   quality or inference speedup.
+12. **MNIST response and matched-cost stages:** closed, not pending additional
+   teacher epochs. Reopening requires the bounded new protocol and relevance
+   conditions in [decision0001](decisions/0001-close-mnist-track.md). Never weaken
+   or reopen earlier gates retrospectively.
+13. **PixArt-α real-image track — spec pending:** prepare M2's pinned environment,
+   provenance, prompt splits, schedule account and SCC timing/memory smoke.
+   Register E10 layout headroom only after that evidence and user threshold
+   approval. Its selection/confirmation policy must be frozen before execution;
+   response learning follows only a passing headroom gate.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
@@ -113,6 +125,9 @@ The teacher is recreated as a formal run because the exploratory checkpoint
 does not have the complete provenance required for evidence.
 
 ## Why Rectified Flow Is the Initial Teacher
+
+This is the historical E1 rationale; the current MNIST closure and PixArt
+direction are recorded in the Research Sequence above.
 
 The current teacher is a small, time-conditioned U-Net trained by
 rectified-flow matching. It generates 32x32 grayscale disks directly in pixel
