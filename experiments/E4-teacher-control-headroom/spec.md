@@ -1,5 +1,7 @@
 # E4: Teacher Control Headroom
 
+STATUS: completed
+
 ## Status and Motivation
 
 Frozen pre-run specification. Formal job `7975143` completed with outcome

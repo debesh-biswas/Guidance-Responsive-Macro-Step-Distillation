@@ -9,7 +9,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from guidance_benchmark.cpu_budget import configure_cpu_budget
+from guidance_benchmark.core.cpu_budget import configure_cpu_budget
 
 
 def main() -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -74,6 +75,14 @@ def estimate() -> dict[str, Any]:
     }
 
 
-if __name__ == "__main__":
+def main() -> None:
+    from guidance_benchmark.core.historical import reject_closed_run
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    reject_closed_run("exp/E9-final")
     target = Path("experiments/E9-mnist-150-epochs/compute-estimate.json")
     target.write_text(json.dumps(estimate(), indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

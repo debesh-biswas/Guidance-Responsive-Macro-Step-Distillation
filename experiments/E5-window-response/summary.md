@@ -1,5 +1,7 @@
 # E5: Hidden-Window Oracle-State Response
 
+STATUS: completed
+
 Status: **passed**.
 
 Selected: `{'loss_weight': 1.0, 'epoch': 20, 'development_response_mse': 0.027450790628790855, 'development_constraint_satisfaction_rate': 0.39, 'development_valid_image_rate': 0.73}`.

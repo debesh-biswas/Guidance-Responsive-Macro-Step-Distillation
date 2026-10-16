@@ -1,5 +1,7 @@
 # A5: MNIST Quality-Proxy Audit
 
+STATUS: completed
+
 Registered before execution, following E6's negative development outcome.
 No learned model calls, training, new generation or threshold changes.
 Never open real confirmation or any official/disk test archives.

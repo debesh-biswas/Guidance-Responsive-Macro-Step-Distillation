@@ -1,5 +1,7 @@
 # A4: E5 Saved-Output Validity Diagnosis
 
+STATUS: completed
+
 Registered before analysis execution. Read only the completed E5 report,
 confirmation seed JSON/NPZ units (83/89/97) and their saved per-sample evaluator
 records. No model calls, new sampling, recomputed evaluator, target archives,

@@ -1,5 +1,7 @@
 # E6: MNIST Teacher and Evaluation Calibration
 
+STATUS: closed-negative
+
 Registered before implementation or execution. User authorized the saved E5
 diagnosis and MNIST transition. This unit builds the dataset, guidance and
 independent evaluation classifiers, two generative teachers, and teacher-control

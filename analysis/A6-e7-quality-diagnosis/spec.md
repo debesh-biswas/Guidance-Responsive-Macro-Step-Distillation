@@ -1,5 +1,7 @@
 # A6: Saved E7 quality diagnosis
 
+STATUS: completed
+
 Registered before analysis. Hypothesis: E7's aggregate quality failure reflects
 confidence rejection, pixel-membership rejection, or their intersection, with
 potential class imbalance. Saved outputs cannot identify a causal capacity,

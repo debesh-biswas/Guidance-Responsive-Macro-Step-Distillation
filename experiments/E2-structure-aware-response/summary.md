@@ -1,5 +1,7 @@
 # E2: Structure-Aware Oracle-State Response
 
+STATUS: completed
+
 This summary is generated from `reports/e2-structure-aware-confirmation.json`.
 
 Selected structure weight: `0.1` at epoch `20`.

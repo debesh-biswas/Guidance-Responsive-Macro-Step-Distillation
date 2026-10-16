@@ -1,0 +1,42 @@
+{
+  "track": "mnist",
+  "numerical_sha256": "f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc",
+  "cpu_budget": {
+    "cores": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "2",
+      "OMP_THREAD_LIMIT": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "BLIS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "NUMEXPR_MAX_THREADS": "2"
+    }
+  },
+  "torch_threads": 2,
+  "torch_interop_threads": 1,
+  "synthetic_only": true,
+  "started_at": "2026-10-16T23:16:41.836766+00:00",
+  "ended_at": "2026-10-16T23:16:48.236504+00:00",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.9.1+cu128",
+    "numpy": "2.2.6"
+  },
+  "seeds": {
+    "data": 2026,
+    "classifier": 1007,
+    "initialization": 301,
+    "loader": 313,
+    "noise_rf": 307,
+    "noise_ddpm": 311,
+    "generation": 131,
+    "target": 1201
+  },
+  "device": "cpu"
+}

@@ -1,5 +1,7 @@
 # A3: E2 Residual Validity Analysis
 
+STATUS: completed
+
 ## Question
 
 Why did the selected E2 structure-aware response reach confirmation validity

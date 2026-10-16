@@ -1,5 +1,7 @@
 # Guidance-Responsive Distillation: Project Stages
 
+Repository tracks: shared `core/`, reference `disk/`, and closed-study `legacy/mnist/`. PixArt setup/spec is pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
+
 This is the rough order of work. Use Plan mode later to turn each stage into a detailed plan. The original concept is in [Writeup.md](Writeup.md).
 
 ## 1. Set the scope and check related work

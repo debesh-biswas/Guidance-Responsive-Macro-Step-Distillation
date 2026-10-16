@@ -1,5 +1,7 @@
 # E7: Longer MNIST Teacher Training
 
+STATUS: closed-negative
+
 Registered before implementation/execution. The user approved the proposed
 100-epoch teacher study after A5 supported the existing real-data quality gate.
 

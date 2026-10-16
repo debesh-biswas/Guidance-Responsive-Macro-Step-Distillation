@@ -1,5 +1,7 @@
 # E4: Teacher Control Headroom
 
+STATUS: completed
+
 Status: **hidden_intervention_viable**.
 
 ## Development Selection

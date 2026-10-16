@@ -1,5 +1,7 @@
 # A1: E1 Validity-Failure Analysis
 
+STATUS: completed
+
 This summary is generated from `reports/a1-e1-validity.json`.
 
 ## Aggregate E1 Replay

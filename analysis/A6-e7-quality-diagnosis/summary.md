@@ -1,5 +1,7 @@
 # A6: saved E7 quality diagnosis
 
+STATUS: completed
+
 All 18 saved development units; mean ± population std over generation seeds.
 No model calls, training, sampling, evaluator reruns or data/confirmation/test archive reads.
 

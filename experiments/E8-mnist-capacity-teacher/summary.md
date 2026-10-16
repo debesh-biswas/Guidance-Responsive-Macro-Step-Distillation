@@ -1,5 +1,7 @@
 # E8: capacity-scaled MNIST teacher
 
+STATUS: closed-negative
+
 Status: **development_no_eligible_teacher_guidance**.
 Trainable parameters: 6469889.
 

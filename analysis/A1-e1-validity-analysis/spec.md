@@ -1,5 +1,7 @@
 # A1: E1 Validity-Failure Analysis
 
+STATUS: completed
+
 ## Question
 
 Why did the learned E1 response reduce aggregate valid-image rate from

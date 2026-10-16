@@ -1,0 +1,3052 @@
+{
+  "base_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
+  "method": "AST import edges, literal references, and transitive code-only job reachability. CLI dispatch reachability conservatively includes all handler imports. Unreferenced docs and package entrypoints are roots, not presumed dead.",
+  "files": [
+    {
+      "path": "analysis/A1-e1-validity-analysis/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "1b93a58d1b3e528cb597d6cc6496089ab19e70f80b8f942f90d61cf0b0da462f"
+    },
+    {
+      "path": "analysis/A1-e1-validity-analysis/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "3fca0f79b37246f085ee90de46006daeaa5fb905bb5070e7e9c86189391066f7"
+    },
+    {
+      "path": "analysis/A3-e2-validity-analysis/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "278b49ba51456753e081abcce5cd6bec2c9673455aff4fcf0a72b867ef0c1198"
+    },
+    {
+      "path": "analysis/A3-e2-validity-analysis/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E3-teacher-guidance-calibration/spec.md"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "ff8d6433baa7b82220386aaae8bbdc4d19288bb9a60ad56333a2b9dc1a2690ce"
+    },
+    {
+      "path": "analysis/A4-e5-saved-validity/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "29d401dbe406c585b0ad0673c0963cda18e75c1a83f3fb423ae54e402a4e0be4"
+    },
+    {
+      "path": "analysis/A4-e5-saved-validity/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A4-e5-saved-validity/spec.md",
+        "docs/RESEARCH_PLAN.md",
+        "src/guidance_benchmark/saved_validity.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A4-e5-saved-validity/spec.md"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A4-e5-saved-validity/spec.md",
+        "docs/RESEARCH_PLAN.md",
+        "src/guidance_benchmark/saved_validity.py"
+      ],
+      "sha256": "2cc2711da692984a828ac683c2c000fd167c2c7e50efbe847a32f826412868c2"
+    },
+    {
+      "path": "analysis/A5-mnist-quality-proxy-audit/manifest.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "d6a4c4638e657ac6645aa7209f7798d953cd976191cefdb804accbf609395022"
+    },
+    {
+      "path": "analysis/A5-mnist-quality-proxy-audit/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "src/guidance_benchmark/mnist_audit.py"
+      ],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "src/guidance_benchmark/mnist_audit.py"
+      ],
+      "sha256": "1bc65b5f844042769c394e3893b51a95646e980cb2b8d1e3d9f0aa456af0fbc3"
+    },
+    {
+      "path": "analysis/A5-mnist-quality-proxy-audit/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "sha256": "c0196273d4be219d41ecf97bdc0b926713fe5f070ec9c8fc64ea190e28e382b5"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/diffusion-e100-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "19377400d95298720fbf110d57e3249b28870e37e4121c590ce9de1fbf602ea8"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/diffusion-e20-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "10663e41ea5e9f33ec33e23e6512122874ec1fa4262c85444f01718bd7772437"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/diffusion-e50-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "397170de5cdac4df58bfd4baba69a6ca6ad92a31da1c821f15a6a31564b6d127"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/flow-e100-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "c814c1c85937022f1019718394c66cff6a701b367dea247ebf3c3f75dafc34ec"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/flow-e20-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "a43d2fc6244efc743a2763eee025d38777fa27e5338dfe47faa1025b85a29db8"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/flow-e50-pass-fail.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "f31fe2500f538e0ea63c10929a8d69e804bb64e8d31e98c37304276de2003152"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/manifest.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "8d70d710ccff7973e2f470ba1470ea91827c93d799031d8cc91da8454b8bc4a1"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/report.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "b07050250a0003a1807844fa59817af56d458ed5b058aba93a4be8f3ba59f474"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json",
+        "src/guidance_benchmark/mnist_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json",
+        "src/guidance_benchmark/mnist_saved_diagnosis.py"
+      ],
+      "sha256": "8b61503e9a31561130d6d0c44980ebf0ba45b4e87115346e61b65be1e5efcc02"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json",
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json",
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "sha256": "c5c8e1ed9b0df325327dd747029b6d298c7be8ae5b6563f5f13a821e436e4768"
+    },
+    {
+      "path": "analysis/A6-e7-quality-diagnosis/trends.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A6-e7-quality-diagnosis/manifest.json"
+      ],
+      "sha256": "ca70280a3ef2e250b974d2bf3184b7e0500aa9847af3b4ed2ba22c87003f4d12"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/guidance-trends.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "56e74f8b56e4b797239faaecc0134f7550c97a25111aa813b355194e1c40e8de"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/manifest.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "2a13ac9f16a65fb38a470233723ca05d9a2511f5ccdb2e45d8b34818d738b251"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/paired-transitions.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "7d16ad044daf999a2140c2832ff71c2769a5327b775e03a47b654a677fec21c5"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/report.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "7e6674aa1c4d1850f64c49a515060343688aa3fe0d5811cf0ddade659ebea329"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "5792b2d3f1901a05fba4cc13ebff1579ffb5c5e701065771345d566adac15548"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json",
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json",
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "sha256": "712b4f68d350865c578dea2270a317efb606f861a8fa2edd088f0e0548ea6180"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.3-s0.005-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "036d6691eecda4328685000dc0d9b5764122b5c99f9cd946c554f92264076c04"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.3-s0.02-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "3958e08b017050f9eda53bcfa310dc7994c1cbde2bdb5c4115d90a9adcdaec70"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.3-s0.05-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "c7edb0e00fcf389ea0dbc09d0500d8bdcbf4b98d7d7e6acbee48b23403529cab"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.3-s0.1-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "39051a05f387fb6c98f516e5da841cf66ac181f490ef19d0cb53f048bfd8876f"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.5-s0.005-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "d3dcaa453db08a5150dd3532daf6c5dd56ddfb0b1da9840347db9cc6e526e5c3"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.5-s0.02-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "3af4eed75660293388d91880020d95d8883656012229c43748bc0a06199d2bc2"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.5-s0.05-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "4a55d6d1f1751c59b35ac6579066c742269841ad7eb56662d610015b02edbbbc"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.5-s0.1-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "625925c6db68fb6d0051ff812b0df163518e51b1891d527a1a71be7a4020dd64"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.7-s0.005-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "9a4ec649a807fa6dae67fd08deabd87e0fd3d6acf4680beb66b642239edd2bd3"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.7-s0.02-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "aff83dd36ab669bd9e26b23ea206a8093d41fa6e47b6e81dad45ba251502bcc2"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.7-s0.05-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "083eedae6daf88c8c7203b4692d15112b3fa0b2bc14315afb524fc4dd9ae5ad8"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/t0.7-s0.1-first-six.png",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "4a73c00723af743f56cb1fceec80e7f74653874b73eba07fbdf3b8dc1041f41d"
+    },
+    {
+      "path": "analysis/A7-e9-guidance-diagnosis/verification.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json"
+      ],
+      "sha256": "7588404e792effe7df9becdc9520b8b035bf41a5317bd134b2ce1ad1a677cca6"
+    },
+    {
+      "path": "docs/PROPOSAL.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "ee6233430047d0d22f81b8253eae620eea8e10ae71cfc3461f6fa97945441968"
+    },
+    {
+      "path": "docs/RESEARCH_BRIEF.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [
+        "docs/PROPOSAL.md",
+        "experiments/E4-teacher-control-headroom/spec.md"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E4-teacher-control-headroom/spec.md"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/PROPOSAL.md",
+        "experiments/E4-teacher-control-headroom/spec.md"
+      ],
+      "sha256": "1b0b5c6b4a5d6973623d39ca884ac8d67c38c4b6742bd1ee38a9b0a4c123db1e"
+    },
+    {
+      "path": "docs/RESEARCH_PLAN.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E1-oracle-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E1-oracle-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E1-oracle-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json"
+      ],
+      "sha256": "5acf53a9a308d8e198349383a447b4a12f180aaf85792a9a029b7aa81978d86c"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "37ef80f445a41cd96924017c73ce6a002596a65eba5c88aaf383de7162ccad52"
+    },
+    {
+      "path": "experiments/E1-oracle-response/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "d48072b8540913961b3fedc9132aa97bc3c87bad20913fc2438769fed1de8822"
+    },
+    {
+      "path": "experiments/E2-structure-aware-response/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "e1bf7f54d88a7306841cb57a0dd6db9cc49464a8f7f1c5448bb9acf6bf3e3b2d"
+    },
+    {
+      "path": "experiments/E2-structure-aware-response/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "cb6160f64a90eeaf57f69164e459a64fb98d659173b930e2c266482da0196593"
+    },
+    {
+      "path": "experiments/E3-teacher-guidance-calibration/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e3_scc.sh",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e3_scc.sh",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "6b8da5a4ece130db7351dfbf9063d38c9d8062394980072a8db32685b533c992"
+    },
+    {
+      "path": "experiments/E3-teacher-guidance-calibration/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "d6cb62484f242ea57aeef6cb56a9ec4493328f4037d2d9e46ab14ea737507ab8"
+    },
+    {
+      "path": "experiments/E4-teacher-control-headroom/manifest.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "12154b75ce3c4daaab0fd840ad00bb3a5784356fdc3e2afc0e31d5c003a1d7a3"
+    },
+    {
+      "path": "experiments/E4-teacher-control-headroom/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e4_scc.sh",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e4_scc.sh",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "bfa09ee9ca1cca12589df0a54b1f16d99b9b0e4603b4e3b065c4f54395a2f33f"
+    },
+    {
+      "path": "experiments/E4-teacher-control-headroom/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/cli.py"
+      ],
+      "sha256": "c14d6d4b06976336e89b7a1b36a9cb9c2dcda56e12b5ee2aedc1e20ce53818c6"
+    },
+    {
+      "path": "experiments/E5-window-response/manifest.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "05ca7b6a16dc0c919909012fab47854997923153c00145c4ae0f09ff526c89ad"
+    },
+    {
+      "path": "experiments/E5-window-response/spec.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/window_response.py"
+      ],
+      "sha256": "6876568b4e674ef479ff1168832b9d36c5f30459412befc066072eb01774f3ea"
+    },
+    {
+      "path": "experiments/E5-window-response/summary.md",
+      "classification": "disk",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "4099942c6e57f60cdfb546dcb1e3e1b8d44ee09053bd4805336f2490055653d7"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/manifest.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "f89773c42eb997454396ab0a3fbf9e482e7885cc317826ab3c63d58449fb3bdb"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/mnist.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/mnist.py"
+      ],
+      "sha256": "1f0d430f12253724796559b02832e8a6ac9303d74f1faa3f014ce4aea6ee3e2c"
+    },
+    {
+      "path": "experiments/E6-mnist-teacher-calibration/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "32234b64429b1b144a63c97ee3d68a69384a56d2a809dc8963e45d8ac0d93cf4"
+    },
+    {
+      "path": "experiments/E7-mnist-longer-training/manifest.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "73cf2a86bc23c9fd0db6064071a9d59d88205b3e839b1a6a557e30ca7796910d"
+    },
+    {
+      "path": "experiments/E7-mnist-longer-training/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/mnist_duration.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/mnist_duration.py"
+      ],
+      "sha256": "df296e8b7733a7a7d6aba15c188563e15570b6b0e96114f9e796715e8240579c"
+    },
+    {
+      "path": "experiments/E7-mnist-longer-training/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "c6de6d2d61642d60365a3378cee88e751c08bbaff4fcd9ff6f7f8dead8b320c6"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/README.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "0d268ebeea13d3cb8574d0ebe9cfed82df5ca0bea1ae65169f07fd3381ef39fc"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "sha256": "8e65ea8a6edc64eb4e5e8e17a70ca9eac9ccd976c88caef0a54638531c73b567"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/result-manifest.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/estimate.py",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_extension.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/estimate.py",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/estimate.py",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_extension.py"
+      ],
+      "sha256": "f1475f4377bf1da5d963dd5981801a1212f7e76747b558d7482a79c2d9a5b97d"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py"
+      ],
+      "sha256": "8558e722c27376a836fb4b5ea84adf0f50d08dca029a8dfdc1fd8094edd41651"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/smoke.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "5c9737ffaa589846112048b55bbeee611a01a4c2f69c93fe9f0e3a29e33c0e3d"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "src/guidance_benchmark/capacity_smoke.py"
+      ],
+      "sha256": "0c7c91ef3ea52ebff3075cddc411202bdee25f48fd727a8c79de2e1e230168e4"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "2bab3b3aa365d274137a25295837630b0009b050506af30ee9f33e16703576e9"
+    },
+    {
+      "path": "experiments/E8-mnist-capacity-teacher/verification.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "68a39065901b5216d546a66358009c712079fe97c65a1be3152c450e6ca18fda"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/README.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "a72ef2d608e75a280c8f194018169836d1eb879fe8e601b3a94993da91c2123a"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/compute-estimate.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/estimate.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/estimate.py"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/estimate.py"
+      ],
+      "sha256": "0494d7725eb0303e432146ef5882d442eef767236cb2c0f25840fb56e3aa0e50"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/estimate.py",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "sha256": "73553c563bcd72f5236a8fada9dce33bf98ff8479d25530ce51a1d3a613a1888"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/frozen_paths.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "27b846520ea5628e69e636057d9fe351596da570d70303226cc4d106f942542e"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent-preflight.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "3438707548e35def49c694ee8df58547ebcff0e234fb93ebe180cb9a6fa818de"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/parent_preflight.py",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "sha256": "fd4b649963e7f30e4c4f074b5ac1cb49328cf9fb09e84169057574ac778d6c1d"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/result-manifest.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json",
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "src/guidance_benchmark/guidance_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json",
+        "analysis/A7-e9-guidance-diagnosis/report.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/manifest.json",
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "src/guidance_benchmark/guidance_saved_diagnosis.py"
+      ],
+      "sha256": "658ab9cb81118ce7959bea1b11ca0312ce86334941dc5a2642efee7eed748ff3"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/spec.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "sha256": "247e2538b343bbf39e71384f4c9d7a36b8821859edefe881f222c8e673aa96f8"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/summary.md",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/RESEARCH_PLAN.md"
+      ],
+      "sha256": "da370e5dfd945842ba11e58cebfc95b6f1db28b87fb1d2e7e04dfb6addb86f10"
+    },
+    {
+      "path": "experiments/E9-mnist-150-epochs/verification.json",
+      "classification": "mnist-legacy",
+      "reason": "Historical record for this experiment/analysis, retained in place",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "f5cc3a8fcd648e870008f16246f889183778f4628fe7b6d53792877b8ae4d696"
+    },
+    {
+      "path": "scripts/e8_cpu_guard.py",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/verification.json",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh",
+        "tests/test_cpu_budget.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/verification.json",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh",
+        "tests/test_cpu_budget.py"
+      ],
+      "sha256": "c202874f61b90dba3a51528dc89241a26a0392104fec20cd0775bbc842b636d7"
+    },
+    {
+      "path": "scripts/run_a1_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "064e4b69c199a8d81607d02b0ec9bdd5109bbad0d57a2cfc88c65c1b54da8881"
+    },
+    {
+      "path": "scripts/run_a3_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "4bfd50c5dfb60d6f8c067a5cda6f45f52819022f7f0c50ba1d0d4c85c0fd22c1"
+    },
+    {
+      "path": "scripts/run_a5_scc.sh",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "f136b4d66d612151eac0af4f6a8538c9f560eabffb8f51a2572a1c1bc5a39226"
+    },
+    {
+      "path": "scripts/run_e1_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "1b36e36d3b97acd484330f0158c6ee2c7e82eee0f76328e5590b02f743f32f4f"
+    },
+    {
+      "path": "scripts/run_e2_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "2df08c28daa73c27fa726ca1d1dd6cd62c1c008e61ff465886efc879e9c6ab90"
+    },
+    {
+      "path": "scripts/run_e3_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "27540748ed1d1770fb4b6aea7bcf63c891d08aecf0e96747a705e4e16a6f3734"
+    },
+    {
+      "path": "scripts/run_e4_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "241c2767c3effe60c0d74bd35ecdae34138d1335226991318f629bbca89640ea"
+    },
+    {
+      "path": "scripts/run_e5_scc.sh",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E5-window-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E5-window-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E5-window-response/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "35ab4d8ad32c7ab0c58beb4f38b36776b9ffb037ed3da05de4748dbfddd6659c"
+    },
+    {
+      "path": "scripts/run_e6_scc.sh",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "2dc88b4242af0a444b608801456752b5463eacc3f2edac768eaf4d1bae13dd8b"
+    },
+    {
+      "path": "scripts/run_e7_scc.sh",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E7-mnist-longer-training/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E7-mnist-longer-training/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E7-mnist-longer-training/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "690c799cc74672a066abe86a84e6bf223eb682db1237e4546673dd543e7dacbe"
+    },
+    {
+      "path": "scripts/run_e8_scc.sh",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/spec.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "c6cff41d30a7b0b3c99967be050939a243983f246b5a9106173ce2734d48d182"
+    },
+    {
+      "path": "scripts/run_e9_scc.sh",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/spec.md",
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/spec.md",
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/spec.md",
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "sha256": "5df5a5c91114fecb3ed958edb9c7d29d17e93d17a8218679c4c3688ae8271c52"
+    },
+    {
+      "path": "src/guidance_benchmark/__init__.py",
+      "classification": "core",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "89ea640c73dc32785f9914c1e1c3c42d14bef98e6b25d5f11334fe55bbf074cf"
+    },
+    {
+      "path": "src/guidance_benchmark/analysis.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/cli.py",
+        "tests/test_analysis.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py"
+      ],
+      "sha256": "c020b6838c29fdabf3fbed8b08a913572c01b9686f5971066d23f067b68ba39f"
+    },
+    {
+      "path": "src/guidance_benchmark/calibration.py",
+      "classification": "core",
+      "reason": "Shared exports extracted; remainder assigned to disk",
+      "imports_it": [
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "src/guidance_benchmark/capacity_training.py",
+        "src/guidance_benchmark/cli.py",
+        "src/guidance_benchmark/headroom.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E3-teacher-guidance-calibration/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "235605041418b97c5ce3eb20cd688d8654baf3d0ea45471c0a9424307abf8c25"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_experiment.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "scripts/run_e8_scc.sh",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "scripts/run_e8_scc.sh",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "sha256": "6ef51b5a420dbfbb647c830094e117f7f5e36c7815626d9c2fd433525d5ac83b"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_extension.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_capacity_extension.py"
+      ],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/verification.json",
+        "scripts/run_e9_scc.sh",
+        "tests/test_capacity_extension.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/README.md",
+        "experiments/E9-mnist-150-epochs/verification.json",
+        "scripts/run_e9_scc.sh",
+        "tests/test_capacity_extension.py"
+      ],
+      "sha256": "fe78f813f0e5461cddc26baa1606f1b16ead73c5fbb5a7ed718a3a277644e4f5"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_smoke.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "4e659b31192ff39b82bfe959f37fbaa1642081c0e56e2e33aa5371ddf53a2e47"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_training.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "sha256": "fd6b07eb06b83075b1009e06dd1b7ca8f3bebaabf3058bebf913b966af41e2b4"
+    },
+    {
+      "path": "src/guidance_benchmark/capacity_unet.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "src/guidance_benchmark/capacity_training.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_teacher.py"
+      ],
+      "sha256": "a2971a76951afff1aff0edc5d7812c97001ebae2f733645bf1dcd27c57ce6a47"
+    },
+    {
+      "path": "src/guidance_benchmark/cli.py",
+      "classification": "core",
+      "reason": "Shared exports extracted; remainder assigned to disk",
+      "imports_it": [
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_teacher.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_teacher.py"
+      ],
+      "sha256": "ffc9c53b2d0866215c5afa04f69bf605f451543f2b039e9fcb4fbff1dccf41e4"
+    },
+    {
+      "path": "src/guidance_benchmark/control.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/headroom.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_control.py",
+        "tests/test_headroom.py",
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_control.py",
+        "tests/test_headroom.py",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_control.py",
+        "tests/test_headroom.py",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "d705f1c189c297bc9ba58ef7fb67cf8935ad75dd36dc898c206eea9599c66c5c"
+    },
+    {
+      "path": "src/guidance_benchmark/cpu_budget.py",
+      "classification": "core",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "scripts/e8_cpu_guard.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "tests/test_cpu_budget.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/e8_cpu_guard.py",
+        "tests/test_cpu_budget.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/e8_cpu_guard.py",
+        "tests/test_cpu_budget.py"
+      ],
+      "sha256": "9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4"
+    },
+    {
+      "path": "src/guidance_benchmark/data.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/calibration.py",
+        "src/guidance_benchmark/cli.py",
+        "src/guidance_benchmark/headroom.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_headroom.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "eec3599cb479e0d1756271faadcd34c9e668e8e220d5206cad143b6bba8d749a"
+    },
+    {
+      "path": "src/guidance_benchmark/evaluation.py",
+      "classification": "core",
+      "reason": "Shared exports extracted; remainder assigned to disk",
+      "imports_it": [
+        "src/guidance_benchmark/analysis.py",
+        "src/guidance_benchmark/calibration.py",
+        "src/guidance_benchmark/cli.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/response.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_teacher.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_teacher.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_analysis.py",
+        "tests/test_benchmark.py",
+        "tests/test_teacher.py"
+      ],
+      "sha256": "7dfae2bae59c4e93222f373ae8a10c95c3fdaf0a1570ad409b4b1d6cfe61251c"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/control.py",
+        "src/guidance_benchmark/teacher.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_benchmark.py",
+        "tests/test_control.py"
+      ],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_benchmark.py",
+        "tests/test_control.py",
+        "tests/test_guidance_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_benchmark.py",
+        "tests/test_control.py",
+        "tests/test_guidance_saved_diagnosis.py"
+      ],
+      "sha256": "b7a511ee407cf7cbeb2149ef27e269dc8f4eb25af405172589dcab1617f830ba"
+    },
+    {
+      "path": "src/guidance_benchmark/guidance_saved_diagnosis.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_guidance_saved_diagnosis.py"
+      ],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "tests/test_guidance_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "analysis/A7-e9-guidance-diagnosis/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "analysis/A7-e9-guidance-diagnosis/verification.json",
+        "tests/test_guidance_saved_diagnosis.py"
+      ],
+      "sha256": "a05f0c91baee18dc4e6dc8266029ed465132cf4477ca301fba0fe99d190d3187"
+    },
+    {
+      "path": "src/guidance_benchmark/headroom.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/cli.py",
+        "tests/test_headroom.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_headroom.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E4-teacher-control-headroom/spec.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_headroom.py"
+      ],
+      "sha256": "9123f267a9733f263f22894a3b25d951f47d2b2fed78a362aa7b8fc47c2db2ce"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_smoke.py",
+        "src/guidance_benchmark/capacity_training.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "tests/test_capacity_teacher.py",
+        "tests/test_mnist.py",
+        "tests/test_mnist_audit.py",
+        "tests/test_mnist_duration.py"
+      ],
+      "literal_references": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py",
+        "tests/test_guidance_saved_diagnosis.py",
+        "tests/test_mnist.py",
+        "tests/test_mnist_audit.py",
+        "tests/test_mnist_duration.py",
+        "tests/test_mnist_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "tests/test_capacity_extension.py",
+        "tests/test_capacity_teacher.py",
+        "tests/test_guidance_saved_diagnosis.py",
+        "tests/test_mnist.py",
+        "tests/test_mnist_audit.py",
+        "tests/test_mnist_duration.py",
+        "tests/test_mnist_saved_diagnosis.py"
+      ],
+      "sha256": "202638892292df6a0cb4c2db09b9eefe1da5263c9ee08e82a52806b44451af8b"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_audit.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_mnist_audit.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_a5_scc.sh",
+        "tests/test_mnist_audit.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_a5_scc.sh",
+        "tests/test_mnist_audit.py"
+      ],
+      "sha256": "e8b07a17e0a943dba1fb7f65d8b016633afbb71ae4b752ce650c05616fe46315"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_data.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_training.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_mnist.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_mnist.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/parent_preflight.py",
+        "tests/test_capacity_extension.py",
+        "tests/test_mnist.py"
+      ],
+      "sha256": "28507b156501633f9a50168cdbb17dbe282c7b2c036814072b5bb3373af91ec7"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_duration.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_mnist_duration.py"
+      ],
+      "literal_references": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e7_scc.sh",
+        "tests/test_mnist_duration.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_e7_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E7-mnist-longer-training/manifest.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e7_scc.sh",
+        "tests/test_mnist_duration.py"
+      ],
+      "sha256": "67dda4d2353efdb48cea49e9573eae8d679620b87a8b54eb6c84de8f33509cd6"
+    },
+    {
+      "path": "src/guidance_benchmark/mnist_saved_diagnosis.py",
+      "classification": "mnist-legacy",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "src/guidance_benchmark/guidance_saved_diagnosis.py",
+        "tests/test_guidance_saved_diagnosis.py",
+        "tests/test_mnist_saved_diagnosis.py"
+      ],
+      "literal_references": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_guidance_saved_diagnosis.py",
+        "tests/test_mnist_saved_diagnosis.py"
+      ],
+      "experiment_analysis_links": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "analysis/A7-e9-guidance-diagnosis/report.json",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_guidance_saved_diagnosis.py",
+        "tests/test_mnist_saved_diagnosis.py"
+      ],
+      "sha256": "aebf4ce82efd00f1ac74bbec2824725a36f0c0f7319331dc788e8f5e113be719"
+    },
+    {
+      "path": "src/guidance_benchmark/response.py",
+      "classification": "core",
+      "reason": "Shared exports extracted; remainder assigned to disk",
+      "imports_it": [
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/capacity_training.py",
+        "src/guidance_benchmark/cli.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "dbd6a7f4f1e55751516f93b181ae058a0cc7181d2a4af6b52bfc039ce1b6a82d"
+    },
+    {
+      "path": "src/guidance_benchmark/saved_validity.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_saved_validity.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_saved_validity.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_saved_validity.py"
+      ],
+      "sha256": "28ac1fa355be81db18f6bd079fc335f5054df6cc7454c3d71a76f6e68600adf7"
+    },
+    {
+      "path": "src/guidance_benchmark/teacher.py",
+      "classification": "core",
+      "reason": "Shared exports extracted; remainder assigned to disk",
+      "imports_it": [
+        "src/guidance_benchmark/calibration.py",
+        "src/guidance_benchmark/capacity_experiment.py",
+        "src/guidance_benchmark/capacity_extension.py",
+        "src/guidance_benchmark/cli.py",
+        "src/guidance_benchmark/headroom.py",
+        "src/guidance_benchmark/mnist.py",
+        "src/guidance_benchmark/mnist_audit.py",
+        "src/guidance_benchmark/mnist_duration.py",
+        "src/guidance_benchmark/response.py",
+        "src/guidance_benchmark/window_response.py",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_a5_scc.sh",
+        "scripts/run_e5_scc.sh",
+        "scripts/run_e6_scc.sh",
+        "scripts/run_e7_scc.sh",
+        "scripts/run_e8_scc.sh",
+        "scripts/run_e9_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "tests/test_calibration.py",
+        "tests/test_control.py",
+        "tests/test_e2.py",
+        "tests/test_response.py",
+        "tests/test_teacher.py",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "0ceafd78d12a4050cd60df4678d63e03b3b27a96b0f8bb6c7cbcc63f1e783ec1"
+    },
+    {
+      "path": "src/guidance_benchmark/window_response.py",
+      "classification": "disk",
+      "reason": "Import consumers and entrypoint roots in the accompanying graph",
+      "imports_it": [
+        "tests/test_window_response.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e5_scc.sh",
+        "tests/test_window_response.py"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [
+        "scripts/run_e5_scc.sh"
+      ],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json",
+        "scripts/run_e5_scc.sh",
+        "tests/test_window_response.py"
+      ],
+      "sha256": "f52cf96c2bc54bcbebcfa13074222c605900a180f196957b42582783d31e3ff8"
+    },
+    {
+      "path": "tasks/plan.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "67b8cc08b834ce82c7a410aba93641884280a52d2fb6603668da55c7d0181869"
+    },
+    {
+      "path": "tasks/todo.md",
+      "classification": "core",
+      "reason": "Cross-track policy/planning/documentation; executable guard enforces repository-wide limits",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "e090516f68a882a5270de4ffa0f8c9c0001fd20b32ba2389793cda0c7c13af35"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "aae30fbd4298b28e91128d30f84608974340be00273cd7969503009209057558"
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "c94144cd95e861a3f70ea3ee5efa43596b8e2b0df275a32fc305b3525549f9e6"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "9573fcd6955de2dade5a8fac2c1d7aa8a602e3fef43e6d2aa02966d4f11cfe0b"
+    },
+    {
+      "path": "tests/test_capacity_extension.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E9-mnist-150-epochs/verification.json"
+      ],
+      "sha256": "39535297f53f9e3b1d5f78672ad679146d788570e2eb3ba260fed5ffcca0263b"
+    },
+    {
+      "path": "tests/test_capacity_teacher.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [
+        "tests/test_capacity_extension.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/README.md",
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "a0ced59463f5b07d0741cc4b2d735ea56ec29f75c219e1599ed2870bf55f2b45"
+    },
+    {
+      "path": "tests/test_control.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [
+        "tests/test_headroom.py"
+      ],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "fd084baedb141f209588a02f4fde74c89e7c28705e0f23dfeef17fbc707ea13b"
+    },
+    {
+      "path": "tests/test_cpu_budget.py",
+      "classification": "core",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/verification.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "1637362e14fa37cb962b64309dc5773b89d572f1cfda5c1b885df1249ff8cf63"
+    },
+    {
+      "path": "tests/test_e2.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "70abf08a859e64c4362ddde9c0505b731fc75e297649206fa09e2ebba77287bf"
+    },
+    {
+      "path": "tests/test_guidance_saved_diagnosis.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [],
+      "experiment_analysis_links": [],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [],
+      "sha256": "86c4021e1d363fd79164b5ca4ace964e636141f1074cd4bd8a0dbe3ffd19ce97"
+    },
+    {
+      "path": "tests/test_headroom.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "docs/superpowers/plans/2026-10-08-e4-teacher-control-headroom.md",
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "19cc0e8246e06189522d98f7fae031fcf9e30fbb616d9bf992376ef689892802"
+    },
+    {
+      "path": "tests/test_mnist.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [
+        "tests/test_mnist_audit.py",
+        "tests/test_mnist_duration.py"
+      ],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "d79882bef491479fcf322291829e015fe291315edaf7aabcc548cdfea5c95ab9"
+    },
+    {
+      "path": "tests/test_mnist_audit.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "5f86199d15bf7a99de618e3a149aeb4e9a5ab3b237dd358138771daea00a63d7"
+    },
+    {
+      "path": "tests/test_mnist_duration.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "a3fd4a680042b58b66386cd66833244a0baef2c571fceb4aaf842c7f218ac93f"
+    },
+    {
+      "path": "tests/test_mnist_saved_diagnosis.py",
+      "classification": "mnist-legacy",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "4de51e22eed9411c5aea52cc44114bf269b390dc807a140f1432dc3ab5254a87"
+    },
+    {
+      "path": "tests/test_response.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "1f4982b43b571bd8ae941d476c5e3fa5007119b49c2cd52e020ffb860855f141"
+    },
+    {
+      "path": "tests/test_saved_validity.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "0b0ad687bdf9a289be4cd58c5ddf0b815c831085819a6db226d5be74d33ddbff"
+    },
+    {
+      "path": "tests/test_teacher.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "dd559bedb9c0996ada781a9a22ee8cde6602ab077cd9f15cd7b522421da7dfca"
+    },
+    {
+      "path": "tests/test_window_response.py",
+      "classification": "disk",
+      "reason": "Script entrypoint or directly imported test modules",
+      "imports_it": [],
+      "literal_references": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "experiment_analysis_links": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "job_scripts": [],
+      "path_or_provenance_mentions": [
+        "experiments/E8-mnist-capacity-teacher/frozen_paths.json",
+        "experiments/E9-mnist-150-epochs/frozen_paths.json"
+      ],
+      "sha256": "13a0ab9d584a5c06a63946d5226e603a1b5999fcd7cb6da076ee9ac9540972a4"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # E9: exact MNIST teacher continuation from 100 to 150 epochs
 
+STATUS: closed-negative
+
 Registered before E9 implementation, smoke or formal execution. User explicitly
 authorizes fifty more epochs after E8's negative development outcome. E8 is merged
 at 2542589 (handoff d0ed4fe); its outcomes and source paths remain immutable.
