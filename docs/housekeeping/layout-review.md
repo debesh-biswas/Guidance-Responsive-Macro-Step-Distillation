@@ -1,6 +1,6 @@
 # REFACTOR2 layout review
 
-STATUS: in progress; stop before merge for user review.
+STATUS: verified; awaiting user approval before merge.
 
 ## Acceptance criteria and scope
 
@@ -68,5 +68,60 @@ No files are labeled dead merely because their entrypoint is a script.
   just for this refactor. Numerical identity is checked on tiny deterministic
   CPU fixtures, not asserted for cross-hardware formal re-executions.
 
-Final verification details will be saved in `verification.json`. **STOP remains
+Final verification details are saved in [verification.json](verification.json). **STOP remains
 in force before merging this branch.** DOC1, M2 and E10 have not started.
+
+## Review snapshot
+
+```text
+BEFORE                            AFTER
+src/guidance_benchmark/*.py        src/guidance_benchmark/
+  25 flat modules                   cli.py (thin public dispatcher)
+                                    core/ (shared exports and CPU policy)
+                                    disk/ (reference mechanism)
+                                    legacy/mnist/ (closed study)
+scripts/run_e*,run_a*             scripts/legacy/run_e*,run_a*
+                                 scripts/active/ (empty)
+scripts/e8_cpu_guard.py           scripts/e8_cpu_guard.py (kept)
+tests/test_*.py                   tests/core/,disk/,legacy/mnist/
+tasks/plan.md,todo.md             docs/archive/plan.md,todo.md
+docs/superpowers/plans/*          docs/archive/*
+experiments/,analysis/            same paths; STATUS headers only
+```
+
+Full suite: **129 passed in 102.328s**; original127 plus two new tests. Ruff lint/format and annotation checks, compileall and all archived shell syntax pass. Verification runs sequentially with two-core affinity/thread caps and one PyTorch inter-op thread. Full static type checking is unavailable; no dependencies added.
+
+| Inventory class | Files |
+|---|---|
+| core | 15 |
+| disk | 41 |
+| mnist-legacy | 80 |
+| dead | 0 |
+
+| Tiny CPU pipeline | Identical pre/post numerical SHA-256 |
+|---|---|
+| disk | `613db418e7457a35a02456d6abec645620798cb3f6463c9d7843df8454acb20e` |
+| mnist | `f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc` |
+
+All 74 historical experiment/analysis records were audited: JSON/PNGs unchanged; only requested STATUS insertion in specs/summaries. All old executable modes are retained. No scientific run, existing archive/weight read, download, confirmation or test access occurred.
+
+Annotated tags created before moves:
+
+- `analysis/A1-final` → `481c2b79d1ad69cb02234bcaed97c2b8612158dc`
+- `analysis/A3-final` → `243c21e9eecbc05acb8f091a7fb15fb21bbc9b93`
+- `analysis/A4-final` → `e3c0e4fc885b4874711b74961533429176fe48de`
+- `analysis/A5-final` → `1a25e1262beb8e67bf7561154249049b6086343e`
+- `analysis/A6-final` → `21101ee23edde14cd513b8076239d7584ad9eed2`
+- `analysis/A7-final` → `c40db4ce32665a6ed11a2c3150bb1d25676aa698`
+- `exp/E1-final` → `3a1e4e0689c679ab9adbb117561b4c3075d53fee`
+- `exp/E2-final` → `2db8024ddbb2ef9f4f2260a4d114e8f13d94db05`
+- `exp/E3-final` → `3ca0f89807fa44751d413585d64735fc82990f27`
+- `exp/E4-final` → `cad119755133c58e8b767a87d9e87da3fd9aaca4`
+- `exp/E5-final` → `8afa3940f27ff8991b037ca1c0a4d2f0a1a20492`
+- `exp/E6-final` → `32ababf05890acbd59405349310fa5f99e4af58f`
+- `exp/E7-final` → `2d5420278c8771573443e9b896babc99cc99ebbc`
+- `exp/E8-final` → `6a95d036a1be95cd44b0707997f2fce1c885d13a`
+- `exp/E9-final` → `293247e5a6f92ba95d2b54f1bb97cb2d04b3597b`
+- `repo/pre-layout` → `d9b727206fb64dd05e79d4bc963a29666926b457`
+
+A4/A6 limitations and the skipped A2 allocation are explained above. The branch is ready for review, **not merged**. Next step after approval: merge REFACTOR2, verify main, then start DOC1 as its own work unit.

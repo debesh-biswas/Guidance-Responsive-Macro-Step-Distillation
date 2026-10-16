@@ -51,9 +51,14 @@ docs/housekeeping/inventory-before.md
 docs/housekeeping/layout-review.md
 docs/housekeeping/path-pin-audit.json
 docs/housekeeping/relocations.json
+docs/housekeeping/smoke-comparison.json
+docs/housekeeping/smoke-disk-after.json
 docs/housekeeping/smoke-disk-before.json
+docs/housekeeping/smoke-mnist-after.json
 docs/housekeeping/smoke-mnist-before.json
+docs/housekeeping/tree-after.txt
 docs/housekeeping/tree-before.txt
+docs/housekeeping/verification.json
 experiments/E1-oracle-response/spec.md
 experiments/E2-structure-aware-response/spec.md
 experiments/E2-structure-aware-response/summary.md

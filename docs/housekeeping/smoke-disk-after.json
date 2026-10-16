@@ -1,6 +1,6 @@
 {
   "track": "disk",
-  "numerical_sha256": "b516b04c0f67c35a8f44bcc43cc8adaefaa7e0148fc34a54d25ed6a0395d56aa",
+  "numerical_sha256": "613db418e7457a35a02456d6abec645620798cb3f6463c9d7843df8454acb20e",
   "cpu_budget": {
     "cores": 2,
     "affinity": [
@@ -20,5 +20,18 @@
   },
   "torch_threads": 2,
   "torch_interop_threads": 1,
-  "synthetic_only": true
+  "synthetic_only": true,
+  "started_at": "2026-10-16T23:16:27.050021+00:00",
+  "ended_at": "2026-10-16T23:16:28.261867+00:00",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.9.1+cu128",
+    "numpy": "2.2.6"
+  },
+  "seeds": {
+    "model": 17,
+    "flow_batch": 19,
+    "teacher_noise": 29
+  },
+  "device": "cpu"
 }

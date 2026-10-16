@@ -20,5 +20,23 @@
   },
   "torch_threads": 2,
   "torch_interop_threads": 1,
-  "synthetic_only": true
+  "synthetic_only": true,
+  "started_at": "2026-10-16T23:16:41.836766+00:00",
+  "ended_at": "2026-10-16T23:16:48.236504+00:00",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.9.1+cu128",
+    "numpy": "2.2.6"
+  },
+  "seeds": {
+    "data": 2026,
+    "classifier": 1007,
+    "initialization": 301,
+    "loader": 313,
+    "noise_rf": 307,
+    "noise_ddpm": 311,
+    "generation": 131,
+    "target": 1201
+  },
+  "device": "cpu"
 }

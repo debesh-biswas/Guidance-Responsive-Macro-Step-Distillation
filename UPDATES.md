@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-16 — REFACTOR2 verified; STOP for merge approval
+
+- **Work unit / branch:** `REFACTOR2-repo-layout`; implementation `0219e64`, final verification-tool source `6549d028cd8ddd3c6948e4126b2c98efe40db0af`. Main remains `d9b7272`; presentation branch untouched. No DOC1/M2/E10 work started.
+- **Outcome / files:** Core/disk/legacy MNIST layout complete. Inventory136 original files (core=15, disk=41, mnist-legacy=80, dead=0); full classification/import/job table, before/after trees, path-pin audit, source/export map and review at `docs/housekeeping/`. All16 annotated reproduction tags documented in `docs/REPRODUCING.md`; A4/A6 are disclosed source snapshots, A2 abandoned presentation skipped. Root CPU guard retained by AGENTS requirement; recursive package root retained because it already covers subpackages.
+- **Verification:** Final sequential two-core full suite **129 passed (102.328s)**; source/test/guard bytes verified unchanged since suite execution. Import/help checks include legacy and archived helper parsers, no-input closed-run rejection, original pinned Git blobs and relocated-tree failure. Ruff lint/format/annotation, compileall, all12 shell syntax and diff checks pass. Full static type checker unavailable; no dependencies installed.
+- **Numerical comparison:** Identical final-driver pipelines at detached pre-layout tag vs current source; disk SHA `613db418e7457a35a02456d6abec645620798cb3f6463c9d7843df8454acb20e`, MNIST SHA `f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc`. Arrays, model/RNG states/history and numerical metrics hashed; timing/provenance excluded. Exact commands/config/code hashes, seeds/software/UTC durations/CPU limits in `smoke-comparison.json` and individual records; all source hashes stable during comparisons. First dirty state after outputs reflects verification records, not changed execution source.
+- **Preservation / limits:** All74 historical records audited: non-Python artifacts unchanged, specs/summaries only STATUS headers. Original executable modes restored. No existing datasets/weights, real confirmation/test archives, model downloads, full training or SCC jobs accessed/executed; JOB_LOG unchanged because no scheduler submission. Cross-hardware formal replay not performed or claimed.
+- **Next / required reply:** Commit/push final evidence and tags; STOP before merge exactly as requested by `agent-prompt-housekeeping-and-pixart.md:136`. Ask user to review classification, trees, tags and verification and approve merging. Only then merge/verify main and start DOC1.
+
 ## 2026-10-16 — REFACTOR2 final code verification and comparison-driver cleanup
 
 - **Work unit / branch:** `REFACTOR2-repo-layout`, implementation `0219e64`; no merge and no later unit started.

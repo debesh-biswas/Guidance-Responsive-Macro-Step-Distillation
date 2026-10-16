@@ -1,7 +1,75 @@
 {
   "python": "3.12.11",
   "hardware": "x86_64",
-  "purpose": "Tiny synthetic numerical equivalence, not scientific evidence; no existing runtime data/weights read. Numerical digests cover arrays, model state/RNG/history and metrics; timings/provenance excluded. Each child caps affinity/pools2, interop1; children run sequentially.",
+  "execution_source_commit": "6549d028cd8ddd3c6948e4126b2c98efe40db0af",
+  "execution_sources_sha256": {
+    "src/guidance_benchmark/cli.py": "ec78d1bbd9fc527b6112dde3ecb993c14bff0e0fa0132f607edd5bda226488f0",
+    "src/guidance_benchmark/__init__.py": "89ea640c73dc32785f9914c1e1c3c42d14bef98e6b25d5f11334fe55bbf074cf",
+    "src/guidance_benchmark/disk/teacher.py": "bb86048b41ce5908ede03eb7201f4f7609d264e0e9da0b97d3b769ff53d2d4d0",
+    "src/guidance_benchmark/disk/response.py": "3b453d42289222fe5acf2d772e12dfe8d74785f1770b52c5a4e5081ba7585416",
+    "src/guidance_benchmark/disk/cli.py": "d2db508fc7b889edb8b1fa25abebb8ce4f5c5426bf3892d67ab188647a3ca94f",
+    "src/guidance_benchmark/disk/analysis.py": "5d0843366f30a43264285c73d63c9c02a0c48510b04d52259d6adfaa1b3357ff",
+    "src/guidance_benchmark/disk/data.py": "26d0714df6a47c6280d1dc868f9c6d4452a3ed9411078695f0ce4de21e7f4b63",
+    "src/guidance_benchmark/disk/guidance.py": "d113d908034d9a62372e4ce9e3ba14737f9cafcc6c4f1935e583794122490b59",
+    "src/guidance_benchmark/disk/control.py": "a62ed0ddfbd77deea2bf571e0894c1748b8e3a96512b60dd8b27706874d127bc",
+    "src/guidance_benchmark/disk/__init__.py": "8698bfa681df9f3caea4e60f33cc01b1a7e3d8383dbda2a0084ec0365ac2ab76",
+    "src/guidance_benchmark/disk/window_response.py": "73a9862e2d04e6c377015e7ccaa12e9eadbbf5331c7dcd8b04f10a66c430b7c7",
+    "src/guidance_benchmark/disk/saved_validity.py": "4f0a4887190922caf4f0074a0aa75d0efd3c2d28aac6e08c628ab5bfa18628f4",
+    "src/guidance_benchmark/disk/headroom.py": "e9a604409d257fee9d8396257af41ab8da8762d5bf2cb9e27d8ab4a24db9ff31",
+    "src/guidance_benchmark/disk/calibration.py": "ac989841342dd4354a8f0957ec2f1c0f616e5de20f1956a1020019f6067f522a",
+    "src/guidance_benchmark/disk/evaluation.py": "8699738b20a7571563e30551c6fb935c3c536b7ebd8e2c9bcc2389f4a7d6c48e",
+    "src/guidance_benchmark/core/runtime.py": "6d70c28bc423d110ad7286c5ea38e5e887978b7106ed649858a411cb9c3ff34b",
+    "src/guidance_benchmark/core/statistics.py": "965b442f93258648cf558d45a2c999ea3815a5e9c00d6bd1554833d1d404cae5",
+    "src/guidance_benchmark/core/cpu_budget.py": "9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4",
+    "src/guidance_benchmark/core/io.py": "4e592babd03fa4d8872a34026c2538afdc276318bd31aa4ac4284d3610286242",
+    "src/guidance_benchmark/core/models.py": "8ca3f72dfe84fcf213eba2a1183f5c42c9b9f259df992d38799b9e025210968d",
+    "src/guidance_benchmark/core/__init__.py": "a9307cd9be13c2cf1f4039a7b2ee037b044440130b1e0e4edefff2d194c5ab03",
+    "src/guidance_benchmark/core/plotting.py": "b1ea911477b08bd1f40351b527357ca82873955991c40fef8503214cc02087cc",
+    "src/guidance_benchmark/core/devices.py": "7d992805abf04064a6f8021c0b91124dbc639956b2284393b32a300ebfd6820c",
+    "src/guidance_benchmark/core/source_paths.py": "c076cc37cf0f5308fe356b82f145a41e0ae3885d48eb86cfad8fcdb3b03d4fcc",
+    "src/guidance_benchmark/core/historical.py": "59f423d5dc1c1f71a521e7c89ece26b292b7357f58f6f71cc0bf4f16f41608f2",
+    "src/guidance_benchmark/legacy/__init__.py": "e94cccc6ab213139c6859220d092eae8c1d60d9835e2ad6ca8fe32f197e6a852",
+    "src/guidance_benchmark/legacy/mnist/mnist.py": "0fb552d1b76da8799be4fa33cfc1393ab3b94d3628e8211c93f698c2dbc8d9e4",
+    "src/guidance_benchmark/legacy/mnist/capacity_experiment.py": "07c6f23745a1fcaf08e0e99a10eb18a4fe685d608a53a55a6dbf804dadb8c8b0",
+    "src/guidance_benchmark/legacy/mnist/mnist_saved_diagnosis.py": "41abd505dfe2e1e0166a3d450aba53ac032dd10b6648414850d983016788038d",
+    "src/guidance_benchmark/legacy/mnist/capacity_extension.py": "dd291be6199171129761403c4d5a96f88c2bfed6df0913cd19aea40341f4ad1e",
+    "src/guidance_benchmark/legacy/mnist/__init__.py": "4ddefcf56d899411c5c524d4b98ff497c034eb6594f49af517456dc2fb9d5d1d",
+    "src/guidance_benchmark/legacy/mnist/guidance_saved_diagnosis.py": "f0987e4c5f13f3cd56a036c4f39de01e8d6b7d9dc08365c7df320c60152495cd",
+    "src/guidance_benchmark/legacy/mnist/mnist_data.py": "8841579c5c4b0328e82224c1db6f5500e6272277a9051d27d4af01667770fb24",
+    "src/guidance_benchmark/legacy/mnist/capacity_smoke.py": "f1f63b2ffefd23c5af32ad1bdb673ba3a51ad4927f58e0026e213891af493803",
+    "src/guidance_benchmark/legacy/mnist/mnist_audit.py": "2207ecab4688c13e2477ca6d940e359a347be94a050aacf2df08523c71fcafef",
+    "src/guidance_benchmark/legacy/mnist/capacity_unet.py": "a2971a76951afff1aff0edc5d7812c97001ebae2f733645bf1dcd27c57ce6a47",
+    "src/guidance_benchmark/legacy/mnist/capacity_training.py": "3e296ebfb711a5d0d0cf70908fa2f328e4751268162756b76ba501f8e9b8b86d",
+    "src/guidance_benchmark/legacy/mnist/mnist_duration.py": "032706a1cd685a277e133bc9c97409a1ea1e7a97d8bd95d5729890682a580b1f",
+    "tests/disk/test_analysis.py": "3bf23baef96c0d5d6ebc2f23138ca1684926af2d0d6834fd4b064485b6d472f0",
+    "tests/disk/test_window_response.py": "00bb9fb404973bf3504950bfca70c9f4536a7c007bb74f732747a73846abdbf2",
+    "tests/disk/test_e2.py": "d313bb68a863b68782638f9ed92f66918103aa432e24896c066da24533d19c18",
+    "tests/disk/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/disk/test_control.py": "bff0daeee6ce9559e112e063c9feaace89608c7cb0202dfe1d977994f78fc754",
+    "tests/disk/test_benchmark.py": "97fa039d7ae1aaa815443cb95fe8fa7c4997f6d7f2eed9cd71ec2cc49d671197",
+    "tests/disk/test_teacher.py": "9ebbbb7b1b651702e906c1be61c654f8162cc44ebeb705ddc258908b3f16f466",
+    "tests/disk/test_headroom.py": "74d59142c4300e366c571bf361ff565b01248cc2633caf4410143a26c7e89f2e",
+    "tests/disk/test_response.py": "c83fab43386feeff4514c385856ebc9e9024694fd30536ebc283b7b2045a9d3f",
+    "tests/disk/test_calibration.py": "2c56eee8f4a45fd5a8f8e0fc7372b59f6ac1772fd67c5a15c49a7dfa6809aa21",
+    "tests/disk/test_saved_validity.py": "9d3c7744213a81ccd0508d7965831b0a697041836ee0d7d139e067fa8d734faf",
+    "tests/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/core/test_entrypoints.py": "cbfc8a6c0a31a01b072da458e1c8cc6cfdd6a0e2e6a6a9fb5b598e24e741a6a6",
+    "tests/core/test_cpu_budget.py": "12528eb4caf2ddf1c89ea9bec6ce40a3099b484965a712794d18f482714d33aa",
+    "tests/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/legacy/mnist/test_guidance_saved_diagnosis.py": "43939e29bcf0a18f48c511884fa1574dd13eee60b8c982744a95453dc0dee073",
+    "tests/legacy/mnist/test_capacity_teacher.py": "099ce095c5b306e99ff69bb2833420acf21a5c4be7473e60ffc619119f5db319",
+    "tests/legacy/mnist/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/legacy/mnist/test_mnist_audit.py": "ff0e89058449b283887a08181160be59def69fa60f401729514238a30c8cbbbd",
+    "tests/legacy/mnist/test_mnist_saved_diagnosis.py": "231e397e3f0de7b2fa1271801c2d722f013b9a18be57b9f173c589a77df5b030",
+    "tests/legacy/mnist/test_mnist_duration.py": "9ac361283cb1fb262d48ee339a57a7f84af5bc9e535f5ec1837aa2fe3fd25f2b",
+    "tests/legacy/mnist/test_capacity_extension.py": "64a4a38fd4229af13b143e778c0c43dff84d93bf9d6e4296687de59f59850a4e",
+    "tests/legacy/mnist/test_mnist.py": "8a34c70829cc3ad400a6ddf99f769e7eac559d76b6508638c80437cb7b8baf99",
+    "scripts/layout_smoke.py": "83bdc976837a409a69be4e087a6b02eaee0a87057c6c8621104fffc25532616c",
+    "scripts/e8_cpu_guard.py": "66e48d036fa04e12375ebf259848755e80a0ab18a6ce9b88f0558d34e662bfbf",
+    "scripts/repo_inventory.py": "711d8ae3547c85498256dfda5ac444fb861e1101e02c7fde76a550613ee10424"
+  },
+  "sources_unchanged_during_comparison": true,
+  "purpose": "Tiny synthetic numerical equivalence, not scientific evidence; no existing runtime data/weights read. Numerical digests cover arrays, model state/RNG/history and metrics; timings/provenance excluded. Each child caps affinity/pools2, interop1; children run sequentially. Dirty state after first output reflects generated verification records.",
   "records": [
     {
       "track": "disk",
@@ -17,15 +85,15 @@
       "cwd": "/tmp/grmd-refactor2-before",
       "git_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
       "git_dirty": false,
-      "started_at": "2026-10-16T23:14:12.292698+00:00",
-      "ended_at": "2026-10-16T23:14:17.388352+00:00",
-      "elapsed_seconds": 5.095662896987051,
+      "started_at": "2026-10-16T23:16:12.411775+00:00",
+      "ended_at": "2026-10-16T23:16:20.377717+00:00",
+      "elapsed_seconds": 7.965949074015953,
       "returncode": 0,
-      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
-      "output_sha256": "3c97caa5fc21905f4bf904f08fea201aad11e1f306386f32e4a503f8147b9035",
+      "driver_sha256": "83bdc976837a409a69be4e087a6b02eaee0a87057c6c8621104fffc25532616c",
+      "output_sha256": "e56ee92f60ecf113c0d21149ddc648fffb52b4264052a40314047df38ff312d2",
       "result": {
         "track": "disk",
-        "numerical_sha256": "b516b04c0f67c35a8f44bcc43cc8adaefaa7e0148fc34a54d25ed6a0395d56aa",
+        "numerical_sha256": "613db418e7457a35a02456d6abec645620798cb3f6463c9d7843df8454acb20e",
         "cpu_budget": {
           "cores": 2,
           "affinity": [
@@ -45,7 +113,20 @@
         },
         "torch_threads": 2,
         "torch_interop_threads": 1,
-        "synthetic_only": true
+        "synthetic_only": true,
+        "started_at": "2026-10-16T23:16:17.352944+00:00",
+        "ended_at": "2026-10-16T23:16:19.752438+00:00",
+        "software": {
+          "python": "3.12.11",
+          "torch": "2.9.1+cu128",
+          "numpy": "2.2.6"
+        },
+        "seeds": {
+          "model": 17,
+          "flow_batch": 19,
+          "teacher_noise": 29
+        },
+        "device": "cpu"
       }
     },
     {
@@ -60,17 +141,17 @@
         "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-disk-after.json"
       ],
       "cwd": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
-      "git_commit": "0219e64c2af9c4ea5f537314f2b0dd39131bcc66",
+      "git_commit": "6549d028cd8ddd3c6948e4126b2c98efe40db0af",
       "git_dirty": true,
-      "started_at": "2026-10-16T23:14:17.390634+00:00",
-      "ended_at": "2026-10-16T23:14:21.777497+00:00",
-      "elapsed_seconds": 4.386863245046698,
+      "started_at": "2026-10-16T23:16:20.379738+00:00",
+      "ended_at": "2026-10-16T23:16:28.984247+00:00",
+      "elapsed_seconds": 8.604512081015855,
       "returncode": 0,
-      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
-      "output_sha256": "3c97caa5fc21905f4bf904f08fea201aad11e1f306386f32e4a503f8147b9035",
+      "driver_sha256": "83bdc976837a409a69be4e087a6b02eaee0a87057c6c8621104fffc25532616c",
+      "output_sha256": "d86a2831398a500e03eba29815f0c85e3d545a87a956d583660b91979d199255",
       "result": {
         "track": "disk",
-        "numerical_sha256": "b516b04c0f67c35a8f44bcc43cc8adaefaa7e0148fc34a54d25ed6a0395d56aa",
+        "numerical_sha256": "613db418e7457a35a02456d6abec645620798cb3f6463c9d7843df8454acb20e",
         "cpu_budget": {
           "cores": 2,
           "affinity": [
@@ -90,7 +171,20 @@
         },
         "torch_threads": 2,
         "torch_interop_threads": 1,
-        "synthetic_only": true
+        "synthetic_only": true,
+        "started_at": "2026-10-16T23:16:27.050021+00:00",
+        "ended_at": "2026-10-16T23:16:28.261867+00:00",
+        "software": {
+          "python": "3.12.11",
+          "torch": "2.9.1+cu128",
+          "numpy": "2.2.6"
+        },
+        "seeds": {
+          "model": 17,
+          "flow_batch": 19,
+          "teacher_noise": 29
+        },
+        "device": "cpu"
       }
     },
     {
@@ -107,12 +201,12 @@
       "cwd": "/tmp/grmd-refactor2-before",
       "git_commit": "d9b727206fb64dd05e79d4bc963a29666926b457",
       "git_dirty": false,
-      "started_at": "2026-10-16T23:14:21.778465+00:00",
-      "ended_at": "2026-10-16T23:14:27.962057+00:00",
-      "elapsed_seconds": 6.1836034210864455,
+      "started_at": "2026-10-16T23:16:28.985216+00:00",
+      "ended_at": "2026-10-16T23:16:40.276847+00:00",
+      "elapsed_seconds": 11.291640459094197,
       "returncode": 0,
-      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
-      "output_sha256": "4ad5f4ad1000099cf3c9d4e10563340a7ca2f2d1b61388adc7f1fce627e4b2bc",
+      "driver_sha256": "83bdc976837a409a69be4e087a6b02eaee0a87057c6c8621104fffc25532616c",
+      "output_sha256": "020a126622348ac0a230713c65b140a539248130a7795f1d368e7c63b604938e",
       "result": {
         "track": "mnist",
         "numerical_sha256": "f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc",
@@ -135,7 +229,25 @@
         },
         "torch_threads": 2,
         "torch_interop_threads": 1,
-        "synthetic_only": true
+        "synthetic_only": true,
+        "started_at": "2026-10-16T23:16:30.499969+00:00",
+        "ended_at": "2026-10-16T23:16:39.593544+00:00",
+        "software": {
+          "python": "3.12.11",
+          "torch": "2.9.1+cu128",
+          "numpy": "2.2.6"
+        },
+        "seeds": {
+          "data": 2026,
+          "classifier": 1007,
+          "initialization": 301,
+          "loader": 313,
+          "noise_rf": 307,
+          "noise_ddpm": 311,
+          "generation": 131,
+          "target": 1201
+        },
+        "device": "cpu"
       }
     },
     {
@@ -150,14 +262,14 @@
         "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/docs/housekeeping/smoke-mnist-after.json"
       ],
       "cwd": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
-      "git_commit": "0219e64c2af9c4ea5f537314f2b0dd39131bcc66",
+      "git_commit": "6549d028cd8ddd3c6948e4126b2c98efe40db0af",
       "git_dirty": true,
-      "started_at": "2026-10-16T23:14:27.963710+00:00",
-      "ended_at": "2026-10-16T23:14:33.753954+00:00",
-      "elapsed_seconds": 5.790251618018374,
+      "started_at": "2026-10-16T23:16:40.278323+00:00",
+      "ended_at": "2026-10-16T23:16:49.072760+00:00",
+      "elapsed_seconds": 8.794446686981246,
       "returncode": 0,
-      "driver_sha256": "c20a9f1834da2000470c42b2187da447905466159b447fe3ddbe177f34c4a7de",
-      "output_sha256": "4ad5f4ad1000099cf3c9d4e10563340a7ca2f2d1b61388adc7f1fce627e4b2bc",
+      "driver_sha256": "83bdc976837a409a69be4e087a6b02eaee0a87057c6c8621104fffc25532616c",
+      "output_sha256": "6369f8fc3c6d2dd9158cdfc199ac7649761f1e250f9dd9071d64fb99182bdea6",
       "result": {
         "track": "mnist",
         "numerical_sha256": "f31cbdc477662b59ba4cfb8436764048a6e90878df75d4c7545d30ff28f0a8bc",
@@ -180,7 +292,25 @@
         },
         "torch_threads": 2,
         "torch_interop_threads": 1,
-        "synthetic_only": true
+        "synthetic_only": true,
+        "started_at": "2026-10-16T23:16:41.836766+00:00",
+        "ended_at": "2026-10-16T23:16:48.236504+00:00",
+        "software": {
+          "python": "3.12.11",
+          "torch": "2.9.1+cu128",
+          "numpy": "2.2.6"
+        },
+        "seeds": {
+          "data": 2026,
+          "classifier": 1007,
+          "initialization": 301,
+          "loader": 313,
+          "noise_rf": 307,
+          "noise_ddpm": 311,
+          "generation": 131,
+          "target": 1201
+        },
+        "device": "cpu"
       }
     }
   ]
