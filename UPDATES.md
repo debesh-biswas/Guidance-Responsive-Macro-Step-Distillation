@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-16 — REFACTOR2 merge approved
+
+- **Work unit / branch:** `REFACTOR2-repo-layout`; reviewed result `1a053e4`. User explicitly approves the required merge stop.
+- **Verification:** Clean branch matches origin; main remains remote-verified `d9b7272`. Every full-suite source/test digest still matches the129-test verification record; final paired smoke hashes and static checks remain valid. No execution changes since review.
+- **Next:** Commit approval handoff, merge without rewriting history, verify identical main tree, record merge reference on this unit branch, and publish main. Then start DOC1 from clean merged main. No jobs, downloads or protected data access.
+
 ## 2026-10-16 — REFACTOR2 verified; STOP for merge approval
 
 - **Work unit / branch:** `REFACTOR2-repo-layout`; implementation `0219e64`, final verification-tool source `6549d028cd8ddd3c6948e4126b2c98efe40db0af`. Main remains `d9b7272`; presentation branch untouched. No DOC1/M2/E10 work started.
