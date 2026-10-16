@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-16 — DOC1 merged and verified; next-stage inputs pending
+
+- **Work unit / branch:** `DOC1-close-mnist-track`; result `9ca8c5a`, merge `f1bbd92e86fd21b07b577b4c92875b970ba4154a`. Housekeeping already merged as `f7e256d` and published via `bb2404d`.
+- **Verification / state:** Merged main tree exactly equals the verified DOC1 tree; diff check passes. Docs-only change preserves execution code and all historical evidence.17 copied rows/seven source digests/local links verified; prior129-test full-suite evidence applies to byte-identical code. No new job, model call, dependency or protected archive access.
+- **Next:** Publish this merge-reference handoff to main and the DOC1 branch. M2 PixArt setup is next, not built yet: the required GAD background notes are missing from their task-specified paths, and HF_HOME must be supplied by the user. Pending asynchronous question requests both. Do not start E10 or submit any SCC job. Preserve the presentation branch and all results.
+
 ## 2026-10-16 — DOC1 verified: MNIST track closure documented
 
 - **Work unit / branch:** `DOC1-close-mnist-track`, clean base `bb2404d`; docs-only acceptance met.
