@@ -4,6 +4,26 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8157531 — M2 retry with disabled-tracker repair
+
+- **Description:** Both20-update GAD/plain-TDM timing/memory smoke arms, then eight fixed selection prompts with teacher/public GAD/tiny-trained TDM. Includes usable-memory guard and disabled-tracker fixes; no scientific setting changes.
+- **Branch / commits:** `M2-pixart-gad-setup`; tested repair b266e8a, original protocol cc6d20f. Clean execution HEAD is captured by run.json after this registration commit.
+- **SCC project:** cs505am.
+- **Submitted:** 2026-10-17 12:51:31 EDT (16:51:31 UTC), qstat verified; held briefly for clean metadata registration before release.
+- **Status:** Submitted; registration hold released only after committed clean tree. Release receipt reported to user; start/end remain pending.
+- **Started:** Pending.
+- **Ended:** Pending.
+- **Requested resources:** One GPU>=48GB, eight batch CPU cores,8GB/core (64GB total),12h walltime. qstat confirms gpus1/gpu_memory48G/h_rt43200/slots8 and configured email. Desktop agent work stays<=5 cores, verification sequential2; batch may use its allocated8, numerical inter-op1.
+- **GPU / execution host:** Pending scheduler assignment; actual hardware captured in scheduler log/run/timing JSON.
+- **Estimated duration:**20–45min after start (roughly0.33–0.75GPU-h), excluding queue time; OOM attempts, loading, checkpoint writes and sampling can extend this estimate. Check about30min after begin email. No background log monitoring.
+- **Actual runtime:** Pending completion.
+- **Recovery:** Full two-model/two-optimizer/scaler/scheduler/RNG/batch recovery every five updates plus final20, two atomic rotating slots, validated source/config/software/model/data hashes. Same-root resubmission resumes; completed sampling units reused. No automatic scheduler resubmission.
+- **Email:** Begin/end/abort to dbeeby@bu.edu; qstat abe verified.
+- **Scheduler output:** runs/grmd-m2.o8157531.
+- **Output root:** `results/M2-pixart-gad-setup-tracker-fix`, fresh because source changed; both prior failed roots remain untouched. Expected run/attempt/timing/checkpoint/sample/grid JSON/PNGs. No confirmation/test use.
+- **Environment / config:** .venv-t2i, HF_HOME /projectnb/cs505am/students/dbeeby/hf_cache; configs/pixart/m2.json; training seed5101, generation5150–5157. No CUDA module or new dependencies.
+- **Verification:**139 full offline tests passed110.363s; actual CPU Accelerator/upstream startup with FP16 and log_with=None reached pretrained boundary with zero model loads/training/external trackers. Lint/format/annotation presence/compile/shell pass. Real CUDA training, timing/memory, OOM recovery and samples remain unverified until this job runs.
+
 ## Job 8155029 — M2 retry after A40 capacity-guard repair
 
 - **Description:** Retry both20-update GAD/plain-TDM smoke arms and eight fixed teacher/GAD/TDM selection-prompt samples. Fix the pre-training usable-memory check; retain all scientific settings and failed job8153591 evidence.

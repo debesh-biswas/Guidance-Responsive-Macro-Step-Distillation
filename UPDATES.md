@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 16:52 UTC — M2 tracker-fix retry job8157531 submitted
+
+- **Work unit / branch:** M2-pixart-gad-setup; tested b266e8a; user explicitly says do it after fix report. Original protocol cc6d20f; no science/config change or further repair in this submission.
+- **Submission / resources:** Job8157531, submitted2026-10-17 12:51:31 EDT /16:51:31 UTC. Initially held for metadata registration. qstat verifies cs505am, one>=48GB GPU, eight batch cores,8GB/core,12h, abe email and M2_RUN_ROOT results/M2-pixart-gad-setup-tracker-fix. Fresh root absent before submission, both failed roots preserved.
+- **Verification / limits:** Clean repaired source at submission;139-test/full CPU bootstrap evidence unchanged. Metadata-only JOB_LOG/UPDATES change; diff check, no numerical rerun or new local model calls. Desktop remains under five-core ceiling, two-core verification; formal batch uses allocated eight. Hardware/start/end/timing/results pending, no completion claim.
+- **Next:** Commit/push registration, verify clean tree, release only8157531 via qrls, report job ID and20–45min estimate after start. No background monitoring or extra submissions. Collect actuals/update JOB_LOG at next user check; M2 remains incomplete/unmerged and E10 unstarted.
+
 ## 2026-10-17 16:45 UTC — M2 repair resumed under desktop five-core ceiling
 
 - **Work unit / branch:** `M2-pixart-gad-setup`; interruption occurred before commit, with logging repair and all evidence intact. User explicitly limits agent work on this SCC virtual desktop to at most five cores. Record that rule in AGENTS.md; continue sequential verification at two cores. Formal batch allocations remain separately capped at eight.
