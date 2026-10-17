@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 — M2 allocated: pinned PixArt/GAD setup, no submitted job
+
+- **Work unit / branch:** Allocate `M2-pixart-gad-setup` from clean fast-forwarded main `238afd2`; all DOC2 notes read before M2. User supplies cache preference under their cs505am storage; choose and create `/projectnb/cs505am/students/dbeeby/hf_cache` (explicit sandbox permission) and pass it via HF_HOME.
+- **Protocol / acceptance:** Register `experiments/M2-pixart-gad-setup/spec.md` before implementation/smokes:20-iteration matched +/-GAD timing/memory pipeline, frozen COCO annotation prompt policy, eight-prompt grids, ordered OOM fallback, validated atomic recovery. No scientific guidance/evaluation, response model, confirmation/test or SCC submission.
+- **Provenance / dependencies:** Git remote verifies GAD full SHA `f49dfd7f33eec1cbe107fa3e4929ca323632471c`. External checkout only in ignored third_party/GAD; no copied training code in src, TDM licence gap retained. Separate .venv-t2i and user-authorized pinned T2I dependencies; legacy environment unchanged. Model/CUDA/runtime evidence still pending.
+- **Next:** Commit protocol, fetch/read pinned upstream, implement/test setup/data/smoke adapters and exact schedule account, prepare batch script and stop for user submission. Do not start E10 or merge unfinished M2.
+
 ## 2026-10-16 — DOC2: GAD background research notes committed
 
 - **Work unit / branch:** `DOC2-gad-research-notes`, from main `7c399ae`; docs-only, added at the user's request.
