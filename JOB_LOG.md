@@ -10,19 +10,20 @@ status, and report paths after it leaves the scheduler.
 - **Branch / commits:** `M2-pixart-gad-setup`; tested repair `3b348664cde6cb24f95c54ef3d2f2647290bed0d`, original protocol cc6d20f. Clean execution HEAD is recorded by run.json after job registration.
 - **SCC project:** `cs505am`.
 - **Submitted:** 2026-10-17 03:02:58 EDT (07:02:58 UTC), verified by qstat; initially held to commit registration before release.
-- **Status:** Submitted; registration hold released only after clean metadata commit. Start/end pending; release receipt reported to user.
-- **Started:** Pending.
-- **Ended:** Pending.
+- **Status:** Failed before model loading/training (`failed=0`, `exit_status=1`). Allocated GPU passed repaired capacity check; Accelerate0.32.0 then rejected log_with="none" as an unsupported tracker. No optimizer updates, checkpoint or samples; no automatic retry.
+- **Started:** 2026-10-17 03:17:48 EDT (07:17:48 UTC), qacct.
+- **Ended:** 2026-10-17 03:19:41 EDT (07:19:41 UTC), qacct.
 - **Requested resources:** One GPU>=48GB, eight CPU cores,8GB/core (64GB total),12h walltime; qstat confirms gpus1/gpu_memory48G/h_rt43200/omp8 range8. Numerical affinity/pools capped at eight; inter-op one.
-- **GPU / execution host:** Pending scheduler assignment. Repaired guard accepts observed A40 usable46,068MiB while still rejecting40GiB/smaller; actual GPU and training fit unmeasured.
+- **GPU / execution host:** NVIDIA H200 NVL,143,771MiB reported, driver610.57.04; scc-704.scc.bu.edu. Node inventory lists two cards; one allocated. Capacity check passed; actual training fit remains unmeasured.
 - **Estimated duration:**20–45min after start (about0.33–0.75GPU-h), excluding queue; loading/checkpoint/OOM fallback overhead may extend this. Check in about30min after begin email; no background log monitoring.
-- **Actual runtime:** Pending completion.
+- **Actual runtime:**113seconds (1m53s), scheduler start to end. No training updates completed.
 - **Recovery:** Two atomic rotating slots per condition every five updates and final20, full model/optimizer/scaler/scheduler/RNG/batch position and validated fingerprints. Resubmit with the same M2_RUN_ROOT after interruption. No automatic scheduler resubmission.
 - **Email:** Begin/end/abort to dbeeby@bu.edu, qstat abe verified.
 - **Scheduler output:** `runs/grmd-m2.o8155029`.
+- **Existing outputs:** Failed run.json, attempts.json, preflight.json, run-source.json, smoke-train.jsonl and first-arm resolved.json; no timing/checkpoint/images.
 - **Output root:** `results/M2-pixart-gad-setup-a40-fix`; fresh root required by changed-source fingerprint. Original `results/M2-pixart-gad-setup` remains untouched. Expected run/attempt/timing/checkpoint/sample/grid JSON/PNGs; no confirmation/test use.
 - **Environment / config:** `.venv-t2i`; HF_HOME `/projectnb/cs505am/students/dbeeby/hf_cache`; config configs/pixart/m2.json; seed5101, generation5150–5157. No new dependencies or CUDA module.
-- **Verification:**10 targeted M2 tests passed2.121s including A40/boundary memory regression; lint/format/annotation presence, compile and shell syntax pass. Prior full138-test evidence belongs to previous source; full suite required before merge. GPU execution/recovery and images remain unverified.
+- **Verification:**10 targeted M2 tests passed2.121s including A40/boundary memory regression; lint/format/annotation presence, compile and shell syntax pass. Prior full138-test evidence belongs to previous source; full suite required before merge. Real model loading/training/recovery and images remain unverified. Next repair: normalize disabled tracking to an Accelerate-supported null/empty value and exercise actual Accelerator construction on CPU before resubmission.
 
 ## Job 8153591 — M2 PixArt/GAD timing and memory smoke
 

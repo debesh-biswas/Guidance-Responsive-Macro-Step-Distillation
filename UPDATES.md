@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 07:23 UTC — M2 job8155029 failed at Accelerate tracker initialization
+
+- **Work unit / branch:** `M2-pixart-gad-setup`; executed clean f7d1ccaba00b0d2799a3361ce233b9aefec24272. Status request only; no new job or source modification.
+- **Actuals / failure:** qacct: start2026-10-17 03:17:48 EDT, end03:19:41 EDT,113s, scc-704.scc.bu.edu, eight slots, failed0/exit_status1. Allocated NVIDIA H200 NVL143,771MiB, driver610.57.04; node inventory lists two, allocation one. Repaired capacity check passed. Pinned upstream main initializes Accelerator with args.report_to="none"; accelerate0.32.0 rejects that string as unsupported logging capability. Failure precedes model loading/training; no OOM, optimizer update, checkpoint, timing or samples.
+- **Evidence / verification:** JOB_LOG.md records GPU/start/end/runtime/failure. Saved retry run/attempt/preflight/source/resolved records and scheduler log remain intact. Prior import/parser checks did not instantiate Accelerator, so they missed the integration error; this is a setup failure, not scientific evidence. Documentation diff check only, no redundant numerical rerun.
+- **Next:** Repair disabled-tracker normalization (null/empty log_with), test actual CPU Accelerator initialization and upstream bootstrap before another approved run. Preserve both failed attempts and changed-source fingerprints. No resubmission on this status request; M2 incomplete/unmerged, no E10.
+
 ## 2026-10-17 07:15 UTC — M2 repaired smoke retry job8155029 submitted
 
 - **Work unit / branch:** `M2-pixart-gad-setup`; repair3b348664cde6cb24f95c54ef3d2f2647290bed0d, original protocol cc6d20f. User explicitly authorizes fix/resubmit; one retry only.
