@@ -1,0 +1,64 @@
+{
+  "unit": "M2",
+  "job_id": "8155029",
+  "status": "failed",
+  "started_at": "2026-10-17T07:18:31.758195+00:00",
+  "ended_at": "2026-10-17T07:19:41.285320+00:00",
+  "git_commit": "f7d1ccaba00b0d2799a3361ce233b9aefec24272",
+  "git_dirty": false,
+  "hostname": "scc-704",
+  "gpu_inventory": "NVIDIA H200 NVL, 143771 MiB, 610.57.04\nNVIDIA H200 NVL, 143771 MiB, 610.57.04",
+  "resources": {
+    "cores": 8,
+    "gpu_memory_gb": 48,
+    "gpus": 1,
+    "walltime_seconds": 43200
+  },
+  "attempts": [
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-a40-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "0",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T07:19:41.283929+00:00",
+      "exit_code": 1,
+      "job_id": "8155029",
+      "started_at": "2026-10-17T07:18:31.798425+00:00",
+      "variant": {
+        "adam8": false,
+        "batch": 64,
+        "checkpointing": false,
+        "precomputed": false
+      }
+    }
+  ],
+  "scheduler_accounting": {
+    "started_at": "2026-10-17T07:17:48+00:00",
+    "ended_at": "2026-10-17T07:19:41+00:00",
+    "wallclock_seconds": 113,
+    "exit_status": 1,
+    "failed": 0,
+    "host": "scc-704.scc.bu.edu"
+  },
+  "failure": "Before model loading/training: accelerate0.32.0 rejects log_with=\"none\" at Accelerator initialization. Repaired memory guard passed on H200.",
+  "source_sha256": {
+    "results/M2-pixart-gad-setup-a40-fix/run.json": "4fd47cfdb4479b4207dc02cd8e76dfa5bc6d25f9d583a48c35c139692481846e",
+    "results/M2-pixart-gad-setup-a40-fix/attempts.json": "a84a74ad519af2304614c5aa9b80e3b0c3493610be1e95775abba9c4dc51d8d5",
+    "runs/grmd-m2.o8155029": "42c341aef5573c209f0824b79eff2d96d9b7a155c7405efd54b271a18bc9b698"
+  }
+}

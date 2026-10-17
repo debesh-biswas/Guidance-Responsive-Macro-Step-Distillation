@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-10-17 16:45 UTC — M2 repair resumed under desktop five-core ceiling
+
+- **Work unit / branch:** `M2-pixart-gad-setup`; interruption occurred before commit, with logging repair and all evidence intact. User explicitly limits agent work on this SCC virtual desktop to at most five cores. Record that rule in AGENTS.md; continue sequential verification at two cores. Formal batch allocations remain separately capped at eight.
+- **Verification / state:** Every repaired-source SHA in verification-tracker-fix.json still matches disk; existing139-test/real CPU bootstrap/static results remain valid. No code change or unnecessary numerical rerun after interruption; only CPU-policy documentation added. No new model loading/training/sampling or SCC submission.
+- **Next:** Commit/push the verified logging fix, failed-run record, CPU bootstrap helper and handoff. Keep M2 unmerged pending an explicitly approved GPU retry into fresh results/M2-pixart-gad-setup-tracker-fix and actual completion evidence. No E10.
+
+## 2026-10-17 16:40 UTC — M2 disabled-tracker bug fixed and real CPU startup verified
+
+- **Work unit / branch:** Continue unfinished `M2-pixart-gad-setup` from clean5a40961, user says fix it. No SCC submission in this repair; no new experiment, dependency, training config, split, threshold or evaluator.
+- **Fix / scope:** Hash-guarded adapter maps CLI args.report_to="none" to Python None for Accelerator.log_with; other tracker selections remain unchanged and source/anchor checks still fail closed. External GAD code untouched. Regression evaluates the actual instrumented keyword expression for none/wandb/tensorboard.
+- **Integration evidence:** New scripts/active/check_m2_bootstrap.py runs the actual pinned upstream main on CPU with real accelerate0.32.0, FP16 smoke flags and disabled tracking. It reaches first encoder-loading hook after real Accelerator/seed/scheduler initialization, then deliberately stops before every pretrained factory; tracks no external service and verifies init_trackers is a no-op. Passed with model loads0, training updates0, external trackers0, affinity/pools2 and inter-op1. This closes the missing constructor integration check that allowed8155029 to fail. CPU kernel-version advisory observed in log; it did not prevent startup. CUDA execution is not claimed.
+- **Files / provenance:** README documents repair/bootstrap/fresh-root requirement; jobs/8155029.json preserves sanitized failed-job metadata and log/run hashes. Original result directories and checkpoints/fingerprint rules remain untouched. Added verification-tracker-fix.json stores bootstrap details and source/version/test hashes; prior verification files retained.
+- **Verification:** Sequential two-core full suite **139 passed in110.363s**. Ruff lint/format/annotation presence, compileall, batch shell syntax and diff check pass. Core/disk/legacy source/tests/job scripts unchanged. Full optional mypy/pyright unavailable; no new dependency. No pretrained model loads, actual training/sampling, new SCC job or protected data access in this fix.
+- **Next:** Commit/push this repair, retain M2 unmerged, report ready for a separately approved GPU retry. Future retry must use fresh M2_RUN_ROOT results/M2-pixart-gad-setup-tracker-fix because changed source correctly rejects old fingerprints. Keep same one>=48GB GPU/eight cores/12h/email/checkpoint settings; update JOB_LOG upon submission. Real CUDA loading/training, timing/memory, OOM recovery and samples remain unverified. No E10.
+
 ## 2026-10-17 07:23 UTC — M2 job8155029 failed at Accelerate tracker initialization
 
 - **Work unit / branch:** `M2-pixart-gad-setup`; executed clean f7d1ccaba00b0d2799a3361ce233b9aefec24272. Status request only; no new job or source modification.

@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import copy
+import ast
 import hashlib
 import json
 import random
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -290,6 +292,9 @@ class AdapterTests(unittest.TestCase):
     loader = dict(
         shuffle=True,
     )
+    tracker = dict(
+        log_with=args.report_to,
+    )
     if True:
         text_encoder = T5EncoderModel.from_pretrained("local")
         accelerator.register_save_state_pre_hook(save_model_hook)
@@ -312,4 +317,20 @@ class AdapterTests(unittest.TestCase):
         self.assertIn("betas=(args.adam_beta1, args.adam_beta2)", adapted)
         self.assertIn("shuffle=False", adapted)
         self.assertIn("_runtime.completed", adapted)
+        expression = next(
+            node.value
+            for node in ast.walk(ast.parse(adapted))
+            if isinstance(node, ast.keyword) and node.arg == "log_with"
+        )
+        for requested, expected in (
+            ("none", None),
+            ("wandb", "wandb"),
+            ("tensorboard", "tensorboard"),
+        ):
+            with self.subTest(report_to=requested):
+                actual = eval(
+                    compile(ast.Expression(expression), "tracker-option", "eval"),
+                    {"args": SimpleNamespace(report_to=requested)},
+                )
+                self.assertEqual(actual, expected)
         compile(adapted, "static-fixture", "exec")

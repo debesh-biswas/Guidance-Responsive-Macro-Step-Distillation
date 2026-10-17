@@ -1,0 +1,79 @@
+{
+  "base_commit": "5a40961",
+  "bootstrap": {
+    "bootstrap_reached_pretrained_boundary": true,
+    "cpu_threads": 2,
+    "device": "cpu",
+    "external_trackers": 0,
+    "interop_threads": 1,
+    "log_with": null,
+    "pretrained_load_calls": 0,
+    "recorded_at": "2026-10-17T16:36:35.059238+00:00",
+    "report_to": "none",
+    "source_sha256": {
+      "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/scripts/active/check_m2_bootstrap.py": "8e23e607c72cb1db71ab681916ea421bb3bcd2a0df4be622859aac6d8a209406",
+      "src/guidance_benchmark/pixart/adapter.py": "779e4eba0e65e023ae8bb1e51f73435b595b4e0cb702057aa68e487ff0fd3ca0"
+    },
+    "status": "passed",
+    "training_updates": 0,
+    "upstream_sha256": "e732f234d1602279c1f436d96fa0e3778611aef539833ff81b5534bf968b20d0",
+    "versions": {
+      "accelerate": "0.32.0",
+      "diffusers": "0.35.2",
+      "torch": "2.8.0+cu126",
+      "transformers": "4.57.1"
+    }
+  },
+  "cpu_budget": {
+    "affinity": 2,
+    "interop_threads": 1,
+    "numerical_threads": 2,
+    "sequential": true
+  },
+  "full_suite": {
+    "command": "MPLCONFIGDIR=/tmp/grmd-m2-mpl PYTHONPATH=src .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module unittest -- discover -s tests -v",
+    "log_sha256": "331e754308c3acd10a6b0139ae231bb90be96923a9ac4ba8da719b9a4f74a8c3",
+    "passed": 139,
+    "seconds": 110.363
+  },
+  "future_retry_root": "results/M2-pixart-gad-setup-tracker-fix",
+  "not_executed": [
+    "SCC submission",
+    "pretrained model loading",
+    "real training/sampling/evaluation",
+    "confirmation/test data access"
+  ],
+  "protected_tracks_unchanged": [
+    "src/guidance_benchmark/core",
+    "src/guidance_benchmark/disk",
+    "src/guidance_benchmark/legacy",
+    "tests/core",
+    "tests/disk",
+    "tests/legacy",
+    "scripts/legacy"
+  ],
+  "recorded_at": "2026-10-17T16:40:00.611315+00:00",
+  "remaining_unverified": [
+    "GPU model loading and training",
+    "CUDA resume and OOM fallback execution",
+    "generated samples"
+  ],
+  "source_sha256": {
+    "scripts/active/check_m2_bootstrap.py": "8e23e607c72cb1db71ab681916ea421bb3bcd2a0df4be622859aac6d8a209406",
+    "scripts/active/fetch_coco_annotations.py": "ac5bfea2a2bca8a4e9323f53d93824fa88ae504282955cfd152706ccac5ccfe4",
+    "scripts/active/fetch_third_party.sh": "ce7c0da3ae55ae5cf7d4c86c8dfc7750d1242816c7ce6f5d5b72cfb00b873e5d",
+    "scripts/active/run_m2_scc.sh": "9ba6e7dbc40ab1a111a4f9733ceab5050c56003825ecb24158a36bde2191be5d",
+    "scripts/active/setup_t2i.sh": "37187dd3e9a0fd55ac841160f3cbd1424ae5ef9d8ae718949882ffbfb559272a",
+    "scripts/active/write_m2_schedule.py": "af9370a9c630c4d25aa24fab6a4ad8ad3dd2a0d8df9d8dbf8565cf1f495c79c2",
+    "src/guidance_benchmark/pixart/__init__.py": "02cb67f4f177b6c2953a73967064d4336f0cac214a7ff179c0edadb5cb7b39dd",
+    "src/guidance_benchmark/pixart/adapter.py": "779e4eba0e65e023ae8bb1e51f73435b595b4e0cb702057aa68e487ff0fd3ca0",
+    "src/guidance_benchmark/pixart/annotations.py": "c484491d76ee8f963c33efb99eccaa2932e15149451492ed59bcb1d86814e7ca",
+    "src/guidance_benchmark/pixart/assets.py": "b55f683e7ef43c0a52df0eafc2a9652113067f66b52599450c5d54ccadf88a8d",
+    "src/guidance_benchmark/pixart/runtime.py": "1de0c083696f5f0fcffc41ea2ade95847f863c31d64cf7a0a0df64d96a7c9fae",
+    "src/guidance_benchmark/pixart/sampling.py": "9dfd17d3777b935c65c303f36774f7533c134eaef239217d49c3c0c6eccab6c9",
+    "src/guidance_benchmark/pixart/smoke.py": "00957c28ee24581fda8ac59f89f905636d0730c27869e28d2a81086ba99032a9",
+    "tests/pixart/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/pixart/test_setup.py": "b9d7ac0570051353600520762c01de9c8141e516f7228d438d7f7c5ad7188c4b"
+  },
+  "static_checks": "Ruff lint/format/annotation presence, compileall, shell syntax, diff check passed; mypy/pyright unavailable"
+}

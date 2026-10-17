@@ -99,3 +99,15 @@ Changed source cannot resume an old fingerprint. Preserve the original result di
 ```bash
 qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation,HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache,M2_RUN_ROOT=results/M2-pixart-gad-setup-a40-fix scripts/active/run_m2_scc.sh
 ```
+
+## Disabled-tracker repair after job8155029
+
+Job8155029 passed the device check but stopped before model loading: Accelerate0.32.0 rejects the literal logging backend `"none"`. See [failed-job record](jobs/8155029.json). The hash-guarded adapter now passes Python `None` for this CLI value, while preserving other tracker selections. External GAD source remains unchanged.
+
+The added bootstrap check instantiates the real pinned Accelerator on CPU with the smoke's FP16/tracker arguments, runs the adapted upstream startup through seed/scheduler initialization, and intercepts the first encoder-loading boundary. It verifies no pretrained factory is called and `init_trackers` creates no external tracker. It performs no model loading, training, sampling or dataset access:
+
+```bash
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 --module scripts.active.check_m2_bootstrap
+```
+
+This repair does not submit a job. A future approved retry must use a fresh root, e.g. `M2_RUN_ROOT=results/M2-pixart-gad-setup-tracker-fix`; preserve both previous failed result directories. Changed-source fingerprint rejection remains enforced. Training settings, data, checkpoints, resources and email settings are unchanged. Passing CPU startup does not verify CUDA model loading or training.

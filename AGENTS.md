@@ -30,6 +30,8 @@ Do not start an experiment implementation or run until its hypothesis, protocol,
 ### Compute (BU SCC)
 
 - User CPU limit: never use more than eight CPU cores total for agent work.
+  On the interactive SCC virtual desktop, use at most five CPU cores total;
+  verification and smoke commands still use the sequential two-core cap below.
   Run verification/smoke commands sequentially with a two-core affinity cap,
   explicit BLAS/OpenMP limits and one PyTorch inter-op thread. Do not overlap
   test and smoke processes. Formal approved jobs may use up to their allocated

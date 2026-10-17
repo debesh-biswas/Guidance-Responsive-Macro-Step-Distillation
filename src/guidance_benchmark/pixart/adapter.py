@@ -18,6 +18,13 @@ def replace_once(text: str, before: str, after: str, count: int = 1) -> str:
 def instrument(source: str) -> str:
     if hashlib.sha256(source.encode()).hexdigest() != SCRIPT_SHA:
         raise ValueError("unexpected GAD source digest")
+    # Accelerate0.32 expects None, rather than the CLI string "none", to disable
+    # tracking. Preserve explicitly selected tracker names and source checks.
+    source = replace_once(
+        source,
+        "        log_with=args.report_to,",
+        '        log_with=None if args.report_to == "none" else args.report_to,',
+    )
     source = replace_once(
         source, "betas=(0., 0.95),", "betas=(args.adam_beta1, args.adam_beta2),", 2
     )
