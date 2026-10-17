@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 07:15 UTC — M2 repaired smoke retry job8155029 submitted
+
+- **Work unit / branch:** `M2-pixart-gad-setup`; repair3b348664cde6cb24f95c54ef3d2f2647290bed0d, original protocol cc6d20f. User explicitly authorizes fix/resubmit; one retry only.
+- **Submission / actual state:** Job8155029 submitted2026-10-17 03:02:58 EDT /07:02:58 UTC, held for clean registration. qstat verifies cs505am, GPU>=48GB, eight slots,8GB/core,12h and configured abe email. JOB_LOG contains submission, resources, expected20–45min duration and pending start/end/GPU/runtime.
+- **Provenance / verification:** Fresh M2_RUN_ROOT results/M2-pixart-gad-setup-a40-fix avoids bypassing changed-source validation. Failed8153591 data remains untouched and sanitized outcome committed. Source clean at submission; repair10-test/static/syntax verification unchanged. Metadata-only registration; no numerical rerun.
+- **Next:** Commit/push registration, verify clean tree, release only8155029 with qrls and report job ID. No background monitoring or further jobs. On next user check collect actual status/results and update logs. M2 remains incomplete/unmerged; full suite before merge; no E10.
+
 ## 2026-10-17 05:35 UTC — M2 A40 guard repaired; user-authorized retry prepared
 
 - **Work unit / branch:** Continue unfinished `M2-pixart-gad-setup` from clean04948ea; user explicitly asks to fix and retry. No new scientific experiment, dependency, split, metric or training setting.
