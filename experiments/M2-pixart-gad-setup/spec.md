@@ -18,7 +18,7 @@ pipeline/timing evidence; do not judge the20-iteration checkpoint's image qualit
 Record per-iteration synchronized latency, CUDA allocated/reserved peak memory,
 GPU/driver, T5 placement, config/software/source/model/data hashes, seeds, Git
 state, scheduler resources, UTC times and all failed attempts. Save atomic bounded
-checkpoints with full optimizer/model/scaler/RNG/prompt-sampler recovery and
+checkpoints every five updates with full optimizer/model/scaler/RNG/prompt-sampler recovery and
 validated resume; never silently reuse incompatible state.
 
 On a genuine CUDA OOM only, cumulatively attempt precomputed T5 embeddings,
@@ -58,3 +58,5 @@ is reported transparently, never changed into a scientific quality claim.
 STOP before the user submits: present exact qsub, prerequisites and estimated
 runtime (research estimates scaled to20 iterations plus loading). After user job
 ID/log, record actuals and complete/merge M2. E10 has not started.
+
+Infrastructure clarification before any GPU execution: keep two rotating atomic recovery slots (no file removal). Five-update checkpoints bound replay while avoiding a full two-model/optimizer disk write at every measured update. Use upstream four-step validation sampler and its nested twenty-step teacher continuation, total_steps900; record the separate model-card DPM schedule as a disclosed alternative, not the same trajectory.
