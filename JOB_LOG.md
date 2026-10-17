@@ -4,6 +4,26 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8153591 — M2 PixArt/GAD timing and memory smoke
+
+- **Description:** Two matched 20-update PixArt distillation smoke conditions (GAD lambda1 / plain TDM lambda0), followed by eight fixed selection prompts with teacher/public GAD/tiny-trained TDM. Pipeline/timing evidence only; no quality claim or layout guidance.
+- **Branch / commits:** `M2-pixart-gad-setup`; protocol `cc6d20f`, verified implementation `7e3a6c034fcdebf355a1f62507c5379a5d2ff463`. Execution HEAD and clean state are captured by run.json after this metadata registration commit.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-17 00:02:56 EDT (04:02:56 UTC), verified by qstat. User explicitly requested agent submission; initially held to commit registration before release.
+- **Status:** Submitted; registration hold is released only after this entry is committed and the tree is clean. Start/end remain pending; release receipt reported to the user.
+- **Started:** Pending.
+- **Ended:** Pending.
+- **Requested resources:** One GPU >=48GB, eight CPU cores,8GB/core (64GB total),12h walltime. qstat confirms gpus1, gpu_memory48G, h_rt43200, parallel slots8. Guard caps numerical affinity/pools at eight, PyTorch inter-op one.
+- **GPU / execution host:** Pending scheduler assignment; actual model recorded by nvidia-smi and run/timing JSON.
+- **Estimated duration:** About20–45min after start (0.33–0.75GPU-h), excluding queue time; unmeasured loading/checkpoint/fallback overhead can extend this. Check in about30min after the begin email; no background log monitoring.
+- **Actual runtime:** Pending completion.
+- **Recovery:** Two rotating atomic checkpoint slots per condition, every five updates and final20; both models/optimizers, scaler/scheduler, CPU/CUDA/Python/NumPy RNG and batch position. Resume validates source/config/software/model/data hashes and cannot exceed20 updates. Resubmit the same command after interruption; no automatic resubmission.
+- **Email:** Begin/end/abort to `dbeeby@bu.edu`; qstat confirms abe.
+- **Scheduler output:** `runs/grmd-m2.o8153591`.
+- **Expected outputs:** `results/M2-pixart-gad-setup/` run/attempt/preflight/source records, per-arm timing/checkpoints, three eight-image grids plus comparison and sample metadata. No confirmation/test content read by the job.
+- **Environment:** `.venv-t2i`, HF_HOME `/projectnb/cs505am/students/dbeeby/hf_cache`; no CUDA module selected. Config `configs/pixart/m2.json`, training seed5101, generation seeds5150–5157.
+- **Verification:** Existing138-test final suite and environment/import/parser/cache checks apply to unchanged code. GPU memory/timing, real pipeline and CUDA resume remain unverified until this job runs.
+
 ## Job 8131672 — E9 continue MNIST teachers100→150
 
 - **Description:** Continue both E8 RF/DDPM teachers for fifty additional epochs from full current-model/AdamW/EMA/RNG recovery. Preserve epoch100 control, save epoch150 and run the fixed development sampler grid with unchanged E6 evaluation/gates. No real confirmation or response training.

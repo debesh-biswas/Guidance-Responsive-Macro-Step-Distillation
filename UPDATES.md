@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 04:03 UTC — M2 job8153591 submitted on explicit user instruction
+
+- **Work unit / branch:** `M2-pixart-gad-setup`; protocol `cc6d20f`, verified implementation `7e3a6c0`. User now explicitly says submit, superseding the earlier user-submission STOP. Local qsub is actually available despite AGENTS' stale session-access statement; no script/scientific protocol changes.
+- **Submission / resources:** Job8153591 (`grmd-m2`) submitted2026-10-17 00:02:56 EDT /04:02:56 UTC, held briefly for clean registration. qstat verifies cs505am, one>=48GB GPU, eight slots,8GB/core,43200s, email abe to configured address and correct repository/cache exports. `JOB_LOG.md` records description, submit time, estimate, recovery, pending start/end/GPU/runtime and expected paths.
+- **Verification:** Source tree clean at submission, implementation unchanged from138-test verified7e3a6c0. This is job-registration documentation only; diff check applies, no numerical test rerun. Actual GPU/node/timing/results remain pending; do not claim queued/running/completed without scheduler evidence.
+- **Next:** Commit/push registration, verify clean tree, release only job8153591 with qrls. No log monitoring. On user check, collect scheduler/accounting and existing run records, update JOB_LOG actuals and finish M2 only after complete smoke evidence; E10 remains unstarted.
+
 ## 2026-10-17 02:36 UTC — M2 prepared and offline verified; STOP before SCC submission
 
 - **Work unit / branch:** `M2-pixart-gad-setup`, base DOC2 merge `238afd2`, pre-implementation protocol commit `cc6d20f`. Pulled main and read all five GAD notes before M2. HF_HOME is the user-approved `/projectnb/cs505am/students/dbeeby/hf_cache`; no SCC job submitted, no real model loading/training/sampling, no E10 or merge of unfinished M2.
