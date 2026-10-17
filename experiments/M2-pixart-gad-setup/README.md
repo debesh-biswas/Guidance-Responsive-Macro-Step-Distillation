@@ -89,3 +89,13 @@ On genuine CUDA OOM only, cumulatively try precomputed T5,8-bit Adam, gradient c
 Ignored outputs under `results/M2-pixart-gad-setup/`: run.json, attempts.json, preflight.json, run-source.json, smoke-train.jsonl, attempt-N/{gad,tdm}/{resolved,timing,outcome}.json, atomic checkpoint slots/pointers; samples/{teacher,gad,tdm}/000–007.png plus per-image metadata and one eight-tile grid per role, samples/comparison.png and sampling.json. Node driver is printed by nvidia-smi in the scheduler log. Deterministic algorithms run in warn-only mode, with cuDNN benchmarking disabled; remaining kernel nondeterminism is possible and warnings remain in logs. Resubmitted scheduler IDs and prior run summaries remain in job_history and the attempt ledger. No scientific quality metrics are computed. Keep JOB_LOG.md current once the user provides the actual scheduler ID; record actual duration/GPU on completion.
 
 Offline tests cover split determinism/leak rejection, box/matching boundaries, preparation idempotency/corruption rejection, atomic pointer interruption, fingerprint/hash rejection, CPU two-model/optimizer/RNG recovery, cached embeddings, fallback ordering and sampler/instrumentation invariants. Real CUDA training, OOM fallbacks, FP16 resume, node-driver compatibility and generated image pipelines remain unverified until the user-submitted job. M2 stays unmerged and E10 unstarted until actuals are reviewed.
+
+## Job8153591 infrastructure repair and reattempt
+
+The first job failed before model loading: the allocated A40 reported46,068MiB, below our incorrect47GiB guard. See [failed-job record](jobs/8153591.json); this was not an OOM or a measured training failure. Accept at least44GiB **reported usable** memory while retaining the scheduler's `gpu_memory=48G` nominal-class request. The observed A40 passes;40GiB and smaller devices fail the guard. Actual training fit remains unknown and follows the same registered OOM fallback order.
+
+Changed source cannot resume an old fingerprint. Preserve the original result directory untouched and submit this repaired source into a fresh root via `M2_RUN_ROOT`; later resumes must reuse that same root. All training settings, splits, seeds, checkpoint policy and outputs remain unchanged. Explicit user instruction now authorizes the agent to resubmit despite the earlier user-submission STOP.
+
+```bash
+qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation,HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache,M2_RUN_ROOT=results/M2-pixart-gad-setup-a40-fix scripts/active/run_m2_scc.sh
+```

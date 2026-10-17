@@ -23,4 +23,4 @@ export OMP_NUM_THREADS="${NSLOTS:-8}"
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/m2-mpl"
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 TOKENIZERS_PARALLELISM=false
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
-python scripts/e8_cpu_guard.py --cores "${NSLOTS:-8}" --module guidance_benchmark.pixart.smoke -- run
+python scripts/e8_cpu_guard.py --cores "${NSLOTS:-8}" --module guidance_benchmark.pixart.smoke -- run --root "${M2_RUN_ROOT:-results/M2-pixart-gad-setup}"

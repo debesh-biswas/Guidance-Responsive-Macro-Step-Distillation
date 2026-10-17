@@ -110,6 +110,20 @@ def fingerprint(
     )
 
 
+def validate_gpu_memory(total_bytes: int) -> None:
+    """Allow reserved memory on scheduler-selected >=48GB-class GPUs.
+
+    Job8153591's nominal48GB A40 reports46068MiB with ECC/driver reservations.
+    A44GiB usable floor accepts that allocation while rejecting40GiB cards;
+    the scheduler's gpu_memory=48G request still enforces the device class.
+    """
+    if total_bytes < 44 * 1024**3:
+        raise ValueError(
+            "M2 requires a scheduler-allocated >=48GB-class GPU "
+            "with at least44GiB reported usable memory"
+        )
+
+
 def train_arm(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
     import torch
     from guidance_benchmark.pixart.runtime import Hooks
@@ -120,8 +134,7 @@ def train_arm(args: argparse.Namespace, cfg: dict[str, Any]) -> None:
         or torch.cuda.device_count() != 1
     ):
         raise ValueError("M2 training requires one allocated SCC GPU")
-    if torch.cuda.get_device_properties(0).total_memory < 47 * 1024**3:
-        raise ValueError("M2 requires a 48 GB or larger GPU")
+    validate_gpu_memory(torch.cuda.get_device_properties(0).total_memory)
     torch.use_deterministic_algorithms(True, warn_only=True)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True

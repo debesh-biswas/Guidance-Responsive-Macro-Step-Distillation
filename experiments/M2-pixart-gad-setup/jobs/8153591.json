@@ -1,0 +1,64 @@
+{
+  "unit": "M2",
+  "job_id": "8153591",
+  "status": "failed",
+  "started_at": "2026-10-17T04:07:10.668927+00:00",
+  "ended_at": "2026-10-17T04:07:17.685614+00:00",
+  "git_commit": "e7fa049214b2744684b1f827934747d39d31a747",
+  "git_dirty": false,
+  "hostname": "scc-218",
+  "gpu_inventory": "NVIDIA A40, 46068 MiB, 610.57.04\nNVIDIA A40, 46068 MiB, 610.57.04",
+  "resources": {
+    "cores": 8,
+    "gpu_memory_gb": 48,
+    "gpus": 1,
+    "walltime_seconds": 43200
+  },
+  "attempts": [
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "0",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T04:07:17.684324+00:00",
+      "exit_code": 1,
+      "job_id": "8153591",
+      "started_at": "2026-10-17T04:07:11.331919+00:00",
+      "variant": {
+        "adam8": false,
+        "batch": 64,
+        "checkpointing": false,
+        "precomputed": false
+      }
+    }
+  ],
+  "scheduler_accounting": {
+    "started_at": "2026-10-17T04:06:04+00:00",
+    "ended_at": "2026-10-17T04:07:17+00:00",
+    "wallclock_seconds": 73,
+    "exit_status": 1,
+    "failed": 0,
+    "host": "scc-218.scc.bu.edu"
+  },
+  "failure": "Before model loading/training: usable-memory guard47GiB rejects allocated nominal48GB A40 reporting46068MiB; no observed CUDA OOM.",
+  "source_sha256": {
+    "results/M2-pixart-gad-setup/run.json": "ad238bec21b91354c9344131453dea15b0c7ba34518a57f1ed5787c38085aab7",
+    "results/M2-pixart-gad-setup/attempts.json": "338134dd715fa06adf9b4214e72bbe6da7705dffe8061d0201f36a5906a31793",
+    "runs/grmd-m2.o8153591": "9a840d42d7f73f3fb445c2e678f22957d6c32e37d6fd6f5ac656ab06d9441ec7"
+  }
+}

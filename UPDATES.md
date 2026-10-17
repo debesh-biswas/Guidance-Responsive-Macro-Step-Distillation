@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-17 05:35 UTC — M2 A40 guard repaired; user-authorized retry prepared
+
+- **Work unit / branch:** Continue unfinished `M2-pixart-gad-setup` from clean04948ea; user explicitly asks to fix and retry. No new scientific experiment, dependency, split, metric or training setting.
+- **Repair / reason:** smoke.validate_gpu_memory accepts >=44GiB reported usable memory while retaining scheduler gpu_memory48G. Observed nominal48GB A40's46,068MiB passes;40GiB/smaller fail. Previous47GiB cutoff incorrectly stopped job8153591 before model loading; actual training capacity is still unknown. Runtime single-GPU/scheduler checks and registered OOM order unchanged.
+- **Provenance / scripts:** Add optional M2_RUN_ROOT forwarding in the batch script; retry into fresh `results/M2-pixart-gad-setup-a40-fix`. Do not bypass old-source fingerprint rejection or alter/delete original results. Commit sanitized failed-job record jobs/8153591.json, README reattempt instructions and verification-a40-fix.json.
+- **Verification:** Sequential two-core guard:10 M2 tests passed in2.121s, including observed capacity, boundary rejection, recovery and all existing M2 checks. Ruff lint/format/annotation presence, compileall, shell syntax and diff pass. Previous full138-test evidence applies to unchanged tracks; full suite not rerun for this bounded repair and required before merge. No GPU model calls or new job yet; no full type checker installed.
+- **Next:** Commit repair, submit exactly one held retry using the declared fresh root, register job ID/resources/time in JOB_LOG, commit/push clean state, release hold. Do not monitor logs in background. Check after20–45min from start or notification. GPU actuals and M2 completion remain pending; no E10.
+
 ## 2026-10-17 05:34 UTC — M2 job8153591 failed at GPU capacity guard
 
 - **Work unit / branch:** `M2-pixart-gad-setup`; executed clean commit `e7fa049214b2744684b1f827934747d39d31a747`. User requested status; no new training/sampling/submission or source change.

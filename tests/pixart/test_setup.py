@@ -21,7 +21,7 @@ from guidance_benchmark.pixart.annotations import (
     rescale,
 )
 from guidance_benchmark.pixart.runtime import CachedEncoder, Checkpoint, Runtime
-from guidance_benchmark.pixart.smoke import variant
+from guidance_benchmark.pixart.smoke import validate_gpu_memory, variant
 from guidance_benchmark.pixart.sampling import save_grids
 
 
@@ -126,6 +126,17 @@ class DataTests(unittest.TestCase):
 
 
 class StateTests(unittest.TestCase):
+    def test_nominal_48gb_a40_reserved_memory_accepted_and_smaller_cards_rejected(
+        self,
+    ) -> None:
+        for capacity in (46068 * 1024**2, 44 * 1024**3, 48 * 1024**3, 80 * 1024**3):
+            with self.subTest(accepted_bytes=capacity):
+                validate_gpu_memory(capacity)
+        for capacity in (44 * 1024**3 - 1, 40 * 1024**3, 24 * 1024**3, 16 * 1024**3):
+            with self.subTest(rejected_bytes=capacity):
+                with self.assertRaisesRegex(ValueError, "48GB-class"):
+                    validate_gpu_memory(capacity)
+
     def test_atomic_two_slot_recovery_mismatch_and_corruption(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
