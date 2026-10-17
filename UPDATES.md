@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-16 — DOC2: GAD background research notes committed
+
+- **Work unit / branch:** `DOC2-gad-research-notes`, from main `7c399ae`; docs-only, added at the user's request.
+- **Files:** `docs/research/gad/` holds the README index, `report.md`, `paper_method_experiments.md`, `code_availability.md` and `single_gpu_feasibility.md`. They cover the GAD paper (arXiv 2606.01651), public code/weights (`Hannah1102/GAD`, `Hannah1102/GAD-PixArt-XL-2-512x512`), the TDM licence gap, COCO vs JourneyDB prompts, and single-GPU 48 GB feasibility.
+- **Caveats:** this is literature/code review only, with no runs. Wall-clock and memory figures not quoted from the paper are estimates that M2 must measure. The paper does not state the GPU count, global batch or CFG scale.
+- **Verification:** docs-only; no code, results or protected files touched.
+- **Next:** M2 PixArt setup reads these notes. `HF_HOME` is still to be supplied by the user.
+
 ## 2026-10-16 — DOC1 merged and verified; next-stage inputs pending
 
 - **Work unit / branch:** `DOC1-close-mnist-track`; result `9ca8c5a`, merge `f1bbd92e86fd21b07b577b4c92875b970ba4154a`. Housekeeping already merged as `f7e256d` and published via `bb2404d`.
