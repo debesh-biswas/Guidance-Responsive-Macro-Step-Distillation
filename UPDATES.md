@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-17 05:34 UTC — M2 job8153591 failed at GPU capacity guard
+
+- **Work unit / branch:** `M2-pixart-gad-setup`; executed clean commit `e7fa049214b2744684b1f827934747d39d31a747`. User requested status; no new training/sampling/submission or source change.
+- **Actuals / evidence:** qacct reports start2026-10-17 00:06:04 EDT, end00:07:17 EDT,73s, scc-218, eight slots, failed0/exit_status1. Log/run.json identify allocated NVIDIA A40,46,068MiB reported, driver610.57.04. Node inventory lists two cards, allocation one. First GAD arm failed before model loading at smoke.py's47GiB memory guard; its single-visible-GPU check had passed. No observed OOM, optimizer update, checkpoint, image grid or science result. Preflight hashes/failed run/attempt ledger persist under ignored results/M2-pixart-gad-setup.
+- **Decision / verification:** Record negative outcome and actual GPU/runtime/start/end in JOB_LOG.md. Valid nominal48GB A40 is an intended target; usable-memory threshold is incompatible with this assigned card. Do not interpret this as training-capacity evidence. Existing138-test source evidence unchanged; documentation-only diff check, no unnecessary numerical rerun.
+- **Next:** Fix the memory guard with an offline regression for the observed capacity and preserve failed-run provenance when reattempting changed source. User status request does not authorize another job; no resubmission. M2 remains incomplete/unmerged and E10 unstarted.
+
 ## 2026-10-17 04:03 UTC — M2 job8153591 submitted on explicit user instruction
 
 - **Work unit / branch:** `M2-pixart-gad-setup`; protocol `cc6d20f`, verified implementation `7e3a6c0`. User now explicitly says submit, superseding the earlier user-submission STOP. Local qsub is actually available despite AGENTS' stale session-access statement; no script/scientific protocol changes.
