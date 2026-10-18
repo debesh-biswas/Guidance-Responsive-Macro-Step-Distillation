@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-18 21:54 UTC — M2 merged and verified
+
+- **Work unit / branch:** M2-pixart-gad-setup, final result2f4150a, main merge587706b5564ea88025557e69575d60720b1b08b1. Unit acceptance complete with all failures, fallback3, FP16 skips and CUDA-resume/48GB-fit limits disclosed.
+- **Verification:** Main tree exactly equals reviewed M2 tree after merge. All140-test source digests still match verification-merge.json; no execution changes since final107.130s suite. Existing source/static/CPU bootstrap/successful GPU smoke evidence applies. This merge-reference handoff is docs only, no redundant tests or model calls.
+- **Next:** Publish this handoff/main and M2. Allocate next free E10 from clean updated main, draft protocol only, and STOP before committing it as registered until user approves thresholds per the task. No extra SCC job, dependency install, confirmation/test access or E10 implementation.
+
 ## 2026-10-18 15:04 UTC — M2 closure ready for merge
 
 - **Work unit / branch:** M2-pixart-gad-setup, result record f2f52f9; remote main verified238afd2. User asks next/finish, authorizing completion of this unit before E10.
