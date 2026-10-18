@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-18 22:11 UTC — E10 user-approved protocol registered before implementation
+
+- **Work unit / branch:** E10-pixart-layout-headroom; prior draft41e46bc. User explicitly approves strengths0.01/0.03/0.10/0.30 for both families,33 total arms, CSR floor0.30, all other gates/time/calibration/selection/outcomes unchanged. Authorizes registration/implementation/tests, explicitly STOP before SCC submission.
+- **Changes:** Register spec status and approved values, replace approval-task link with immutable GitHub blob54b32c8 at line303. Regenerate budget.json: max7872 trajectories /20352 backwards, factor-two estimate7.762738A100-class GPU-hours. No actual E10 timings or outcomes exist.
+- **Verification / next:**33-arm arithmetic and registration text checked; commit this spec before implementation or model calls. Implement isolated E10 modules, offline/stub tests and SCC script under sequential two-core desktop guard; no new dependencies or confirmation/test access. After full checks commit/push and present qsub/runtime; do not submit or merge an unrun experiment.
+
 ## 2026-10-18 22:03 UTC — E10 allocated: unregistered layout-headroom draft for threshold approval
 
 - **Work unit / branch:** Allocate next E10 / E10-pixart-layout-headroom from clean published main54b32c8 after M2 merge587706b. E9 last allocated experiment; no stacked unit. M2 acceptance/report140-test merge complete. User asks next/finish; task Part5 STOP still requires approval before registration.

@@ -1,14 +1,14 @@
 # E10: PixArt teacher layout-control headroom
 
-**STATUS: DRAFT — UNAPPROVED, NOT REGISTERED. No implementation or model run authorized.**
+**STATUS: REGISTERED — user approved with four strengths and CSR floor0.30. Implementation/testing authorized; STOP before SCC submission.**
 
-Branch: `E10-pixart-layout-headroom`, from completed M2 main `54b32c8` (merge `587706b`). All numerical settings and gates below are proposals for user approval. A later commit must explicitly mark the approved protocol registered before implementation or formal execution. The task's [approval STOP](../../agent-prompt-housekeeping-and-pixart.md) remains in force.
+Branch: `E10-pixart-layout-headroom`, from completed M2 main `54b32c8` (merge `587706b`). User approved all gates/time/calibration/selection/outcome rules, changing strengths to0.01/0.03/0.10/0.30 and absolute CSR floor to0.30. This registration precedes implementation. The [agent task's approval rule](https://github.com/debesh-biswas/Guidance-Responsive-Macro-Step-Distillation/blob/54b32c8/agent-prompt-housekeeping-and-pixart.md#L303) is satisfied; its submission STOP remains in force.
 
 ## 1. Question, hypothesis and scope
 
 Can one latent intervention at a teacher-only hidden time improve the placement of a named object into its target box, without unacceptable loss of image quality? A positive result establishes useful teacher control worth distilling. It does not establish response learning, student controllability or an inference speedup.
 
-Primary hypothesis: at least one of twelve single-intervention settings passes the prospective control/quality gates on selection and fresh confirmation. Compare twelve five-intervention full-interval windows and an unguided teacher as controls. The window distinguishes single-intervention failure from a need for repeated guidance; it is a fallback result, not evidence for the single-intervention premise. No student or response model is trained or evaluated in E10. M2's tiny TDM checkpoint is not a baseline-quality model.
+Primary hypothesis: at least one of sixteen single-intervention settings passes the prospective control/quality gates on selection and fresh confirmation. Compare sixteen five-intervention full-interval windows and an unguided teacher as controls. The window distinguishes single-intervention failure from a need for repeated guidance; it is a fallback result, not evidence for the single-intervention premise. No student or response model is trained or evaluated in E10. M2's tiny TDM checkpoint is not a baseline-quality model.
 
 The intervention is an adaptation of backward cross-attention guidance, inspired by [Chen, Laina and Vedaldi, WACV2024](https://openaccess.thecvf.com/content/WACV2024/html/Chen_Training-Free_Layout_Control_With_Cross-Attention_Guidance_WACV_2024_paper.html) and [Xie et al., BoxDiff, ICCV2023](https://openaccess.thecvf.com/content/ICCV2023/html/Xie_BoxDiff_Text-to-Image_Synthesis_with_Training-Free_Box-Constrained_Diffusion_ICCV_2023_paper.html). We use our explicitly defined outside-mass objective, rather than claim reproduction of either paper's full recipe or BoxDiff's multiple constraint terms.
 
@@ -43,7 +43,7 @@ Positions are zero-based within the frozen files, with no reordering or substitu
 |Selection grid|selection32–95|64|5161,5167,5171|
 |Confirmation, only after selection passes and approval to open|confirmation0–127|128|8111,8117,8123|
 
-Each phase additionally draws an unguided reference using its listed seeds plus1,000,000. These references use the same prompts with independent noise. Calibration therefore creates192 teacher images; grid unguided is one of its25 arms; selection reference adds192 images. The remaining selection/confirmation rows stay unused. M2's displayed selection0–7 images are not scored as E10 results; calibration regenerates them with E10 noise.
+Each phase additionally draws an unguided reference using its listed seeds plus1,000,000. These references use the same prompts with independent noise. Calibration therefore creates192 teacher images; grid unguided is one of its33 arms; selection reference adds192 images. The remaining selection/confirmation rows stay unused. M2's displayed selection0–7 images are not scored as E10 results; calibration regenerates them with E10 noise.
 
 Targets are the existing `category_id` and `box_xyxy_512` in each prompt record, never boxes predicted by the guidance signal. Preserve the single-instance, exact phrase matching, area[.05,.50], NFKC/whitespace and512px rescaling policy from M2. Do not adjust boxes after seeing generated images.
 
@@ -79,11 +79,11 @@ If g is nonfinite, record algorithm failure; do not proceed with a corrupted lat
 
 ## 5. Fixed candidate grid and controls
 
-Proposed strengths eta: **0.01,0.03,0.10**.
+Registered strengths eta: **0.01,0.03,0.10,0.30**.
 
-- **Single:** four representative hidden times ×three strengths =12 settings; eta_local=eta.
-- **Full interval window:** four intervals ×three strengths =12 settings. Apply at the start boundary plus all four hidden teacher times in that interval (five evaluations, excluding the next interval boundary), eta_local=eta/5 each. This matches nominal cumulative strength, not exact total displacement; report actual cumulative RMS. Only this control includes the interval-start student boundary; single arms remain strictly hidden-time interventions.
-- **Unguided:** one arm, shared across all comparisons. Total25 grid arms per seed.
+- **Single:** four representative hidden times ×four strengths =16 settings; eta_local=eta.
+- **Full interval window:** four intervals ×four strengths =16 settings. Apply at the start boundary plus all four hidden teacher times in that interval (five evaluations, excluding the next interval boundary), eta_local=eta/5 each. This matches nominal cumulative strength, not exact total displacement; report actual cumulative RMS. Only this control includes the interval-start student boundary; single arms remain strictly hidden-time interventions.
+- **Unguided:** one arm, shared across all comparisons. Total33 grid arms per seed.
 
 No expanding times/strengths/layers/prompts after seeing results. Report all settings, not only the winner. “Full guidance” below means all five teacher evaluation times of one interval (e.g.899,854,809,764,719); it does not mean all20 trajectory times. This operational definition must appear in reports.
 
@@ -117,20 +117,20 @@ No detector noise or quality-null measurements exist yet; the values below are n
 
 The detector's semantic error rate remains unmeasured. The e-calibration does not justify treating detector CSR as human-ground-truth success.
 
-## 9. Proposed pass rule and immutable selection
+## 9. Registered pass rule and immutable selection
 
-**USER APPROVAL REQUIRED:** proposed gates, inclusive at exact boundaries:
+**USER APPROVED:** registered gates, inclusive at exact boundaries:
 
 | Gate | Proposal |
 |---|---|
 |Detector confidence / target-box IoU|>=0.30 / >=0.50|
-|Absolute mean CSR|>=0.35|
+|Absolute mean CSR|>=0.30|
 |Paired mean CSR gain over unguided|>=G=max(0.10,2e)|
 |Mean CLIP cosine / unguided mean cosine|>=0.95|
 |Mean KID(arm,reference) − mean KID(unguided,reference)|<=Q=3*s_null|
 |Calibration detector instability|e<=0.10|
 
-These follow E4's logic of useful absolute control plus a quality margin, not its numerical disk gates or population std. The35% floor is a proposed practical bar for a difficult real-image task, not a literature-derived universal constant. The user may change it before registration. Calibration formulas account for measured stability/null variation without observing guided success. Thresholds must not be selected from E10 guided or confirmation results.
+These follow E4's logic of useful absolute control plus a quality margin, not its numerical disk gates or population std. The30% floor is the user-approved practical bar for a difficult real-image task, not a literature-derived universal constant. Calibration formulas account for measured stability/null variation without observing guided success. Thresholds must not be selected from E10 guided or confirmation results.
 
 Select only settings passing **all** gates and finite/complete outputs. Prefer the single family if any single passes; otherwise consider window settings. Within that family choose highest mean CSR, ties within1e-12 broken by higher CLIP ratio, lower KID excess, fewer backward calls, lower measured end-to-end latency, smaller eta, then lower interval index. Freeze an immutable selection.json with full grid/config/model/data/source hashes, calibration thresholds and selected arm before confirmation. If none passes, record `no_useful_control` on development only and never open confirmation.
 
@@ -146,13 +146,13 @@ Infrastructure/calibration failure or incomplete grids yield no scientific outco
 
 ## 11. Budget, recovery and verification required after approval
 
-[budget.json](budget.json) is generated from the fixed candidate/sample counts and M2's [planning.json](../M2-pixart-gad-setup/planning.json), including maximum confirmation. It is an estimate, not measured E10 throughput. It excludes formal restarts and evaluator calibration failures. The maximum6336 trajectories include independent references; the maximum15744 guidance backward calls assumes a selected window. The budget applies M2's measured teacher mean, assumes an additional three forward-equivalents per intervention (one conditional forward plus backward≈two forwards), then a factor-two margin for attention capture, evaluation, loading and storage. See the generated artifact for exact arithmetic; expected total is roughly six A100-class GPU-hours. Gradient/evaluator overhead and slower48GB-card throughput are unmeasured.
+[budget.json](budget.json) is generated from the fixed candidate/sample counts and M2's [planning.json](../M2-pixart-gad-setup/planning.json), including maximum confirmation. It is an estimate, not measured E10 throughput. It excludes formal restarts and evaluator calibration failures. The maximum7872 trajectories include independent references; the maximum20352 guidance backward calls assumes a selected window. The budget applies M2's measured teacher mean, assumes an additional three forward-equivalents per intervention (one conditional forward plus backward≈two forwards), then a factor-two margin for attention capture, evaluation, loading and storage. See the generated artifact for exact arithmetic; expected total is roughly eight A100-class GPU-hours. Gradient/evaluator overhead and slower48GB-card throughput are unmeasured.
 
-Proposed later batch request: one GPU>=48GB, eight allocated cores,64GB host memory,12h walltime, begin/end/abort email to dbeeby@bu.edu. No submission now. Use offline pinned caches after approved weight preparation; do not install dependencies inside jobs. No new Python dependency is presently proposed: Transformers/torchvision/Pillow/NumPy are already installed, but evaluator compatibility must be verified before submission. A dependency addition still requires permission.
+Registered batch request: one GPU>=48GB, eight allocated cores,64GB host memory,12h walltime, begin/end/abort email to dbeeby@bu.edu. No submission now. Use offline pinned caches after approved weight preparation; do not install dependencies inside jobs. No new Python dependency is presently proposed: Transformers/torchvision/Pillow/NumPy are already installed, but evaluator compatibility must be verified before submission. A dependency addition still requires permission.
 
 Persist each completed image and per-image JSON atomically with seed/initial-noise/config/source/model/split hashes; use atomic pointers/manifests and checksums to skip only validated completed units. This bounds replay to one trajectory and supports12h interruption without changing the experiment. Persist errors/OOM attempts; bounded retries only for transient infrastructure errors, never deterministic validation failures. Do not silently reduce N, precision, layers or strengths to fit memory. Record Git clean state, hardware/driver/software, scheduler ID/resources/modules and UTC times; update JOB_LOG submit/start/end/GPU/runtime. No background log monitoring.
 
-After approval and registration, implementation must pass offline tests for fractional box rasterization/rescaling, category/token offsets/truncation and exact label mapping, energy/gradient direction on synthetic attention, normalization/zero-gradient/nonfinite cases, unbiased KID and ddof1, threshold inclusivity/tie/outcome logic, gate-before-confirmation enforcement, failed-image denominators, atomic cache recovery/mismatch/corruption, and a tiny stub end-to-end run. Zero-strength must bypass intervention machinery: exact equality on CPU stubs; real GPU paired check records max error with proposed atol1e-4/rtol1e-3 for nondeterministic FP16, without changing default unguided attention processing. No detector-guidance leakage. Run full supported suite, Ruff/static checks and CPU bootstrap sequentially under the two-core guard (desktop ceiling five); prepare the SCC script and STOP before submission.
+Implementation must pass offline tests for fractional box rasterization/rescaling, category/token offsets/truncation and exact label mapping, energy/gradient direction on synthetic attention, normalization/zero-gradient/nonfinite cases, unbiased KID and ddof1, threshold inclusivity/tie/outcome logic, gate-before-confirmation enforcement, failed-image denominators, atomic cache recovery/mismatch/corruption, and a tiny stub end-to-end run. Zero-strength must bypass intervention machinery: exact equality on CPU stubs; real GPU paired check records max error with proposed atol1e-4/rtol1e-3 for nondeterministic FP16, without changing default unguided attention processing. No detector-guidance leakage. Run full supported suite, Ruff/static checks and CPU bootstrap sequentially under the two-core guard (desktop ceiling five); prepare the SCC script and STOP before submission.
 
 ## 12. Provenance, limitations and approval boundary
 
@@ -160,4 +160,4 @@ See [sources.md](sources.md) for primary references, immutable evaluator revisio
 
 M2 generated a credible pipeline and timing baseline but not a scientific quality verdict. The novelty distinction remains unresolved against GAD/FMRG. Even a passing E10 gate only establishes this teacher/guidance policy on this box distribution. The small grid may miss other useful times/strengths. A failing gate motivates the predeclared decision branch, not extra teacher epochs or an expanded grid under the same ID.
 
-**STOP:** approve/change the gate table, strengths/time subset and calibration formulas before a registration commit. This draft does not authorize implementation, model execution, confirmation access, dependency installation or SCC submission.
+**STOP before SCC submission:** implementation and tiny offline verification are authorized. Present the exact qsub command and runtime estimate after verification. No formal model run, confirmation access, dependency addition or SCC submission is authorized by this registration.
