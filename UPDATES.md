@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-18 05:31 UTC — M2 smoke job8157531 completed; timing and grids collected
+
+- **Work unit / branch:** M2-pixart-gad-setup, executed clean4b68f244134599aa0890f1a7a360621e646171bf. Status/results collection only; no model calls, training, sampling, new jobs, protected data or dependencies.
+- **Accounting / hardware:** qacct failed0/exit_status0; start2026-10-17 12:55:26 EDT, end13:16:53 EDT,1287s (21m27s;0.3575GPU-h), scc-212, one allocated A10080GB PCIe/eight CPU cores. Node inventory lists four cards, allocation/visible CUDA count one. JOB_LOG actual start/end/GPU/runtime filled.
+- **Outcome / all attempts:** Run and sampling status completed. GAD variants0/1/2 OOM preserved. Both conditions succeed at variant3: precomputed T5 off GPU,8-bit Adam, gradient checkpointing, batch64. Each executes20 iterations; FP16 scaler skips3 student steps, so17 applied student updates each, fake-score updates20. Do not describe these as20 successful student optimizer updates or a quality result.
+- **Generated measurements:** GAD mean18.201145s/iteration, peak allocated30.962063GiB; TDM mean12.837463s/iteration, peak22.306944GiB. Compute timings exclude checkpoint I/O. Student/fake each610,856,096 parameters. Full generated records copied from saved JSONs into jobs/8157531.json, including all attempts, step-skip arrays, resource/config provenance, sample file hashes/latencies and source digests.
+- **Artifacts / verification:**24 saved images plus four grids, all28 PNG SHA256s match sampling.json; completed20-iteration timing/outcome records and final recovery pointer targets present for both arms. No bulk weight load/hash during this lightweight status audit. Executed-source full139-test/CPU bootstrap evidence unchanged; documentation/data-summary diff check only, no unnecessary model/test rerun.
+- **Limits / next:** Smoke pipeline and timing complete; no scientific image-quality claim from twenty iterations.48GB-card fit and actual CUDA interruption/resume remain unverified; kernel nondeterminism warnings retained. Review timing/grids and finalize M2's unit summary/merge before E10 specification. No E10 implementation, further run or submission on this status request.
+
 ## 2026-10-17 16:52 UTC — M2 tracker-fix retry job8157531 submitted
 
 - **Work unit / branch:** M2-pixart-gad-setup; tested b266e8a; user explicitly says do it after fix report. Original protocol cc6d20f; no science/config change or further repair in this submission.

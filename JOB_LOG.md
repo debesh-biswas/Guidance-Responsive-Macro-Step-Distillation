@@ -10,19 +10,20 @@ status, and report paths after it leaves the scheduler.
 - **Branch / commits:** `M2-pixart-gad-setup`; tested repair b266e8a, original protocol cc6d20f. Clean execution HEAD is captured by run.json after this registration commit.
 - **SCC project:** cs505am.
 - **Submitted:** 2026-10-17 12:51:31 EDT (16:51:31 UTC), qstat verified; held briefly for clean metadata registration before release.
-- **Status:** Submitted; registration hold released only after committed clean tree. Release receipt reported to user; start/end remain pending.
-- **Started:** Pending.
-- **Ended:** Pending.
+- **Status:** Completed successfully (qacct failed0/exit_status0; run/sampling status completed). Both arms finished20 iterations. FP16 scaler skipped3 student optimizer steps per arm:17 applied student updates each; fake-score model applied all20. This smoke establishes pipeline/timing, not image quality.
+- **Started:**2026-10-17 12:55:26 EDT (16:55:26 UTC), qacct.
+- **Ended:**2026-10-17 13:16:53 EDT (17:16:53 UTC), qacct.
 - **Requested resources:** One GPU>=48GB, eight batch CPU cores,8GB/core (64GB total),12h walltime. qstat confirms gpus1/gpu_memory48G/h_rt43200/slots8 and configured email. Desktop agent work stays<=5 cores, verification sequential2; batch may use its allocated8, numerical inter-op1.
-- **GPU / execution host:** Pending scheduler assignment; actual hardware captured in scheduler log/run/timing JSON.
+- **GPU / execution host:** NVIDIA A10080GB PCIe,81,920MiB reported, driver610.57.04; scc-212.scc.bu.edu. Node inventory lists four cards; allocation and visible CUDA device count one.
 - **Estimated duration:**20–45min after start (roughly0.33–0.75GPU-h), excluding queue time; OOM attempts, loading, checkpoint writes and sampling can extend this estimate. Check about30min after begin email. No background log monitoring.
-- **Actual runtime:** Pending completion.
+- **Actual runtime:**1,287seconds (21m27s), about0.3575GPU-h, scheduler start to end. Queue/registration delay3m55s.
 - **Recovery:** Full two-model/two-optimizer/scaler/scheduler/RNG/batch recovery every five updates plus final20, two atomic rotating slots, validated source/config/software/model/data hashes. Same-root resubmission resumes; completed sampling units reused. No automatic scheduler resubmission.
 - **Email:** Begin/end/abort to dbeeby@bu.edu; qstat abe verified.
 - **Scheduler output:** runs/grmd-m2.o8157531.
+- **Generated outputs:**24 image tiles, three eight-image role grids, one comparison grid; all28 PNG hashes verified. Both final checkpoint pointer targets present; no checkpoint-weight loading or CUDA restart test during this audit. Run/attempt/timing/sampling records and per-image metadata present.
 - **Output root:** `results/M2-pixart-gad-setup-tracker-fix`, fresh because source changed; both prior failed roots remain untouched. Expected run/attempt/timing/checkpoint/sample/grid JSON/PNGs. No confirmation/test use.
 - **Environment / config:** .venv-t2i, HF_HOME /projectnb/cs505am/students/dbeeby/hf_cache; configs/pixart/m2.json; training seed5101, generation5150–5157. No CUDA module or new dependencies.
-- **Verification:**139 full offline tests passed110.363s; actual CPU Accelerator/upstream startup with FP16 and log_with=None reached pretrained boundary with zero model loads/training/external trackers. Lint/format/annotation presence/compile/shell pass. Real CUDA training, timing/memory, OOM recovery and samples remain unverified until this job runs.
+- **Verification:**139 full offline tests passed110.363s; actual CPU Accelerator/upstream startup with FP16 and log_with=None reached pretrained boundary with zero model loads/training/external trackers. Lint/format/annotation presence/compile/shell pass. Actual complete path used fallback3: precomputed T5 embeddings (T5 off GPU),8-bit Adam and gradient checkpointing; batch64 retained. GAD attempts0/1/2 all CUDA OOM and preserved. Successful GAD mean18.201145s/iteration, peak allocated30.962063GiB; TDM mean12.837463s/iteration, peak22.306944GiB. Compute timing excludes checkpoint I/O. Each student/fake has610,856,096 parameters. CUDA interruption/resume and48GB-card training not tested; no image-quality claim.
 
 ## Job 8155029 — M2 retry after A40 capacity-guard repair
 

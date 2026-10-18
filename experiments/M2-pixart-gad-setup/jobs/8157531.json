@@ -1,0 +1,554 @@
+{
+  "unit": "M2",
+  "job_id": "8157531",
+  "status": "completed",
+  "started_at": "2026-10-17T16:56:25.125198+00:00",
+  "ended_at": "2026-10-17T17:16:53.679207+00:00",
+  "git_commit": "4b68f244134599aa0890f1a7a360621e646171bf",
+  "git_dirty": false,
+  "hostname": "scc-212",
+  "gpu_inventory": "NVIDIA A100 80GB PCIe, 81920 MiB, 610.57.04\nNVIDIA A100 80GB PCIe, 81920 MiB, 610.57.04\nNVIDIA A100 80GB PCIe, 81920 MiB, 610.57.04\nNVIDIA A100 80GB PCIe, 81920 MiB, 610.57.04",
+  "resources": {
+    "cores": 8,
+    "gpu_memory_gb": 48,
+    "gpus": 1,
+    "walltime_seconds": 43200
+  },
+  "selected_variant": 3,
+  "attempts": [
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-tracker-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "0",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T16:58:08.949817+00:00",
+      "exit_code": 75,
+      "job_id": "8157531",
+      "started_at": "2026-10-17T16:56:25.186309+00:00",
+      "variant": {
+        "adam8": false,
+        "batch": 64,
+        "checkpointing": false,
+        "precomputed": false
+      }
+    },
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-tracker-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "1",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T16:59:07.443288+00:00",
+      "exit_code": 75,
+      "job_id": "8157531",
+      "started_at": "2026-10-17T16:58:08.951192+00:00",
+      "variant": {
+        "adam8": false,
+        "batch": 64,
+        "checkpointing": false,
+        "precomputed": true
+      }
+    },
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-tracker-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "2",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T17:00:05.358704+00:00",
+      "exit_code": 75,
+      "job_id": "8157531",
+      "started_at": "2026-10-17T16:59:07.444569+00:00",
+      "variant": {
+        "adam8": true,
+        "batch": 64,
+        "checkpointing": false,
+        "precomputed": true
+      }
+    },
+    {
+      "arm": "gad",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-tracker-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "3",
+        "--arm",
+        "gad"
+      ],
+      "ended_at": "2026-10-17T17:08:54.087095+00:00",
+      "exit_code": 0,
+      "job_id": "8157531",
+      "started_at": "2026-10-17T17:00:05.360635+00:00",
+      "variant": {
+        "adam8": true,
+        "batch": 64,
+        "checkpointing": true,
+        "precomputed": true
+      }
+    },
+    {
+      "arm": "tdm",
+      "command": [
+        "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.venv-t2i/bin/python",
+        "scripts/e8_cpu_guard.py",
+        "--cores",
+        "8",
+        "--module",
+        "guidance_benchmark.pixart.smoke",
+        "--",
+        "train-arm",
+        "--root",
+        "results/M2-pixart-gad-setup-tracker-fix",
+        "--config",
+        "configs/pixart/m2.json",
+        "--variant",
+        "3",
+        "--arm",
+        "tdm"
+      ],
+      "ended_at": "2026-10-17T17:15:47.795152+00:00",
+      "exit_code": 0,
+      "job_id": "8157531",
+      "started_at": "2026-10-17T17:08:54.089359+00:00",
+      "variant": {
+        "adam8": true,
+        "batch": 64,
+        "checkpointing": true,
+        "precomputed": true
+      }
+    }
+  ],
+  "scheduler_accounting": {
+    "submitted_at": "2026-10-17T16:51:31+00:00",
+    "started_at": "2026-10-17T16:55:26+00:00",
+    "ended_at": "2026-10-17T17:16:53+00:00",
+    "wallclock_seconds": 1287,
+    "gpu_hours": 0.3575,
+    "failed": 0,
+    "exit_status": 0,
+    "host": "scc-212.scc.bu.edu",
+    "slots": 8
+  },
+  "arms": {
+    "gad": {
+      "status": "completed",
+      "variant": {
+        "adam8": true,
+        "batch": 64,
+        "checkpointing": true,
+        "precomputed": true
+      },
+      "timing": {
+        "status": "training",
+        "optimizer_step_skipped": [
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          }
+        ],
+        "step": 20,
+        "seconds_per_iteration": [
+          19.7046083570458,
+          18.209805980091915,
+          18.261331327958032,
+          18.1994608779205,
+          18.169864077004604,
+          17.93884378799703,
+          18.0097372160526,
+          18.04800681595225,
+          18.079333064029925,
+          18.159207353019156,
+          17.891472299932502,
+          17.949098479002714,
+          18.067865779972635,
+          18.115466536954045,
+          18.12627995002549,
+          18.46691689605359,
+          18.346576797077432,
+          18.072078192955814,
+          18.10223027493339,
+          18.104711021995172
+        ],
+        "mean_seconds_per_iteration": 18.20114475429873,
+        "peak_allocated_bytes": 33245262336,
+        "peak_reserved_bytes": 36635148288,
+        "gpu": "NVIDIA A100 80GB PCIe",
+        "gpu_memory_bytes": 85118156800,
+        "cuda_runtime": "12.6",
+        "cpu_threads": 8,
+        "interop_threads": 1,
+        "parameters": {
+          "unet": 610856096,
+          "unet_fake": 610856096
+        },
+        "t5_on_gpu": false,
+        "effective_student_lr": 4.000000000000001e-06,
+        "effective_fake_lr": 2e-05
+      },
+      "student_skipped_steps": 3,
+      "fake_skipped_steps": 0,
+      "student_applied_updates": 17,
+      "peak_allocated_gib": 30.962063312530518,
+      "peak_reserved_gib": 34.119140625
+    },
+    "tdm": {
+      "status": "completed",
+      "variant": {
+        "adam8": true,
+        "batch": 64,
+        "checkpointing": true,
+        "precomputed": true
+      },
+      "timing": {
+        "status": "training",
+        "optimizer_step_skipped": [
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": true,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          },
+          {
+            "optimizer": false,
+            "optimizer_d": false
+          }
+        ],
+        "step": 20,
+        "seconds_per_iteration": [
+          13.288948629051447,
+          12.816846091998741,
+          12.903906836058013,
+          12.896364814019762,
+          12.908150515053421,
+          12.770100660040043,
+          12.808207738096826,
+          12.82824097503908,
+          12.847444802056998,
+          12.867276248987764,
+          12.725303570972756,
+          12.772335114888847,
+          12.792924126959406,
+          12.77095073799137,
+          12.840945616015233,
+          12.710019258083776,
+          12.75807654694654,
+          12.79223601904232,
+          12.818212999030948,
+          12.832766142091714
+        ],
+        "mean_seconds_per_iteration": 12.83746287212125,
+        "peak_allocated_bytes": 23951898624,
+        "peak_reserved_bytes": 26667384832,
+        "gpu": "NVIDIA A100 80GB PCIe",
+        "gpu_memory_bytes": 85118156800,
+        "cuda_runtime": "12.6",
+        "cpu_threads": 8,
+        "interop_threads": 1,
+        "parameters": {
+          "unet": 610856096,
+          "unet_fake": 610856096
+        },
+        "t5_on_gpu": false,
+        "effective_student_lr": 4.000000000000001e-06,
+        "effective_fake_lr": 2e-05
+      },
+      "student_skipped_steps": 3,
+      "fake_skipped_steps": 0,
+      "student_applied_updates": 17,
+      "peak_allocated_gib": 22.306943893432617,
+      "peak_reserved_gib": 24.8359375
+    }
+  },
+  "sampling": {
+    "status": "completed",
+    "quality_claim": false,
+    "sampler": "upstream generate_new, total_steps900; teacher20 CFG4.5, students4 no CFG",
+    "files": {
+      "samples/comparison.png": "682841e0b0208406fc7abfc5ce14ad46f01f37653bacc7e064478fedd2988940",
+      "samples/gad/000.png": "54ef4b4657e2d8f6bcd617c9633cbf516501ff60ab4a28ecdab2d2bddbd7697c",
+      "samples/gad/001.png": "a1e0b7d5229d452a3130873518bc0a0d2865d316c5c7f5bc2dcf0c4d6e409cd6",
+      "samples/gad/002.png": "d7e7f15e77e3ed2ed48f873b8c30064fffe4614f78fa2f4ad0f22645c96ad032",
+      "samples/gad/003.png": "10a7e6064ad93303ca88e14e0df66447f56054808f40026dedebb9745ce2c43e",
+      "samples/gad/004.png": "3185677dde3efebe8fc25deb095b2b8183f64dda559b67fa2aa3a802be9c5ae4",
+      "samples/gad/005.png": "d1c86114e8cc094237b0bcd01ec751899adeb4dd16d398c49bc1868666f3b9fe",
+      "samples/gad/006.png": "f98ab4bb88ff78d5aa275d27c340086cc6361fde73c49dfa3c8a029d76155d89",
+      "samples/gad/007.png": "3be882154a7d26d052b017e622c9afb0395737e3204a175f05350725c6188e51",
+      "samples/gad/grid.png": "4b7bcbfb327c1fc704720edf5a073b95a03ed7876eaef5ccf680d19e043c3e7f",
+      "samples/tdm/000.png": "31240121403292e2e5023d2f1a4f5bcafec7744a512f1f1047c5c343343ff822",
+      "samples/tdm/001.png": "f5286afaa524e43e41d18b3c41200585b91389376f7570730bfab33f018f3773",
+      "samples/tdm/002.png": "327b51c7f3cb3697e6bece0b4b018be4df6145d0c20607e4727452af111bb15a",
+      "samples/tdm/003.png": "04b20a9d59e0a6271454bfabc960bde427c9bcf5a0afcd673a8c3705e2d4cfc8",
+      "samples/tdm/004.png": "7211694b063a9a8910340deb40eedbfcec7895929cca7d9b78807098d31f0159",
+      "samples/tdm/005.png": "fb2d49e7dd0fd574c4ef512195cea25e4eb2bc2698309fc10bbb1d25f0fb2797",
+      "samples/tdm/006.png": "34979a313fe5073609b294cf1a7c72964f8ed05434d6262831cf18d3ddb2b3e1",
+      "samples/tdm/007.png": "11816bd034832071dc693972f2eb3c38dea662b99d92165ee0384ba239293d4d",
+      "samples/tdm/grid.png": "08036c1eb21a67eac61aabacbfc3d53cf6f7144869f79bc5d1df03078fe04913",
+      "samples/teacher/000.png": "74db8faccf8d695f307710ec9b78aa773164d29ea8b4cc93a6ab7b6418fbdae7",
+      "samples/teacher/001.png": "9c879ec1c684dc85da296e55a670427f778466bfa75e35b284be2bbbccf0119c",
+      "samples/teacher/002.png": "b4cd1cf27971fe2cf3aec2d79f4a266d3464bcadfa2c26fb028eb936f625660c",
+      "samples/teacher/003.png": "c085709ea91283ef02b861d340e53c5309f050ff8437f0abfa89496992ac231b",
+      "samples/teacher/004.png": "1f08e83cdb2c3eddc08847bcbffbaf2442f884112cadb37e476603f742b17cff",
+      "samples/teacher/005.png": "d5e3b10d277743e0088fd0538d16f88c9bb39423520fd78805a1632103d15569",
+      "samples/teacher/006.png": "5627a02ad1b19d303e898999b48022655213380d143383b4aecacec7987573fb",
+      "samples/teacher/007.png": "a443c115d26bb1f9f9fa2cf43a0390ddd8cf21932765aae5fbdd7a603fef67cf",
+      "samples/teacher/grid.png": "a5d2ae6730030484d9669be7486f0952ce5c9de742108d6a27ed36d2bafc769c"
+    },
+    "latency": {
+      "gad": [
+        0.14764965896029025,
+        0.14521632494870573,
+        0.1452655780594796,
+        0.1448402110254392,
+        0.14851900399662554,
+        0.1446792670758441,
+        0.14413145300932229,
+        0.1441483540693298
+      ],
+      "tdm": [
+        0.1486404649913311,
+        0.14681634097360075,
+        0.14550800097640604,
+        0.1452818129910156,
+        0.14259784808382392,
+        0.1421477700350806,
+        0.1423411590512842,
+        0.14318573905620724
+      ],
+      "teacher": [
+        1.8790026300121099,
+        1.4199041250394657,
+        1.42226900102105,
+        1.4184047220041975,
+        1.4389005379052833,
+        1.4379040480125695,
+        1.44156268495135,
+        1.4359307559207082
+      ]
+    }
+  },
+  "verification": {
+    "png_hashes_verified": 28,
+    "checkpoint_pointer_targets_exist": true,
+    "checkpoint_weights_loaded_for_audit": false,
+    "cuda_interruption_resume_exercised": false,
+    "prior_failed_jobs": [
+      8153591,
+      8155029
+    ]
+  },
+  "source_sha256": {
+    "results/M2-pixart-gad-setup-tracker-fix/run.json": "78d378c917b797d2b1fe059a8ac711ffd7d0c52c7f08305388004ef16f4a119b",
+    "results/M2-pixart-gad-setup-tracker-fix/sampling.json": "7be2dae9fb0948140f6131a136ff514262eedae8ca8ab550d6c78d45dbb9b73d",
+    "results/M2-pixart-gad-setup-tracker-fix/attempts.json": "e5ba5029f173dbda45a958071614b19b468aaa0f1f503012c5dd29754494a03f",
+    "runs/grmd-m2.o8157531": "26fcb6dd781066ad80d1a2057c9a85fe67e22573524659ee8d72b8124b63b9a7",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-0/gad/outcome.json": "6e6408865c3c732400ac5654a7edc97f28837d3c0390229a69d2cee1b9b96179",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-1/gad/outcome.json": "4bbef27a85e91afa7df16099e4344f5f2a7ea345fe7a4a47d52f8d5237000218",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-2/gad/outcome.json": "24beec5a6e0590f42ae79a587baa2dc4d5d42006696bf7728846b7d6453d9a61",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/tdm/outcome.json": "9d87b9a6e9d9af856d51d15f8720911cb91a3a90750a18065efdd60fba4cc18b",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/gad/outcome.json": "9aa8082122ef86c7a40b7b366b18593df9aadf6553c09e57086227141726f366",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/tdm/timing.json": "0cf047440d9bbf53e1c42737f74b7c2d4ccaa744de5bd210a34bf7e89a63a04f",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/gad/timing.json": "8765834fa43ec4f2cf70d535ae77c1df560ba5164d12cc402086c85feb5035cb",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/tdm/latest.json": "a96ebba9108481aba19eb9dc22a4bdd45239ca9d3fedc5c006411dc425141d76",
+    "results/M2-pixart-gad-setup-tracker-fix/attempt-3/gad/latest.json": "8639c345bb5d3792fc41b9af9f906c5702b4466d2b865285cd3e8481e13b09bd"
+  }
+}
