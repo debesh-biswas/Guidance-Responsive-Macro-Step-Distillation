@@ -1,6 +1,6 @@
-# E10 draft provenance and primary sources
+# E10 registered provenance and primary sources
 
-STATUS: proposed sources, not an approved or executed evaluator configuration. No evaluator weights or Python dependencies downloaded/installed for this draft.
+STATUS: evaluator configuration registered by user approval in2b18a52; execution remains pending. No evaluator weights or Python dependencies downloaded/installed for E10. Pinned local APIs/tokenizer were checked with a tiny randomly initialized CPU fixture; this is not a pretrained-evaluator validation.
 
 ## Guidance and metrics literature
 
@@ -10,7 +10,7 @@ STATUS: proposed sources, not an approved or executed evaluator configuration. N
 - **DETRs Beat YOLOs on Real-time Object Detection**, CVPR2024. [arXiv2304.08069](https://arxiv.org/abs/2304.08069), [official RT-DETR repository](https://github.com/lyuwenyu/RT-DETR). Supports the independent closed-vocabulary detector choice; no published detector accuracy is substituted for E10 calibration.
 - Alec Radford et al. **Learning Transferable Visual Models From Natural Language Supervision**, ICML2021. [arXiv2103.00020](https://arxiv.org/abs/2103.00020), [official CLIP repository](https://github.com/openai/CLIP). E10 defines raw normalized-feature cosine, not a softmax accuracy score.
 
-## Proposed frozen assets
+## Registered frozen assets
 
 | Asset | Immutable revision / identifier | Provenance and licence |
 |---|---|---|

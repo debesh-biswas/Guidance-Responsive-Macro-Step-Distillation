@@ -3,7 +3,7 @@
 Research question: preserve the endpoint response to guidance inside skipped teacher intervals.
 The disk reference mechanism is complete: E5 passed its registered oracle-state response gate.
 MNIST E6–E9 and A5–A7 document a negative teacher/guidance handoff; RF unguided quality passes at E9.
-PixArt-α M2 setup and the teacher/GAD/TDM smoke are complete; E10 layout headroom is next.
+PixArt-α M2 setup and the teacher/GAD/TDM smoke are complete; E10 layout headroom is registered and implemented; formal execution awaits approval.
 M2 establishes pipeline/timing only; scientific layout selection and confirmation have not run.
 
 ## Track map
@@ -13,7 +13,7 @@ M2 establishes pipeline/timing only; scientific layout selection and confirmatio
 | Shared infrastructure | `src/guidance_benchmark/core/` | `tests/core/` | CPU policy, devices, provenance, persistence, plotting and shared U-Net |
 | Disk mechanism | `src/guidance_benchmark/disk/` | `tests/disk/` | E1–E5 / A1, A3, A4; completed reference mechanism |
 | Legacy MNIST | `src/guidance_benchmark/legacy/mnist/` | `tests/legacy/mnist/` | E6–E9 / A5–A7; negative joint handoff |
-| PixArt infrastructure | `src/guidance_benchmark/pixart/` | `tests/pixart/` | [M2 complete](experiments/M2-pixart-gad-setup/summary.md); E10 headroom spec pending |
+| PixArt infrastructure | `src/guidance_benchmark/pixart/` | `tests/pixart/` | [M2 complete](experiments/M2-pixart-gad-setup/summary.md); [E10 implementation / submission boundary](experiments/E10-pixart-layout-headroom/README.md) |
 
 `guidance_benchmark.cli` is the public thin dispatcher. Its existing disk and
 analysis subcommands remain available. Experiment/analysis records stay in

@@ -1,0 +1,92 @@
+{
+  "created_utc": "2026-10-18T22:41:40.806579+00:00",
+  "branch": "E10-pixart-layout-headroom",
+  "protocol_commit": "2b18a52",
+  "parent_commit": "2b18a523bcb707d747d263f3cecbd3047c520ccb",
+  "git_dirty_at_verification": true,
+  "runtime_estimate": {
+    "development_a100_hours": 6.692288972071683,
+    "development_plus_max_confirmation_a100_hours": 7.762738037509688,
+    "actual_e10_throughput_measured": false
+  },
+  "full_suite": {
+    "tests": 164,
+    "seconds": 100.616,
+    "status": "passed"
+  },
+  "stub": {
+    "arms": 33,
+    "real_data_opened": false,
+    "real_models_called": false,
+    "resume_verified": true,
+    "status": "stub_smoke_passed",
+    "timestamp": "2026-10-18T22:40:43.812603+00:00",
+    "units": 234
+  },
+  "compatibility": {
+    "status": "passed",
+    "tiny_random_model": true,
+    "real_model_weights_loaded": false,
+    "tokenizer_id_parity": true,
+    "attention_gradient_finite": true,
+    "upstream_zero_guidance_exact": true,
+    "detector_inclusive_threshold": true,
+    "upstream_sha256": "e732f234d1602279c1f436d96fa0e3778611aef539833ff81b5534bf968b20d0"
+  },
+  "log_sha256": {
+    "results/E10-verification/full-suite.log": "b54a6bba9df55b4a182eb31635066a8bc4b2dc0ea80d1c1fe0385a4a07aeec22",
+    "results/E10-verification/stub.log": "be96a1ca2cd6485131c325d9e4cbcd35988d19e2ad5a17cfa66cb9f6948c0781",
+    "results/E10-verification/compat-release.json": "1c5bc5fb20770ebbfbb32a5b38d71f7ecd72729de16f954dfcc1366591956e6f"
+  },
+  "source_sha256": {
+    "experiments/E10-pixart-layout-headroom/budget.json": "9587981e8166d1ac625293a85cda4f8803fbb980d0c1e617752a87383d29b86c",
+    "experiments/E10-pixart-layout-headroom/record_verification.py": "880b29cc2baeec5aa7ddd6daf4a0d2bfc8e19a19b86f78ddb53c93b79dacab7c",
+    "experiments/E10-pixart-layout-headroom/spec.md": "89834f9d9291728a9890ae9f1561eae4e425efe6fb74c83b43e3611cc4d17f6d",
+    "scripts/active/run_e10_scc.sh": "c30cd57294888b7e5592fecceaba8b8a17dfbe02e6fc2c4aabf152c4bcc35406",
+    "src/guidance_benchmark/pixart/layout/__init__.py": "d407f80413289ff4ac9ae7338937494818aecf54fe91188aa0f7d5a82fa78646",
+    "src/guidance_benchmark/pixart/layout/assets.py": "c7dfbba9a34258be6b15c403c002b248cb1238a182eebe9c00de92e304657918",
+    "src/guidance_benchmark/pixart/layout/backends.py": "26be3629a8a6452cda75d5993d839ae0ff59bd67f8980f105c22a399d5b71a13",
+    "src/guidance_benchmark/pixart/layout/compat.py": "13a360a2255e2091eb3593e57a8e47beb611a6ac7576ecc1eee2b995ed5ce331",
+    "src/guidance_benchmark/pixart/layout/engine.py": "bdd063026d0eec4b23a6edc2e694253e3afd4b70183bceb68352c7e12845d5c5",
+    "src/guidance_benchmark/pixart/layout/guidance.py": "cd4b2b937235810f8b0b03ca1654e4d630fe976678df14924f61942b133d6351",
+    "src/guidance_benchmark/pixart/layout/metrics.py": "f47c177a840f9fa5a5fdc50f373a23a76c4d745186ea4d0e44f9a27ff6be000e",
+    "src/guidance_benchmark/pixart/layout/planning.py": "fd6a38b0fb88edfe3afb10364c7a02c8aa2382f4db9b5018011c49ad2514d577",
+    "src/guidance_benchmark/pixart/layout/protocol.py": "0489ed25da9365f2a8861d669177b8839ae9dff4a7c3371cee22d70675d905c4",
+    "src/guidance_benchmark/pixart/layout/run.py": "dee8e1001f5f888adaae9aeaf4771fae387c18f443b58d57d0fa9e8b3dd762a8",
+    "src/guidance_benchmark/pixart/layout/storage.py": "d695ba3847e10c5a4db7db90fb794f340dc591f38c9b682d4ab24a10310ba5a4",
+    "src/guidance_benchmark/pixart/layout/stub.py": "c28d73cdd151f04c01ea1fcf01156cbfaab2f54afeff26d232ddd1d200d350bf",
+    "tests/pixart/layout/__init__.py": "623fc129f577e3e47e92ab953605ed7817d86a1514a380626a8bbd3908935431",
+    "tests/pixart/layout/test_boundaries.py": "446f0cedcb3dcb6784c6344de5d2e1d3496f620093c65c33f577e3d97c56389b",
+    "tests/pixart/layout/test_guidance.py": "102148edab2fe2e3abd121de4042939c55034bd360b427bfa107996346b080e9",
+    "tests/pixart/layout/test_protocol_metrics.py": "9e8e99262218c86c740cf323b599c79afb84c9941a26acfa989854fa072584c8",
+    "tests/pixart/layout/test_recovery.py": "496070730deb559fe493431c451ab5772c22604183a1eddb56dd10b7fcbad882"
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "ruff_annotations": "passed; ANN excluding ANN401",
+    "shell_syntax": "passed",
+    "full_type_checker": "unavailable; no dependency installed"
+  },
+  "cpu": {
+    "cores": 2,
+    "torch_interop": 1,
+    "processes": "sequential"
+  },
+  "prior_failure": "First full pass:164 tests,1 failure: budget generator --help. Fixed by argparse before writing; unchanged public-entrypoint regression passes in final suite.",
+  "not_executed": [
+    "pretrained teacher/evaluator model calls",
+    "SCC submission",
+    "formal E10 sampling or evaluation",
+    "confirmation or official-test access",
+    "evaluator weight download",
+    "dependency installation"
+  ],
+  "unverified": [
+    "CUDA zero-guidance equivalence and recovery",
+    "real pretrained evaluators and complete asset SHA manifest",
+    ">=48GB fit",
+    "guidance/evaluator throughput",
+    "full static type checking"
+  ]
+}
