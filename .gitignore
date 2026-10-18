@@ -9,3 +9,6 @@ artifacts/
 runs/
 results/
 models/
+.venv-t2i/
+third_party/
+hf_cache/

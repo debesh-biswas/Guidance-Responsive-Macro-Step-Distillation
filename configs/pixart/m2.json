@@ -1,0 +1,54 @@
+{
+  "unit": "M2",
+  "upstream": {
+    "url": "https://github.com/Hannah1102/GAD.git",
+    "commit": "f49dfd7f33eec1cbe107fa3e4929ca323632471c",
+    "script_sha256": "e732f234d1602279c1f436d96fa0e3778611aef539833ff81b5534bf968b20d0"
+  },
+  "models": {
+    "teacher": {
+      "repo": "PixArt-alpha/PixArt-XL-2-512x512",
+      "revision": "50f702106901db6d0f8b67eb88e814c56ded2692",
+      "license": "openrail++"
+    },
+    "gad": {
+      "repo": "Hannah1102/GAD-PixArt-XL-2-512x512",
+      "revision": "97b64c99ed918e4edd0b15abc8decbd652501103",
+      "license": "openrail++"
+    },
+    "vae": {
+      "repo": "madebyollin/taesdxl",
+      "revision": "b20258aaef75ef61e659c1e0f14f251cf0ad153e",
+      "license": "mit"
+    }
+  },
+  "seed": 5101,
+  "generation_seed": 5150,
+  "total_steps": 900,
+  "iterations": 20,
+  "batch": 64,
+  "student_lr": 4e-06,
+  "fake_lr": 2e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "cfg": 4.5,
+  "h": 0.01,
+  "gradient_clip": 1.0,
+  "loss": "huber",
+  "scheduler": "constant",
+  "warmup": 0,
+  "ema": false,
+  "preview_count": 8,
+  "teacher_steps": 20,
+  "student_steps": 4,
+  "checkpoint_interval": 5,
+  "oom_fallbacks": [
+    "native",
+    "precomputed_t5",
+    "8bit_adam",
+    "gradient_checkpointing",
+    "batch32"
+  ]
+}

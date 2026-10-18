@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-10-17T05:35:51.635003+00:00",
+  "base_commit": "04948ea",
+  "command": "PYTHONPATH=src MPLCONFIGDIR=/tmp/grmd-m2-mpl .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module unittest -- tests.pixart.test_setup -v",
+  "targeted_tests": {
+    "passed": 10,
+    "seconds": 2.121,
+    "log_sha256": "5df453cddc938c2dbcd7180e2c86a66d0f142af8d3635bd6e69c59be662de2eb"
+  },
+  "source_sha256": {
+    "src/guidance_benchmark/pixart/smoke.py": "00957c28ee24581fda8ac59f89f905636d0730c27869e28d2a81086ba99032a9",
+    "scripts/active/run_m2_scc.sh": "9ba6e7dbc40ab1a111a4f9733ceab5050c56003825ecb24158a36bde2191be5d",
+    "tests/pixart/test_setup.py": "bc75dbb5f5ef4390cb6e21a1ba8f6d69e3dc7c97be1b2b5aecd9c84e0fc4690d"
+  },
+  "static_checks": "Ruff lint/format/annotation presence, compileall, shell syntax and diff check passed",
+  "cpu_budget": {
+    "affinity": 2,
+    "numerical_threads": 2,
+    "interop_threads": 1,
+    "sequential": true
+  },
+  "prior_full_suite": "138 tests on previous implementation; not rerun for this bounded repair; full suite required before M2 merge",
+  "unverified": [
+    "GPU execution after repair",
+    "training/OOM/CUDA resume and sampling"
+  ],
+  "retry_root": "results/M2-pixart-gad-setup-a40-fix",
+  "failed_run_preserved": "results/M2-pixart-gad-setup"
+}

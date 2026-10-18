@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "confirmation": 256,
+    "selection": 256,
+    "train_prompt": 591753
+  },
+  "license": "CC BY 4.0 annotations; no images",
+  "output_sha256": {
+    "confirmation.jsonl": "c51658af217752d208ec85a095914c36dd8a262485c83149bd497432a37e4f09",
+    "selection.jsonl": "b3af36fe446db8f0a7e655eb259e3f8dbe48613f5ead6522891fa6264ab5bea0",
+    "train_prompt.jsonl": "7469320f2d07d75b98c4e74c7414515bf1756e3d0907ebf9905b2f197dbac2ac"
+  },
+  "policy": {
+    "confirmation_count": 256,
+    "matching": "NFKC casefold exact whole-token category phrase; no stemming/synonyms",
+    "max_area": 0.5,
+    "min_area": 0.05,
+    "partition": "one record per image; deterministic caption/category IDs; shuffle image IDs",
+    "seed": 20261017,
+    "selection_count": 256,
+    "size": 512
+  },
+  "source": "https://cocodataset.org/#download",
+  "source_sha256": {
+    "captions_train2017.json": "4b62086319480e0739ef390d04084515defb9c213ff13605a036061e33314317",
+    "captions_val2017.json": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9",
+    "instances_val2017.json": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+  }
+}

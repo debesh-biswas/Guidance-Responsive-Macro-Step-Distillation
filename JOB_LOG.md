@@ -4,6 +4,68 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8157531 — M2 retry with disabled-tracker repair
+
+- **Description:** Both20-update GAD/plain-TDM timing/memory smoke arms, then eight fixed selection prompts with teacher/public GAD/tiny-trained TDM. Includes usable-memory guard and disabled-tracker fixes; no scientific setting changes.
+- **Branch / commits:** `M2-pixart-gad-setup`; tested repair b266e8a, original protocol cc6d20f. Clean execution HEAD is captured by run.json after this registration commit.
+- **SCC project:** cs505am.
+- **Submitted:** 2026-10-17 12:51:31 EDT (16:51:31 UTC), qstat verified; held briefly for clean metadata registration before release.
+- **Status:** Completed successfully (qacct failed0/exit_status0; run/sampling status completed). Both arms finished20 iterations. FP16 scaler skipped3 student optimizer steps per arm:17 applied student updates each; fake-score model applied all20. This smoke establishes pipeline/timing, not image quality.
+- **Started:**2026-10-17 12:55:26 EDT (16:55:26 UTC), qacct.
+- **Ended:**2026-10-17 13:16:53 EDT (17:16:53 UTC), qacct.
+- **Requested resources:** One GPU>=48GB, eight batch CPU cores,8GB/core (64GB total),12h walltime. qstat confirms gpus1/gpu_memory48G/h_rt43200/slots8 and configured email. Desktop agent work stays<=5 cores, verification sequential2; batch may use its allocated8, numerical inter-op1.
+- **GPU / execution host:** NVIDIA A10080GB PCIe,81,920MiB reported, driver610.57.04; scc-212.scc.bu.edu. Node inventory lists four cards; allocation and visible CUDA device count one.
+- **Estimated duration:**20–45min after start (roughly0.33–0.75GPU-h), excluding queue time; OOM attempts, loading, checkpoint writes and sampling can extend this estimate. Check about30min after begin email. No background log monitoring.
+- **Actual runtime:**1,287seconds (21m27s), about0.3575GPU-h, scheduler start to end. Queue/registration delay3m55s.
+- **Recovery:** Full two-model/two-optimizer/scaler/scheduler/RNG/batch recovery every five updates plus final20, two atomic rotating slots, validated source/config/software/model/data hashes. Same-root resubmission resumes; completed sampling units reused. No automatic scheduler resubmission.
+- **Email:** Begin/end/abort to dbeeby@bu.edu; qstat abe verified.
+- **Scheduler output:** runs/grmd-m2.o8157531.
+- **Generated outputs:**24 image tiles, three eight-image role grids, one comparison grid; all28 PNG hashes verified. Both final checkpoint pointer targets present; no checkpoint-weight loading or CUDA restart test during this audit. Run/attempt/timing/sampling records and per-image metadata present.
+- **Output root:** `results/M2-pixart-gad-setup-tracker-fix`, fresh because source changed; both prior failed roots remain untouched. Expected run/attempt/timing/checkpoint/sample/grid JSON/PNGs. No confirmation/test use.
+- **Environment / config:** .venv-t2i, HF_HOME /projectnb/cs505am/students/dbeeby/hf_cache; configs/pixart/m2.json; training seed5101, generation5150–5157. No CUDA module or new dependencies.
+- **Verification:**139 full offline tests passed110.363s; actual CPU Accelerator/upstream startup with FP16 and log_with=None reached pretrained boundary with zero model loads/training/external trackers. Lint/format/annotation presence/compile/shell pass. Actual complete path used fallback3: precomputed T5 embeddings (T5 off GPU),8-bit Adam and gradient checkpointing; batch64 retained. GAD attempts0/1/2 all CUDA OOM and preserved. Successful GAD mean18.201145s/iteration, peak allocated30.962063GiB; TDM mean12.837463s/iteration, peak22.306944GiB. Compute timing excludes checkpoint I/O. Each student/fake has610,856,096 parameters. CUDA interruption/resume and48GB-card training not tested; no image-quality claim.
+
+## Job 8155029 — M2 retry after A40 capacity-guard repair
+
+- **Description:** Retry both20-update GAD/plain-TDM smoke arms and eight fixed teacher/GAD/TDM selection-prompt samples. Fix the pre-training usable-memory check; retain all scientific settings and failed job8153591 evidence.
+- **Branch / commits:** `M2-pixart-gad-setup`; tested repair `3b348664cde6cb24f95c54ef3d2f2647290bed0d`, original protocol cc6d20f. Clean execution HEAD is recorded by run.json after job registration.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-17 03:02:58 EDT (07:02:58 UTC), verified by qstat; initially held to commit registration before release.
+- **Status:** Failed before model loading/training (`failed=0`, `exit_status=1`). Allocated GPU passed repaired capacity check; Accelerate0.32.0 then rejected log_with="none" as an unsupported tracker. No optimizer updates, checkpoint or samples; no automatic retry.
+- **Started:** 2026-10-17 03:17:48 EDT (07:17:48 UTC), qacct.
+- **Ended:** 2026-10-17 03:19:41 EDT (07:19:41 UTC), qacct.
+- **Requested resources:** One GPU>=48GB, eight CPU cores,8GB/core (64GB total),12h walltime; qstat confirms gpus1/gpu_memory48G/h_rt43200/omp8 range8. Numerical affinity/pools capped at eight; inter-op one.
+- **GPU / execution host:** NVIDIA H200 NVL,143,771MiB reported, driver610.57.04; scc-704.scc.bu.edu. Node inventory lists two cards; one allocated. Capacity check passed; actual training fit remains unmeasured.
+- **Estimated duration:**20–45min after start (about0.33–0.75GPU-h), excluding queue; loading/checkpoint/OOM fallback overhead may extend this. Check in about30min after begin email; no background log monitoring.
+- **Actual runtime:**113seconds (1m53s), scheduler start to end. No training updates completed.
+- **Recovery:** Two atomic rotating slots per condition every five updates and final20, full model/optimizer/scaler/scheduler/RNG/batch position and validated fingerprints. Resubmit with the same M2_RUN_ROOT after interruption. No automatic scheduler resubmission.
+- **Email:** Begin/end/abort to dbeeby@bu.edu, qstat abe verified.
+- **Scheduler output:** `runs/grmd-m2.o8155029`.
+- **Existing outputs:** Failed run.json, attempts.json, preflight.json, run-source.json, smoke-train.jsonl and first-arm resolved.json; no timing/checkpoint/images.
+- **Output root:** `results/M2-pixart-gad-setup-a40-fix`; fresh root required by changed-source fingerprint. Original `results/M2-pixart-gad-setup` remains untouched. Expected run/attempt/timing/checkpoint/sample/grid JSON/PNGs; no confirmation/test use.
+- **Environment / config:** `.venv-t2i`; HF_HOME `/projectnb/cs505am/students/dbeeby/hf_cache`; config configs/pixart/m2.json; seed5101, generation5150–5157. No new dependencies or CUDA module.
+- **Verification:**10 targeted M2 tests passed2.121s including A40/boundary memory regression; lint/format/annotation presence, compile and shell syntax pass. Prior full138-test evidence belongs to previous source; full suite required before merge. Real model loading/training/recovery and images remain unverified. Next repair: normalize disabled tracking to an Accelerate-supported null/empty value and exercise actual Accelerator construction on CPU before resubmission.
+
+## Job 8153591 — M2 PixArt/GAD timing and memory smoke
+
+- **Description:** Two matched 20-update PixArt distillation smoke conditions (GAD lambda1 / plain TDM lambda0), followed by eight fixed selection prompts with teacher/public GAD/tiny-trained TDM. Pipeline/timing evidence only; no quality claim or layout guidance.
+- **Branch / commits:** `M2-pixart-gad-setup`; protocol `cc6d20f`, verified implementation `7e3a6c034fcdebf355a1f62507c5379a5d2ff463`. Execution HEAD and clean state are captured by run.json after this metadata registration commit.
+- **SCC project:** `cs505am`.
+- **Submitted:** 2026-10-17 00:02:56 EDT (04:02:56 UTC), verified by qstat. User explicitly requested agent submission; initially held to commit registration before release.
+- **Status:** Failed before model loading/training (`failed=0`, `exit_status=1`). The software memory guard rejected the allocated A40: reported46,068MiB is below its47GiB threshold. This is a guard compatibility failure, not an observed OOM or scientific result. No automatic retry/fallback/resubmission.
+- **Started:** 2026-10-17 00:06:04 EDT (04:06:04 UTC), scheduler accounting.
+- **Ended:** 2026-10-17 00:07:17 EDT (04:07:17 UTC), scheduler accounting.
+- **Requested resources:** One GPU >=48GB, eight CPU cores,8GB/core (64GB total),12h walltime. qstat confirms gpus1, gpu_memory48G, h_rt43200, parallel slots8. Guard caps numerical affinity/pools at eight, PyTorch inter-op one.
+- **GPU / execution host:** NVIDIA A40,46,068MiB reported, driver610.57.04; `scc-218.scc.bu.edu`. Node inventory lists two physical A40s; one GPU was allocated. Child reached the memory guard after its single-visible-GPU check.
+- **Estimated duration:** About20–45min after start (0.33–0.75GPU-h), excluding queue time; unmeasured loading/checkpoint/fallback overhead can extend this. Check in about30min after the begin email; no background log monitoring.
+- **Actual runtime:** 73seconds (1m13s), scheduler start to end; no training updates completed.
+- **Recovery:** Two rotating atomic checkpoint slots per condition, every five updates and final20; both models/optimizers, scaler/scheduler, CPU/CUDA/Python/NumPy RNG and batch position. Resume validates source/config/software/model/data hashes and cannot exceed20 updates. Resubmit the same command after interruption; no automatic resubmission.
+- **Email:** Begin/end/abort to `dbeeby@bu.edu`; qstat confirms abe.
+- **Scheduler output:** `runs/grmd-m2.o8153591`.
+- **Existing outputs:** `results/M2-pixart-gad-setup/run.json` (failed), attempts.json, preflight.json, run-source.json, smoke-train.jsonl. No training checkpoint/timing or generated samples. Planned outputs: `results/M2-pixart-gad-setup/` run/attempt/preflight/source records, per-arm timing/checkpoints, three eight-image grids plus comparison and sample metadata. No confirmation/test content read by the job.
+- **Environment:** `.venv-t2i`, HF_HOME `/projectnb/cs505am/students/dbeeby/hf_cache`; no CUDA module selected. Config `configs/pixart/m2.json`, training seed5101, generation seeds5150–5157.
+- **Verification:** Existing138-test final suite and environment/import/parser/cache checks apply to unchanged code. GPU training memory/timing, real model pipeline and CUDA resume remain unverified. Next: fix/test the nominal-48GB GPU guard, preserve this failed attempt, and obtain approval for resubmission.
+
 ## Job 8131672 — E9 continue MNIST teachers100→150
 
 - **Description:** Continue both E8 RF/DDPM teachers for fifty additional epochs from full current-model/AdamW/EMA/RNG recovery. Preserve epoch100 control, save epoch150 and run the fixed development sampler grid with unchanged E6 evaluation/gates. No real confirmation or response training.

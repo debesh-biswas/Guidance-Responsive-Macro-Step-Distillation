@@ -1,6 +1,6 @@
 # Guidance-Responsive Distillation: Project Stages
 
-Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt is the next real-image track; setup/spec is pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
+Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt infrastructure [M2 is complete](experiments/M2-pixart-gad-setup/summary.md); the next real-image gate is E10 layout headroom, spec pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
 
 This is the rough order of work. Use Plan mode later to turn each stage into a detailed plan. The original concept is in [Writeup.md](Writeup.md).
 
@@ -24,8 +24,8 @@ window. Absolute validity remains weak; this is mechanism evidence, not a
 practical inference-speedup claim. Earlier E1/E2 negative gates remain unchanged.
 
 **Real images: PixArt track, spec pending.** MNIST's prerequisite teacher/guidance
-handoff closed-negative before a response model could be trained. Prepare M2
-and test teacher layout-control headroom first; only then register the real-image
+handoff closed-negative before a response model could be trained. M2 setup and
+pipeline smoke are complete; test teacher layout-control headroom next, then register the real-image
 oracle-state response comparison. State approximation remains a later stage.
 
 Give the response model the teacher's actual intermediate state and guidance. Test whether learning the intervention's effect beats no correction and simple identity or scalar corrections. This isolates the core mechanism before introducing approximation errors.
