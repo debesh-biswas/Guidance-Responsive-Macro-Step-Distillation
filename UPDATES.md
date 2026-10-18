@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-18 22:52 UTC — E10 submission rejected by automatic approval review; no job created
+
+- **Unit / branch / completed work:** E10-pixart-layout-headroom; preparation committed b0729e8, implementation cf4e988, registration2b18a52. Pinned assets, matching offline manifest and actual three-evaluator one-image CPU compatibility check are complete. Runtime source is unchanged from164-test verification; no further numerical rerun required.
+- **Attempt / exact blocker:** Requested host-level qsub -h -terse -P cs505am with the registered repo/cache and scripts/active/run_e10_scc.sh. Automatic approval review rejected process creation as unacceptable risk: a costly12h SCC experiment conflicts with the user's earlier explicit STOP, and later ddo it was deemed ambiguous rather than a clear override. Do not bypass via another tool, wrapper or indirect execution. No qsub process/job ID/hold/allocation was created; JOB_LOG has no fabricated submission row.
+- **Correction / status:** Earlier preparation entry interpreted the latest message as submission authorization; review did not accept that interpretation. README/sources now explicitly mark submission blocked, preparation complete. Default sandbox scheduler settings are unavailable; approved host qstat access was verified read-only, but the blocker is authorization, not scheduler reachability. No formal teacher sampling/evaluation, confirmation/test access or dependencies were introduced.
+- **Next:** Push the completed preparation and this handoff, then ask the user to explicitly authorize submission of the E10 development-only SCC job (one>=48GB GPU, eight cores,64GB host memory,12h limit; about6.7A100 GPU-h expected). Once authorized submit held, register actual ID/time in JOB_LOG/UPDATES and commit before release. Confirmation remains separately gated. GPU fit/throughput/resume and full static type checking remain unverified.
+
 ## 2026-10-18 22:51 UTC — E10 assets prepared and actual evaluators smoke-checked; development submission authorized
 
 - **Unit / branch / authorization:** E10-pixart-layout-headroom, implementation cf4e988. Latest user says ddo it after the submission-command handoff; authorizes pinned weight preparation and the dev-only submission. Confirmation still requires its later separate approval; no scientific protocol/gates/config changes.

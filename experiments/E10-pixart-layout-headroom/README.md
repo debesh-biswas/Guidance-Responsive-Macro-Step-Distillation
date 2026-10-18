@@ -6,7 +6,7 @@ The isolated package is `src/guidance_benchmark/pixart/layout/`. `protocol.py` f
 
 ## Preparation verified
 
-The user authorized preparation/submission after the implementation handoff. Pinned evaluator assets are now cached, full hashes are committed in [asset-manifest.json](asset-manifest.json), and online preparation matches offline preflight. A one-image synthetic CPU check of the actual local evaluator weights passed; see [preparation.json](preparation.json). The following commands reproduce preparation. It downloads only pinned public files, installs no packages and makes no model calls. Metadata/model licensing caveats remain in [sources.md](sources.md). Full SHA256s are computed before formal model loading. Missing assets fail locally, with no live download or model fallback inside the batch job.
+The later user instruction authorized preparation; an attempted development submission was blocked by automatic approval review because the earlier explicit STOP was not clearly overridden. No job was created. Pinned evaluator assets are now cached, full hashes are committed in [asset-manifest.json](asset-manifest.json), and online preparation matches offline preflight. A one-image synthetic CPU check of the actual local evaluator weights passed; see [preparation.json](preparation.json). The following commands reproduce preparation. It downloads only pinned public files, installs no packages and makes no model calls. Metadata/model licensing caveats remain in [sources.md](sources.md). Full SHA256s are computed before formal model loading. Missing assets fail locally, with no live download or model fallback inside the batch job.
 
 ```bash
 export HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache
@@ -19,7 +19,7 @@ export PYTHONPATH=src
 
 ## Submission boundary
 
-The user has authorized development submission. The prepared default script runs calibration and the complete selection grid, then stops. It never opens confirmation. It requests one >=48GB GPU, eight allocated cores, 64GB total host memory and 12h, with begin/end/abort email to dbeeby@bu.edu. Actual 48GB fit and guidance/evaluator throughput are unverified. The first newly generated image in each generator session also checks the real teacher against the pinned upstream zero-guidance sampler; its additional technical forwards/time are logged separately from the scientific arm counts and fit within the budget overhead allowance. A mismatch stops the run.
+**Submission is blocked pending explicit superseding approval.** Automatic review rejected the submission attempt because “do it” was considered ambiguous against the original STOP. The prepared default script runs calibration and the complete selection grid, then stops. It never opens confirmation. It requests one >=48GB GPU, eight allocated cores, 64GB total host memory and 12h, with begin/end/abort email to dbeeby@bu.edu. Actual 48GB fit and guidance/evaluator throughput are unverified. The first newly generated image in each generator session also checks the real teacher against the pinned upstream zero-guidance sampler; its additional technical forwards/time are logged separately from the scientific arm counts and fit within the budget overhead allowance. A mismatch stops the run.
 
 ```bash
 qsub -P cs505am \
