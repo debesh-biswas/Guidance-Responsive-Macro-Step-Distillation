@@ -1,0 +1,39 @@
+{
+  "prepared_utc": "2026-10-18T22:51:56.978778+00:00",
+  "authorization": "User: ddo it, after implementation/submission-command handoff; preparation and development submission authorized; confirmation remains closed",
+  "implementation_commit": "cf4e988",
+  "asset_manifest_sha256": "533175eeec0dac6006588800338366c02b7a784c11688d52f3f7c9a1d8a5c6e1",
+  "offline_preflight_matches_fetch": true,
+  "cpu_check": {
+    "status": "passed",
+    "input": "one synthetic 512x512 constant RGB image",
+    "samples": 1,
+    "device": "cpu",
+    "dtype": "float32",
+    "detector": "local pinned weights, processor and all80 labels compatible",
+    "clip_feature_shape": [
+      1,
+      512
+    ],
+    "inception_feature_shape": [
+      1,
+      2048
+    ],
+    "all_outputs_finite": true,
+    "scientific_scores_reported": false,
+    "teacher_called": false,
+    "real_dataset_read": false,
+    "seconds": 4.45875377592165
+  },
+  "cpu_check_source_sha256": "155f8accd0ea13a1900a90c4ec4f204aaa9aad787bcd9c5cfe03f470c1efb84f",
+  "cpu_check_log_sha256": "f676b7a93143b48dfeb8b2df2ecb35f901b6da369ec144af07d6c2eeb097e779",
+  "cpu_budget": {
+    "cores": 2,
+    "interop_threads": 1,
+    "verification_processes": "sequential"
+  },
+  "formal_sampling_started": false,
+  "confirmation_read": false,
+  "test_data_read": false,
+  "new_dependencies": false
+}
