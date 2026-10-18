@@ -1,6 +1,6 @@
 # M2: pinned PixArt/GAD setup
 
-STATUS: infrastructure prepared; GPU smoke and measured actuals pending user submission.
+STATUS: completed infrastructure smoke; see [generated results](summary.md). Historical preparation and pre-run notes below are retained.
 Registered protocol: [spec.md](spec.md). Background: [DOC2](../../docs/research/gad/README.md).
 No layout guidance, response-model training or scientific quality comparison belongs to M2.
 
@@ -88,7 +88,7 @@ On genuine CUDA OOM only, cumulatively try precomputed T5,8-bit Adam, gradient c
 
 Ignored outputs under `results/M2-pixart-gad-setup/`: run.json, attempts.json, preflight.json, run-source.json, smoke-train.jsonl, attempt-N/{gad,tdm}/{resolved,timing,outcome}.json, atomic checkpoint slots/pointers; samples/{teacher,gad,tdm}/000–007.png plus per-image metadata and one eight-tile grid per role, samples/comparison.png and sampling.json. Node driver is printed by nvidia-smi in the scheduler log. Deterministic algorithms run in warn-only mode, with cuDNN benchmarking disabled; remaining kernel nondeterminism is possible and warnings remain in logs. Resubmitted scheduler IDs and prior run summaries remain in job_history and the attempt ledger. No scientific quality metrics are computed. Keep JOB_LOG.md current once the user provides the actual scheduler ID; record actual duration/GPU on completion.
 
-Offline tests cover split determinism/leak rejection, box/matching boundaries, preparation idempotency/corruption rejection, atomic pointer interruption, fingerprint/hash rejection, CPU two-model/optimizer/RNG recovery, cached embeddings, fallback ordering and sampler/instrumentation invariants. Real CUDA training, OOM fallbacks, FP16 resume, node-driver compatibility and generated image pipelines remain unverified until the user-submitted job. M2 stays unmerged and E10 unstarted until actuals are reviewed.
+Offline tests cover split determinism/leak rejection, box/matching boundaries, preparation idempotency/corruption rejection, atomic pointer interruption, fingerprint/hash rejection, CPU two-model/optimizer/RNG recovery, cached embeddings, fallback ordering and sampler/instrumentation invariants. Real CUDA training, OOM fallbacks, FP16 resume, node-driver compatibility and generated image pipelines remain unverified until the user-submitted job. M2 actuals are now recorded in the generated summary; E10 still needs its own approved specification.
 
 ## Job8153591 infrastructure repair and reattempt
 

@@ -1,0 +1,24 @@
+{
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_hours": 0.3575,
+  "job_id": "8157531",
+  "latency": {
+    "gad": {
+      "mean_seconds": 0.14555623139312956,
+      "n": 8,
+      "sample_std_seconds": 0.001632453885276081
+    },
+    "tdm": {
+      "mean_seconds": 0.14456489201984368,
+      "n": 8,
+      "sample_std_seconds": 0.002379722053643164
+    },
+    "teacher": {
+      "mean_seconds": 1.4867348131083418,
+      "n": 8,
+      "sample_std_seconds": 0.1587717851048113
+    }
+  },
+  "source_sha256": "2b0e11c152fad1c947e57826780d8655fc63f1f6984886d76495ac4c2f7cb51f",
+  "wallclock_seconds": 1287
+}

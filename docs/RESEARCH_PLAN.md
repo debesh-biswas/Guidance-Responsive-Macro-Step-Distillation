@@ -11,7 +11,7 @@ handoff fails; DDPM remains below the teacher floor. See
 standard-deviation discrepancy and explicit reopening conditions.
 
 The next active direction is **PixArt-α real-image layout guidance — spec pending**.
-M2 setup/timing must precede a registered teacher headroom gate; a real-image
+M2 setup/timing is complete ([generated summary](../experiments/M2-pixart-gad-setup/summary.md)); a registered teacher headroom gate is next. A real-image
 oracle-state response study follows only if that gate passes. No new scientific
 run or confirmation access is authorized by this roadmap.
 
@@ -91,8 +91,9 @@ run or confirmation access is authorized by this roadmap.
    teacher epochs. Reopening requires the bounded new protocol and relevance
    conditions in [decision0001](decisions/0001-close-mnist-track.md). Never weaken
    or reopen earlier gates retrospectively.
-13. **PixArt-α real-image track — spec pending:** prepare M2's pinned environment,
-   provenance, prompt splits, schedule account and SCC timing/memory smoke.
+13. **PixArt-α real-image track — headroom spec pending:** M2's pinned environment,
+   provenance, prompt splits, schedule account and SCC timing/memory smoke are complete.
+   See the generated M2 summary for all failures, successful fallback and skipped FP16 updates.
    Register E10 layout headroom only after that evidence and user threshold
    approval. Its selection/confirmation policy must be frozen before execution;
    response learning follows only a passing headroom gate.

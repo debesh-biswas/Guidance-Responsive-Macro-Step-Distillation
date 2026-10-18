@@ -1,6 +1,6 @@
 # M2: PixArt-α/GAD reproducible setup and timing smoke
 
-STATUS: registered infrastructure protocol; no formal scientific comparison.
+STATUS: completed infrastructure smoke; frozen protocol below retained. See summary.md and jobs/8157531.json. No formal scientific quality comparison.
 
 ## Scope and acceptance
 

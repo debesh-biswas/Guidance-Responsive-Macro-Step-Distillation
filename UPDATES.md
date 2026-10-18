@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-18 15:04 UTC — M2 closure ready for merge
+
+- **Work unit / branch:** M2-pixart-gad-setup, result record f2f52f9; remote main verified238afd2. User asks next/finish, authorizing completion of this unit before E10.
+- **Closure:** Generated summary.md/planning.json from committed jobs/8157531.json using experiments/M2-pixart-gad-setup/summarize.py. Update README/STAGES/research plan and M2 status header to reflect completed infrastructure, pending scientific headroom. Preserve all registered protocol content and every failure/FP16-skip caveat. Teacher denoising mean/sample-std across eight prompts1.486735/0.158772s, explicitly not training-seed uncertainty. No new scientific quality claim.
+- **Verification:** Final full suite140 passed107.130s under sequential two-core guard; includes report units/sample-std/error regression. Ruff lint/format/annotation presence and diff pass. verification-merge.json records source/log hashes. Full static type checker unavailable. No source changes since that suite except documentation/evidence; no new model calls, dependencies, archive reads or SCC jobs.
+- **Acceptance / limits:** Both smoke conditions and three role grids/combined grid complete; prior139-test/real CPU bootstrap and atomic recovery checks retained. Twenty iterations mean17 applied student updates per arm; three OOM attempts retained. CUDA interruption/resume and48GB-card fit remain unverified, acceptable disclosed infrastructure limitations rather than quality claims.
+- **Next:** Commit closure, merge main with explicit merge commit, verify identical tree, record merge reference and push. Only then allocate E10 from clean main and draft its spec for mandatory threshold approval; do not register/implement/run E10 yet.
+
 ## 2026-10-18 05:31 UTC — M2 smoke job8157531 completed; timing and grids collected
 
 - **Work unit / branch:** M2-pixart-gad-setup, executed clean4b68f244134599aa0890f1a7a360621e646171bf. Status/results collection only; no model calls, training, sampling, new jobs, protected data or dependencies.
