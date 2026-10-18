@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT_ONLY_NOT_REGISTERED",
+  "checked_at": "2026-10-18T22:03:51.608212+00:00",
+  "checks": [
+    "local Markdown links resolve",
+    "80 COCO/detector labels match with six explicit aliases",
+    "budget counts and M2 timing source hash match",
+    "draft/unapproved and ddof1 markers present",
+    "full-interval window includes start plus four hidden steps;15744 backward-call maximum matches spec"
+  ],
+  "models_loaded": 0,
+  "new_jobs": 0,
+  "confirmation_opened": false,
+  "evaluator_weights_downloaded": false,
+  "code_implementation_started": false,
+  "draft_sha256": {
+    "experiments/E10-pixart-layout-headroom/budget.json": "456a1e272a60f999eba52e3b9b32697fbad4b1f435dc5ee0cf7a88a4975cd581",
+    "experiments/E10-pixart-layout-headroom/detector-label-map.json": "623a24d430826d0c45d6dab790f10b1df29a63740393d54124dd8d4b8615f344",
+    "experiments/E10-pixart-layout-headroom/sources.md": "931ae224190003f5e664c091234115ae84318312102c2efa27c732982ecb40d0",
+    "experiments/E10-pixart-layout-headroom/spec.md": "a3d01da096a76e57b137b351151373e54216abad3f8c5b71a31fd567aac77876"
+  }
+}

@@ -1,0 +1,24 @@
+# E10 draft provenance and primary sources
+
+STATUS: proposed sources, not an approved or executed evaluator configuration. No evaluator weights or Python dependencies downloaded/installed for this draft.
+
+## Guidance and metrics literature
+
+- Minghao Chen, Iro Laina and Andrea Vedaldi. **Training-Free Layout Control With Cross-Attention Guidance**, WACV2024,5343–5353. [CVF](https://openaccess.thecvf.com/content/WACV2024/html/Chen_Training-Free_Layout_Control_With_Cross-Attention_Guidance_WACV_2024_paper.html), [arXiv2304.03373](https://arxiv.org/abs/2304.03373). Supports the principle of training-free backward guidance from cross-attention. E10's all-block PixArt energy, RMS update and fixed grid are our declared adaptation.
+- Jinheng Xie et al. **BoxDiff: Text-to-Image Synthesis with Training-Free Box-Constrained Diffusion**, ICCV2023,7452–7461. [CVF](https://openaccess.thecvf.com/content/ICCV2023/html/Xie_BoxDiff_Text-to-Image_Synthesis_with_Training-Free_Box-Constrained_Diffusion_ICCV_2023_paper.html), [arXiv2307.10816](https://arxiv.org/abs/2307.10816), [official code](https://github.com/Sierkinhane/BoxDiff). Related training-free box constraints; E10 does not reproduce its full constraint combination. No BoxDiff code vendored.
+- Mikołaj Bińkowski et al. **Demystifying MMD GANs**, ICLR2018. [arXiv1801.01401](https://arxiv.org/abs/1801.01401). Source for Kernel Inception Distance. E10 explicitly labels its torchvision ImageNet feature variant and does not compare absolute scores with other feature implementations.
+- **DETRs Beat YOLOs on Real-time Object Detection**, CVPR2024. [arXiv2304.08069](https://arxiv.org/abs/2304.08069), [official RT-DETR repository](https://github.com/lyuwenyu/RT-DETR). Supports the independent closed-vocabulary detector choice; no published detector accuracy is substituted for E10 calibration.
+- Alec Radford et al. **Learning Transferable Visual Models From Natural Language Supervision**, ICML2021. [arXiv2103.00020](https://arxiv.org/abs/2103.00020), [official CLIP repository](https://github.com/openai/CLIP). E10 defines raw normalized-feature cosine, not a softmax accuracy score.
+
+## Proposed frozen assets
+
+| Asset | Immutable revision / identifier | Provenance and licence |
+|---|---|---|
+|RT-DETR|PekingU/rtdetr_r50vd,`df939e661d8c52e80608d1ec566561aabd25a4e7`|[Pinned model card](https://huggingface.co/PekingU/rtdetr_r50vd/blob/df939e661d8c52e80608d1ec566561aabd25a4e7/README.md) declares Apache2; [official source licence](https://github.com/lyuwenyu/RT-DETR/blob/main/LICENSE) Apache2. Model/processor via Transformers4.57.1. Repo HEAD independently resolved with git ls-remote; only its small config fetched. No weights fetched.|
+|CLIP alignment|openai/clip-vit-base-patch32,`3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`|[Pinned conversion card](https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/README.md), [upstream MIT licence](https://github.com/openai/CLIP/blob/main/LICENSE). The conversion card lacks a separate licence field; preserve upstream notices and confirm conversion/weight provenance before formal use. No independent licence for the conversion is asserted here. Repo revision resolved read-only; no weights fetched.|
+|Inception feature model|torchvision0.23.0, Inception_V3_Weights.IMAGENET1K_V1; `inception_v3_google-0cc3c7bd.pth`|[Pinned source](https://github.com/pytorch/vision/blob/v0.23.0/torchvision/models/inception.py), [versioned preprocessing](https://docs.pytorch.org/vision/0.23/models/generated/torchvision.models.inception_v3.html), [code BSD3 licence](https://github.com/pytorch/vision/blob/v0.23.0/LICENSE). Code licence is not a blanket relicensing of ImageNet or third-party weights; retain upstream model/data terms. No ImageNet images used/downloaded. Weight full SHA remains to be recorded after approved download; source pins its URL/hash prefix.|
+|Teacher, T5, tokenizer, VAE, GAD source, COCO annotation prompts|Exactly M2 pins|See [project provenance](../../docs/PROVENANCE.md), [M2 config](../../configs/pixart/m2.json) and [prompt manifest](../M2-pixart-gad-setup/prompt-manifest.json). No new training data or test archives.|
+
+[detector-label-map.json](detector-label-map.json) records the fetched pinned config's SHA and all80 mappings, derived from sorted COCO category IDs in M2's original val annotation metadata. It explicitly resolves six naming differences. This reads category metadata, not confirmation records or images.
+
+Before formal submission, resolve any licence/provenance uncertainty and persist actual weight/config/processor SHA256 values in the approved asset manifest. Missing/incompatible files stop execution; no fallback to a different model, mutable main revision or live download inside a job. Additional packages still require user approval. These source notes authorize no download of model weights or experiment execution.
