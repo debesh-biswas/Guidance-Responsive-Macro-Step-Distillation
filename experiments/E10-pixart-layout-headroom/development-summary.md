@@ -17,7 +17,7 @@ Confirmation remains closed. Only a separately authorized confirmation run of th
 
 Reviewed selection SHA256: `da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388`.
 
-All arms and failed gates are preserved in [development-summary.json](development-summary.json). Full seed/diagnostic reports remain at `results/E10-pixart-layout-headroom/report.json` and `report.md`, with hashes in the summary.
+All arms and failed gates are preserved in [development-summary.json](development-summary.json). Full seed/diagnostic reports remain at `results/E10-pixart-layout-headroom/development-archive/report.json` and `development-archive/report.md`, with hashes in the summary.
 
 | Arm | CSR mean | CLIP ratio | KID excess | Failed gates |
 |---|---:|---:|---:|---|

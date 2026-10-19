@@ -5,11 +5,11 @@
   "source_dirty": false,
   "collected_utc": "2026-10-19T15:19:35.758080+00:00",
   "source_files": {
-    "results/E10-pixart-layout-headroom/run.json": "68c7f82b9ec6c3384b5503396fce274b6bcc631fb598fe7d432bb4aefa6fb4a3",
-    "results/E10-pixart-layout-headroom/report.json": "da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388",
-    "results/E10-pixart-layout-headroom/report.md": "641e55c86e86d529455065037651035341bbf9d3e25196c39d94c24470528423",
-    "results/E10-pixart-layout-headroom/calibration.json": "ea00e3dbcb41dd688c68ff4bb42684f218d8e237d9a48f2d29cc1afc1b825cb0",
-    "results/E10-pixart-layout-headroom/selection.json": "da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388"
+    "results/E10-pixart-layout-headroom/development-archive/run.json": "68c7f82b9ec6c3384b5503396fce274b6bcc631fb598fe7d432bb4aefa6fb4a3",
+    "results/E10-pixart-layout-headroom/development-archive/report.json": "da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388",
+    "results/E10-pixart-layout-headroom/development-archive/report.md": "641e55c86e86d529455065037651035341bbf9d3e25196c39d94c24470528423",
+    "results/E10-pixart-layout-headroom/development-archive/calibration.json": "ea00e3dbcb41dd688c68ff4bb42684f218d8e237d9a48f2d29cc1afc1b825cb0",
+    "results/E10-pixart-layout-headroom/development-archive/selection.json": "da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388"
   },
   "calibration": {
     "status": "completed",
@@ -1913,5 +1913,6 @@
   },
   "confirmation_authorized": false,
   "confirmation_run": false,
-  "final_scientific_outcome": null
+  "final_scientific_outcome": null,
+  "development_archive_manifest": "experiments/E10-pixart-layout-headroom/development-archive-manifest.json"
 }
