@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-10-19 01:45 UTC — E10 job8174997 submitted after explicit STOP override; registration hold pending release
+
+- **Unit / branch / authority:** E10-pixart-layout-headroom. User explicitly says Submit E10 now; override the earlier STOP, resolving the automatic-review blocker. Applies only to registered development; confirmation and all official test data remain closed. No gate/config/source/model change.
+- **Submission:** qsub -h -terse -P cs505am with approved absolute repo/HF_HOME and scripts/active/run_e10_scc.sh returned job8174997. Clean submission HEAD 53c01fa; authoritative submitted time 2026-10-18T21:43:34-04:00 / 2026-10-19T01:43:34+00:00. JOB_LOG.md and jobs/8174997.json record scheduler fields, resources, estimate and pending actuals. Initial hold only until this metadata commit is clean; then qrls8174997.
+- **Verified allocation request:** cs505am, one GPU>=48GB,8 slots (omp8),8GB/core,43200s walltime, begin/end/abort email dbeeby@bu.edu (abe). GPU type/node/start/end/runtime are pending, not inferred. Fresh default output root results/E10-pixart-layout-headroom; log runs/grmd-e10.o8174997. No duplicate E10 job was present.
+- **Verification:** All164-test runtime source hashes still match the committed verification record, prepared actual-evaluator CPU smoke passed, script syntax and clean source checked. No numerical rerun or new dependency needed for scheduler metadata. The first metadata-collection attempt used host Python without zoneinfo and exited before writing; rerunning the same read-only collector with .venv Python3 succeeded without another submission.
+- **Runtime / recovery:** Generated development estimate 6.692289 A100 GPU-h excluding queue;12h requested, other cards/actual throughput unmeasured. Atomic image-level validation/resume, per-image provenance and attempt history are enabled. No background log monitoring. Do not open confirmation automatically even if selection passes.
+- **Next:** Commit this job registration, release the hold, verify scheduler release once and publish branch. Report ID and approximately7h check-in after begin email. On a later user status request collect actual GPU/start/end/runtime and reports, updating JOB_LOG; do not silently rerun failures or submit follow-on jobs.
+
 ## 2026-10-18 22:52 UTC — E10 submission rejected by automatic approval review; no job created
 
 - **Unit / branch / completed work:** E10-pixart-layout-headroom; preparation committed b0729e8, implementation cf4e988, registration2b18a52. Pinned assets, matching offline manifest and actual three-evaluator one-image CPU compatibility check are complete. Runtime source is unchanged from164-test verification; no further numerical rerun required.

@@ -1,0 +1,42 @@
+{
+  "job_id": "8174997",
+  "status_at_registration": "hqw",
+  "submitted_local": "2026-10-18T21:43:34-04:00",
+  "submitted_utc": "2026-10-19T01:43:34+00:00",
+  "registered_utc": "2026-10-19T01:44:59.987802+00:00",
+  "branch": "E10-pixart-layout-headroom",
+  "submission_commit": "53c01fa76b7669910b39156ed11584bbb582fb73",
+  "protocol_commit": "2b18a52",
+  "implementation_commit": "cf4e988",
+  "preparation_commit": "b0729e8",
+  "authorization": "Submit E10 now; override the earlier STOP.",
+  "scheduler_fields": {
+    "job_number": "8174997",
+    "submission_time": "Sun Oct 18 21:43:34 2026",
+    "owner": "dbeeby",
+    "hard resource_list": "gpu_compute_capability=3.5,nvlink=FALSE,gpu_memory=48G,mem_per_core=8G,gpus=1,h_rt=43200",
+    "mail_options": "abe",
+    "mail_list": "dbeeby@bu.edu",
+    "job_name": "grmd-e10",
+    "script_file": "scripts/active/run_e10_scc.sh",
+    "parallel environment": "omp8 range: 8",
+    "project": "cs505am"
+  },
+  "requested": {
+    "gpus": 1,
+    "min_gpu_memory": "48G",
+    "cores": 8,
+    "memory_per_core": "8G",
+    "walltime_seconds": 43200
+  },
+  "output_root": "results/E10-pixart-layout-headroom",
+  "scheduler_log": "runs/grmd-e10.o8174997",
+  "estimated_a100_hours": 6.692288972071683,
+  "start_utc": null,
+  "end_utc": null,
+  "actual_gpu": null,
+  "actual_runtime_seconds": null,
+  "confirmation_authorized": false,
+  "release": "qrls after clean job-registration commit",
+  "source_clean_at_submission": true
+}

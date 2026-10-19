@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8174997 — E10 PixArt teacher layout-headroom development
+
+- **Description:** Frozen192-image unguided calibration, followed only if evaluator stability passes by33-arm selection (16 single,16 five-time-window, unguided), three generation seeds5161/5167/5171 and independent-noise references. No training; no confirmation or test access.
+- **Branch / commits:** E10-pixart-layout-headroom; registered2b18a52, implementation cf4e988, prepared assets b0729e8, clean submission HEAD 53c01fa. Runtime source hashes match committed164-test verification; run.json captures actual clean execution HEAD after this registration commit.
+- **Authorization:** User explicitly said Submit E10 now; override the earlier STOP. This overrides the earlier submission boundary for development only.
+- **SCC project:** cs505am.
+- **Submitted:** 2026-10-18T21:43:34-04:00 / 2026-10-19T01:43:34+00:00, verified scheduler time. Initial user hold is only for committing this job registration; release immediately after clean metadata commit.
+- **Status at registration:** hqw (submitted with temporary registration hold); no actual start/end or GPU assignment yet. No background monitoring.
+- **Requested resources:** One GPU>=48GB, eight allocated batch cores (scheduler omp8, range8),8GB/core (64GB total),12h walltime. Verified scheduler hard resources: gpu_compute_capability=3.5,nvlink=FALSE,gpu_memory=48G,mem_per_core=8G,gpus=1,h_rt=43200.
+- **Estimated duration:** About 6.7 A100 GPU-hours after start, excluding queue time; real E10 gradient/evaluator throughput and slower48GB cards remain unmeasured. Check around7h after the begin email. A12h cutoff can be resumed from validated image-level checkpoints.
+- **Started / ended / actual runtime:** Pending scheduler execution/accounting.
+- **GPU / execution host:** Pending allocation; fill actual GPU and runtime when available after execution.
+- **Recovery:** Atomic per-image PNG/endpoint/feature/JSON with checksum pointers; same-root resume validates source/config/model/input/software fingerprints and skips only intact committed units. No automatic resubmission or silent grid reduction.
+- **Email:** Begin/end/abort to dbeeby@bu.edu; scheduler mail_options=abe verified.
+- **Environment / config:** .venv-t2i; HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache; all weights cached/offline with committed asset-manifest.json. No new dependencies or CUDA module. Formal batch uses its allocated8 cores and one PyTorch inter-op thread; interactive verification used sequential2-core guard.
+- **Output root / reports:** results/E10-pixart-layout-headroom; run.json, fingerprint.json, units/, calibration.json, selection.json, report.json and report.md. Scientific reports pending. Script scripts/active/run_e10_scc.sh; scheduler output runs/grmd-e10.o8174997.
+- **Verification / limits:**164 offline tests passed; actual three-evaluator CPU compatibility check on one synthetic image passed; file-hash preflight matched offline. CUDA zero-equivalence,48GB fit, real throughput and actual CUDA interruption/resume remain unverified. Unit remains on its experiment branch, unmerged pending results.
+
 ## Job 8157531 — M2 retry with disabled-tracker repair
 
 - **Description:** Both20-update GAD/plain-TDM timing/memory smoke arms, then eight fixed selection prompts with teacher/public GAD/tiny-trained TDM. Includes usable-memory guard and disabled-tracker fixes; no scientific setting changes.

@@ -1,6 +1,6 @@
 # E10 registered provenance and primary sources
 
-STATUS: evaluator configuration registered by user approval in2b18a52; preparation is verified; development submission remains blocked pending explicit approval. Pinned evaluator weights are cached and their full SHA256s are in [asset-manifest.json](asset-manifest.json). No Python dependencies were installed. Pinned local APIs/tokenizer were checked with a tiny randomly initialized CPU fixture; this is not a pretrained-evaluator validation.
+STATUS: evaluator configuration registered by user approval in2b18a52; preparation is verified; explicit user override authorized development job8174997. Pinned evaluator weights are cached and their full SHA256s are in [asset-manifest.json](asset-manifest.json). No Python dependencies were installed. Pinned local APIs/tokenizer were checked with a tiny randomly initialized CPU fixture; this is not a pretrained-evaluator validation.
 
 ## Guidance and metrics literature
 
@@ -21,7 +21,7 @@ STATUS: evaluator configuration registered by user approval in2b18a52; preparati
 
 [detector-label-map.json](detector-label-map.json) records the fetched pinned config's SHA and all80 mappings, derived from sorted COCO category IDs in M2's original val annotation metadata. It explicitly resolves six naming differences. This reads category metadata, not confirmation records or images.
 
-Before formal submission, resolve any licence/provenance uncertainty and persist actual weight/config/processor SHA256 values in the approved asset manifest. Missing/incompatible files stop execution; no fallback to a different model, mutable main revision or live download inside a job. Additional packages still require user approval. The later user instruction was sufficient for weight preparation, but automatic approval review rejected the attempted development submission against the original STOP. Explicit superseding submission approval is pending. These source notes do not authorize confirmation or any protocol change.
+Before formal submission, resolve any licence/provenance uncertainty and persist actual weight/config/processor SHA256 values in the approved asset manifest. Missing/incompatible files stop execution; no fallback to a different model, mutable main revision or live download inside a job. Additional packages still require user approval. The later user instruction was sufficient for weight preparation, but automatic approval review rejected the attempted development submission against the original STOP. The user subsequently supplied an explicit STOP override and development job8174997 was submitted; confirmation is still not authorized. These source notes do not authorize confirmation or any protocol change.
 
 ## Preparation review
 
