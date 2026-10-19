@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-19 22:30 UTC — E10 confirmation job8193396 submitted; metadata hold pending release
+
+- **Unit / branch / authorization:** E10-pixart-layout-headroom. Separate user confirmation approval is recorded in confirmation-request.json; reviewed choice window-1-0.30, selection SHAda781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388, approval refe10-confirmation-20261019T222758Z-user-do-it. No new settings/gates, training or official-test access authorized.
+- **Submission / provenance:** qsub -h -terse -P cs505am returned8193396, submitted2026-10-19T18:29:23-04:00 /2026-10-19T22:29:23+00:00 from clean 492784a. jobs/8193396.json and JOB_LOG record actual scheduler metadata. qstat verifies exact approval/SHA environment, cs505am, one>=48GB GPU/eight cores/64GB host memory/12h, abe email dbeeby@bu.edu, temporary hqw hold. No duplicate E10 job was present. Actual GPU/start/end/runtime pending.
+- **Scope / recovery:** Only128 confirmation rows, new seeds8111/8117/8123, selected/unguided/independent reference,1152 images; no re-selection or dev rerun. Runtime gates the first opening and records authorized file SHA/time. Atomic validated image/score checkpoints and same run fingerprint retained. Original development files archived and hash-checked; no confirmation contents opened during local preparation or registration.
+- **Verification / budget:** Existing164-test core/source fingerprints unchanged; two new launcher argv/failure tests pass, shell/lint/diff checks pass. Generated actual-L40S estimate 37.22min with factor-two allowance, operational estimate30–60min after start; original A100 planning allowance1.070449GPU-h,12h cap. No background monitoring or new dependency.
+- **Next:** Commit this registration, release8193396, verify queue state once and publish branch. On user status request fill actualGPU/start/end/runtime and collect the immutable confirmation outcome. A confirmed window supports full_guidance_only, never hidden_intervention_viable; confirmation failure is no_useful_control/confirmation_failed, with no fallback. No subsequent job or experiment automatically.
+
 ## 2026-10-19 22:27 UTC — E10 selected-window confirmation authorized and prepared
 
 - **Unit / branch / authority:** E10-pixart-layout-headroom; development result0e04f94 after completed job8174997. User says do it directly after the proposal for a separately approved confirmation run on fresh held-out prompts. Approval reference e10-confirmation-20261019T222758Z-user-do-it; authorizes only the registered selected-window confirmation, not training, tuning, reselection or official test access.

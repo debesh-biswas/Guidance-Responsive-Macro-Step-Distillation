@@ -4,6 +4,24 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8193396 — E10 frozen-window held-out confirmation
+
+- **Description:** Confirm only frozen window-1-0.30 versus unguided and independent-noise teacher reference on128 held-out prompts × three new seeds8111/8117/8123 (1152 images). No grid, tuning, reselection or training. Official test data never read.
+- **Authorization / frozen choice:** User says do it directly after the proposed separately approved confirmation run. Approval reference e10-confirmation-20261019T222758Z-user-do-it; reviewed selection SHAda781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388. Original calibration thresholds/quality gates stay fixed.
+- **Branch / commits:** E10-pixart-layout-headroom; registered2b18a52, development source d6c0f78, launcher/preparation 492784a. Clean submission; actual execution commit recorded in run.json after this metadata commit.
+- **SCC project:** cs505am.
+- **Submitted:** 2026-10-19T18:29:23-04:00 / 2026-10-19T22:29:23+00:00, authoritative scheduler time. Temporary hqw registration hold will be released immediately after clean metadata commit.
+- **Status at registration:** Submitted/held for metadata; no actual start/end or GPU assignment yet. No background monitoring.
+- **Requested resources:** One GPU>=48GB, eight allocated cores,8GB/core (64GB total),12h maximum. Verified scheduler hard resources: h_rt=43200,nvlink=FALSE,gpu_compute_capability=3.5,gpus=1,mem_per_core=8G,gpu_memory=48G.
+- **Estimated duration:** About30–60min on a GPU comparable to development's L40S, excluding queue time; observed-latency generation estimate 1116.458s and factor-two allowance 37.22min. Other-card/confirmation overhead unmeasured; original registered A100 confirmation allowance 1.070449GPU-h. Check about1h after begin email.
+- **Started / ended / actual runtime:** Pending execution/accounting.
+- **GPU / execution host:** Pending allocation; fill actual hardware/runtime after completion.
+- **Recovery:** Same validated run fingerprint; atomic per-image generation/score checkpoints, frozen confirmation authorization and opening metadata, no automatic resubmission/reselection. Source/config/model/input mismatch rejects resume. Existing development reports archived with hashes before confirmation updates current report/run files.
+- **Email:** Begin/end/abort to dbeeby@bu.edu; abe verified.
+- **Environment / outputs:** Existing .venv-t2i and cached offline models; HF_HOME /projectnb/cs505am/students/dbeeby/hf_cache; no dependencies/modules added. Root results/E10-pixart-layout-headroom; confirmation*.json, units/confirmation/, current report.json/.md and appended run.json. Original development-archive/ preserved. Scheduler log runs/grmd-e10-confirm.o8193396.
+- **Verification / limits:** Original164-test model/runtime sources unchanged; two new launcher subprocess tests pass with exact confirm args and fail-before-Python on missing approval/SHA. Shell syntax/lint pass. Guarded runtime alone opens confirmation after verifying frozen passing selection and SHA. Actual interrupted CUDA resume still untested.
+- **Decision rule:** Pass => full_guidance_only (negative for the single-intervention premise); failure => no_useful_control with confirmation_failed. No replacement setting or response experiment follows automatically.
+
 ## Job 8174997 — E10 PixArt teacher layout-headroom development
 
 - **Description:** Frozen192-image unguided calibration, followed only if evaluator stability passes by33-arm selection (16 single,16 five-time-window, unguided), three generation seeds5161/5167/5171 and independent-noise references. No training; no confirmation or test access.
