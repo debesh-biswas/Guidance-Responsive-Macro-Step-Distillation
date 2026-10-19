@@ -1,6 +1,6 @@
 # Guidance-Responsive Distillation: Project Stages
 
-Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt infrastructure [M2 is complete](experiments/M2-pixart-gad-setup/summary.md); the next real-image gate is [E10 layout headroom](experiments/E10-pixart-layout-headroom/spec.md), registered and implemented with formal execution awaiting approval. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
+Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt infrastructure [M2 is complete](experiments/M2-pixart-gad-setup/summary.md); [E10 layout headroom](experiments/E10-pixart-layout-headroom/confirmation-summary.md) reports full_guidance_only after held-out confirmation. Its registered next step is a guidance/novelty decision review before response work. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
 
 This is the rough order of work. Use Plan mode later to turn each stage into a detailed plan. The original concept is in [Writeup.md](Writeup.md).
 

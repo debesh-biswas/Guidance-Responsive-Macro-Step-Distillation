@@ -11,16 +11,20 @@ status, and report paths after it leaves the scheduler.
 - **Branch / commits:** E10-pixart-layout-headroom; registered2b18a52, development source d6c0f78, launcher/preparation 492784a. Clean submission; actual execution commit recorded in run.json after this metadata commit.
 - **SCC project:** cs505am.
 - **Submitted:** 2026-10-19T18:29:23-04:00 / 2026-10-19T22:29:23+00:00, authoritative scheduler time. Temporary hqw registration hold will be released immediately after clean metadata commit.
-- **Status at registration:** Submitted/held for metadata; no actual start/end or GPU assignment yet. No background monitoring.
+- **Status:** Completed successfully; qacct failed0/exit_status0, immutable confirmation_pass=true, registered result full_guidance_only. Temporary registration hold was released after fed1321; no background monitoring.
 - **Requested resources:** One GPU>=48GB, eight allocated cores,8GB/core (64GB total),12h maximum. Verified scheduler hard resources: h_rt=43200,nvlink=FALSE,gpu_compute_capability=3.5,gpus=1,mem_per_core=8G,gpu_memory=48G.
 - **Estimated duration:** About30–60min on a GPU comparable to development's L40S, excluding queue time; observed-latency generation estimate 1116.458s and factor-two allowance 37.22min. Other-card/confirmation overhead unmeasured; original registered A100 confirmation allowance 1.070449GPU-h. Check about1h after begin email.
-- **Started / ended / actual runtime:** Pending execution/accounting.
-- **GPU / execution host:** Pending allocation; fill actual hardware/runtime after completion.
+- **Started:** 2026-10-19T18:31:43-04:00 / 2026-10-19T22:31:43+00:00, qacct.
+- **Ended:** 2026-10-19T19:01:09-04:00 / 2026-10-19T23:01:09+00:00, qacct.
+- **Actual runtime:** 1766s (29m 26s), 0.490556 GPU-hours for one allocated GPU.
+- **GPU / execution host:** One allocated NVIDIA L40S, scc-j09.scc.bu.edu, driver610.57.04;46068MiB per reported card. Node inventory lists two cards, allocation/visible count one.
 - **Recovery:** Same validated run fingerprint; atomic per-image generation/score checkpoints, frozen confirmation authorization and opening metadata, no automatic resubmission/reselection. Source/config/model/input mismatch rejects resume. Existing development reports archived with hashes before confirmation updates current report/run files.
 - **Email:** Begin/end/abort to dbeeby@bu.edu; abe verified.
 - **Environment / outputs:** Existing .venv-t2i and cached offline models; HF_HOME /projectnb/cs505am/students/dbeeby/hf_cache; no dependencies/modules added. Root results/E10-pixart-layout-headroom; confirmation*.json, units/confirmation/, current report.json/.md and appended run.json. Original development-archive/ preserved. Scheduler log runs/grmd-e10-confirm.o8193396.
 - **Verification / limits:** Original164-test model/runtime sources unchanged; two new launcher subprocess tests pass with exact confirm args and fail-before-Python on missing approval/SHA. Shell syntax/lint pass. Guarded runtime alone opens confirmation after verifying frozen passing selection and SHA. Actual interrupted CUDA resume still untested.
 - **Decision rule:** Pass => full_guidance_only (negative for the single-intervention premise); failure => no_useful_control with confirmation_failed. No replacement setting or response experiment follows automatically.
+
+- **Confirmation result:** window-1-0.30 CSR70.57% ± 3.93pp versus unguided16.67% ± 3.16pp; pooled CLIP ratio0.985404, KID excess0.001971 <=Q0.006848, all gates pass. Outcome full_guidance_only confirms repeated-window control, not single-intervention viability. Summary: experiments/E10-pixart-layout-headroom/confirmation-summary.md/.json. No follow-on job authorized.
 
 ## Job 8174997 — E10 PixArt teacher layout-headroom development
 

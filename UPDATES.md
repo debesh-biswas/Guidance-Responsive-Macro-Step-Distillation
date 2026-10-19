@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-19 23:50 UTC — E10 confirmation completed: registered full_guidance_only outcome
+
+- **Unit / branch / run:** E10-pixart-layout-headroom, confirmation job8193396, executed clean fed13211fd9d656f9140e39ec2de1683acac7fb0. Status collection only; no new model calls/evaluation/sampling/submission/dependencies or official-test access. Authorized held-out opening metadata matches the original selection SHA and approval ref.
+- **Actuals:** Scheduler failed0/exit0; start2026-10-19T18:31:43-04:00, end2026-10-19T19:01:09-04:00, 1766s (29m 26s;0.490556 GPU-h), one NVIDIA L40S on scc-j09, eight cores. JOB_LOG and jobs/8193396.json updated with actual start/end/GPU/runtime. Node inventory lists two cards; allocation one.
+- **Registered result:** Confirmation_pass=true, full_guidance_only. Unchanged window-1-0.30 CSR0.705729167 ± 0.039322054 versus unguided0.166666667 ± 0.031573843 (sample std,3 fresh seeds); gain0.539062500, pooled CLIP ratio0.985403743, KID excess0.001971027 <=Q0.006848151. All original gates pass. No single setting passed all development gates, so this is negative for the registered single-intervention premise, not a successful single-state response handoff.
+- **Evidence / verification:** confirmation-summary.json/.md copy frozen result, accounting, per-seed metrics, gates and source hashes. Calibration/selection/confirmation/authorization/opening integrity pointers match; report equals frozen confirmation; original development archive remains intact. No code changes or new tests required for copied status metadata/docs; diff/JSON/hash checks only. Existing attention nondeterminism/unused-key warnings and untested interrupted CUDA resume remain disclosed.
+- **Next / boundary:** Stop response work under this protocol and perform the bounded guidance/novelty decision review required by E10spec section10 before proposing another experiment. No retuning, expanded grid, confirmation-driven fallback, automatic student/response training, test archive or follow-on submission. Leave unit on its branch until that closure/decision work and merge are handled.
+
 ## 2026-10-19 22:30 UTC — E10 confirmation job8193396 submitted; metadata hold pending release
 
 - **Unit / branch / authorization:** E10-pixart-layout-headroom. Separate user confirmation approval is recorded in confirmation-request.json; reviewed choice window-1-0.30, selection SHAda781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388, approval refe10-confirmation-20261019T222758Z-user-do-it. No new settings/gates, training or official-test access authorized.
