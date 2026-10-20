@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-10-20 00:32 UTC — E10 merged and verified
+
+- **Unit:** E10 closure8fc0fec merged into main as eedc3ac9bc8a80c2ec82bd6b871c01581fc7cef5. Reviewed branch and main trees identical. Full supported suite166 passed102.592s under sequential two-core guard; .venv-t2i legacy imports require absent Matplotlib, so complete suite used existing .venv. No dependency added.
+- **Decision / next:** Decision0002 completes the mandated review; allocate E11 from clean published main. Fixed-window feasibility only; E10 frozen negative single-intervention result preserved. No new jobs/models/confirmation/test access.
+
 ## 2026-10-20 00:30 UTC — E10 closure and bounded window-response decision
 
 - **Unit / branch:** E10-pixart-layout-headroom; completed result0375af3. User authorizes the proposed staged path with “OK DO ALL”. Decision0002 closes the registered review requirement without relabeling the single-intervention negative result.
