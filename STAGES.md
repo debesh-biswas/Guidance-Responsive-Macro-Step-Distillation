@@ -1,6 +1,6 @@
 # Guidance-Responsive Distillation: Project Stages
 
-Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt infrastructure [M2 is complete](experiments/M2-pixart-gad-setup/summary.md); the next real-image gate is E10 layout headroom, spec pending. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
+Repository tracks: shared `core/`, reference `disk/`, and closed-negative `legacy/mnist/`. [Decision0001](docs/decisions/0001-close-mnist-track.md) records the MNIST closure. PixArt infrastructure [M2 is complete](experiments/M2-pixart-gad-setup/summary.md); [E10 layout headroom](experiments/E10-pixart-layout-headroom/confirmation-summary.md) reports full_guidance_only after held-out confirmation. Its registered next step is a guidance/novelty decision review before response work. Historical reruns require the tags in [docs/REPRODUCING.md](docs/REPRODUCING.md); this layout change does not revise scientific stage gates.
 
 This is the rough order of work. Use Plan mode later to turn each stage into a detailed plan. The original concept is in [Writeup.md](Writeup.md).
 
@@ -63,3 +63,5 @@ Fix model choices, thresholds, and evaluation procedures before final testing. R
 ## What counts as progress
 
 Lower training loss alone is not enough. The main target is better constraint satisfaction at comparable end-to-end runtime while retaining image quality and diversity. A well-supported negative result can also establish which assumption failed.
+
+E10 closure: [decision 0002](docs/decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.

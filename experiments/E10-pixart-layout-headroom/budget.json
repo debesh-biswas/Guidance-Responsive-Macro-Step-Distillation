@@ -1,0 +1,23 @@
+{
+  "status": "REGISTERED_USER_APPROVED",
+  "m2_source_sha256": "566beccd1788f55ebc6a45afb4395542791d699f40b89db06c025b0365057698",
+  "teacher_seconds_per_image": 1.4867348131083418,
+  "seeds_per_phase": 3,
+  "calibration_prompts": 32,
+  "selection_prompts": 64,
+  "confirmation_prompts": 128,
+  "single_settings": 16,
+  "window_settings": 16,
+  "window_steps": 5,
+  "calibration_images": 192,
+  "selection_images": 6336,
+  "selection_reference_images": 192,
+  "max_confirmation_images": 1152,
+  "max_teacher_images": 7872,
+  "max_guidance_backward_calls": 20352,
+  "base_teacher_gpu_hours": 3.2509934579969073,
+  "extra_forward_equivalent_per_guidance_call_assumption": 3,
+  "guidance_extra_gpu_hours_assumed": 0.630375560757937,
+  "overhead_safety_factor_assumption": 2,
+  "with_factor_two_gpu_hours_assumed": 7.762738037509688
+}

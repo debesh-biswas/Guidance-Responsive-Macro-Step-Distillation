@@ -121,3 +121,15 @@ The project should establish either a reproducible improvement in the
 control-cost tradeoff or a well-supported negative result identifying which
 assumption fails. Claims must trace to committed experiment specifications and
 recorded runs.
+
+## Authorized fixed-window feasibility extension (decision 0002)
+
+E10's registered single-intervention prerequisite is negative; its repeated-window
+control passed confirmation. Following the required review and the user's
+authorization, a new experiment may test the cumulative response to that frozen
+feedback policy using the true pre-window state and its first perturbation.
+This extends the initial scope, as E5 did for disks; it does not validate the
+original single-impulse premise or establish hidden-state novelty. See
+[decision 0002](decisions/0002-pixart-window-response.md). Preserve the staged
+response, approximation and matched-cost gates. The new oracle study must use
+fresh splits and separately registered metrics/selection before implementation.

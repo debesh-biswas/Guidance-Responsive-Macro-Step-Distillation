@@ -10,10 +10,15 @@ handoff fails; DDPM remains below the teacher floor. See
 [decision 0001](decisions/0001-close-mnist-track.md) for evidence, the disclosed
 standard-deviation discrepancy and explicit reopening conditions.
 
-The next active direction is **PixArt-α real-image layout guidance — spec pending**.
-M2 setup/timing is complete ([generated summary](../experiments/M2-pixart-gad-setup/summary.md)); a registered teacher headroom gate is next. A real-image
-oracle-state response study follows only if that gate passes. No new scientific
-run or confirmation access is authorized by this roadmap.
+The **PixArt-α E10 gate reports full_guidance_only** after separately authorized
+held-out confirmation. See the [confirmation summary](../experiments/E10-pixart-layout-headroom/confirmation-summary.md)
+and all development settings for evidence. Repeated-window guidance passes;
+no registered single-intervention setting passes all development gates. Under
+E10's fixed outcome rule, stop response work under that premise and complete a
+bounded guidance/novelty decision review before proposing another experiment.
+That review is now complete in decision 0002; the authorized extension is a
+separately registered fixed-window feasibility study, with no accepted novelty claim.
+M2 remains infrastructure/timing evidence. This roadmap authorizes no new runs.
 
 1. **E1 — oracle-state response:** completed; failed validity.
 2. **E2 — structure-aware response:** completed; failed validity.
@@ -91,12 +96,13 @@ run or confirmation access is authorized by this roadmap.
    teacher epochs. Reopening requires the bounded new protocol and relevance
    conditions in [decision0001](decisions/0001-close-mnist-track.md). Never weaken
    or reopen earlier gates retrospectively.
-13. **PixArt-α real-image track — headroom spec pending:** M2's pinned environment,
+13. **PixArt-α real-image track — E10 registered:** M2's pinned environment,
    provenance, prompt splits, schedule account and SCC timing/memory smoke are complete.
    See the generated M2 summary for all failures, successful fallback and skipped FP16 updates.
-   Register E10 layout headroom only after that evidence and user threshold
-   approval. Its selection/confirmation policy must be frozen before execution;
-   response learning follows only a passing headroom gate.
+   E10 was registered in2b18a52 and completed all33 development arms plus separately
+   approved selected-window confirmation. The registered result is full_guidance_only;
+   the single-intervention handoff did not pass. Perform the predeclared guidance/novelty
+   decision review before any new response experiment; no reselection from confirmation.
 
 E3 is allocated to calibration. Earlier references to approximate-state E3 and
 planned E4/E5 are historical roadmap labels, not registered experiments; future
@@ -266,3 +272,5 @@ the frozen response model that clears the oracle-state gate. The matched-cost
 stage must include ordinary distillation, sensitivity matching, and an
 extra-evaluation guidance baseline at measured end-to-end latency. Robustness
 work must freeze all choices before the final test split is accessed.
+
+E10 closure: [decision 0002](decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.

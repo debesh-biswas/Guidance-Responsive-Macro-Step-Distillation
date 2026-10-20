@@ -1,0 +1,1043 @@
+{
+  "protocol": "E10",
+  "resolved_config": {
+    "unit": "E10",
+    "teacher": {
+      "total_steps": 900,
+      "steps": 20,
+      "times": [
+        899,
+        854,
+        809,
+        764,
+        719,
+        674,
+        629,
+        584,
+        539,
+        494,
+        449,
+        404,
+        359,
+        314,
+        269,
+        224,
+        179,
+        134,
+        89,
+        44
+      ],
+      "cfg": 4.5,
+      "batch": 1,
+      "dtype": "float16",
+      "image_size": 512,
+      "latent_shape": [
+        1,
+        4,
+        64,
+        64
+      ],
+      "token_length": 120
+    },
+    "grid": [
+      {
+        "name": "unguided",
+        "family": "unguided",
+        "interval": -1,
+        "strength": 0.0,
+        "times": []
+      },
+      {
+        "name": "single-0-0.01",
+        "family": "single",
+        "interval": 0,
+        "strength": 0.01,
+        "times": [
+          809
+        ]
+      },
+      {
+        "name": "single-0-0.03",
+        "family": "single",
+        "interval": 0,
+        "strength": 0.03,
+        "times": [
+          809
+        ]
+      },
+      {
+        "name": "single-0-0.10",
+        "family": "single",
+        "interval": 0,
+        "strength": 0.1,
+        "times": [
+          809
+        ]
+      },
+      {
+        "name": "single-0-0.30",
+        "family": "single",
+        "interval": 0,
+        "strength": 0.3,
+        "times": [
+          809
+        ]
+      },
+      {
+        "name": "single-1-0.01",
+        "family": "single",
+        "interval": 1,
+        "strength": 0.01,
+        "times": [
+          584
+        ]
+      },
+      {
+        "name": "single-1-0.03",
+        "family": "single",
+        "interval": 1,
+        "strength": 0.03,
+        "times": [
+          584
+        ]
+      },
+      {
+        "name": "single-1-0.10",
+        "family": "single",
+        "interval": 1,
+        "strength": 0.1,
+        "times": [
+          584
+        ]
+      },
+      {
+        "name": "single-1-0.30",
+        "family": "single",
+        "interval": 1,
+        "strength": 0.3,
+        "times": [
+          584
+        ]
+      },
+      {
+        "name": "single-2-0.01",
+        "family": "single",
+        "interval": 2,
+        "strength": 0.01,
+        "times": [
+          359
+        ]
+      },
+      {
+        "name": "single-2-0.03",
+        "family": "single",
+        "interval": 2,
+        "strength": 0.03,
+        "times": [
+          359
+        ]
+      },
+      {
+        "name": "single-2-0.10",
+        "family": "single",
+        "interval": 2,
+        "strength": 0.1,
+        "times": [
+          359
+        ]
+      },
+      {
+        "name": "single-2-0.30",
+        "family": "single",
+        "interval": 2,
+        "strength": 0.3,
+        "times": [
+          359
+        ]
+      },
+      {
+        "name": "single-3-0.01",
+        "family": "single",
+        "interval": 3,
+        "strength": 0.01,
+        "times": [
+          134
+        ]
+      },
+      {
+        "name": "single-3-0.03",
+        "family": "single",
+        "interval": 3,
+        "strength": 0.03,
+        "times": [
+          134
+        ]
+      },
+      {
+        "name": "single-3-0.10",
+        "family": "single",
+        "interval": 3,
+        "strength": 0.1,
+        "times": [
+          134
+        ]
+      },
+      {
+        "name": "single-3-0.30",
+        "family": "single",
+        "interval": 3,
+        "strength": 0.3,
+        "times": [
+          134
+        ]
+      },
+      {
+        "name": "window-0-0.01",
+        "family": "window",
+        "interval": 0,
+        "strength": 0.01,
+        "times": [
+          899,
+          854,
+          809,
+          764,
+          719
+        ]
+      },
+      {
+        "name": "window-0-0.03",
+        "family": "window",
+        "interval": 0,
+        "strength": 0.03,
+        "times": [
+          899,
+          854,
+          809,
+          764,
+          719
+        ]
+      },
+      {
+        "name": "window-0-0.10",
+        "family": "window",
+        "interval": 0,
+        "strength": 0.1,
+        "times": [
+          899,
+          854,
+          809,
+          764,
+          719
+        ]
+      },
+      {
+        "name": "window-0-0.30",
+        "family": "window",
+        "interval": 0,
+        "strength": 0.3,
+        "times": [
+          899,
+          854,
+          809,
+          764,
+          719
+        ]
+      },
+      {
+        "name": "window-1-0.01",
+        "family": "window",
+        "interval": 1,
+        "strength": 0.01,
+        "times": [
+          674,
+          629,
+          584,
+          539,
+          494
+        ]
+      },
+      {
+        "name": "window-1-0.03",
+        "family": "window",
+        "interval": 1,
+        "strength": 0.03,
+        "times": [
+          674,
+          629,
+          584,
+          539,
+          494
+        ]
+      },
+      {
+        "name": "window-1-0.10",
+        "family": "window",
+        "interval": 1,
+        "strength": 0.1,
+        "times": [
+          674,
+          629,
+          584,
+          539,
+          494
+        ]
+      },
+      {
+        "name": "window-1-0.30",
+        "family": "window",
+        "interval": 1,
+        "strength": 0.3,
+        "times": [
+          674,
+          629,
+          584,
+          539,
+          494
+        ]
+      },
+      {
+        "name": "window-2-0.01",
+        "family": "window",
+        "interval": 2,
+        "strength": 0.01,
+        "times": [
+          449,
+          404,
+          359,
+          314,
+          269
+        ]
+      },
+      {
+        "name": "window-2-0.03",
+        "family": "window",
+        "interval": 2,
+        "strength": 0.03,
+        "times": [
+          449,
+          404,
+          359,
+          314,
+          269
+        ]
+      },
+      {
+        "name": "window-2-0.10",
+        "family": "window",
+        "interval": 2,
+        "strength": 0.1,
+        "times": [
+          449,
+          404,
+          359,
+          314,
+          269
+        ]
+      },
+      {
+        "name": "window-2-0.30",
+        "family": "window",
+        "interval": 2,
+        "strength": 0.3,
+        "times": [
+          449,
+          404,
+          359,
+          314,
+          269
+        ]
+      },
+      {
+        "name": "window-3-0.01",
+        "family": "window",
+        "interval": 3,
+        "strength": 0.01,
+        "times": [
+          224,
+          179,
+          134,
+          89,
+          44
+        ]
+      },
+      {
+        "name": "window-3-0.03",
+        "family": "window",
+        "interval": 3,
+        "strength": 0.03,
+        "times": [
+          224,
+          179,
+          134,
+          89,
+          44
+        ]
+      },
+      {
+        "name": "window-3-0.10",
+        "family": "window",
+        "interval": 3,
+        "strength": 0.1,
+        "times": [
+          224,
+          179,
+          134,
+          89,
+          44
+        ]
+      },
+      {
+        "name": "window-3-0.30",
+        "family": "window",
+        "interval": 3,
+        "strength": 0.3,
+        "times": [
+          224,
+          179,
+          134,
+          89,
+          44
+        ]
+      }
+    ],
+    "guidance": {
+      "blocks": 28,
+      "heads": 16,
+      "query_grid": 32,
+      "reductions_dtype": "float32",
+      "state_rms_floor": 0.001,
+      "normalization_epsilon": 1e-08,
+      "zero_gradient_rms": 1e-12,
+      "window_divisor": 5,
+      "update": "registered RMS-normalized gradient descent before ordinary conditional/unconditional evaluation"
+    },
+    "phases": {
+      "calibration": {
+        "file": "selection.jsonl",
+        "rows": [
+          0,
+          32
+        ],
+        "seeds": [
+          5161,
+          5167,
+          5171
+        ]
+      },
+      "selection": {
+        "file": "selection.jsonl",
+        "rows": [
+          32,
+          96
+        ],
+        "seeds": [
+          5161,
+          5167,
+          5171
+        ]
+      },
+      "confirmation": {
+        "file": "confirmation.jsonl",
+        "rows": [
+          0,
+          128
+        ],
+        "seeds": [
+          8111,
+          8117,
+          8123
+        ],
+        "requires_separate_approval": true
+      },
+      "reference_seed_offset": 1000000
+    },
+    "evaluation": {
+      "dtype": "float32",
+      "detector_score": 0.3,
+      "box_iou": 0.5,
+      "clip_text_length": 77,
+      "clip_score": "normalized cosine",
+      "kid_feature_dim": 2048,
+      "kernel_degree": 3,
+      "kid_accumulation_dtype": "float64",
+      "feature_model": "torchvision Inception_V3_Weights.IMAGENET1K_V1 avgpool before dropout/fc; transform_input=True"
+    },
+    "calibration": {
+      "jpeg_quality": 95,
+      "mirror": true,
+      "instability_ceiling": 0.1,
+      "gain_floor": 0.1,
+      "gain_instability_multiplier": 2,
+      "bootstrap_seed": 6211,
+      "bootstrap_replicates": 1000,
+      "bootstrap_sample_size": 64,
+      "kid_std_multiplier": 3,
+      "ddof": 1
+    },
+    "gates": {
+      "csr_floor": 0.3,
+      "clip_ratio_floor": 0.95,
+      "csr_gain": "max(0.10,2e)",
+      "kid_excess": "<=3*s_null",
+      "complete_finite_required": true
+    },
+    "selection": {
+      "family_priority": [
+        "single",
+        "window"
+      ],
+      "tie_tolerance": 1e-12,
+      "ties": [
+        "higher CSR",
+        "higher CLIP ratio",
+        "lower KID excess",
+        "fewer backwards",
+        "lower end-to-end latency",
+        "smaller strength",
+        "lower interval"
+      ]
+    },
+    "recovery": {
+      "unit": "one generated/scored image",
+      "hash_validation": true,
+      "automatic_grid_changes": false,
+      "zero_guidance_atol": 0.0001,
+      "zero_guidance_rtol": 0.001
+    }
+  },
+  "models": {
+    "teacher": "/projectnb/cs505am/students/dbeeby/hf_cache/hub/models--PixArt-alpha--PixArt-XL-2-512x512/snapshots/50f702106901db6d0f8b67eb88e814c56ded2692",
+    "detector": "/projectnb/cs505am/students/dbeeby/hf_cache/hub/models--PekingU--rtdetr_r50vd/snapshots/df939e661d8c52e80608d1ec566561aabd25a4e7",
+    "clip": "/projectnb/cs505am/students/dbeeby/hf_cache/hub/models--openai--clip-vit-base-patch32/snapshots/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+  },
+  "pins": {
+    "teacher": {
+      "repo": "PixArt-alpha/PixArt-XL-2-512x512",
+      "revision": "50f702106901db6d0f8b67eb88e814c56ded2692",
+      "license": "openrail++"
+    },
+    "detector": {
+      "repo": "PekingU/rtdetr_r50vd",
+      "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7"
+    },
+    "clip": {
+      "repo": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  },
+  "model_sha256": {
+    "teacher": {
+      "asset/samples.txt": "5d8a1434775b136f9adeac48260101a2e818e5c3b98dbbda12b6e84718ea1bae",
+      "model_index.json": "f6b39e79583fd99411c375f14f147a729a54c14de13446bd5055a2bd97758fc9",
+      "scheduler/scheduler_config.json": "ec1638ad7fce60b92870623ae6d9472ca4f005cdb2694b74cf86ae78e1d1e0d5",
+      "text_encoder/config.json": "d8be7dff041b002da571ae25d5db1d8befa52229f36dd1485fd4823405867c95",
+      "text_encoder/model-00001-of-00004.safetensors": "7a68b2c8c080696a10109612a649bc69330991ecfea65930ccfdfbdb011f2686",
+      "text_encoder/model-00002-of-00004.safetensors": "b8ed6556d7507e38af5b428c605fb2a6f2bdb7e80bd481308b865f7a40c551ca",
+      "text_encoder/model-00003-of-00004.safetensors": "c831635f83041f83faf0024b39c6ecb21b45d70dd38a63ea5bac6c7c6e5e558c",
+      "text_encoder/model-00004-of-00004.safetensors": "02a5f2d69205be92ad48fe5d712d38c2ff55627969116aeffc58bd75a28da468",
+      "text_encoder/model.safetensors.index.json": "a545bb25dc0f423d84be7b577311bba8bb7c6931f1eefcea65fc8b0a61a60a76",
+      "tokenizer/added_tokens.json": "ea5a91a3234f66ea642c8e672d67f0f493759a9bee6910ae304ea9b9492118b5",
+      "tokenizer/special_tokens_map.json": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+      "tokenizer/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "tokenizer/tokenizer_config.json": "8bb1eeedbfe7bec47a052a5ae3dc5e29a6a02080e2bf42d4d8c9ea9f8e442c51",
+      "transformer/config.json": "237b803d57ace9c5a9f0df06c8f108c57e9f92b6c781b984728fc954d9fd9495",
+      "transformer/diffusion_pytorch_model.safetensors": "13105448f416eb9d80206c0941cc48c1df4bd962ece461960a70866f62286ace",
+      "vae/config.json": "01b6999783749a4bc27c448dc23a235783c1fbb25721c4db609d4e1aa5d4442c",
+      "vae/diffusion_pytorch_model.safetensors": "703abdcd7c389316b5128faa9b750a530ea1680b453170b27afebac5e4db30c4"
+    },
+    "detector": {
+      "config.json": "2ed2a305c51eef46715eb755a02b2a266ecfb752936cc9574bb5714601c2742d",
+      "model.safetensors": "5263d5521eff3e356f6cd8a371fd5dfb891725beda5f713674f79669115cdc64",
+      "preprocessor_config.json": "ffb4b9461a1dad746be8f0f9c8330ed7743a1ba5fba4f75c232cd281b3d4c64a"
+    },
+    "clip": {
+      "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+      "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+      "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    }
+  },
+  "inception": "/projectnb/cs505am/students/dbeeby/hf_cache/e10/inception_v3_google-0cc3c7bd.pth",
+  "inception_sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+  "versions": {
+    "torch": "2.8.0+cu126",
+    "torchvision": "0.23.0+cu126",
+    "diffusers": "0.35.2",
+    "transformers": "4.57.1",
+    "accelerate": "0.32.0",
+    "numpy": "1.26.4"
+  },
+  "software": {
+    "nvidia-cufile-cu12": "1.11.1.6",
+    "attrs": "26.1.0",
+    "pandas": "2.3.3",
+    "nvidia-cuda-runtime-cu12": "12.6.77",
+    "pyarrow": "21.0.0",
+    "sympy": "1.14.0",
+    "httpcore": "1.0.9",
+    "ftfy": "6.3.1",
+    "certifi": "2026.7.22",
+    "Jinja2": "3.1.6",
+    "hf-xet": "1.7.0",
+    "nvidia-cusparse-cu12": "12.5.4.2",
+    "aiosignal": "1.4.0",
+    "frozenlist": "1.8.0",
+    "transformers": "4.57.1",
+    "requests": "2.34.2",
+    "psutil": "7.2.2",
+    "torchvision": "0.23.0+cu126",
+    "beautifulsoup4": "4.14.2",
+    "nvidia-nvjitlink-cu12": "12.6.85",
+    "wcwidth": "0.9.2",
+    "nvidia-cublas-cu12": "12.6.4.1",
+    "yarl": "1.25.1",
+    "propcache": "0.5.4",
+    "importlib_metadata": "9.0.1",
+    "nvidia-cuda-cupti-cu12": "12.6.80",
+    "six": "1.17.0",
+    "tqdm": "4.67.1",
+    "h11": "0.16.0",
+    "xxhash": "4.0.1",
+    "accelerate": "0.32.0",
+    "aiohttp": "3.14.5",
+    "protobuf": "6.32.1",
+    "packaging": "26.3",
+    "zipp": "4.1.1",
+    "regex": "2026.9.29",
+    "scipy": "1.15.3",
+    "fsspec": "2025.10.0",
+    "pillow": "10.4.0",
+    "pytz": "2026.5",
+    "pip": "25.0.1",
+    "charset-normalizer": "3.5.2",
+    "nvidia-curand-cu12": "10.3.7.77",
+    "urllib3": "2.8.0",
+    "aiohappyeyeballs": "2.7.1",
+    "anyio": "4.15.1",
+    "huggingface-hub": "0.36.0",
+    "bitsandbytes": "0.48.1",
+    "nvidia-cusolver-cu12": "11.7.1.2",
+    "safetensors": "0.7.0",
+    "multidict": "7.1.0",
+    "sentencepiece": "0.2.1",
+    "tzdata": "2026.5",
+    "torch": "2.8.0+cu126",
+    "PyYAML": "6.0.3",
+    "nvidia-nvtx-cu12": "12.6.77",
+    "tokenizers": "0.22.2",
+    "mpmath": "1.3.0",
+    "multiprocess": "0.70.18",
+    "setuptools": "78.1.0",
+    "einops": "0.8.1",
+    "networkx": "3.6.1",
+    "nvidia-nccl-cu12": "2.27.3",
+    "filelock": "3.32.3",
+    "soupsieve": "3.0.3",
+    "idna": "3.20",
+    "diffusers": "0.35.2",
+    "datasets": "4.4.1",
+    "typing_extensions": "4.16.0",
+    "nvidia-cufft-cu12": "11.3.0.4",
+    "MarkupSafe": "3.0.3",
+    "triton": "3.4.0",
+    "nvidia-cuda-nvrtc-cu12": "12.6.77",
+    "python-dateutil": "2.9.0.post0",
+    "numpy": "1.26.4",
+    "httpx": "0.28.1",
+    "dill": "0.4.0",
+    "nvidia-cusparselt-cu12": "0.7.1",
+    "nvidia-cudnn-cu12": "9.10.2.21"
+  },
+  "source": {
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/__init__.py": "d407f80413289ff4ac9ae7338937494818aecf54fe91188aa0f7d5a82fa78646",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/assets.py": "c7dfbba9a34258be6b15c403c002b248cb1238a182eebe9c00de92e304657918",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/backends.py": "26be3629a8a6452cda75d5993d839ae0ff59bd67f8980f105c22a399d5b71a13",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/compat.py": "13a360a2255e2091eb3593e57a8e47beb611a6ac7576ecc1eee2b995ed5ce331",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/engine.py": "bdd063026d0eec4b23a6edc2e694253e3afd4b70183bceb68352c7e12845d5c5",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/guidance.py": "cd4b2b937235810f8b0b03ca1654e4d630fe976678df14924f61942b133d6351",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/metrics.py": "f47c177a840f9fa5a5fdc50f373a23a76c4d745186ea4d0e44f9a27ff6be000e",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/planning.py": "fd6a38b0fb88edfe3afb10364c7a02c8aa2382f4db9b5018011c49ad2514d577",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/protocol.py": "0489ed25da9365f2a8861d669177b8839ae9dff4a7c3371cee22d70675d905c4",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/run.py": "dee8e1001f5f888adaae9aeaf4771fae387c18f443b58d57d0fa9e8b3dd762a8",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/storage.py": "d695ba3847e10c5a4db7db90fb794f340dc591f38c9b682d4ab24a10310ba5a4",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/layout/stub.py": "c28d73cdd151f04c01ea1fcf01156cbfaab2f54afeff26d232ddd1d200d350bf",
+    "configs/pixart/m2.json": "1a329b4785f7ba521dd5afd919620064a2a35d812f9ddc7ece5fc84a39694118",
+    "experiments/E10-pixart-layout-headroom/budget.json": "9587981e8166d1ac625293a85cda4f8803fbb980d0c1e617752a87383d29b86c",
+    "experiments/E10-pixart-layout-headroom/detector-label-map.json": "6e9149e7c2ca8710f817b2913f1799ce1a120a4a8435d783f73cd6993069f1b0",
+    "experiments/E10-pixart-layout-headroom/spec.md": "89834f9d9291728a9890ae9f1561eae4e425efe6fb74c83b43e3611cc4d17f6d",
+    "experiments/M2-pixart-gad-setup/prompt-manifest.json": "0aaee373206f36d7f9041cc39e64681d1c4d686fe9d32a3a074718ea9542b200",
+    "scripts/active/run_e10_scc.sh": "c30cd57294888b7e5592fecceaba8b8a17dfbe02e6fc2c4aabf152c4bcc35406",
+    "scripts/e8_cpu_guard.py": "66e48d036fa04e12375ebf259848755e80a0ab18a6ce9b88f0558d34e662bfbf",
+    "src/guidance_benchmark/core/cpu_budget.py": "9e243602d9ae0500e399b9a999c20b1b4d1b7c92713c77e2d6e5a0c38438bed4",
+    "src/guidance_benchmark/core/io.py": "4e592babd03fa4d8872a34026c2538afdc276318bd31aa4ac4284d3610286242",
+    "src/guidance_benchmark/pixart/annotations.py": "c484491d76ee8f963c33efb99eccaa2932e15149451492ed59bcb1d86814e7ca",
+    "src/guidance_benchmark/pixart/assets.py": "b55f683e7ef43c0a52df0eafc2a9652113067f66b52599450c5d54ccadf88a8d"
+  },
+  "manifest_sha256": "0aaee373206f36d7f9041cc39e64681d1c4d686fe9d32a3a074718ea9542b200",
+  "selection_sha256": "b3af36fe446db8f0a7e655eb259e3f8dbe48613f5ead6522891fa6264ab5bea0",
+  "grid": [
+    {
+      "name": "unguided",
+      "family": "unguided",
+      "interval": -1,
+      "strength": 0.0,
+      "times": []
+    },
+    {
+      "name": "single-0-0.01",
+      "family": "single",
+      "interval": 0,
+      "strength": 0.01,
+      "times": [
+        809
+      ]
+    },
+    {
+      "name": "single-0-0.03",
+      "family": "single",
+      "interval": 0,
+      "strength": 0.03,
+      "times": [
+        809
+      ]
+    },
+    {
+      "name": "single-0-0.10",
+      "family": "single",
+      "interval": 0,
+      "strength": 0.1,
+      "times": [
+        809
+      ]
+    },
+    {
+      "name": "single-0-0.30",
+      "family": "single",
+      "interval": 0,
+      "strength": 0.3,
+      "times": [
+        809
+      ]
+    },
+    {
+      "name": "single-1-0.01",
+      "family": "single",
+      "interval": 1,
+      "strength": 0.01,
+      "times": [
+        584
+      ]
+    },
+    {
+      "name": "single-1-0.03",
+      "family": "single",
+      "interval": 1,
+      "strength": 0.03,
+      "times": [
+        584
+      ]
+    },
+    {
+      "name": "single-1-0.10",
+      "family": "single",
+      "interval": 1,
+      "strength": 0.1,
+      "times": [
+        584
+      ]
+    },
+    {
+      "name": "single-1-0.30",
+      "family": "single",
+      "interval": 1,
+      "strength": 0.3,
+      "times": [
+        584
+      ]
+    },
+    {
+      "name": "single-2-0.01",
+      "family": "single",
+      "interval": 2,
+      "strength": 0.01,
+      "times": [
+        359
+      ]
+    },
+    {
+      "name": "single-2-0.03",
+      "family": "single",
+      "interval": 2,
+      "strength": 0.03,
+      "times": [
+        359
+      ]
+    },
+    {
+      "name": "single-2-0.10",
+      "family": "single",
+      "interval": 2,
+      "strength": 0.1,
+      "times": [
+        359
+      ]
+    },
+    {
+      "name": "single-2-0.30",
+      "family": "single",
+      "interval": 2,
+      "strength": 0.3,
+      "times": [
+        359
+      ]
+    },
+    {
+      "name": "single-3-0.01",
+      "family": "single",
+      "interval": 3,
+      "strength": 0.01,
+      "times": [
+        134
+      ]
+    },
+    {
+      "name": "single-3-0.03",
+      "family": "single",
+      "interval": 3,
+      "strength": 0.03,
+      "times": [
+        134
+      ]
+    },
+    {
+      "name": "single-3-0.10",
+      "family": "single",
+      "interval": 3,
+      "strength": 0.1,
+      "times": [
+        134
+      ]
+    },
+    {
+      "name": "single-3-0.30",
+      "family": "single",
+      "interval": 3,
+      "strength": 0.3,
+      "times": [
+        134
+      ]
+    },
+    {
+      "name": "window-0-0.01",
+      "family": "window",
+      "interval": 0,
+      "strength": 0.01,
+      "times": [
+        899,
+        854,
+        809,
+        764,
+        719
+      ]
+    },
+    {
+      "name": "window-0-0.03",
+      "family": "window",
+      "interval": 0,
+      "strength": 0.03,
+      "times": [
+        899,
+        854,
+        809,
+        764,
+        719
+      ]
+    },
+    {
+      "name": "window-0-0.10",
+      "family": "window",
+      "interval": 0,
+      "strength": 0.1,
+      "times": [
+        899,
+        854,
+        809,
+        764,
+        719
+      ]
+    },
+    {
+      "name": "window-0-0.30",
+      "family": "window",
+      "interval": 0,
+      "strength": 0.3,
+      "times": [
+        899,
+        854,
+        809,
+        764,
+        719
+      ]
+    },
+    {
+      "name": "window-1-0.01",
+      "family": "window",
+      "interval": 1,
+      "strength": 0.01,
+      "times": [
+        674,
+        629,
+        584,
+        539,
+        494
+      ]
+    },
+    {
+      "name": "window-1-0.03",
+      "family": "window",
+      "interval": 1,
+      "strength": 0.03,
+      "times": [
+        674,
+        629,
+        584,
+        539,
+        494
+      ]
+    },
+    {
+      "name": "window-1-0.10",
+      "family": "window",
+      "interval": 1,
+      "strength": 0.1,
+      "times": [
+        674,
+        629,
+        584,
+        539,
+        494
+      ]
+    },
+    {
+      "name": "window-1-0.30",
+      "family": "window",
+      "interval": 1,
+      "strength": 0.3,
+      "times": [
+        674,
+        629,
+        584,
+        539,
+        494
+      ]
+    },
+    {
+      "name": "window-2-0.01",
+      "family": "window",
+      "interval": 2,
+      "strength": 0.01,
+      "times": [
+        449,
+        404,
+        359,
+        314,
+        269
+      ]
+    },
+    {
+      "name": "window-2-0.03",
+      "family": "window",
+      "interval": 2,
+      "strength": 0.03,
+      "times": [
+        449,
+        404,
+        359,
+        314,
+        269
+      ]
+    },
+    {
+      "name": "window-2-0.10",
+      "family": "window",
+      "interval": 2,
+      "strength": 0.1,
+      "times": [
+        449,
+        404,
+        359,
+        314,
+        269
+      ]
+    },
+    {
+      "name": "window-2-0.30",
+      "family": "window",
+      "interval": 2,
+      "strength": 0.3,
+      "times": [
+        449,
+        404,
+        359,
+        314,
+        269
+      ]
+    },
+    {
+      "name": "window-3-0.01",
+      "family": "window",
+      "interval": 3,
+      "strength": 0.01,
+      "times": [
+        224,
+        179,
+        134,
+        89,
+        44
+      ]
+    },
+    {
+      "name": "window-3-0.03",
+      "family": "window",
+      "interval": 3,
+      "strength": 0.03,
+      "times": [
+        224,
+        179,
+        134,
+        89,
+        44
+      ]
+    },
+    {
+      "name": "window-3-0.10",
+      "family": "window",
+      "interval": 3,
+      "strength": 0.1,
+      "times": [
+        224,
+        179,
+        134,
+        89,
+        44
+      ]
+    },
+    {
+      "name": "window-3-0.30",
+      "family": "window",
+      "interval": 3,
+      "strength": 0.3,
+      "times": [
+        224,
+        179,
+        134,
+        89,
+        44
+      ]
+    }
+  ]
+}

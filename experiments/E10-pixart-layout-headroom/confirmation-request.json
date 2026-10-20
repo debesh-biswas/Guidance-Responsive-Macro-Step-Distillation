@@ -1,0 +1,61 @@
+{
+  "approved_utc": "2026-10-19T22:27:58.853621+00:00",
+  "approval_ref": "e10-confirmation-20261019T222758Z-user-do-it",
+  "authorization_context": "User says do it immediately after the proposed separate confirmation run on fresh held-out prompts",
+  "selection_sha256": "da781c5bd361563253451721ce548bcd23f92f8067cc5cb2f7d122bf64b5c388",
+  "selected_arm": "window-1-0.30",
+  "selected_family": "window",
+  "settings_frozen": true,
+  "calibration_sha256": "ea00e3dbcb41dd688c68ff4bb42684f218d8e237d9a48f2d29cc1afc1b825cb0",
+  "fingerprint_sha256": "533175eeec0dac6006588800338366c02b7a784c11688d52f3f7c9a1d8a5c6e1",
+  "confirmation_phase": {
+    "file": "confirmation.jsonl",
+    "rows": [
+      0,
+      128
+    ],
+    "seeds": [
+      8111,
+      8117,
+      8123
+    ],
+    "requires_separate_approval": true
+  },
+  "comparison_arms": [
+    "window-1-0.30",
+    "unguided",
+    "independent_noise_unguided_reference"
+  ],
+  "expected_generated_images": 1152,
+  "expected_guidance_backward_calls": 1920,
+  "script": "scripts/active/run_e10_confirmation_scc.sh",
+  "script_sha256": "c3b564c06dd9dc05c13416fde10adac945b2614d373f76aac34024d2c77441f1",
+  "approval_opens_confirmation_only_in_batch": true,
+  "official_test_authorized": false,
+  "training_authorized": false,
+  "estimated_generation_seconds_on_development_L40S": 1116.4579972010106,
+  "estimated_total_seconds_with_factor_two_allowance": 2232.915994402021,
+  "registered_max_confirmation_a100_gpu_hours": 1.0704490654380052,
+  "resources": {
+    "gpus": 1,
+    "min_gpu_memory": "48G",
+    "cores": 8,
+    "memory_gib": 64,
+    "walltime_hours": 12
+  },
+  "expected_status_if_pass": "full_guidance_only",
+  "expected_status_if_fail": "no_useful_control",
+  "failure_reason_if_fail": "confirmation_failed",
+  "reselection_allowed": false,
+  "launcher_verification": {
+    "tests": 2,
+    "seconds": 0.065,
+    "status": "passed",
+    "test_source": "tests/pixart/layout/test_confirmation_launcher.py",
+    "test_sha256": "def8e188ff95fd0bacbc1de3605f8f8e04dccfd1154119cc247b152b41287c8a",
+    "test_log_sha256": "39aa378d40a14d2041c308908d0a52ef59a239ff1c319f61ff649246ff0408bd",
+    "shell_syntax": "passed",
+    "ruff_lint_and_format": "passed",
+    "runtime_core_unchanged_from_164_test_verification": true
+  }
+}
