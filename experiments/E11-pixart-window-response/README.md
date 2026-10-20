@@ -1,0 +1,98 @@
+# E11: fixed-window oracle-response feasibility
+
+Registered spec commit: `044464d`. Read [spec.md](spec.md) and
+[decision0002](../../docs/decisions/0002-pixart-window-response.md).
+E10 is closed as `full_guidance_only`, not single-intervention success.
+
+This stage learns the cumulative latent endpoint response of the frozen
+five-nudge policy674→449. It receives x674 and only the first applied delta.
+The compact FP32 response model has115,236 parameters. It uses true teacher
+states and ordinary teacher continuation; this experiment cannot establish a
+few-step speedup. No full teacher/student distillation is included.
+
+## Data and execution
+
+Annotation-only preparation is complete in `data/e11-pixart-prompts/`.
+[prompt-manifest.json](prompt-manifest.json) freezes source/output hashes and
+all512 excluded original M2/E10 image IDs. New512/64/128 ordered train/dev/
+confirmation prompts are disjoint. Confirmation metadata was prepared from
+annotations, but never opened by development or used in training. No original
+confirmation prompt file, generated-image archive or official test data was read in this unit.
+No pretrained model call, formal sampling or training has run yet.
+
+With the branch checked out and clean, submit **development only** from SCC:
+
+```bash
+qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation,HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache scripts/active/run_e11_scc.sh
+```
+
+The session rule in AGENTS.md requires user-side submission. Record the
+returned job ID and scheduler submit time in JOB_LOG.md; no job ID exists yet.
+The script requests one>=48GB-class GPU,8cores,64GB host RAM,12hours, with
+begin/end/abort email to dbeeby@bu.edu. Desktop verification uses only2cores.
+
+[budget.json](budget.json) is generated from saved E10 L40S timing, with a
+conservative two-full-trajectory bound/pair,1.5GPU-hour unmeasured training
+allowance and factor2 margin. Plan about6hours after start, excluding queue;
+check after the begin email and around6hours. Other-card speed is unmeasured.
+The actual run may finish sooner. Confirmation has a separate estimate and is
+not part of the submitted job. CPU smoke timings are not GPU estimates.
+
+## Restart and outputs
+
+Resubmit the same command/root after a walltime interruption, from unchanged
+execution sources/spec/config/data/assets. `E11_RUN_ROOT` can specify a fresh root
+but must not bypass a mismatch. Pair caching is atomic per paired trajectory;
+training checkpoints every epoch/seed include optimizer/RNG/history; rendering
+and scoring are atomic per image. Each completed unit is hash-validated. Maximum
+scientific replay: one unfinished pair, epoch or image. Do not delete old files
+or silently adapt batch size, policy, precision, seeds or limits on OOM.
+
+Ignored root: `results/E11-pixart-window-response/`:
+
+- `run.json`: every attempt's commit, versions, node/GPU/resources, timestamps,
+  final status/errors; scheduler accounting supplies actual allocation runtime.
+- `artifacts/pairs/`: x674, applied delta674, unguided x449, true response and
+  JSON-encoded pair diagnostics in NPZ; no future quantity enters model inputs.
+- `artifacts/training/`: all per-epoch/seed model+optimizer/RNG checkpoints,
+  histories, SHA commit pointers and config/source/input fingerprint.
+- `images/units/`: six arms including independent reference; PNG, final latent,
+  score/features and integrity commits. Pair metadata logs collection work;
+  `response_seconds` and `continuation_decode_seconds` are component timings,
+  **not complete inference latency**. No matched-cost claim is made here.
+- `images/candidate.json`: three model hashes at the one shared MSE-selected
+  epoch, frozen before image evaluation. No alternative-epoch fallback.
+- `images/development.json`, `report.json/.md`: every method/seed, mean/sample
+  std, CSR/gain, response MSE, CLIP/KID, failures and decision.
+- `images/selection.json`: exists only if development passes all gates, including
+  fresh oracle headroom. A separate approved confirmation command must validate
+  this SHA before data/model access. It never starts automatically.
+
+A dev failure stops at its report. A confirmed pass permits planning an
+approximate-state experiment; only that stage's success would justify few-step
+integration and matched-latency comparisons against GAD/extra-evaluation/FMRG.
+No implementation or claim is invented for those contingent stages.
+
+## Reproduction and verification
+
+No dependencies added. Teacher/evaluator pins and licences are inherited from
+[E10 sources](../E10-pixart-layout-headroom/sources.md). Raw annotation source
+hashes match M2. Earlier experiment execution sources remain byte-identical.
+
+Offline commands (run sequentially):
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests
+PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.pixart.response.run -- smoke --root results/E11-verification/stub
+```
+
+The synthetic smoke uses an8-channel,one-block network on8x8 arrays for2epochs;
+the default115,236-parameter architecture has separate shape/count/determinism
+coverage. The synthetic smoke intentionally fails its response gate and verifies that
+confirmation remains blocked; that is a successful software check, not scientific
+negative evidence. See verification.json for exact test/log/source hashes.
+Actual pretrained CUDA fit, throughput, equivalence and interrupted GPU resume
+are not yet verified. Runtime performs fail-closed comparisons with frozen E10
+unguided and window policies before committing formal pairs.
+
+A failure of this fixed compact architecture would not prove that all window-response models are infeasible. Retain its saved outputs and diagnose before any separately registered repair.

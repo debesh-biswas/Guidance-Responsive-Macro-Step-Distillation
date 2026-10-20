@@ -4,6 +4,14 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Planned E11 — no scheduler job submitted
+
+- **Description / branch:** Fixed-window PixArt oracle-response feasibility; E11-pixart-window-response, preregistered044464d. Development only, no confirmation or official tests.
+- **Job ID / submitted / started / ended / actual GPU / actual runtime:** Not available; no submission or formal model call occurred. Fill only from scheduler evidence after user-side submission.
+- **Resources / estimate:** One>=48GB-class GPU,8cores,64GB RAM,12h. Generated budget experiments/E11-pixart-window-response/budget.json; about6GPU-hours on L40S planning assumptions, exclude queue time. E11 throughput unmeasured.
+- **Recovery / notification:** Atomic validated pair, per-epoch optimizer/RNG and per-image checkpoints; unchanged command/root resumes. Begin/end/abort email dbeeby@bu.edu. No background monitoring.
+- **Outputs / next:** See experiments/E11-pixart-window-response/README.md for exact qsub and results paths. Register returned job ID and actual submit time, then start/end/GPU/runtime upon completion. Confirmation remains separately gated.
+
 ## Job 8193396 — E10 frozen-window held-out confirmation
 
 - **Description:** Confirm only frozen window-1-0.30 versus unguided and independent-noise teacher reference on128 held-out prompts × three new seeds8111/8117/8123 (1152 images). No grid, tuning, reselection or training. Official test data never read.

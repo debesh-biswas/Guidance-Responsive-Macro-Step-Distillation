@@ -65,3 +65,5 @@ Fix model choices, thresholds, and evaluation procedures before final testing. R
 Lower training loss alone is not enough. The main target is better constraint satisfaction at comparable end-to-end runtime while retaining image quality and diversity. A well-supported negative result can also establish which assumption failed.
 
 E10 closure: [decision 0002](docs/decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.
+
+[E11 fixed-window response feasibility](experiments/E11-pixart-window-response/README.md) is preregistered, implemented and verified offline; ready for user-side SCC development submission. No formal run or confirmed response result exists; approximation and speedup stages remain gated.
