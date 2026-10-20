@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-20 16:29 UTC — E11 job8196734 stopped at development policy-consistency check
+
+- **Unit / branch / source:** E11-pixart-window-response; executed clean aab3314cc7d3104f6a024b5eee61f552dc3a4cef. Status collection only; no model calls, training, sampling, evaluation, resubmission, dependency or protected-data access in this check.
+- **Accounting:** Scheduler failed0/exit1; start2026-10-19T21:40:17-04:00, end22:24:44-04:00,2667s (44m27s;0.740833GPU-h). One allocated NVIDIA A10080GB PCIe on scc-212, eight cores. Node inventory lists four cards, not four allocated GPUs. JOB_LOG and jobs/8196734.json updated with actuals and saved log/run hashes.
+- **Outcome / saved progress:** Application incomplete: `window endpoint differs from frozen E10 policy` while collecting the first development pair. All1536 training pair commit pointers exist; zero development pair commits and zero response training checkpoints. The training-phase initial policy check passed; the new development backend's initial check failed. Saved evidence does not isolate whether arithmetic, instrumentation or CUDA nondeterminism causes the mismatch. No scientific response-model outcome or confirmation result exists.
+- **Verification / next:** Metadata/JSON/diff checks only; execution sources and182-test evidence unchanged. Diagnose the frozen-policy mismatch before retry, preserving original caches/gates/tolerances and failure evidence. Status request authorizes no new run or threshold change; no automatic resubmission. Confirmation and official tests remain unopened.
+
 ## 2026-10-20 01:40 UTC — E11 development job8196734 submitted
 
 - **Unit / branch / authority:** E11-pixart-window-response, preregistration044464d, clean submissiondcd4c14. User explicitly says do it after exact development command and about6GPU-hour budget, overriding the prior user-side handoff for this submission. SCC reachable outside sandbox. No new scientific settings or later-stage authorization.

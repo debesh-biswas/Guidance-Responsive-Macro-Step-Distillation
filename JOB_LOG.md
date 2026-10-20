@@ -9,12 +9,12 @@ status, and report paths after it leaves the scheduler.
 - **Description / branch:** Fixed-window PixArt oracle-response feasibility; E11-pixart-window-response, preregistered044464d, clean submission sourcedcd4c14. Development only; no confirmation or official tests.
 - **Authorization:** User says do it after exact qsub and about6GPU-hour estimate, explicitly requesting agent-side submission. SCC is reachable outside sandbox; this overrides the earlier manual-handoff instruction for this submission.
 - **Submitted:** 2026-10-19T21:39:03-04:00 /2026-10-20T01:39:03+00:00, verified qstat submission_time.
-- **Status:** Submitted on temporary registration hold; release immediately after this metadata commit. No duplicate E11 job was queued.
+- **Status:** Ended with exit1 (scheduler failed0). Application incomplete: window endpoint differs from frozen E10 policy on the first development pair. All1536 training pairs saved; no development pair or response-model checkpoint. Not a scientific negative result.
 - **Resources / estimate:** cs505am, one>=48GB-class GPU,8 allocated batch cores,64GB RAM,12h. All scheduler resources verified. Generated budget experiments/E11-pixart-window-response/budget.json; about6GPU-hours on L40S planning assumptions, excluding queue. Check around6h after begin email; E11 throughput unmeasured.
-- **Started / ended / actual GPU / host / runtime:** Pending scheduler execution/accounting; fill only from evidence.
+- **Started / ended / actual GPU / host / runtime:** Scheduler2026-10-19T21:40:17-04:00→22:24:44-04:00 (2026-10-20T01:40:17Z→02:24:44Z),2667s (44m27s;0.740833GPU-h). One NVIDIA A10080GB PCIe on scc-212.scc.bu.edu; node inventory lists four cards, allocation one.
 - **Recovery / notification:** Atomic validated pair, per-epoch optimizer/RNG and per-image checkpoints; unchanged command/root resumes. Begin/end/abort email dbeeby@bu.edu verified. No background monitoring.
 - **Environment / outputs:** Existing .venv-t2i, offline cached models, HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Results results/E11-pixart-window-response; scheduler log runs/grmd-e11.o8196734. jobs/8196734.json stores submission provenance.
-- **Next:** Release this job after clean metadata commit and verify queue once. On user status request collect scheduler state/actuals/results. No automatic confirmation or subsequent experiment.
+- **Next:** Diagnose the frozen-policy consistency mismatch before any retry. Preserve all1536 saved training pairs and original thresholds/source. No response training occurred; confirmation/test data stayed unopened. No new job submitted.
 
 ## Job 8193396 — E10 frozen-window held-out confirmation
 
