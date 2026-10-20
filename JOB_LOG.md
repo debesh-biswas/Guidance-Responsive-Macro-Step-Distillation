@@ -4,6 +4,17 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8213632 — E11 repaired frozen-sampler development
+
+- **Description / branch / authorization:** E11-pixart-window-response; user says so run it after repaird5df58f and about6h estimate. First train/dev sampling checks run before bulk generation. Development only; confirmation/test remain locked.
+- **Submitted / source:** 2026-10-20T15:02:02-04:00 /2026-10-20T19:02:02+00:00; clean d5df58f. qstat submission time verified. Metadata-only registration commit precedes release from temporary hold.
+- **Status:** Submitted; temporary registration hold is released immediately after committing metadata, then queue checked once. No duplicate E11 job was present.
+- **Resources / estimate:** cs505am, one>=48GB GPU,8 allocated batch cores,64GB RAM,12h; scheduler allocation requests verified. About6h after start, exclude queue; original conservative budget5.918871GPU-h. Actual repaired GPU throughput unmeasured.
+- **Started / ended / GPU / host / actual runtime:** Pending; fill from scheduler/runtime evidence after execution.
+- **Recovery / email:** Atomic validated pairs, epoch model/optimizer/RNG/history, image/score checkpoints. Same repaired source/config/root resumes. Begin/end/abort notifications dbeeby@bu.edu verified.
+- **Environment / outputs / preservation:** Existing .venv-t2i and offline HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Fresh root results/E11-pixart-window-response-policy-fix explicitly verified absent before submission; original job8196734/run/1536 pairs untouched, not migrated. Scheduler log runs/grmd-e11.o8213632; jobs/8213632.json stores provenance.
+- **Next:** Verify queue after release; no background monitoring. On user status request collect actual start/end/GPU/runtime, preflight status and development result. No automatic confirmation or next experiment.
+
 ## Job 8196734 — E11 fixed-window oracle-response development
 
 - **Description / branch:** Fixed-window PixArt oracle-response feasibility; E11-pixart-window-response, preregistered044464d, clean submission sourcedcd4c14. Development only; no confirmation or official tests.

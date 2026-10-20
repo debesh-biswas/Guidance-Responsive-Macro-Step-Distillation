@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-20 19:02 UTC — E11 repaired development job8213632 submitted
+
+- **Unit / branch / authority:** E11-pixart-window-response; preregistration044464d, repaird5df58f. User explicitly says so run it after repair summary and about6h/12h budget. Authorizes one repaired development submission; no gate/seed/threshold change or later-stage authorization.
+- **Scheduler / provenance:** qsub -h -terse -P cs505am returned8213632; submit2026-10-20T15:02:02-04:00 /19:02:02UTC from clean d5df58f. qstat verifies fresh E11_RUN_ROOT, HF_HOME/repo, one>=48GB GPU/eight batch cores/64GB/12h and abe email dbeeby@bu.edu. No duplicate E11 job. Temporary hold only for clean metadata registration.
+- **Verification / preservation:** All repair source digests still match190-test/24 focused tests/smoke/static evidence; metadata/JSON/diff checks only, no repeated numerical tests or local pretrained calls. Old job8196734/run/1536 caches and frozen gates preserved; new run root absent before submit. JOB_LOG and jobs/8213632.json record submit time, source/script hash, request, estimate and pending actuals.
+- **Next / limits:** Commit/push registration, release8213632 and verify queue once. Runtime checks first train AND dev examples before bulk pairs/training; actual CUDA repair validation remains pending. About6h after start; atomic validated checkpoints allow12h-limit restart. No background monitoring, confirmation/test access or automatic follow-on run. Update actual GPU/start/end/runtime when user checks status.
+
 ## 2026-10-20 16:45 UTC — E11 sampler repair verified; fresh GPU retry pending
 
 - **Unit / branch / scope:** Continue E11-pixart-window-response; repair acceptancee3e95e3, original spec044464d and failed job8196734 retained. No scientific setting, threshold, split, seed or evaluator change; no new experiment or stacked branch.
