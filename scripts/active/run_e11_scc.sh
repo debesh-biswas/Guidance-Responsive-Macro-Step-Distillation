@@ -22,4 +22,4 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS="${NSLOTS:-8}"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 # Development only. Confirmation is a separately gated command, never an automatic next stage.
-python scripts/e8_cpu_guard.py --cores "${NSLOTS:-8}" --module guidance_benchmark.pixart.response.run -- run --root "${E11_RUN_ROOT:-results/E11-pixart-window-response}"
+python scripts/e8_cpu_guard.py --cores "${NSLOTS:-8}" --module guidance_benchmark.pixart.response.run -- run --root "${E11_RUN_ROOT:-results/E11-pixart-window-response-policy-fix}"

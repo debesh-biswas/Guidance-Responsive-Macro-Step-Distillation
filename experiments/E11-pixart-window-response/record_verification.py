@@ -36,6 +36,7 @@ def record(root: Path) -> dict[str, Any]:
         UNIT / "budget.json",
         UNIT / "prompt-manifest.json",
         UNIT / "record_verification.py",
+        UNIT / "policy-repair.md",
         Path("scripts/active/run_e11_scc.sh"),
     ]
     # Hash-compare every pre-existing executable source/test/script to merged main.
@@ -118,8 +119,13 @@ def record(root: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("results/E11-verification"))
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("experiments/E11-pixart-window-response/verification.json"),
+    )
     args = parser.parse_args()
-    path = Path("experiments/E11-pixart-window-response/verification.json")
+    path = args.output
     path.write_text(json.dumps(record(args.root), indent=2) + "\n")
 
 

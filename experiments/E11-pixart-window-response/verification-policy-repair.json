@@ -1,0 +1,105 @@
+{
+  "created_utc": "2026-10-20T16:44:18.970200+00:00",
+  "protocol_commit": "044464d",
+  "parent_commit": "e3e95e3c94fbbc26de2162369fb3a8ad6644688e",
+  "branch": "E11-pixart-window-response",
+  "parameter_count": 115236,
+  "full_suite": {
+    "tests": 190,
+    "seconds": 107.319,
+    "status": "passed"
+  },
+  "smoke": {
+    "confirmation_blocked": true,
+    "images": 36,
+    "model_epochs": 2,
+    "real_data_opened": false,
+    "real_models_called": false,
+    "result": "development_response_failed",
+    "resume_verified": true,
+    "status": "stub_smoke_passed",
+    "synthetic_pairs": 12,
+    "timestamp": "2026-10-20T16:44:13.478844+00:00"
+  },
+  "cpu": {
+    "cores": 2,
+    "interop_threads": 1,
+    "processes": "sequential"
+  },
+  "log_sha256": {
+    "results/E11-policy-repair-verification/full-suite.log": "029cb7d1ae6a0e2e726fb5fd06b715396b9bc1a690f4dca214ebb9e012a58a51",
+    "results/E11-policy-repair-verification/smoke.log": "da36416003e73dcaa77489be370ad08749ff325c22069a75057c720529e7c566",
+    "results/E11-policy-repair-verification/narrow.log": "6eb693489b5adb68b56b489ceaf4085f80d206646c78d65486d3c7c0d0dfa2e8",
+    "results/E11-policy-repair-verification/narrow-t2i.log": "b1909971d4f44f0f98e6b99811398c847063a88bd4c61e51927159769704fc9e"
+  },
+  "source_sha256": {
+    "experiments/E11-pixart-window-response/budget.json": "ce6046e72e80b9519856a9f005b4c5f0f6d301304bc25234d2add97d1822a173",
+    "experiments/E11-pixart-window-response/policy-repair.md": "3f04ba5752a04864a60190856f25e265206115ceb0f447e0eff64175d1b5f3a2",
+    "experiments/E11-pixart-window-response/prompt-manifest.json": "151246c74d6e35b0e9fbeb8d73a60fb3c5f2c343359bbf4f5779297ffe3ac251",
+    "experiments/E11-pixart-window-response/record_verification.py": "c943fbc562b6af1f9dc3cedb1f4fff4e9469cbc7e44a6e23afb3a77a8e68fee5",
+    "experiments/E11-pixart-window-response/spec.md": "08c757c85973b32b0ac2d05497de4c9c5e2128a496f92334cd47b43b8d824dbb",
+    "scripts/active/run_e11_scc.sh": "cf8725daefdbe01cc9bd9a06cfd83cbf68cb782c5f8a78f9fc618a05b5b0d1c8",
+    "src/guidance_benchmark/pixart/response/__init__.py": "aeb3e5de1db1c1ae1c0d512afd02a27810de4ff4c85d0a2f715cc3f661828d83",
+    "src/guidance_benchmark/pixart/response/backend.py": "69daa395718d01942f2bcb16ea66ff268e1dde6cb7fae8d6a35e354ee76da484",
+    "src/guidance_benchmark/pixart/response/data.py": "86e024dee9af537dbff70a948de87dd450f2770a12764e8adac1af6f65ede19a",
+    "src/guidance_benchmark/pixart/response/engine.py": "ccbe56c9fad88265b6a9ed5ee44bd7aa6806273f25d7171e6cba30966ec86850",
+    "src/guidance_benchmark/pixart/response/learning.py": "b1f820c10ccbac4c8f35f848d153a81f9d78b5b180d45fbe3ccf56126afc0c36",
+    "src/guidance_benchmark/pixart/response/model.py": "6e4872ce63402fbbd6790d5c89d7043fbd4f3b2bbd829ef0e3ee3c290822032d",
+    "src/guidance_benchmark/pixart/response/planning.py": "d9e711ea9b55dd9c1f15c904487fdd7c19828cbebd9bfb9707784bf8c620cc49",
+    "src/guidance_benchmark/pixart/response/protocol.py": "0f89028a74d015604e3cedfa65895b2d39d7c7a7d0aa9108523b30aa11dd377f",
+    "src/guidance_benchmark/pixart/response/run.py": "f898462dbbe8c3626ada950befde09eaf8e4fa5c986f6b0bc02ea19b0853cd3a",
+    "src/guidance_benchmark/pixart/response/smoke.py": "c96ec688344848fc50c33df4f0f1a51ea1c05d45f8421a4bf314a0b61eafc959",
+    "src/guidance_benchmark/pixart/response/storage.py": "4513a1648e422de1aafe709d8ae0961ff3a76496aa22b94c724b22580a9003ff",
+    "src/guidance_benchmark/pixart/response/trajectory.py": "6dc8e12ce378352281e330a7d2ce46c355b8d9fa5402721d8b706d2e63743ee0",
+    "tests/pixart/response/__init__.py": "9db33817030890d0fd34b0cf493aaf120c37eb739871cf247708cbbeaac33157",
+    "tests/pixart/response/test_policy_repair.py": "eb8131a4ff8c60c77a9c548072c6cdf767c2d0a5997ac8950cfcef572d975430",
+    "tests/pixart/response/test_response.py": "bcd74bd9f6eb5e7ef0ef52dcc76a36d963764e180a5e59228ac012d28acca267"
+  },
+  "earlier_execution_files_checked": 116,
+  "earlier_execution_changes": [],
+  "static_checks": {
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "ruff_annotations": "passed excluding ANN401",
+    "shell_syntax": "passed",
+    "compileall": "passed",
+    "full_type_checker": "unavailable; no dependency installed"
+  },
+  "benchmark_environment": {
+    "torch": "2.9.1",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.3"
+  },
+  "not_executed": [
+    "pretrained model calls",
+    "formal training/sampling/evaluation",
+    "SCC submission",
+    "old confirmation prompt/raw-image or official-test reads",
+    "new confirmation evaluation",
+    "dependency installation"
+  ],
+  "unverified": [
+    "real CUDA fit",
+    "real CUDA unguided/window equivalence",
+    "interrupted CUDA resume",
+    "E11 GPU throughput",
+    "scientific response and quality gates",
+    "full static type checking"
+  ],
+  "scope": "Offline implementation repair after job8196734; no repaired SCC run",
+  "repair_scope_commit": "e3e95e3",
+  "preserved_failed_job": "8196734",
+  "gpu_failure_cause": "Independent-gradient comparison is unsound with varying gradients; exact trigger in failed CUDA run remains unisolated",
+  "additional_suites": {
+    "narrow.log": {
+      "tests": 24,
+      "seconds": 2.397,
+      "status": "passed"
+    },
+    "narrow-t2i.log": {
+      "tests": 24,
+      "seconds": 5.292,
+      "status": "passed"
+    }
+  }
+}

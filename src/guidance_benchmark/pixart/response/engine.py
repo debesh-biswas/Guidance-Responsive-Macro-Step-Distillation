@@ -34,6 +34,40 @@ class Incomplete(RuntimeError):
     """Per-row algorithm failures were recorded; a complete decision is unavailable."""
 
 
+def validate_sampling(
+    ledger: Store,
+    training: list[dict[str, Any]],
+    development: list[dict[str, Any]],
+    train_seed: int,
+    dev_seed: int,
+    factory: Callable[..., Any],
+) -> dict[str, Any]:
+    """Validate both formerly separated startup cases before bulk generation."""
+    cached = ledger.frozen("sampler-validation")
+    if cached is not None:
+        return cached
+    if not training or not development:
+        raise ValueError("nonempty train/development preflight required")
+    cases = [
+        ("train", train_seed, training[0]),
+        ("development", dev_seed, development[0]),
+    ]
+    validation = []
+    with factory([training[0], development[0]]) as backend:
+        for phase, seed, row in cases:
+            validation.append(
+                dict(
+                    phase=phase,
+                    base_seed=seed,
+                    image_id=row["image_id"],
+                    checks=backend.validate(row, noise_seed(phase, seed, row)),
+                )
+            )
+    report = dict(status="passed", cases=validation)
+    ledger.freeze("sampler-validation", report)
+    return report
+
+
 def collect(
     store: Artifacts,
     ledger: Store,

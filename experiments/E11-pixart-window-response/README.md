@@ -1,6 +1,6 @@
 # E11: fixed-window oracle-response feasibility
 
-Registered spec commit: `044464d`. Read [spec.md](spec.md) and
+Registered spec commit: `044464d`. Repair scope: [policy-repair.md](policy-repair.md) (`e3e95e3`). Read [spec.md](spec.md) and
 [decision0002](../../docs/decisions/0002-pixart-window-response.md).
 E10 is closed as `full_guidance_only`, not single-intervention success.
 
@@ -18,16 +18,16 @@ all512 excluded original M2/E10 image IDs. New512/64/128 ordered train/dev/
 confirmation prompts are disjoint. Confirmation metadata was prepared from
 annotations, but never opened by development or used in training. No original
 confirmation prompt file, generated-image archive or official test data was read in this unit.
-No pretrained model call, formal sampling or training has run yet.
+Original job8196734 sampled1536 training pairs, then failed its independent-gradient comparison before response training. This repair has not run on CUDA; see policy-repair.md and JOB_LOG.md. The old run and caches remain intact.
 
 With the branch checked out and clean, submit **development only** from SCC:
 
 ```bash
-qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation,HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache scripts/active/run_e11_scc.sh
+qsub -P cs505am -v GRMD_REPO=/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation,HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache,E11_RUN_ROOT=results/E11-pixart-window-response-policy-fix scripts/active/run_e11_scc.sh
 ```
 
-The session rule in AGENTS.md requires user-side submission. Record the
-returned job ID and scheduler submit time in JOB_LOG.md; no job ID exists yet.
+A new full retry needs approval under AGENTS.md's long-run budget rule; the current fix request does not submit it. The previous explicit submission authorization applied to job8196734. Record the
+returned job ID and scheduler submit time in JOB_LOG.md; no new retry job ID exists yet (failed job8196734 is preserved).
 The script requests one>=48GB-class GPU,8cores,64GB host RAM,12hours, with
 begin/end/abort email to dbeeby@bu.edu. Desktop verification uses only2cores.
 
@@ -48,7 +48,11 @@ and scoring are atomic per image. Each completed unit is hash-validated. Maximum
 scientific replay: one unfinished pair, epoch or image. Do not delete old files
 or silently adapt batch size, policy, precision, seeds or limits on OOM.
 
-Ignored root: `results/E11-pixart-window-response/`:
+Repaired default root: `results/E11-pixart-window-response-policy-fix/`:
+The original root is preserved. Do not bypass source mismatch rejection or copy old pair caches into the repaired run. Changed sampler implementation requires fresh generation.
+
+Before bulk generation, `images/sampler-validation.json` records passing checks for both first train/dev rows and their registered seeds. A failed preflight stops before any bulk pairs or response training.
+
 
 - `run.json`: every attempt's commit, versions, node/GPU/resources, timestamps,
   final status/errors; scheduler accounting supplies actual allocation runtime.
@@ -83,16 +87,15 @@ Offline commands (run sequentially):
 
 ```bash
 PYTHONPATH=src .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests
-PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.pixart.response.run -- smoke --root results/E11-verification/stub
+PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.pixart.response.run -- smoke --root results/E11-policy-repair-verification/stub
 ```
 
 The synthetic smoke uses an8-channel,one-block network on8x8 arrays for2epochs;
 the default115,236-parameter architecture has separate shape/count/determinism
 coverage. The synthetic smoke intentionally fails its response gate and verifies that
 confirmation remains blocked; that is a successful software check, not scientific
-negative evidence. See verification.json for exact test/log/source hashes.
+negative evidence. See verification-policy-repair.json for the repair test/log/source hashes. Original verification.json is preserved as historical evidence.
 Actual pretrained CUDA fit, throughput, equivalence and interrupted GPU resume
-are not yet verified. Runtime performs fail-closed comparisons with frozen E10
-unguided and window policies before committing formal pairs.
+are not yet verified. Runtime uses the frozen E10 loop and retains the original tolerances. It checks unguided/upstream equivalence and saved-response continuation against the same realized guided trajectory, without recomputing the five gradients.
 
 A failure of this fixed compact architecture would not prove that all window-response models are infeasible. Retain its saved outputs and diagnose before any separately registered repair.

@@ -14,7 +14,7 @@ status, and report paths after it leaves the scheduler.
 - **Started / ended / actual GPU / host / runtime:** Scheduler2026-10-19T21:40:17-04:00→22:24:44-04:00 (2026-10-20T01:40:17Z→02:24:44Z),2667s (44m27s;0.740833GPU-h). One NVIDIA A10080GB PCIe on scc-212.scc.bu.edu; node inventory lists four cards, allocation one.
 - **Recovery / notification:** Atomic validated pair, per-epoch optimizer/RNG and per-image checkpoints; unchanged command/root resumes. Begin/end/abort email dbeeby@bu.edu verified. No background monitoring.
 - **Environment / outputs:** Existing .venv-t2i, offline cached models, HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Results results/E11-pixart-window-response; scheduler log runs/grmd-e11.o8196734. jobs/8196734.json stores submission provenance.
-- **Next:** Diagnose the frozen-policy consistency mismatch before any retry. Preserve all1536 saved training pairs and original thresholds/source. No response training occurred; confirmation/test data stayed unopened. No new job submitted.
+- **Next:** Frozen-loop implementation repair prepared on E11 branch; original run/caches preserved. Retry needs a fresh root results/E11-pixart-window-response-policy-fix (old source fingerprint must still reject reuse). Both first train/dev cases preflight before bulk generation. No new job submitted; real CUDA repair validation and response training remain pending. Original gates/tolerances retained.
 
 ## Job 8193396 — E10 frozen-window held-out confirmation
 

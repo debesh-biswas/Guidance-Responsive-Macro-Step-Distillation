@@ -155,6 +155,12 @@ def execute(args: argparse.Namespace, selection: dict[str, Any] | None) -> None:
                     r["image_id"] for r in development
                 }:
                     raise ValueError("train/development leakage")
+                validation = engine.validate_sampling(
+                    ledger, training, development, TRAIN_SEEDS[0], DEV_SEEDS[0], gen
+                )
+                event(
+                    status="sampler_validation_passed", cases=len(validation["cases"])
+                )
                 pairs = engine.collect(
                     store, ledger, "train", training, TRAIN_SEEDS, gen
                 )
@@ -252,6 +258,9 @@ def execute(args: argparse.Namespace, selection: dict[str, Any] | None) -> None:
                 exc, (ValueError, PermissionError, engine.Incomplete)
             ),
         )
+        if hasattr(exc, "diagnostics"):
+            attempt["consistency_diagnostics"] = exc.diagnostics
+            event(status="sampler_consistency_failed", diagnostics=exc.diagnostics)
         raise
     finally:
         attempt["end_utc"] = now()
@@ -265,7 +274,9 @@ def main() -> None:
         "action", choices=("prepare", "budget", "smoke", "run", "confirm")
     )
     parser.add_argument(
-        "--root", type=Path, default=Path("results/E11-pixart-window-response")
+        "--root",
+        type=Path,
+        default=Path("results/E11-pixart-window-response-policy-fix"),
     )
     parser.add_argument("--data", type=Path, default=Path("data/e11-pixart-prompts"))
     parser.add_argument(

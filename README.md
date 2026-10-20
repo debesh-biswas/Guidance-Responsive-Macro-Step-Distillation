@@ -81,4 +81,4 @@ instructions do not authorize a new run or opening protected splits.
 
 E10 closure: [decision 0002](docs/decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.
 
-[E11 fixed-window response feasibility](experiments/E11-pixart-window-response/README.md) is preregistered, implemented and verified offline; ready for user-side SCC development submission. No formal run or confirmed response result exists; approximation and speedup stages remain gated.
+[E11 fixed-window response feasibility](experiments/E11-pixart-window-response/README.md) is preregistered, implemented and verified offline; ready for user-side SCC development submission. Initial job8196734 saved teacher pairs but failed sampler consistency before response training. The frozen-loop repair awaits GPU validation/retry; no confirmed response result exists, and approximation/speedup stages remain gated.
