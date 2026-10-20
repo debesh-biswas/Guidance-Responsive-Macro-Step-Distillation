@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-20 00:35 UTC — E11 fixed-window feasibility preregistered
+
+- **Allocation / branch:** Next E11 / E11-pixart-window-response from clean published mainfe76ebe, after E10 mergeeedc3ac and decision0002. User “OK DO ALL” authorizes the staged path; no speculative later experiment.
+- **Protocol:** experiments/E11-pixart-window-response/spec.md fixes teacher/window674→449, first-applied-delta-only input, fresh512/64/128 prompts excluding all512 M2 records, seeds, compact6-block response,30 epochs and one shared MSE-selected epoch, scalar/identity/zero/oracle controls, original E10 CSR/CLIP/KID gates/G/Q. Three-seed sample std; confirmation separately locked.
+- **Boundaries:** Register and commit before implementation. No changes E1–E10 sources, frozen evaluators/splits/thresholds, new dependencies, model calls or data archive opening. Only synthetic tiny offline verification locally. SCC user-submitted per AGENTS.md; prepare budget/command, no invented job. Approximation/matched-cost implementations wait on confirmed evidence.
+- **Next:** Implement new isolated response pipeline, atomic validated recovery, fresh annotation-only preparation, tests/tiny smoke and full sequential verification; commit/push review branch.
+
 ## 2026-10-20 00:32 UTC — E10 merged and verified
 
 - **Unit:** E10 closure8fc0fec merged into main as eedc3ac9bc8a80c2ec82bd6b871c01581fc7cef5. Reviewed branch and main trees identical. Full supported suite166 passed102.592s under sequential two-core guard; .venv-t2i legacy imports require absent Matplotlib, so complete suite used existing .venv. No dependency added.
