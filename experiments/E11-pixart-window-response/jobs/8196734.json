@@ -1,0 +1,45 @@
+{
+  "job_id": "8196734",
+  "unit": "E11-pixart-window-response",
+  "status": "submitted_registration_hold",
+  "authorization": "User says do it immediately after exact development qsub command and six-GPU-hour budget; authorizes submission rather than manual handoff",
+  "submitted_local": "2026-10-19T21:39:03-04:00",
+  "submitted_utc": "2026-10-20T01:39:03+00:00",
+  "submission_commit": "dcd4c14",
+  "git_dirty_at_submission": false,
+  "project": "cs505am",
+  "script": "scripts/active/run_e11_scc.sh",
+  "script_sha256": "c2b45fa1e94d6fe78737af6cc2ab58144275dc3ea4d485e7191b1d3e90b0f748",
+  "resources": {
+    "gpus": 1,
+    "gpu_memory": "48G",
+    "cores": 8,
+    "host_memory_gib": 64,
+    "walltime_seconds": 43200
+  },
+  "email": {
+    "events": [
+      "begin",
+      "end",
+      "abort"
+    ],
+    "address": "dbeeby@bu.edu"
+  },
+  "environment": {
+    "venv": ".venv-t2i",
+    "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+    "modules": "T2I_CUDA_MODULE optional; no additional module requested"
+  },
+  "scope": "development only; no confirmation or official test data",
+  "expected_gpu_hours": 5.918871069808956,
+  "start_utc": null,
+  "end_utc": null,
+  "gpu": null,
+  "host": null,
+  "actual_runtime_seconds": null,
+  "actual_gpu_hours": null,
+  "outputs": "results/E11-pixart-window-response",
+  "scheduler_log": "runs/grmd-e11.o8196734",
+  "recovery": "Atomic hashed pair/image caches and per-epoch model/optimizer/RNG checkpoints; same root/source/config resumes after walltime",
+  "next": "Release temporary hold after clean metadata commit; verify queue once, no background monitoring"
+}

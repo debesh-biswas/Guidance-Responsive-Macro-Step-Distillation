@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-20 01:40 UTC — E11 development job8196734 submitted
+
+- **Unit / branch / authority:** E11-pixart-window-response, preregistration044464d, clean submissiondcd4c14. User explicitly says do it after exact development command and about6GPU-hour budget, overriding the prior user-side handoff for this submission. SCC reachable outside sandbox. No new scientific settings or later-stage authorization.
+- **Scheduler / provenance:** qsub -h -terse -P cs505am returns8196734, submit2026-10-19T21:39:03-04:00 /2026-10-20T01:39:03+00:00. qstat verifies grmd-e11, one>=48GB GPU/eight allocated batch cores/64GB/12h, configured HF_HOME/repo, abe email dbeeby@bu.edu. No duplicate E11 job. Temporary hold only for committing metadata before execution.
+- **Files / recovery / verification:** JOB_LOG and jobs/8196734.json record ID, exact submit time, source/script SHA, resources/env/estimate, output paths and pending actuals. Runtime execution sources remain byte-identical to182-test/smoke/static verification; no model calls locally, new dependencies or protected data access. Atomic validated pair, epoch optimizer/RNG and image checkpoints retained. Documentation/metadata-only registration; diff/JSON checks, no redundant numerical runs.
+- **Next / boundary:** Commit/push registration, release8196734 from clean state and verify queue once. Expected about6h after start,12h ceiling; no background monitoring. On user status request collect actual GPU/start/end/runtime/results. Development only; confirmation remains separately approved after passing gates.
+
 ## 2026-10-20 00:45 UTC — E11 implemented and verified; formal development not submitted
 
 - **Unit / branch / preregistration:** E11-pixart-window-response; spec044464d committed before implementation, base mainfe76ebe after E10 closure/decision0002. User authorizes staged work; later stages remain contingent on actual results.
