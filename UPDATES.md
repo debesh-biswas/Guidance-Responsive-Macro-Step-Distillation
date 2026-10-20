@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-20 16:35 UTC — E11 frozen-sampler repair scoped before implementation
+
+- **Unit / branch:** Continue unfinished E11-pixart-window-response after e9f8110; user asks fix. No stacked work unit or experiment gate change. policy-repair.md records acceptance and preserves spec044464d.
+- **Design flaw / evidence limit:** Old check recomputes five gradients in an independent trajectory despite logged nondeterministic attention backward. Its unrecorded discrepancy cannot isolate the precise GPU cause. Remove duplicate sampler math, use frozen E10 callbacks and same-realization continuation/reference checks, retain original tolerances, and record numerical diagnostics.
+- **Acceptance / boundaries:** Preflight first train AND first dev row before bulk generation; verify saved-response round-trip; CPU FP16/varying-gradient/corruption regressions and full two-core checks. Preserve old caches/failure/verification, require fresh root because source fingerprints change. No old pair promotion, dependencies, evaluator/split/threshold changes, local pretrained calls, SCC submission or confirmation/test access.
+- **Next:** Commit this repair scope, implement isolated E11 adapters/tests and push verified repair. Actual CUDA validation/retry remains separately approved; no claim the exact logged cause is proven.
+
 ## 2026-10-20 16:29 UTC — E11 job8196734 stopped at development policy-consistency check
 
 - **Unit / branch / source:** E11-pixart-window-response; executed clean aab3314cc7d3104f6a024b5eee61f552dc3a4cef. Status collection only; no model calls, training, sampling, evaluation, resubmission, dependency or protected-data access in this check.
