@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-20 00:30 UTC — E10 closure and bounded window-response decision
+
+- **Unit / branch:** E10-pixart-layout-headroom; completed result0375af3. User authorizes the proposed staged path with “OK DO ALL”. Decision0002 closes the registered review requirement without relabeling the single-intervention negative result.
+- **Decision:** Permit a separately preregistered fixed-window oracle-state feasibility study; no accepted novelty/speedup claim. GAD/FMRG/guidance-distillation primary sources reviewed. Future state approximation and latency experiments require positive predecessor evidence, not speculative implementation.
+- **Files / preservation:** docs/decisions/0002-pixart-window-response.md, roadmap pointers. E10 sources/spec/config/results unchanged; no model calls, protected data, jobs or dependencies.
+- **Verification:** Full sequential two-core benchmark-environment suite passed (see results/E10-closure/tests-base.log); initial .venv-t2i attempt failed30 imports because Matplotlib is absent, no dependency installed. Source unchanged; diff check passed. Current environment lacks configured Git identity; use the established human identity from existing commits, never an agent identity.
+- **Next:** Resolve verification, commit and merge E10, record merge reference. Start E11 only from merged main with fresh splits and committed spec. SCC is user-submitted under AGENTS.md; prepare exact command/budget rather than claiming a job.
+
 ## 2026-10-19 23:50 UTC — E10 confirmation completed: registered full_guidance_only outcome
 
 - **Unit / branch / run:** E10-pixart-layout-headroom, confirmation job8193396, executed clean fed13211fd9d656f9140e39ec2de1683acac7fb0. Status collection only; no new model calls/evaluation/sampling/submission/dependencies or official-test access. Authorized held-out opening metadata matches the original selection SHA and approval ref.

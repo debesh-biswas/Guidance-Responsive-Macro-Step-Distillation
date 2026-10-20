@@ -16,6 +16,8 @@ and all development settings for evidence. Repeated-window guidance passes;
 no registered single-intervention setting passes all development gates. Under
 E10's fixed outcome rule, stop response work under that premise and complete a
 bounded guidance/novelty decision review before proposing another experiment.
+That review is now complete in decision 0002; the authorized extension is a
+separately registered fixed-window feasibility study, with no accepted novelty claim.
 M2 remains infrastructure/timing evidence. This roadmap authorizes no new runs.
 
 1. **E1 — oracle-state response:** completed; failed validity.
@@ -270,3 +272,5 @@ the frozen response model that clears the oracle-state gate. The matched-cost
 stage must include ordinary distillation, sensitivity matching, and an
 extra-evaluation guidance baseline at measured end-to-end latency. Robustness
 work must freeze all choices before the final test split is accessed.
+
+E10 closure: [decision 0002](decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.

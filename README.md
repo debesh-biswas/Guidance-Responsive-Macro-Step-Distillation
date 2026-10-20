@@ -78,3 +78,5 @@ protocols cannot resume against the relocated tree: source/config/spec pins are
 intentionally unchanged and reject it. Follow [REPRODUCING](docs/REPRODUCING.md)
 for the historical commands and all provenance caveats. Historical reproduction
 instructions do not authorize a new run or opening protected splits.
+
+E10 closure: [decision 0002](docs/decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.
