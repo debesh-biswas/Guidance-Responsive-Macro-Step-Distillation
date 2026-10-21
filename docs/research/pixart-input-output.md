@@ -21,6 +21,14 @@ box overlay marks the same requested location on both output images.
 The short GAD/ours comparison uses parallel questions about what is learned and
 how it is used. No matched guided GAD-versus-E11 image comparison is available.
 
+The optional **See each nudge** section reads all five per-step records directly
+from each saved oracle JSON (E11 pair_collection.interventions or E10
+interventions). It displays diffusion time, computed update RMS, attention
+before/after, and whether the perturbation is an input to ours. RMS is a latent
+update magnitude before precision rounding, not a pixel displacement. No
+intermediate decoded RGB frames or all-five spatial update arrays were saved;
+the table does not imply a visual trajectory or per-step learned predictions.
+
 ## Correct labels
 
 - **Input:** a text prompt and a random latent, not an MNIST digit or source photo.
@@ -61,6 +69,15 @@ scores shown are copied from saved score JSONs, not newly evaluated, and do not
 prove human-perceived image validity. Different tabs are not paired across runs.
 
 ## GAD distinction
+
+A practical motivation is layout control for an advertisement: place the object
+inside a specified region while leaving space for text. Prompt-only placement
+can work; the unguided baseline still follows its caption. Current E11 keeps
+that caption fixed and does not compare against rewritten spatial prompts.
+It therefore cannot establish superiority over prompt engineering. Matching
+such a baseline or demonstrating lower inference cost requires a separately
+registered experiment; the current nudges are a control mechanism, not a proven
+deployment advantage.
 
 GAD's training objective preserves sensitivity to input perturbations, including
 retained intermediate states in few-step models. Its reported layout-control

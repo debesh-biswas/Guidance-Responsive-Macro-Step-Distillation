@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-21 23:52 UTC — E11 viewer exposes saved per-nudge diagnostics
+
+- **Scope / branch:** Continue E11 documentation after9d93574. User asks to see each nudge and its practical purpose, then asks why prompting alone would not work. No models, training, sampling, new evaluation, jobs, scheduler or protected-data reads.
+- **Change:** Optional collapsed See each nudge table reads each displayed oracle JSON's five intervention records directly: diffusion time, computed pre-rounding update RMS, before/after attention and whether the perturbation enters ours. E11 uses pair_collection.interventions; E10 uses interventions. No reconstructed intermediate RGB images, invented spatial vectors, pixel-shift interpretation or separate per-step response prediction. GAD tab hides this section because no box guidance was applied there.
+- **Evidence / limitations:** Six existing focused tests pass under sequential two-core guard; all30 displayed intervention records match the five registered times and source/output hashes validate. Two-core Firefox render of expanded table visually inspected; git diff check passes. Only HTML/docs/generated provenance changed; prior Python static checks unchanged. Prompt-only spatial control may work and is not represented by a rewritten-spatial-prompt baseline in E11; documentation records this limit and the intended advertisement-layout use case without asserting practical speedup.
+- **Next:** Deliver updated offline viewer/ZIP; any full nudge-tensor or decoded-frame visualization requires a separately authorized run. E11 aggregate outcome and job status remain unchecked; no merge of unfinished E11.
+
 ## 2026-10-21 21:52 UTC — E11 viewer simplified into matched comparison flow
 
 - **Scope / branch:** User requests minimal presentation and equal comparisons; continue documentation within E11-pixart-window-response after93b93d2. No experiment change, model call, scheduler query, protected data access or job submission.
