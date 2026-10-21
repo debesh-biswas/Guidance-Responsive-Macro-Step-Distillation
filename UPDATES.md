@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-21 21:40 UTC — E11 saved-output PixArt explainer prepared
+
+- **Scope / branch:** Documentation within unfinished E11-pixart-window-response, requested before any job-status check. No new experiment, scheduler query, model call, sampling, evaluation, confirmation or test-archive access.
+- **Artifact:** Offline `results/E11-explainer/pixart-explainer.html` and ZIP embed actual prompts, recorded noise identities, target boxes and saved images. Three tabs use the first three fixed indices each from E10 selection, E11 development and M2 released-GAD samples without quality/success filtering. Optional E11 latent channel previews use saved arrays; no invented initial-noise picture. Large payloads stay ignored; committed explainer-manifest.json records 168 source hashes and the output hash, source75982d0 and dirty utility-build state.
+- **Clarifications:** Unguided means no extra layout nudges, with text conditioning retained. Oracle is the same frozen teacher with five nudges among twenty evaluations. E11 predicts the window response from true x674 and its first delta; it is not yet a complete accelerated student. M2 GAD samples use the authors' released four-step checkpoint and no layout nudges; no GAD layout-pair result is claimed. Job8213632 is identified as the latest submission, without a current status or aggregate outcome claim.
+- **Files / verification:** Added make_explainer.py, HTML template, docs/research/pixart-input-output.md, small provenance manifest and six regression tests. Ruff formatting/lint/annotation checks pass; six focused tests pass under sequential two-core guard. All 33 embedded PNGs decode and all 168 source hashes plus output SHA validate. Local Firefox renders the viewer; no new dependencies or changes to model/evaluator execution paths. Full model suite not repeated for this documentation-only utility; E11 remains unmerged and its prior full-suite evidence unchanged.
+- **Next:** Deliver the HTML/ZIP and explanation. Check scheduler/accounting and aggregate E11 results only when requested; no automatic follow-on run or protected-data access.
+
 ## 2026-10-20 19:02 UTC — E11 repaired development job8213632 submitted
 
 - **Unit / branch / authority:** E11-pixart-window-response; preregistration044464d, repaird5df58f. User explicitly says so run it after repair summary and about6h/12h budget. Authorizes one repaired development submission; no gate/seed/threshold change or later-stage authorization.
