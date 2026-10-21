@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-21 21:52 UTC — E11 viewer simplified into matched comparison flow
+
+- **Scope / branch:** User requests minimal presentation and equal comparisons; continue documentation within E11-pixart-window-response after93b93d2. No experiment change, model call, scheduler query, protected data access or job submission.
+- **Presentation:** Default view is shared prompt/noise and layout objective followed by equal-size unguided/oracle/learned columns, each with input, output and intervention flow. Cat tab shows the actual unchanged “A black cat laying in the sun under a bench” caption and separate target-box objective. Removed repeated definitions, timeline, latent previews, scores and control cards; technical records/sources are collapsed. Parallel GAD/ours descriptions explain training and usage without suggesting a matched guided benchmark. GAD ordinary samples remain a separate reference tab because guided pairs do not exist.
+- **Files / verification:** Updated HTML template, saved-output builder, explanatory doc and generated provenance manifest; removed unused latent rendering from builder (no model execution paths changed). Ruff format/lint/annotation checks and six focused tests pass under sequential two-core cap. Source/output hashes validate:162 source records,27 embedded PNG payloads,3 fixed examples per group. All three tabs render successfully in sequential two-core Firefox checks; E11/cat screenshots visually inspected. Rebuilt ignored HTML/ZIP/previews. Full model suite/type checker not repeated for presentation-only edits; no merge of unfinished E11.
+- **Next:** Deliver updated viewer and explicit same-prompt explanation. A guided GAD-versus-ours result requires a separately specified, authorized comparison; current page claims neither matched guidance performance nor speedup. Job status and aggregate E11 results remain unchecked.
+
 ## 2026-10-21 21:40 UTC — E11 saved-output PixArt explainer prepared
 
 - **Scope / branch:** Documentation within unfinished E11-pixart-window-response, requested before any job-status check. No new experiment, scheduler query, model call, sampling, evaluation, confirmation or test-archive access.

@@ -7,6 +7,20 @@ Open the portable [HTML viewer](../../results/E11-explainer/pixart-explainer.htm
 in a browser, or download that single file. Images and data are embedded.
 A ZIP copy is at `results/E11-explainer/pixart-explainer.zip`.
 
+The simplified page defaults to E11 with three equal-size columns and a shared
+prompt. Each card states its input, intervention and output path in the same
+order. The cat example and GAD reference have separate tabs. Technical seeds,
+hashes, job details and source paths are collapsed. Latent previews, score
+controls, the long timeline and repeated explanations have been removed.
+
+For the first cat example, both teacher versions receive exactly **“A black cat
+laying in the sun under a bench”**. The additional guided objective is to place
+the cat inside the specified box; this is not a rewritten text prompt. The red
+box overlay marks the same requested location on both output images.
+
+The short GAD/ours comparison uses parallel questions about what is learned and
+how it is used. No matched guided GAD-versus-E11 image comparison is available.
+
 ## Correct labels
 
 - **Input:** a text prompt and a random latent, not an MNIST digit or source photo.
@@ -33,9 +47,9 @@ The viewer uses the first three records, without success/quality filtering:
 
 1. E10 selection rows0–2, seed5161: identical prompt/noise for unguided and
    selected five-nudge teacher. Box overlays are display annotations.
-2. E11 development rows0–2, seed9203: saved five-method outputs, plus channel0
-   of saved x674 and x674+delta at fixed grayscale range[-3,3]. These latent
-   views are neither initial noise nor decoded photographs.
+2. E11 development rows0–2, seed9203: three matched columns show unguided,
+   oracle and learned outputs. Identity/scalar controls remain in the source
+   records but are hidden from the presentation.
 3. M2 sample indices0–2: original teacher versus the authors' released GAD
    student with the same prompt and seed. Neither was given layout nudges in
    these samples. This is not the tiny smoke-trained GAD model or a new benchmark.

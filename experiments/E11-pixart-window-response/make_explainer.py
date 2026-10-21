@@ -1,11 +1,10 @@
-"""Build an offline PixArt explainer from existing development PNGs/arrays only."""
+"""Build an offline PixArt explainer from existing development PNGs only."""
 
 from __future__ import annotations
 
 import argparse
 import base64
 import hashlib
-import io
 import json
 import subprocess
 from datetime import datetime, timezone
@@ -84,38 +83,6 @@ def saved(stem: Path, manifest: dict[str, str]) -> dict[str, Any]:
     )
 
 
-def latent_views(path: Path, manifest: dict[str, str]) -> dict[str, str] | None:
-    """Render one saved latent channel, never decode or regenerate an image."""
-    import numpy as np
-    from PIL import Image
-
-    pointer = path.with_suffix(".commit.json")
-    if not path.exists() or not pointer.exists():
-        return None
-    source(manifest, pointer)
-    source(manifest, path)
-    if read_json(pointer)["sha256"] != manifest[str(path)]:
-        raise ValueError("saved pair integrity mismatch")
-    with np.load(path, allow_pickle=False) as pair:
-        state, delta = pair["state"], pair["delta"]
-        if (
-            state.shape != (4, 64, 64)
-            or delta.shape != state.shape
-            or not np.isfinite([state, delta]).all()
-        ):
-            raise ValueError("invalid saved latent input")
-        planes = dict(before=state[0], after=(state + delta)[0])
-    result = {}
-    for label, plane in planes.items():
-        pixels = np.rint((np.clip(plane, -3, 3) + 3) / 6 * 255).astype("uint8")
-        out = io.BytesIO()
-        Image.fromarray(pixels).save(out, format="PNG")
-        result[label] = "data:image/png;base64," + base64.b64encode(
-            out.getvalue()
-        ).decode("ascii")
-    return result
-
-
 def e10_examples(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]:
     result = []
     for index in range(count):
@@ -181,10 +148,6 @@ def e11_examples(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]:
                 noise_seed=pair["noise_seed"],
                 noise_hash=pair["initial_noise_sha256"],
                 outputs=outputs,
-                latent=latent_views(
-                    E11 / "artifacts/pairs/development/9203" / f"{row['image_id']}.npz",
-                    manifest,
-                ),
             )
         )
     return result
@@ -296,7 +259,7 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
         source_revision_dirty=bool(
             subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
         ),
-        derived_input_views="Saved E11 latent channel0 before/after first applied delta, fixed [-3,3] grayscale; not VAE-decoded images",
+        derived_input_views="None; saved RGB PNGs only",
         groups={name: len(data[name]) for name in ("e10", "e11", "gad")},
     )
     output.with_suffix(".manifest.json").write_text(
