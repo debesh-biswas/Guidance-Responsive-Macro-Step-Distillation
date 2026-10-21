@@ -103,3 +103,18 @@ The source/template live under experiments/E11-pixart-window-response. A compani
 rule. Large self-contained HTML/image payloads remain outside Git; the committed
 manifest and generator make provenance inspectable. This is documentation within
 unfinished E11; no new experiment or stacked branch is started.
+
+## Proposed prompt-only control and student stage
+
+The optional prompt-only/box panel explicitly labels a future comparison, not
+saved results. Both arms would use “A sandwich on the left, leaving room for
+text.” with paired noise; only one receives the extra rectangle/nudges.
+Existing E11 images do not use this caption. A formal comparison needs its own
+registered specification and authorized execution.
+
+E11 trains the response network, while the frozen teacher generates images.
+The final accelerated system also needs a compatible fast student generator,
+trained/adapted or reused from a suitable existing checkpoint. Decision0002
+requires a confirmed response pass before a new approximate-state specification,
+then transfer evidence before matched-latency evaluation. No student training
+is started or automatically authorized by this explanatory page.

@@ -1,6 +1,6 @@
 {
-  "git_commit": "9d935743028e01e35d40f81bbdc1430ee3304bc1",
-  "built_utc": "2026-10-21T23:51:44.739679+00:00",
+  "git_commit": "c3724ce40189a5cb82d19c96bf89c5c149743247",
+  "built_utc": "2026-10-21T23:54:36.603223+00:00",
   "selection": "First 3 indices in frozen file order, first generation seed; no filtering by quality or success",
   "latest_job": "8213632",
   "scheduler_status_checked": false,
@@ -165,11 +165,11 @@
     "results/M2-pixart-gad-setup-tracker-fix/samples/teacher/002.png": "b4cd1cf27971fe2cf3aec2d79f4a266d3464bcadfa2c26fb028eb936f625660c",
     "results/M2-pixart-gad-setup-tracker-fix/samples/gad/002.json": "fdb56a9e387ba94084a010ebef6fa5b75ddfce045d8b8f6306aa9bcf427458b0",
     "results/M2-pixart-gad-setup-tracker-fix/samples/gad/002.png": "d7e7f15e77e3ed2ed48f873b8c30064fffe4614f78fa2f4ad0f22645c96ad032",
-    "experiments/E11-pixart-window-response/explainer.html": "98f0fabc0c68c60ae2b55cb273fb6f76947b4276719d46f7fd3dced701ddf40d",
+    "experiments/E11-pixart-window-response/explainer.html": "d750b15e29fd8352dea237e77fe600a82899495bd1ed1408e775724fb837d3d6",
     "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/experiments/E11-pixart-window-response/make_explainer.py": "149ac40a44602ca1d5c66a57a4a778751aff63776e6d27f18b6c0cf9b00fc631"
   },
   "output": "results/E11-explainer/pixart-explainer.html",
-  "output_sha256": "7525fc93dc66788aaf2db155a9657033c485644a02f7cfbb495786cb05fc69b7",
+  "output_sha256": "f7aa85e263c924514db3d18be1360bf4c95095ff18a7882f6972e1a294237bb0",
   "real_models_called": false,
   "scheduler_queried": false,
   "protected_archives_read": false,

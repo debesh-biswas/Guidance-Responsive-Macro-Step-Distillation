@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-21 23:54 UTC — E11 viewer distinguishes proposed prompt control and fast student
+
+- **Scope / branch:** Continue E11 documentation afterc3724ce; user requests the prompt-only/rectangle comparison and asks about student training. No runs or new scientific claims.
+- **Change:** Added a collapsed proposed-comparison panel using the identical rewritten sandwich prompt and paired-noise requirement in both arms, with/without the rectangle. Explicitly no outputs exist for this prompt; existing saved outputs retain original captions. Clarified E11 trains only the response network. A compatible fast student may be trained/adapted or reused, conditional on response confirmation and approximate-state/transfer gates in decision0002.
+- **Verification / limits:** HTML parses; proposed/not-generated labels and all162 source hashes/output SHA validate; ZIP rebuilt; diff check passes. Presentation text only; generator/model paths unchanged, prior six-test/static/browser checks not redundantly repeated. No scheduler, aggregate results, protected archives, model calls, training or submission.
+- **Next:** Deliver viewer and student-stage clarification. A formal rewritten-prompt baseline or fast-student experiment needs preregistration and its gated authorization; neither was started.
+
 ## 2026-10-21 23:52 UTC — E11 viewer exposes saved per-nudge diagnostics
 
 - **Scope / branch:** Continue E11 documentation after9d93574. User asks to see each nudge and its practical purpose, then asks why prompting alone would not work. No models, training, sampling, new evaluation, jobs, scheduler or protected-data reads.
