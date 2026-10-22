@@ -129,3 +129,52 @@ class ExplainerTests(unittest.TestCase):
             path.write_bytes(b"changed")
             with self.assertRaises(ValueError):
                 viewer.trace_views(output, {})
+
+    def test_card_nudge_descriptions_distinguish_actual_policy_and_response(
+        self,
+    ) -> None:
+        row = dict(category="cat")
+        meta = dict(interventions=[dict(time=t) for t in (674, 629, 584, 539, 494)])
+        self.assertIn("No box nudge", viewer.nudge_caption("unguided", row, meta))
+        guided = viewer.nudge_caption("oracle", row, meta)
+        self.assertIn("cat", guided)
+        self.assertIn("674, 629, 584, 539, 494", guided)
+        self.assertIn("red rectangle", guided)
+        learned = viewer.nudge_caption("learned", row, dict(pair_collection=meta))
+        self.assertIn("endpoint correction", learned)
+        for method in ("identity", "scalar"):
+            self.assertIn("endpoint", viewer.nudge_caption(method, row, meta))
+        self.assertIn("not five", learned)
+
+    def test_completed_gallery_is_visible_and_every_card_has_nudge_label(self) -> None:
+        page = (viewer.UNIT / "explainer.html").read_text()
+        self.assertIn('id="completed-gallery"', page)
+        self.assertIn('id="extra-gallery"', page)
+        self.assertIn("'Nudge'", page)
+        self.assertNotIn("function existing(i)", page)
+
+    def test_architectures_and_presentation_controls_preserve_read_all(self) -> None:
+        page = (viewer.UNIT / "explainer.html").read_text()
+        for text in (
+            'id="architectures"',
+            "Teacher architecture",
+            "Student architecture",
+            "T5 text encoder",
+            "PixArt transformer",
+            "VAE decoder",
+            'id="slide-next"',
+            'id="slide-prev"',
+            'id="read-all"',
+            "ArrowRight",
+        ):
+            self.assertIn(text, page)
+        self.assertIn("No inference CFG", page)
+
+    def test_cat_scene_nudge_uses_the_registered_target_category(self) -> None:
+        note = viewer.nudge_caption(
+            "oracle",
+            dict(category="carrot", prompt="A cat with a carrot."),
+            dict(interventions=[dict(time=674)]),
+        )
+        self.assertIn("carrot-token", note)
+        self.assertNotIn("cat-token", note)

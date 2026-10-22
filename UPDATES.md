@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-22 05:01 UTC — E12 presentation adds cats, card nudges and model architectures
+
+- **Scope / branch:** Continue E12-pixart-student-baselines after8dc5b02; user requests saved cat/other images, nudge explanations on cards, teacher/student architecture diagrams and light presentation organization while retaining the current design. Presentation-only continuation; no scientific source/config/split/gate change or new work-unit branch.
+- **Change:** Seven-section presentation with Back/Next, arrow-key navigation, shareable section hashes and Read all. Completed E10 cat-under-a-bench pair visible; first3 E11 comparisons visible together, with additional E10 couch/refrigerator-cat pairs retained in file order. Every card names no box nudge, actual saved gradient times/category/rectangle objective, or a single endpoint correction; pending/failed/planned states remain explicit. Cat/carrot-scene E11 target correctly says carrot,not cat. Teacher/student diagrams show T5,latent/time,PixArt DiT,sampling and VAE; same transformer parameter count comes from registered E12 config. Training-only teacher/fake-score models and planned response module are distinguished from inference.
+- **Files:** explainer.html,make_explainer.py,small provenance manifest,docs/research/pixart-input-output.md and viewer tests. Existing colors/cards/narrative preserved. Offline HTML/ZIP/previews rebuilt in ignored results/E11-explainer. Frozen GPU execution checkout remains unchanged.
+- **Verification:** New caption/gallery/architecture/presentation regressions observed RED then GREEN; caption ablations also reject incorrect five-nudge descriptions.13 viewer tests pass0.296s under sequential2-core guard; Ruff format/default/annotations pass.155 source hashes,21 embedded PNGs and ZIP integrity validate. Two-core Firefox architecture/cards reviewed; explicit browser assertions and visible check verify Next,ArrowRight,Read all and Present. No pretrained calls,sampling,training,evaluation,new jobs,protected archives or dependencies; full scientific suite not repeated for presentation-only edits.
+- **Next / limitations:** Commit this incremental presentation update without push; open HTML or ZIP for the professor. New E12 outputs stay pending unless already saved; example figures are not evidence of aggregate success. Scientific runs and original E11 negative gate remain unchanged.
+
 ## 2026-10-22 00:56 UTC — E12 released and queued; presentation setup complete
 
 - **Unit / branch / commits:** E12-pixart-student-baselines; executionc21fb8a,queue registration2f13580,presentation692c8ff. E11 closure is merged locally into main; E12 remains on its committed branch while scientific runs are pending. No push performed.

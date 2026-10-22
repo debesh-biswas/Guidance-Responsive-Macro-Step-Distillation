@@ -90,6 +90,23 @@ def saved(stem: Path, manifest: dict[str, str]) -> dict[str, Any]:
     )
 
 
+def nudge_caption(method: str, row: dict[str, Any], metadata: dict[str, Any]) -> str:
+    """Describe saved interventions, not a physical pixel displacement."""
+    if method in ("unguided", "original", "spatial", "tdm", "gad"):
+        return "No box nudge — the prompt conditions generation normally."
+    if method == "identity":
+        return "One direct endpoint addition of the first perturbation; no five-step feedback is executed."
+    if method == "scalar":
+        return "One fitted-scalar endpoint correction from the first perturbation; no five-step feedback is executed."
+    records = metadata.get("pair_collection", metadata).get("interventions", [])
+    times = ", ".join(str(r["time"]) for r in records)
+    if method == "learned":
+        return "One learned endpoint correction, not five executed nudges. R uses the true teacher state and first perturbation to predict the five-nudge policy's effect."
+    if not records:
+        return "Box-nudge diagnostics were not saved for this output."
+    return f"{len(records)} automatic gradient nudges encourage {row['category']}-token attention into the red rectangle during generation (times {times})."
+
+
 def e10_examples(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]:
     result = []
     for index in range(count):
@@ -100,6 +117,10 @@ def e10_examples(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]:
             continue
         guided = saved(E10 / "window-1-0.30/5161" / f"{index:04d}", manifest)
         meta = no["metadata"]
+        for name, output in (("unguided", no), ("oracle", guided)):
+            output["nudge"] = nudge_caption(
+                name, meta["row"], output.get("metadata", {})
+            )
         if (
             guided["available"]
             and guided["metadata"]["initial_noise_sha256"]
@@ -130,6 +151,8 @@ def e11_examples(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]:
             name: saved(directory / name, manifest)
             for name in ("unguided", "oracle", "learned", "identity", "scalar")
         }
+        for name, output in outputs.items():
+            output["nudge"] = nudge_caption(name, row, output.get("metadata", {}))
         available = [o for o in outputs.values() if o["available"]]
         if not available:
             result.append(
@@ -377,10 +400,22 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
     manifest: dict[str, str] = {}
     data = dict(
         e11=e11_examples(count, manifest),
+        e10=e10_examples(min(count, 3), manifest),
         demo=e12_examples(count, manifest),
         students=fresh_students(min(count, 3), manifest),
         queue=queue_status(manifest),
     )
+    architecture = E12_UNIT / "config.json"
+    source(manifest, architecture)
+    data["architecture"] = {
+        k: read_json(architecture)[k]
+        for k in ("parameter_count", "teacher_steps", "student_steps")
+    }
+    for name in (
+        "src/guidance_benchmark/pixart/layout/backends.py",
+        "src/guidance_benchmark/pixart/student/evaluate.py",
+    ):
+        source(manifest, Path(name))
     summary = Path("experiments/E11-pixart-window-response/summary.json")
     source(manifest, summary)
     data["summary"] = read_json(summary)
@@ -411,7 +446,7 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
             subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
         ),
         derived_input_views="Saved RGB PNGs plus deterministic RMS maps of saved latent deltas,when present; no decoded intermediate RGB",
-        groups={name: len(data[name]) for name in ("e11", "demo", "students")},
+        groups={name: len(data[name]) for name in ("e11", "e10", "demo", "students")},
     )
     output.with_suffix(".manifest.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
