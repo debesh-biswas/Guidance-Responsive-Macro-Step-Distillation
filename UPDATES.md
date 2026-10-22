@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 05:31 UTC — E12 presentation groups placement-versus-usefulness discussion cases
+
+- **Scope / branch:** Continue E12-pixart-student-baselines afterfa44da3; user supplies three selected discussion cases and exact questions/shared note. Presentation-only; frozen placement rule,scientific conclusions and gates unchanged.
+- **Slide:** Added When placement scores disagree with visual usefulness as one slide after teacher evidence. Parking meter64495: scalar PASS,learned FAIL; sandwich567825: unguided FAIL,learned FAIL,oracle PASS; keyboard561366: learned FAIL,oracle PASS. All labels read from saved scored JSON,all seven PNGs byte-identical to saved files,and rectangles read from matching saved development records. No detector boxes or exact IoUs reconstructed. Three questions and shared note preserved; galleries/provenance distinguish these user-selected examples from representative results. Eight-slide navigation and documentation updated.
+- **Verification / files:** New discussion loader rejects unrecorded/invalid scores and mismatched prompt/target metadata; regression observed RED missing API then GREEN.14 viewer tests pass0.099s under2-core guard. Ruff format/default/annotations and diff checks pass. Actual-file audit verifies seven labels,full development records,paired noise,512px PNG dimensions,unchanged image bytes,170 source hashes,28 embedded PNG payloads,exact shared note and ZIP integrity. Final two-core Firefox preview shows all three groups and note together. Changed builder/template,viewer tests,explanatory doc and small provenance manifest; runtime HTML/ZIP/preview stay ignored.
+- **Next / limits:** Commit without push and deliver the slide. These cases are explicitly selected for discussion,not a performance summary or a metric change. No models,training,sampling,evaluation,scheduler queries,job submission,protected archives or dependencies. Frozen execution checkout remains unchanged.
+
 ## 2026-10-22 05:11 UTC — E12 presentation explains E11 response addition at449
 
 - **Scope / branch:** Continue E12-pixart-student-baselines after60e50d4; user requests a saved-output-only explanation within Existing completed evidence. No experiment,model,configuration,job or result-label change.

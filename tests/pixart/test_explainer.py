@@ -178,3 +178,29 @@ class ExplainerTests(unittest.TestCase):
         )
         self.assertIn("carrot-token", note)
         self.assertNotIn("cat-token", note)
+
+    def test_discussion_rejects_unrecorded_scores_and_wrong_target_rectangle(
+        self,
+    ) -> None:
+        from unittest.mock import patch
+
+        row = dict(
+            image_id=64495,
+            category="parking meter",
+            prompt="A parking meter next to a parking lot",
+            box_xyxy_512=[10, 20, 90, 100],
+        )
+        for wrong_box in (False, True):
+            metadata_row = dict(row, box_xyxy_512=[0, 0, 1, 1]) if wrong_box else row
+            saved = dict(
+                available=True,
+                score=dict(valid=True, csr=1 if wrong_box else None),
+                metadata=dict(pair_collection=dict(row=metadata_row)),
+            )
+            with (
+                self.subTest(wrong_box=wrong_box),
+                patch.object(viewer, "development_rows", return_value=[row]),
+                patch.object(viewer, "saved", return_value=saved),
+            ):
+                with self.assertRaises(ValueError):
+                    viewer.discussion_examples({})

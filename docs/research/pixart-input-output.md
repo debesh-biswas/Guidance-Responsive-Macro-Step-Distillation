@@ -5,7 +5,7 @@ is embedded. `pixart-explainer.zip` contains the HTML, provenance manifest and
 opening instructions. These files are generated from saved outputs; the builder
 never calls a model, evaluates an image, reads protected archives or polls jobs.
 
-The page opens as a seven-part presentation. Use Back/Next or the left/right
+The page opens as a eight-part presentation. Use Back/Next or the left/right
 arrow keys; “Read all” restores the complete page. Existing colors, cards and
 research narrative are preserved.
 
@@ -33,18 +33,24 @@ The page follows one narrative:
    These are new registered E12 qualitative controls, kept separate from the
    development metrics. Until saved outputs exist, panels explicitly say
    pending. An old image is never presented under a new caption.
-5. **Fresh students.** Independent plain-distillation and GAD runs initialize
+5. **Placement/visual-usefulness discussion.** One slide groups the user-selected
+   parking-meter, sandwich and keyboard cases with seven saved images. Exact
+   prompts and target rectangles come from development records; placement PASS/
+   FAIL labels come from hash-validated saved scores. Questions are discussion
+   prompts, not changed evaluation rules. The slide states that per-image IoUs
+   and detector boxes were not saved and that these cases are not representative.
+6. **Fresh students.** Independent plain-distillation and GAD runs initialize
    from the same original pretrained PixArt checkpoint. Fresh does not mean
    random initialization. Released GAD/M2 smoke weights do not initialize these
    runs. Displayed student evaluations use the original development caption,
    not the advertisement caption. Our response-equipped integration remains
    gated. Compatible adaptation is a later generalization study.
-6. **Nudge computation.** A diagram shows attention energy, its latent gradient,
+7. **Nudge computation.** A diagram shows attention energy, its latent gradient,
    the normalized update and continued sampling at674/629/584/539/494. Exact
    constants match the frozen E10 update. Existing E11 scalar diagnostics retain
    their actual caption. When E12 saves the arrays, shared-scale RMS maps show
    the actual applied latent changes, never purported intermediate RGB frames.
-7. **Planned student state.** Its first ordinary step produces its own retained
+8. **Planned student state.** Its first ordinary step produces its own retained
    state at674. A branch computes the first perturbation and feeds the response
    model; the correction enters the unperturbed base endpoint at449. The page
    explicitly labels this as not implemented. There is no teacher replay or

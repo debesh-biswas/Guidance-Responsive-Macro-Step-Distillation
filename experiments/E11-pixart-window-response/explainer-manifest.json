@@ -1,7 +1,7 @@
 {
-  "git_commit": "60e50d4dfcf00e60c8763b1c56ddcc33c16af79f",
-  "built_utc": "2026-10-22T05:10:40.815973+00:00",
-  "selection": "First 3 indices in frozen file order, first generation seed; no filtering by quality or success",
+  "git_commit": "fa44da3bf2aabcd976bb30cfddbce35e4ef489b5",
+  "built_utc": "2026-10-22T05:28:42.639371+00:00",
+  "selection": "Galleries: first 3 indices in frozen file order, first generation seed; no quality filtering. Discussion: user-selected IDs64495/567825/561366,not a representative summary.",
   "latest_job": "E12 jobs recorded below; E11 completed8213632",
   "scheduler_status_checked": false,
   "source_sha256": {
@@ -154,15 +154,30 @@
     "results/E10-pixart-layout-headroom/units/selection/window-1-0.30/5161/0002.scored.json": "80fc853755d109661af1fc0dcb90cc09906f1a9112d871c0b7f836e5513565cd",
     "results/E10-pixart-layout-headroom/units/selection/window-1-0.30/5161/0002.scored.commit.json": "4aabb8c5dc399da507f59dede9de52fc971c9891d34f8bac41b9a5942504a1dc",
     "experiments/E12-pixart-student-baselines/queue.json": "6aabc6770a7acc69c3e55c81bb9b43447c02e659a4d45ba6769a67d0c8773131",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.latent.npz": "7c2a500c4ecad1a2023ea6e9997425c9f5213562e5681c390eeaa385fb20951d",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.png": "11c7b94cc5547e28bc03622d58ad5fdaea2fc6c045668f25622202668a4d75cd",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.generated.json": "5a9a5232430118815903c86af6f3b31851ea603d5d56c17ea2b08988c63f0567",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.generated.commit.json": "be3ed4eab8c721550aa73b9e8acc6dc2edb503eb0f8f82dda67ef674d6e0a1c7",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.features.npz": "c5a5493fb4a68dce651d8afdbcdad91ad5176521b699aa6f7684d6d006f1d124",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.scored.json": "0f119336ccb789f1905869492ee243250461772a509524efba9fb83b12b4ef97",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/scalar.scored.commit.json": "3386390a61d3be99fd58cad58fd1e15d08272dcec3e56314a6197ae4154a551d",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.latent.npz": "646964cc9d9a2acebace4d546a8d72c4adb0ed5b32123fabc55a0dc9b99e8872",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.png": "96d1974187681232528dac8e573e9b98633973bdbaa67647fe14e3b0772f2af4",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.generated.json": "47e4821ff06dbff82f1da94be166274cc7a7b40b048c481a09be734d7dd89094",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.generated.commit.json": "8830255d28c0516928d392ac33764cb76ca5c7a0598eb6c97ec3541b2dcd3799",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.features.npz": "00c9cd9391bbe2f6e77c11948df9de111c561d1ff8cf93bf501435a483179389",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.scored.json": "ac1658f6b4d1414eb7272b9c84b42f6d5f95660bec5d5c72e9d8c3222265df88",
+    "results/E11-pixart-window-response-policy-fix/images/units/development/9203/64495/learned.scored.commit.json": "4e501fbc0361f932e6d223c2e075ed83576d4dcf0fead1e35ef122add6cb80a0",
     "experiments/E12-pixart-student-baselines/config.json": "1e6e3a41c2ca2e9741c5d70ea353eed9312a83c851b144ba6f6be53b58e0e256",
     "src/guidance_benchmark/pixart/layout/backends.py": "26be3629a8a6452cda75d5993d839ae0ff59bd67f8980f105c22a399d5b71a13",
+    "src/guidance_benchmark/pixart/layout/metrics.py": "f47c177a840f9fa5a5fdc50f373a23a76c4d745186ea4d0e44f9a27ff6be000e",
     "src/guidance_benchmark/pixart/student/evaluate.py": "f215ca8ff219d2293f2ba3a4361a043dbe5dcb6eee5765339ba0876bd78e68d8",
     "experiments/E11-pixart-window-response/summary.json": "bda8dae562bc29853f2efbbd3958f9339b4b524afc81804f37c99910b1b4cc95",
-    "experiments/E11-pixart-window-response/explainer.html": "0cfd9974d65e4646aaed7ed2622b068fd743955cb30a51d6ac5a17b908189578",
-    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/experiments/E11-pixart-window-response/make_explainer.py": "e6245f20bde076c047b12a1a191287aeebcd64bab25917539ef3af995f7394f3"
+    "experiments/E11-pixart-window-response/explainer.html": "7ca6b10db28a6d770ee4f021c2a4e4301b7ea4a4c8d4ba5db143d4317f64b1b4",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/experiments/E11-pixart-window-response/make_explainer.py": "31f0630f0cae51c26d705f383fc1fcee7450c272cdd6aabdc908f4887db982d6"
   },
   "output": "results/E11-explainer/pixart-explainer.html",
-  "output_sha256": "91ab72ec87638e0d86174e158679132759bac4ff953b80e1239b69efed470a3d",
+  "output_sha256": "ea9dbd2abb2079be54d80615b4b9ce130772a264cb57e88c2184570dcd761dea",
   "real_models_called": false,
   "scheduler_queried": false,
   "protected_archives_read": false,
@@ -172,6 +187,7 @@
     "e11": 3,
     "e10": 3,
     "demo": 3,
-    "students": 3
+    "students": 3,
+    "discussion": 3
   }
 }

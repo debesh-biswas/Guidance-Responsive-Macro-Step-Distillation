@@ -377,6 +377,75 @@ def fresh_students(count: int, manifest: dict[str, str]) -> list[dict[str, Any]]
     return result
 
 
+def discussion_examples(manifest: dict[str, str]) -> list[dict[str, Any]]:
+    """User-selected discussion cases; retain saved CSR and target rectangles."""
+    choices = [
+        (
+            64495,
+            "PARKING METER — Scalar versus learned response",
+            ("scalar", "learned"),
+            "They look similarly placed. Is IoU the right measure? Should we report continuous IoU, multiple thresholds, object-center placement or containment?",
+        ),
+        (
+            567825,
+            "SANDWICH — Unguided, learned response and guided teacher",
+            ("unguided", "learned", "oracle"),
+            "The filling appears inside the region in all three. Should success mean the object’s center is inside, the whole object fits, or its bounding box matches the rectangle?",
+        ),
+        (
+            561366,
+            "KEYBOARD — Learned response versus guided teacher",
+            ("learned", "oracle"),
+            "The guided teacher passes placement but looks distorted. How should we evaluate realism, proportions and whether the target rectangle is sensible? Should overall success require both placement and acceptable quality?",
+        ),
+    ]
+    rows = {r["image_id"]: r for r in development_rows(manifest)}
+    labels = dict(
+        scalar="Scalar",
+        learned="Learned response",
+        unguided="Unguided",
+        oracle="Guided teacher",
+    )
+    result = []
+    for image_id, title, methods, question in choices:
+        row = rows[image_id]
+        outputs = []
+        for method in methods:
+            output = saved(
+                E11 / "images/units/development/9203" / str(image_id) / method, manifest
+            )
+            if not output["available"]:
+                raise ValueError(
+                    "missing saved discussion image: " + str(image_id) + "/" + method
+                )
+            recorded = output["metadata"].get("pair_collection", {}).get("row", {})
+            if any(
+                recorded.get(k) != row[k]
+                for k in ("image_id", "prompt", "box_xyxy_512")
+            ):
+                raise ValueError(
+                    "discussion target/prompt does not match saved development record"
+                )
+            score = output.get("score")
+            if (
+                not score
+                or not score.get("valid")
+                or type(score.get("csr")) not in (int, bool)
+                or score["csr"] not in (0, 1)
+            ):
+                raise ValueError("missing valid recorded placement result")
+            outputs.append(
+                dict(
+                    method=method,
+                    label=labels[method],
+                    placement="PASS" if score["csr"] else "FAIL",
+                    output=output,
+                )
+            )
+        result.append(dict(title=title, row=row, question=question, outputs=outputs))
+    return result
+
+
 def script_json(value: Any) -> str:
     """Escape HTML and preserve 64-bit noise seeds beyond JavaScript precision."""
 
@@ -404,6 +473,7 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
         demo=e12_examples(count, manifest),
         students=fresh_students(min(count, 3), manifest),
         queue=queue_status(manifest),
+        discussion=discussion_examples(manifest),
     )
     architecture = E12_UNIT / "config.json"
     source(manifest, architecture)
@@ -413,6 +483,7 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
     }
     for name in (
         "src/guidance_benchmark/pixart/layout/backends.py",
+        "src/guidance_benchmark/pixart/layout/metrics.py",
         "src/guidance_benchmark/pixart/student/evaluate.py",
     ):
         source(manifest, Path(name))
@@ -424,7 +495,7 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
             ["git", "rev-parse", "HEAD"], text=True
         ).strip(),
         built_utc=datetime.now(timezone.utc).isoformat(),
-        selection=f"First {count} indices in frozen file order, first generation seed; no filtering by quality or success",
+        selection=f"Galleries: first {count} indices in frozen file order, first generation seed; no quality filtering. Discussion: user-selected IDs64495/567825/561366,not a representative summary.",
         latest_job="E12 jobs recorded below; E11 completed8213632",
         scheduler_status_checked=False,
     )
@@ -446,7 +517,10 @@ def build(output: Path, count: int = 3) -> dict[str, Any]:
             subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
         ),
         derived_input_views="Saved RGB PNGs plus deterministic RMS maps of saved latent deltas,when present; no decoded intermediate RGB",
-        groups={name: len(data[name]) for name in ("e11", "e10", "demo", "students")},
+        groups={
+            name: len(data[name])
+            for name in ("e11", "e10", "demo", "students", "discussion")
+        },
     )
     output.with_suffix(".manifest.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
