@@ -133,3 +133,11 @@ original single-impulse premise or establish hidden-state novelty. See
 [decision 0002](decisions/0002-pixart-window-response.md). Preserve the staged
 response, approximation and matched-cost gates. The new oracle study must use
 fresh splits and separately registered metrics/selection before implementation.
+
+## Independent student-baseline setup after E11
+
+[Decision0003](decisions/0003-independent-student-baselines.md) permits fresh
+plain/sensitivity-matched student baselines and teacher prompt controls after
+E11's negative development outcome. This changes only when independent
+baselines can be prepared; approximation and ours-equipped student transfer
+still require a separately confirmed response pass. No E11 gate is weakened.

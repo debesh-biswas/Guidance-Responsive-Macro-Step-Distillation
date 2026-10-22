@@ -1,0 +1,27 @@
+{
+  "source": "experiments/E10-pixart-layout-headroom/confirmation-summary.json",
+  "source_sha256": "e147a223762c85b87ca38ddd31f76710f84ed9b76f03850d668e2f58c4c0433f",
+  "measured_guided_seconds": 1.1401840116441235,
+  "unguided_cost_assumption": "bound by saved guided full trajectory time",
+  "train_pairs": 1536,
+  "development_pairs": 192,
+  "confirmation_pairs": 384,
+  "development_images": 1152,
+  "confirmation_images": 2304,
+  "training_epochs": 30,
+  "training_seeds": 3,
+  "training_gpu_hours_allowance_assumed": 1.5,
+  "development_collection_gpu_hours_assumed": 1.0945766511783586,
+  "development_render_gpu_hours_assumed": 0.3648588837261195,
+  "overhead_factor_assumed": 2,
+  "development_gpu_hours_assumed": 5.918871069808956,
+  "confirmation_gpu_hours_assumed": 1.945914046539304,
+  "gpu": "L40S timing reference; other >=48GB cards unmeasured",
+  "walltime_hours_requested": 12,
+  "not_measured": [
+    "E11 training throughput",
+    "T5 startup and checkpoint I/O",
+    "CUDA fit/restart"
+  ],
+  "note": "No formal run executed. CPU synthetic smoke is not a GPU benchmark."
+}

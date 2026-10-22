@@ -274,3 +274,12 @@ extra-evaluation guidance baseline at measured end-to-end latency. Robustness
 work must freeze all choices before the final test split is accessed.
 
 E10 closure: [decision 0002](decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.
+
+[E11 fixed-window response feasibility](../experiments/E11-pixart-window-response/README.md)
+is closed-negative on development after repaired job8213632. Software completed;
+learned MSE improves but CSR is below scalar and the absolute floor. Generated
+[summary](../experiments/E11-pixart-window-response/summary.md) preserves all
+seeds and gates; confirmation stays closed. Independent fresh TDM±GAD students
+and the missing prompt-only control are authorized for separate registration
+by [decision0003](decisions/0003-independent-student-baselines.md). They are
+baseline evidence, not successful approximate-state response progression.

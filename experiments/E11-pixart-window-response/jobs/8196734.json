@@ -1,0 +1,93 @@
+{
+  "job_id": "8196734",
+  "unit": "E11-pixart-window-response",
+  "status": "failed_consistency_check",
+  "authorization": "User says do it immediately after exact development qsub command and six-GPU-hour budget; authorizes submission rather than manual handoff",
+  "submitted_local": "2026-10-19T21:39:03-04:00",
+  "submitted_utc": "2026-10-20T01:39:03+00:00",
+  "submission_commit": "dcd4c14",
+  "git_dirty_at_submission": false,
+  "project": "cs505am",
+  "script": "scripts/active/run_e11_scc.sh",
+  "script_sha256": "c2b45fa1e94d6fe78737af6cc2ab58144275dc3ea4d485e7191b1d3e90b0f748",
+  "resources": {
+    "gpus": 1,
+    "gpu_memory": "48G",
+    "cores": 8,
+    "host_memory_gib": 64,
+    "walltime_seconds": 43200
+  },
+  "email": {
+    "events": [
+      "begin",
+      "end",
+      "abort"
+    ],
+    "address": "dbeeby@bu.edu"
+  },
+  "environment": {
+    "venv": ".venv-t2i",
+    "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+    "modules": "T2I_CUDA_MODULE optional; no additional module requested"
+  },
+  "scope": "development only; no confirmation or official test data",
+  "expected_gpu_hours": 5.918871069808956,
+  "start_utc": "2026-10-20T01:40:17+00:00",
+  "end_utc": "2026-10-20T02:24:44+00:00",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "host": "scc-212.scc.bu.edu",
+  "actual_runtime_seconds": 2667,
+  "actual_gpu_hours": 0.7408333333333333,
+  "outputs": "results/E11-pixart-window-response",
+  "scheduler_log": "runs/grmd-e11.o8196734",
+  "recovery": "Atomic hashed pair/image caches and per-epoch model/optimizer/RNG checkpoints; same root/source/config resumes after walltime",
+  "next": "Diagnose why E11 development window endpoint differs from frozen E10; preserve pair caches and thresholds; no rerun automatically",
+  "execution_commit": "aab3314cc7d3104f6a024b5eee61f552dc3a4cef",
+  "start_local": "2026-10-19T21:40:17-04:00",
+  "end_local": "2026-10-19T22:24:44-04:00",
+  "accounting": {
+    "failed": 0,
+    "exit_status": 1,
+    "queue": "a100",
+    "cores": 8
+  },
+  "application_attempt": {
+    "start_utc": "2026-10-20T01:41:11.885056+00:00",
+    "end_utc": "2026-10-20T02:24:39.623992+00:00",
+    "status": "incomplete",
+    "job_id": "8196734",
+    "action": "run",
+    "git_commit": "aab3314cc7d3104f6a024b5eee61f552dc3a4cef",
+    "git_dirty": false,
+    "host": "scc-212",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "resources": {
+      "cpus": 8,
+      "gpus": 1,
+      "memory_gib": 64,
+      "walltime_hours": 12
+    },
+    "modules": "gcc/12.2.0:eigen/3.4.0",
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "0.32.0",
+      "numpy": "1.26.4"
+    },
+    "nondeterminism": "Warn-only deterministic algorithms; FP16/CUDA kernels may remain nondeterministic",
+    "error_type": "ValueError",
+    "error": "window endpoint differs from frozen E10 policy",
+    "recoverable": false
+  },
+  "saved_training_pairs": 1536,
+  "saved_development_pairs": 0,
+  "response_training_checkpoints": 0,
+  "scientific_outcome": null,
+  "source_sha256": {
+    "results/E11-pixart-window-response/run.json": "f79d53f060f27cbf6c8309d94f6918b93390d40a00c643765a3b967e635e3bf6",
+    "runs/grmd-e11.o8196734": "8ab0bcb1433651b40c97d16704396272a9238133ffc6922e92e5ff8cf95c97ea"
+  },
+  "collected_utc": "2026-10-20T16:29:13.713354+00:00"
+}

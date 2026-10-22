@@ -4,6 +4,29 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## Job 8213632 — E11 repaired frozen-sampler development
+
+- **Description / branch / authorization:** E11-pixart-window-response; user says so run it after repaird5df58f and about6h estimate. First train/dev sampling checks run before bulk generation. Development only; confirmation/test remain locked.
+- **Submitted / source:** 2026-10-20T15:02:02-04:00 /2026-10-20T19:02:02+00:00; clean d5df58f. qstat submission time verified. Metadata-only registration commit precedes release from temporary hold.
+- **Status:** Completed software execution, scheduler failed0/exit0; scientific result development_response_failed. Learned MSE improves but CSR loses to scalar and misses the absolute floor. Confirmation remains closed.
+- **Resources / estimate:** cs505am, one>=48GB GPU,8 allocated batch cores,64GB RAM,12h; scheduler allocation requests verified. About6h after start, exclude queue; original conservative budget5.918871GPU-h. Actual repaired GPU throughput unmeasured.
+- **Started / ended / GPU / host / actual runtime:** 2026-10-20T19:07:02Z→19:52:58Z; NVIDIA L40S on scc-511.scc.bu.edu;2756s (45m56s),0.765556 GPU-hours,one allocated GPU. Application records19:07:53.500→19:52:53.715UTC within scheduler allocation.
+- **Recovery / email:** Atomic validated pairs, epoch model/optimizer/RNG/history, image/score checkpoints. Same repaired source/config/root resumes. Begin/end/abort notifications dbeeby@bu.edu verified.
+- **Environment / outputs / preservation:** Existing .venv-t2i and offline HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Fresh root results/E11-pixart-window-response-policy-fix explicitly verified absent before submission; original job8196734/run/1536 pairs untouched, not migrated. Scheduler log runs/grmd-e11.o8213632; jobs/8213632.json stores provenance.
+- **Next:** Close E11 negative; preserve all pairs/checkpoints/images. Independent fresh-student/prompt baselines need their own preregistration; no E11 confirmation or response-equipped student is eligible.
+
+## Job 8196734 — E11 fixed-window oracle-response development
+
+- **Description / branch:** Fixed-window PixArt oracle-response feasibility; E11-pixart-window-response, preregistered044464d, clean submission sourcedcd4c14. Development only; no confirmation or official tests.
+- **Authorization:** User says do it after exact qsub and about6GPU-hour estimate, explicitly requesting agent-side submission. SCC is reachable outside sandbox; this overrides the earlier manual-handoff instruction for this submission.
+- **Submitted:** 2026-10-19T21:39:03-04:00 /2026-10-20T01:39:03+00:00, verified qstat submission_time.
+- **Status:** Ended with exit1 (scheduler failed0). Application incomplete: window endpoint differs from frozen E10 policy on the first development pair. All1536 training pairs saved; no development pair or response-model checkpoint. Not a scientific negative result.
+- **Resources / estimate:** cs505am, one>=48GB-class GPU,8 allocated batch cores,64GB RAM,12h. All scheduler resources verified. Generated budget experiments/E11-pixart-window-response/budget.json; about6GPU-hours on L40S planning assumptions, excluding queue. Check around6h after begin email; E11 throughput unmeasured.
+- **Started / ended / actual GPU / host / runtime:** Scheduler2026-10-19T21:40:17-04:00→22:24:44-04:00 (2026-10-20T01:40:17Z→02:24:44Z),2667s (44m27s;0.740833GPU-h). One NVIDIA A10080GB PCIe on scc-212.scc.bu.edu; node inventory lists four cards, allocation one.
+- **Recovery / notification:** Atomic validated pair, per-epoch optimizer/RNG and per-image checkpoints; unchanged command/root resumes. Begin/end/abort email dbeeby@bu.edu verified. No background monitoring.
+- **Environment / outputs:** Existing .venv-t2i, offline cached models, HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Results results/E11-pixart-window-response; scheduler log runs/grmd-e11.o8196734. jobs/8196734.json stores submission provenance.
+- **Next:** Frozen-loop implementation repair prepared on E11 branch; original run/caches preserved. Retry needs a fresh root results/E11-pixart-window-response-policy-fix (old source fingerprint must still reject reuse). Both first train/dev cases preflight before bulk generation. No new job submitted; real CUDA repair validation and response training remain pending. Original gates/tolerances retained.
+
 ## Job 8193396 — E10 frozen-window held-out confirmation
 
 - **Description:** Confirm only frozen window-1-0.30 versus unguided and independent-noise teacher reference on128 held-out prompts × three new seeds8111/8117/8123 (1152 images). No grid, tuning, reselection or training. Official test data never read.

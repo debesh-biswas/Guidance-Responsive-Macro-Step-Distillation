@@ -1,0 +1,10 @@
+{
+  "tests": 197,
+  "seconds": 117.231,
+  "log": "/tmp/grmd-e11-close-tests.log",
+  "log_sha256": "3c5efffc643bf3534604a3ae7e4f18b9a93092010fdd38e7a42b2ece86fae138",
+  "cpu_cores": 2,
+  "status": "passed",
+  "real_models_called": false,
+  "confirmation_opened": false
+}
