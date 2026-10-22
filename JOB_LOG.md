@@ -8,12 +8,12 @@ status, and report paths after it leaves the scheduler.
 
 - **Description / branch / authorization:** E11-pixart-window-response; user says so run it after repaird5df58f and about6h estimate. First train/dev sampling checks run before bulk generation. Development only; confirmation/test remain locked.
 - **Submitted / source:** 2026-10-20T15:02:02-04:00 /2026-10-20T19:02:02+00:00; clean d5df58f. qstat submission time verified. Metadata-only registration commit precedes release from temporary hold.
-- **Status:** Submitted; temporary registration hold is released immediately after committing metadata, then queue checked once. No duplicate E11 job was present.
+- **Status:** Completed software execution, scheduler failed0/exit0; scientific result development_response_failed. Learned MSE improves but CSR loses to scalar and misses the absolute floor. Confirmation remains closed.
 - **Resources / estimate:** cs505am, one>=48GB GPU,8 allocated batch cores,64GB RAM,12h; scheduler allocation requests verified. About6h after start, exclude queue; original conservative budget5.918871GPU-h. Actual repaired GPU throughput unmeasured.
-- **Started / ended / GPU / host / actual runtime:** Pending; fill from scheduler/runtime evidence after execution.
+- **Started / ended / GPU / host / actual runtime:** 2026-10-20T19:07:02Z→19:52:58Z; NVIDIA L40S on scc-511.scc.bu.edu;2756s (45m56s),0.765556 GPU-hours,one allocated GPU. Application records19:07:53.500→19:52:53.715UTC within scheduler allocation.
 - **Recovery / email:** Atomic validated pairs, epoch model/optimizer/RNG/history, image/score checkpoints. Same repaired source/config/root resumes. Begin/end/abort notifications dbeeby@bu.edu verified.
 - **Environment / outputs / preservation:** Existing .venv-t2i and offline HF_HOME=/projectnb/cs505am/students/dbeeby/hf_cache. Fresh root results/E11-pixart-window-response-policy-fix explicitly verified absent before submission; original job8196734/run/1536 pairs untouched, not migrated. Scheduler log runs/grmd-e11.o8213632; jobs/8213632.json stores provenance.
-- **Next:** Verify queue after release; no background monitoring. On user status request collect actual start/end/GPU/runtime, preflight status and development result. No automatic confirmation or next experiment.
+- **Next:** Close E11 negative; preserve all pairs/checkpoints/images. Independent fresh-student/prompt baselines need their own preregistration; no E11 confirmation or response-equipped student is eligible.
 
 ## Job 8196734 — E11 fixed-window oracle-response development
 

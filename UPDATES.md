@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-22 00:08 UTC — E11 closed-negative; fresh-baseline plan recorded
+
+- **Unit / branch:** E11-pixart-window-response after4a04920. User goal authorizes autonomous GPU setup, fresh distillation and narrative presentation, no push required. Superpowers planning/execution/TDD/verification skills installed and read; design/implementation plan in docs/superpowers. Fresh builder review incorporated before new experiment implementation.
+- **Actual evidence:** Job8213632 scheduler failed0/exit0,2026-10-20T19:07:02Z→19:52:58Z,2756s (0.765556GPU-h),one L40S,scc-511. All development completed but scientific development_response_failed. summarize.py generates all mean/sample-std and individual gate results from saved report; learned improves MSE but loses CSR to scalar and misses0.30. No confirmation/official tests opened; no causal diagnosis or rerun.
+- **Files / scope:** Generated summary.json/.md,job record/JOB_LOG actuals,README,proposal/roadmap pointers and decision0003. Explicit limited stage-order exception permits independent fresh TDM±GAD and prompt controls while response transfer remains blocked. No earlier executable source changed. Baseline plan predicts at least51.73GPU-h for six2000-iteration students from measured M2 timing,plus preparation/checkpoint/evaluation; no old paper estimate substituted.
+- **Verification:** New summary regression observed RED missing module,then GREEN; Ruff format/lint/annotation checks pass. Full supported suite197 passed117.231s,sequential2-core affinity/BLAS/inter-op1; expected confirmation CLI rejection appears in test log,not a test failure. Full type checker remains unavailable; no dependency added. No pretrained calls or new jobs in this closure. Live SCC queue contained only user's desktop; accounting collected outside sandbox with explicit current authorization.
+- **Next:** Commit/merge E11 locally,verify identical tree,then allocate/register E12 before implementation. Keep new GPU jobs in finite dependencies with actual predecessor checks,validated restart and <=2 concurrent2-core jobs. Rewrite HTML after queueing; report student coming rather than invent success.
+
 ## 2026-10-21 23:54 UTC — E11 viewer distinguishes proposed prompt control and fast student
 
 - **Scope / branch:** Continue E11 documentation afterc3724ce; user requests the prompt-only/rectangle comparison and asks about student training. No runs or new scientific claims.

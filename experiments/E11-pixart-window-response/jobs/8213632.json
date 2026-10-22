@@ -1,7 +1,7 @@
 {
   "job_id": "8213632",
   "unit": "E11-pixart-window-response",
-  "status": "submitted",
+  "status": "completed_development_response_failed",
   "authorization": "User explicitly says so run it after repaired source d5df58f and about6h budget",
   "submitted_local": "2026-10-20T15:02:02-04:00",
   "submitted_utc": "2026-10-20T19:02:02+00:00",
@@ -32,17 +32,27 @@
   },
   "scope": "repaired development only; first train/dev checks before bulk; no confirmation or official test",
   "expected_gpu_hours": 5.918871069808956,
-  "start_utc": null,
-  "end_utc": null,
-  "gpu": null,
-  "host": null,
-  "actual_runtime_seconds": null,
-  "actual_gpu_hours": null,
+  "start_utc": "2026-10-20T19:07:02+00:00",
+  "end_utc": "2026-10-20T19:52:58+00:00",
+  "gpu": "NVIDIA L40S",
+  "host": "scc-511.scc.bu.edu",
+  "actual_runtime_seconds": 2756,
+  "actual_gpu_hours": 0.7655555555555555,
   "outputs": "results/E11-pixart-window-response-policy-fix",
   "scheduler_log": "runs/grmd-e11.o8213632",
   "prior_failed_job": "8196734",
   "old_artifacts_preserved": true,
   "recovery": "Atomic hash-validated pairs, per-epoch model/optimizer/RNG and images; resume unchanged repaired source/config/root",
   "registration_hold_policy": "Temporary hold is released after this metadata is committed; verify queue once",
-  "next": "Collect scheduler actuals and saved results on user status request; no background monitoring or automatic confirmation"
+  "next": "E11 closed-negative on development; no confirmation or response transfer. Independent fresh-student/prompt baselines separately registered.",
+  "scheduler_accounting": {
+    "failed": 0,
+    "exit_status": 0,
+    "wallclock_seconds": 2756,
+    "start_utc": "2026-10-20T19:07:02+00:00",
+    "end_utc": "2026-10-20T19:52:58+00:00",
+    "queue": "l40s",
+    "cores": 8,
+    "gpus": 1
+  }
 }

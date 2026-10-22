@@ -1,0 +1,111 @@
+{
+  "status": "development_response_failed",
+  "gates": {
+    "complete": true,
+    "oracle_headroom": true,
+    "mse_below_scalar": true,
+    "csr_above_scalar": false,
+    "absolute_csr": false,
+    "csr_gain": true,
+    "clip_quality": true,
+    "kid_quality": true
+  },
+  "selected_epoch": 30,
+  "confirmation_eligible": false,
+  "methods": {
+    "unguided": {
+      "mse": {
+        "mean": 0.09927808941988055,
+        "std": 0.001740660531672426
+      },
+      "csr": {
+        "mean": 0.125,
+        "std": 0.046875
+      }
+    },
+    "identity": {
+      "mse": {
+        "mean": 0.08148835455718569,
+        "std": 0.0015598615774228542
+      },
+      "csr": {
+        "mean": 0.14583333333333334,
+        "std": 0.04510548978043951
+      }
+    },
+    "scalar": {
+      "mse": {
+        "mean": 0.06761664736596694,
+        "std": 0.0012353976922810613
+      },
+      "csr": {
+        "mean": 0.3177083333333333,
+        "std": 0.047735163489123336
+      }
+    },
+    "learned": {
+      "mse": {
+        "mean": 0.05972335128317783,
+        "std": 0.0005514167564748942
+      },
+      "csr": {
+        "mean": 0.2760416666666667,
+        "std": 0.023867581744561665
+      }
+    },
+    "oracle": {
+      "mse": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "csr": {
+        "mean": 0.7291666666666666,
+        "std": 0.03252603124165832
+      }
+    }
+  },
+  "limitation": "Development only; no confirmed response, student transfer or speedup.",
+  "source_sha256": {
+    "results/E11-pixart-window-response-policy-fix/report.json": "a5ddb1e65a47c1101aef50e76526a66403e1454324f9d9362496340ac60526c5",
+    "results/E11-pixart-window-response-policy-fix/run.json": "798408935c7b91c0b72e9dd505541e1e8aa259fd0c7d5fe7f2ecfd8c16628980",
+    "results/E11-pixart-window-response-policy-fix/images/development.json": "a5ddb1e65a47c1101aef50e76526a66403e1454324f9d9362496340ac60526c5",
+    "results/E11-pixart-window-response-policy-fix/images/candidate.json": "e82bb70d11648b354473631bda54333802d06981053003d3a6dc6b7bdd70aef9"
+  },
+  "run": {
+    "start_utc": "2026-10-20T19:07:53.500368+00:00",
+    "end_utc": "2026-10-20T19:52:53.715409+00:00",
+    "status": "development_response_failed",
+    "job_id": "8213632",
+    "action": "run",
+    "git_commit": "75982d05bb87c02e118f8235df21cf82ef36becb",
+    "git_dirty": false,
+    "host": "scc-511",
+    "gpu": "NVIDIA L40S",
+    "resources": {
+      "cpus": 8,
+      "gpus": 1,
+      "memory_gib": 64,
+      "walltime_hours": 12
+    },
+    "modules": "gcc/12.2.0:eigen/3.4.0",
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "0.32.0",
+      "numpy": "1.26.4"
+    },
+    "nondeterminism": "Warn-only deterministic algorithms; FP16/CUDA kernels may remain nondeterministic"
+  },
+  "scheduler_accounting": {
+    "failed": 0,
+    "exit_status": 0,
+    "wallclock_seconds": 2756,
+    "start_utc": "2026-10-20T19:07:02+00:00",
+    "end_utc": "2026-10-20T19:52:58+00:00",
+    "queue": "l40s",
+    "cores": 8,
+    "gpus": 1
+  }
+}

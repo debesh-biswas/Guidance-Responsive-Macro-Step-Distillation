@@ -1,5 +1,16 @@
 # E11: fixed-window oracle-response feasibility
 
+**Closed-negative on development:** repaired job8213632 completed on L40S with
+software exit0, but failed the registered response gate. See generated
+[summary.md](summary.md) and [summary.json](summary.json) for all seeds/gates.
+Confirmation was not opened. No E11 rerun or approximate-state transfer is
+justified by this result. The commands and repair notes below are historical
+reproduction instructions, not a request to resubmit.
+
+Fresh TDM/GAD student and prompt-control baselines are independently authorized
+by [decision0003](../../docs/decisions/0003-independent-student-baselines.md);
+they do not relabel E11 or permit an ours-equipped student.
+
 Registered spec commit: `044464d`. Repair scope: [policy-repair.md](policy-repair.md) (`e3e95e3`). Read [spec.md](spec.md) and
 [decision0002](../../docs/decisions/0002-pixart-window-response.md).
 E10 is closed as `full_guidance_only`, not single-intervention success.
