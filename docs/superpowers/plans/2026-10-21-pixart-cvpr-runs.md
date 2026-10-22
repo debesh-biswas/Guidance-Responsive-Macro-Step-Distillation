@@ -96,13 +96,13 @@ Expected: qstat confirms actual queued jobs and dependencies; no local model run
 
 Files: E11 explainer template/builder or new presentation adapter,docs/research/
 pixart-input-output.md,ignored HTML/ZIP/preview,UPDATES.md.
-- [ ] Replace navigation tabs with ordered sections:method,GAD comparison,
+- [x] Replace navigation tabs with ordered sections:method,GAD comparison,
   original/prompted/guided teacher,student coming,five nudges,planned student state.
-- [ ] Add inline SVG diagrams for teacher gradient nudges and planned student
+- [x] Add inline SVG diagrams for teacher gradient nudges and planned student
   boundary/response interface; mark retained674 boundary honestly.
-- [ ] Populate only existing images/results and real submitted-job manifests;
+- [x] Populate only existing images/results and real submitted-job manifests;
   label queued/missing outputs. Preserve exact prompts,paired seeds,source hashes.
-- [ ] Render browser,verify order/labels/source hashes and archive;commit locally.
+- [x] Render browser,verify order/labels/source hashes and archive;commit locally.
 Expected: portable offline HTML suitable for professor,all pending claims explicit.
 
 ## Execution ledger
@@ -168,3 +168,8 @@ Expected: portable offline HTML suitable for professor,all pending claims explic
 - Task5: complete sourcec21fb8a,218 tests/smoke/static/fresh review. Actual19jobs
   submitted under registration holds; queue.json/JOB_LOG contain real IDs. Task6
   begins only after this queueing,as requested. Release after presentation commit.
+
+- Task6: implemented after actual queueing. Nine viewer tests pass,110 source
+  hashes/15 embedded PNGs/ZIP validated,comparison and both diagram sections
+  visually inspected. Pending teacher/student outputs and blocked ours stage
+  are distinct. Commit presentation,then release registered holds.

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 00:55 UTC — E12 narrative presentation verified before queue release
+
+- **Unit / branch:** E12-pixart-student-baselines after queue registration2f13580. Actual19 jobs remain under temporary registration holds; no GPU run was released during HTML edits. Execution remains immutable c21fb8a.
+- **Presentation:** Replaced navigation tabs with ordered method→GAD→teacher neutral/prompted/prompted+box→fresh students→five-nudge computation→planned student-state correction. Added native SVG diagrams, equal comparison cards, exact prompts/paired noise, saved job IDs and explicit pending/failed/planned labels. Existing E11 figures retain actual captions and failed aggregate outcome; no random/released student substitution, unseen-state novelty or acceleration claim. New traces become shared-scale applied-latent RMS maps only when real arrays exist.
+- **Files / evidence:** Updated explainer builder/template, small committed provenance manifest, docs/research/pixart-input-output.md and tests. Portable HTML/ZIP remain ignored in results/E11-explainer. New flow test observed RED before template implementation, then9 focused tests pass0.051s under2cores, including seed/script safety, protected-path/pointer/hash rejection, pending exact prompts and saved-trace integrity. Ruff format/default/annotations pass;110 source hashes,15 embedded PNGs and ZIP integrity validate. Main comparison and lower diagrams inspected in two-core Firefox. One preview attempt used a nonexistent profile and timed out; corrected existing-profile render passes. No model calls or scientific code changes.
+- **Limits / next:** All new E12 model outputs pending. Page reads saved records, never polls scheduler; scheduled CPU refreshes occur after teacher/final jobs. Commit presentation,release only recorded19 holds,verify queue once,refresh queued status/manifest and commit handoff. E11 confirmation and response-equipped student remain blocked; no protected archives read,no dependencies or push.
+
 ## 2026-10-22 00:47 UTC — E12 finite jobs submitted under registration holds
 
 - **Branch / execution:** E12-pixart-student-baselines, verified immutable c21fb8a shared checkout. All19 qsub calls returned actual IDs; no duplicate E11 job. User desktop was the only queued job before submission. Exact IDs/dependencies/submit times/scripts/resources and address in E12/queue.json and jobs/*.json; JOB_LOG.md updated.

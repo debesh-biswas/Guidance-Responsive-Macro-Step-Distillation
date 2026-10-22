@@ -73,3 +73,59 @@ class ExplainerTests(unittest.TestCase):
             path.write_bytes(b"not png")
             with self.assertRaises(ValueError):
                 viewer.png_url(path, {})
+
+    def test_narrative_has_ordered_method_to_state_flow(self) -> None:
+        template = (viewer.UNIT / "explainer.html").read_text()
+        ids = [
+            'id="method"',
+            'id="comparison"',
+            'id="teacher"',
+            'id="students"',
+            'id="nudges"',
+            'id="state"',
+        ]
+        offsets = [template.index(value) for value in ids]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertIn("Not implemented", template)
+        self.assertNotIn('role="tab"', template)
+
+    def test_fresh_demo_pending_keeps_exact_inputs_and_no_substitute_image(
+        self,
+    ) -> None:
+        from unittest.mock import patch
+
+        row = dict(prompt="Old caption", category="sandwich", image_id=1)
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(viewer, "E12", Path(tmp)),
+            patch.object(viewer, "development_rows", return_value=[row]),
+        ):
+            demo = viewer.e12_examples(3, {})[0]
+            self.assertEqual(
+                demo["prompted"], "A sandwich on the left, leaving room for text."
+            )
+            self.assertEqual(demo["neutral"], "A photo of a sandwich.")
+            self.assertTrue(all(not o["available"] for o in demo["outputs"].values()))
+            self.assertEqual(demo["traces"], [])
+
+    def test_saved_trace_maps_are_derived_without_models_and_hash_checked(self) -> None:
+        import numpy as np
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "saved.nudges.npz"
+            np.savez(
+                path,
+                **{
+                    f"delta_{t}": np.ones((1, 4, 64, 64), np.float32) * i
+                    for i, t in enumerate((674, 629, 584, 539, 494))
+                },
+            )
+            output = dict(
+                metadata=dict(trace=dict(path=str(path), sha256=viewer.sha(path)))
+            )
+            images = viewer.trace_views(output, {})
+            self.assertEqual([v["time"] for v in images], [674, 629, 584, 539, 494])
+            self.assertEqual(images[-1]["applied_rms"], 4)
+            path.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                viewer.trace_views(output, {})
