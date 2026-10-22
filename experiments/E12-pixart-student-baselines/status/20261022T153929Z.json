@@ -1,0 +1,217 @@
+{
+  "checked_utc": "2026-10-22T15:39:29.990019+00:00",
+  "query": [
+    "qstat",
+    "-u",
+    "dbeeby"
+  ],
+  "jobs": [
+    {
+      "role": "prepare",
+      "job_id": "8238963",
+      "scheduler_state": "qw",
+      "queue_wait_hours": 14.867990728055556,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "prepare-continue",
+      "job_id": "8238964",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867966723888888,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "controls",
+      "job_id": "8238965",
+      "scheduler_state": "qw",
+      "queue_wait_hours": 14.86795021888889,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "controls-continue",
+      "job_id": "8238966",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867933924166666,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "presentation-teacher",
+      "job_id": "8238967",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.86790835,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9601-tdm",
+      "job_id": "8238968",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867891633888888,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9601-tdm-continue",
+      "job_id": "8238969",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867870944722222,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9601-gad",
+      "job_id": "8238970",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867849826666667,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9601-gad-continue",
+      "job_id": "8238971",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867824394444446,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9613-tdm",
+      "job_id": "8238972",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867807417222222,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9613-tdm-continue",
+      "job_id": "8238973",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867790779444444,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9613-gad",
+      "job_id": "8238975",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867773905555556,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9613-gad-continue",
+      "job_id": "8238976",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867743441666667,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9623-tdm",
+      "job_id": "8238977",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867717805277778,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9623-tdm-continue",
+      "job_id": "8238978",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867700551944443,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9623-gad",
+      "job_id": "8238979",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867684019722223,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "train-9623-gad-continue",
+      "job_id": "8238980",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867667947500001,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "report",
+      "job_id": "8238981",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867651803333334,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    },
+    {
+      "role": "presentation-final",
+      "job_id": "8238982",
+      "scheduler_state": "hqw",
+      "queue_wait_hours": 14.867625980833333,
+      "start_utc": null,
+      "end_utc": null,
+      "actual_gpu": null,
+      "actual_runtime_seconds": null
+    }
+  ],
+  "counts": {
+    "queued": 2,
+    "dependency_wait": 17,
+    "running": 0,
+    "completed": 0
+  },
+  "scheduler_reason": "Detailed scheduler information collection is disabled; no precise pending-allocation reason available.",
+  "requests_verified": {
+    "gpus": 1,
+    "gpu_memory": "48G",
+    "cores": 2,
+    "host_memory_gib": 64,
+    "walltime_hours": 12,
+    "mail": "abe"
+  },
+  "output_root_exists": false,
+  "no_models_or_submissions": true
+}

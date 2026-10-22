@@ -6,6 +6,9 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue
 
+**Last checked 2026-10-22T15:39:29.990019+00:00:** all19 E12 jobs remain pending. Preparation8238963 and teacher controls8238965 are `qw`;17 successors are `hqw` on dependencies. Wait since submission is approximately14.9h. No E12 job has started; actual GPU,start/end and runtime remain pending. The scheduler does not provide a detailed waiting reason. Status evidence: `experiments/E12-pixart-student-baselines/status/20261022T153929Z.json`.
+
+
 Registration holds released at `2026-10-22T00:56:18.061107+00:00`. One queue verification: preparation8238963 and controls8238965 are `qw`; successors are `hqw` on their declared dependencies. Actual starts,GPUs,ends and runtimes remain pending. No background monitoring.
 
 

@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-22 15:39 UTC — E12 status: prerequisites still awaiting allocation
+
+- **Scope / branch:** E12-pixart-student-baselines after9387d83; status collection and persistent job-log update only. Unrelated untracked sidechat-md preserved.
+- **Actual queue:** all19 recorded IDs still pending: preparation8238963 and teacher controls8238965 qw;17 dependent slots hqw. No r/Eqw state or completed E12 allocation observed; no application output root exists yet. Approximately14.9h since submission. Detailed scheduling-reason collection is disabled,so the exact allocation blocker is unknown.
+- **Resources / accounting:** verified requests for prerequisite heads:one>=48GB GPU,two cores,32GiB/core(64GiB),12h,begin/end/abort email. Actual GPU,start/end/runtime remain null because jobs have not begun. Original98.5GPU-h whole-study estimate excludes queue wait.
+- **Files / verification:** saved timestamped status snapshot20261022T153929Z.json,updated queue/per-job states and JOB_LOG.md. qstat IDs/states cross-checked against all19 registered jobs; JSON/diff checks only. No tests/models,training,sampling,evaluation,job submission,resource changes,log monitoring or protected data reads.
+- **Next:** wait for begin email or request a later status check. Teacher examples depend on controls starting; student jobs await completed preparation/control prerequisites. No automatic resubmission or scheduler changes.
+
 ## 2026-10-22 05:31 UTC — E12 presentation groups placement-versus-usefulness discussion cases
 
 - **Scope / branch:** Continue E12-pixart-student-baselines afterfa44da3; user supplies three selected discussion cases and exact questions/shared note. Presentation-only; frozen placement rule,scientific conclusions and gates unchanged.

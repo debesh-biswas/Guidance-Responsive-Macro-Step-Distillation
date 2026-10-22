@@ -10,7 +10,7 @@
     "8238978",
     "8238980"
   ],
-  "status": "queued",
+  "status": "waiting_for_dependencies",
   "submitted_utc": "2026-10-22T00:47:26.443527+00:00",
   "submitted_local": "2026-10-21T20:47:26.443527-04:00",
   "execution_commit": "c21fb8a1d59d0138784a79d0b8f303999115f38e",
@@ -47,5 +47,7 @@
   "gpu": null,
   "actual_runtime_seconds": null,
   "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-  "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00"
+  "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
+  "scheduler_state": "hqw",
+  "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
 }
