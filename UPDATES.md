@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 00:20 UTC — E12 conditioning and restartable student adapters implemented
+
+- **Unit / branch:** E12-pixart-student-baselines; preregistration7fd5f96. Implementing reviewed plan task3; no new jobs/models run.
+- **Changes:** New isolated student/protocol,conditioning,runtime,prepare,train modules. Deterministic spatial prompt/order/step seeds; hash-verified transactional disk embeddings; inactive-pointer alternating full recovery for both models/optimizers/scaler/RNG/cursor; finite worker/preflight wrappers reuse pinned M2 upstream instrumentation. No E1–E11 executable or upstream modifications.
+- **Verification:** Five initial boundary fixtures observed RED missing modules then GREEN. Six focused tests now pass2.181s under2-core cap,including exact continuous-vs-interrupted two-optimizer CPU training; same-parity checkpoint publication,corruption/mismatch,cache read-only/incomplete/hash and dependency failures covered. Ruff format/lint/ANN checks pass. Full suite and actual CUDA/8-bit/scaler resume remain pending task5; CPU fixture does not prove them.
+- **Next:** Implement paired teacher controls/student evaluation,finite job orchestrator and tiny end-to-end CPU smoke; full checks/fresh review before submission. No scientific stage/gate change; E11 confirmation/response-equipped student remain blocked.
+
 ## 2026-10-22 00:10 UTC — E12 independent student controls preregistered
 
 - **Allocation / branch:** Next E12-pixart-student-baselines from clean locally merged E11 main. User goal explicitly authorizes setup/finite GPU queueing without another approval; commits only,no push required. E11 closure84d72b7 merged into main; identical tree verified,197 tests passed before merge. Merge 603800f9467cbab77dba4c4daebce53602c5f224.

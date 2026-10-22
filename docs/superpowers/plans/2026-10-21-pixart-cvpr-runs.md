@@ -126,3 +126,10 @@ Expected: portable offline HTML suitable for professor,all pending claims explic
 - Task1: complete, E11 closure84d72b7 locally merged; closure regression RED→GREEN, full197 pass.
 
 - Task2: E12 spec/config/budget written before implementation; registration commit next.
+
+- Task2: complete; scientific preregistration7fd5f96 precedes new execution code.
+- Task3: core protocol/cache/recovery implemented. Six focused CPU tests pass,
+  including exact continuous-vs-resumed two-model optimizer recovery. Initial
+  five boundary tests observed RED missing modules then GREEN. Ruff format/lint/
+  annotations pass. Formal actual-device preflight/worker written; GPU evidence
+  pending. No formal training or sampling locally.
