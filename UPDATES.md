@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 05:11 UTC — E12 presentation explains E11 response addition at449
+
+- **Scope / branch:** Continue E12-pixart-student-baselines after60e50d4; user requests a saved-output-only explanation within Existing completed evidence. No experiment,model,configuration,job or result-label change.
+- **Presentation:** Added an accessible two-path SVG directly above completed E11 image cards. Original prompt stays unchanged; true teacher state x674 and first computed box nudge enter the trained response network. It predicts the full five-nudge policy's endpoint change. Base teacher continues unguided674→449; a prominent plus/add-at449 marker precedes remaining teacher sampling and VAE decoding. Explicitly distinguishes latent change from complete image,network-input perturbation from base-path guidance,and current teacher examples from the future student. Existing prompts and result labels preserved.
+- **Files / verification:** Updated template,explanatory doc and committed provenance manifest; offline HTML/ZIP/preview rebuilt.13 existing viewer tests pass0.359s under sequential2-core guard.155 source hashes,original prompts against pair_collection.row,unchanged card result labels,diagram placement/required distinctions and ZIP integrity pass; final two-core Firefox diagram/cards inspected. SVG/text-only change needs no new numerical test or full scientific-suite rerun.
+- **Next / limits:** Commit without push and deliver updated presentation. No models,sampling,training,evaluation,submission,scheduler query,protected archives or dependency changes. Existing E11 negative outcome and all scientific gates remain unchanged.
+
 ## 2026-10-22 05:01 UTC — E12 presentation adds cats, card nudges and model architectures
 
 - **Scope / branch:** Continue E12-pixart-student-baselines after8dc5b02; user requests saved cat/other images, nudge explanations on cards, teacher/student architecture diagrams and light presentation organization while retaining the current design. Presentation-only continuation; no scientific source/config/split/gate change or new work-unit branch.

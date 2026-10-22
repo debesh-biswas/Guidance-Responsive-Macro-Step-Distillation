@@ -84,3 +84,13 @@ PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 \
 The fixed first examples are never filtered by quality. The generated manifest
 hashes all read source units and the output HTML. No confirmed result, matched
 latency gain, formal human validity or blank text-space guarantee is claimed.
+
+Within **Existing completed evidence**, a two-path diagram explains the saved E11
+learned-response cards. The teacher keeps the original prompt. At674,
+the true teacher latent and first computed box perturbation enter the trained
+response network, which predicts the full five-nudge policy's endpoint change.
+The base teacher continues unguided to449; the predicted change is added to
+that latent at449, before the teacher completes sampling and the VAE decodes.
+The diagram distinguishes a predicted change from an image and keeps the first
+perturbation off the base continuation. It depicts actual E11 teacher usage,
+not the planned fast student. Original prompts and result labels are unchanged.
