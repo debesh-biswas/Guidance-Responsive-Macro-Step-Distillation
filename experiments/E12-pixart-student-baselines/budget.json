@@ -1,0 +1,21 @@
+{
+  "measured_gpu": "NVIDIA A100 80GB PCIe",
+  "seconds_per_iteration": {
+    "tdm": 12.83746287212125,
+    "gad": 18.20114475429873
+  },
+  "iterations": 2000,
+  "seeds": 3,
+  "compute_hours_per_arm": {
+    "tdm": 7.131923817845139,
+    "gad": 10.111747085721516
+  },
+  "training_gpu_hours": 51.731012710699964,
+  "hardware_io_factor": 1.75,
+  "preparation_and_evaluation_allowance_gpu_hours": 8.0,
+  "expected_total_gpu_hours": 98.52927224372493,
+  "source": "experiments/M2-pixart-gad-setup/summary.md",
+  "raw_embedding_upper_bound_bytes": 125829120000,
+  "checkpoint_and_cache_reserve_gib": 500,
+  "limitation": "M2 small A100 timing excludes checkpoint IO. Full48GB throughput/fit unverified; not a guarantee."
+}

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 00:10 UTC — E12 independent student controls preregistered
+
+- **Allocation / branch:** Next E12-pixart-student-baselines from clean locally merged E11 main. User goal explicitly authorizes setup/finite GPU queueing without another approval; commits only,no push required. E11 closure84d72b7 merged into main; identical tree verified,197 tests passed before merge. Merge 603800f9467cbab77dba4c4daebce53602c5f224.
+- **Protocol:** spec.md fixes fresh full-parameter TDM±GAD,three seeds,2000 attempted updates,batch64,original PixArt initialization,pinned loss/optimizer/precision and fixed final-checkpoint evaluation; independent teacher2x2 original/spatial-caption × no-box/five-nudge factorial. Training-only128000 fixed COCO captions;64 dev prompts and existing frozen evaluators. No confirmation/test or response-equipped student advancement.
+- **Engineering / budget:** Disk-bounded hash-verified SQLite conditioning,validated two-model/two-optimizer/scaler/RNG recovery every125 iterations,graceful12h continuation; two2-core GPU dependency lanes. Budget generated from actual M2 measurements,not paper estimates; about51.73GPU-h compute floor plus explicit1.75 hardware/IO margin and8h preparation/evaluation allowance.500GiB disk reserve; actual48GB fit/throughput remain unverified.
+- **Verification / next:** Design reviewed read-only; spec/config/budget JSON and diff checks before registration. Commit this spec before implementation/GPU runs; then tests-first new adapters and full sequential2-core verification. No new jobs or pretrained calls yet; implementation/queue/presentation tasks remain open in the plan.
+
 ## 2026-10-22 00:08 UTC — E11 closed-negative; fresh-baseline plan recorded
 
 - **Unit / branch:** E11-pixart-window-response after4a04920. User goal authorizes autonomous GPU setup, fresh distillation and narrative presentation, no push required. Superpowers planning/execution/TDD/verification skills installed and read; design/implementation plan in docs/superpowers. Fresh builder review incorporated before new experiment implementation.

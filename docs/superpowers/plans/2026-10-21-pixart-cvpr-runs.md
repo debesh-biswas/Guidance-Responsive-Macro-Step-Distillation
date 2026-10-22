@@ -123,4 +123,6 @@ Expected: portable offline HTML suitable for professor,all pending claims explic
 - Task1 RED: summary regression fails on missing summarize module; GREEN passes
   after implementation. Full supported suite197 passed117.231s; no pretrained calls.
 
-- Task1: complete pending commit/merge; closure regression RED→GREEN, full197 pass.
+- Task1: complete, E11 closure84d72b7 locally merged; closure regression RED→GREEN, full197 pass.
+
+- Task2: E12 spec/config/budget written before implementation; registration commit next.
