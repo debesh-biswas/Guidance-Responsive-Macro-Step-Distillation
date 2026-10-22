@@ -6,6 +6,9 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue
 
+Registration holds released at `2026-10-22T00:56:18.061107+00:00`. One queue verification: preparation8238963 and controls8238965 are `qw`; successors are `hqw` on their declared dependencies. Actual starts,GPUs,ends and runtimes remain pending. No background monitoring.
+
+
 Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Two GPU lanes,2cores/job,12h ceiling; starts/ends/actual GPU/runtime pending. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
 
 | Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |

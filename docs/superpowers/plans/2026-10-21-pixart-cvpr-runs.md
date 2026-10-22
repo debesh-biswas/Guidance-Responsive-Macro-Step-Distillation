@@ -173,3 +173,8 @@ Expected: portable offline HTML suitable for professor,all pending claims explic
   hashes/15 embedded PNGs/ZIP validated,comparison and both diagram sections
   visually inspected. Pending teacher/student outputs and blocked ours stage
   are distinct. Commit presentation,then release registered holds.
+
+- Release: all19 actual registration holds released; one qstat verifies two
+  prerequisite heads qw and dependency successors hqw. JOB_LOG/per-job records
+  updated. No background monitoring. Task6 complete; final queued-record HTML
+  refresh and handoff commit complete this setup goal,not the scientific study.

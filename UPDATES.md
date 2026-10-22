@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 00:56 UTC — E12 released and queued; presentation setup complete
+
+- **Unit / branch / commits:** E12-pixart-student-baselines; executionc21fb8a,queue registration2f13580,presentation692c8ff. E11 closure is merged locally into main; E12 remains on its committed branch while scientific runs are pending. No push performed.
+- **Actual release:** qrls succeeded for the exact19 recorded IDs at 2026-10-22T00:56:18.061107+00:00. One qstat verifies preparation8238963 and teacher8238965 in qw; successors hqw on declared dependencies,not remaining registration holds. release.json stores scheduler evidence and both execution/presentation commits. JOB_LOG and per-job records updated. No training completion or GPU hardware invented.
+- **Verification / boundaries:** Verified source stays clean in detached shared checkout; all scientific code/gates unchanged since218-test/CPU-smoke/fresh-review evidence. Viewer tests9 pass and hashes/ZIP/browser diagrams verified. Rebuild presentation from queued saved records; no model calls,confirmation/test reads or monitoring loop. CPU renderer jobs refresh after teacher/final outputs.
+- **Next / expected time:** Wait for begin email; teacher controls precede student results. Measured whole-study floor51.73GPU-h plus explicit margin/overhead gives98.5GPU-h budget across two lanes. Device fit/determinism/8-bit resume remain preflight gates; any failure is recorded and stops its dependent work. Check status on request and update actual start/end/GPU/runtime plus saved outputs; keep confirmation and ours-equipped transfer closed.
+
 ## 2026-10-22 00:55 UTC — E12 narrative presentation verified before queue release
 
 - **Unit / branch:** E12-pixart-student-baselines after queue registration2f13580. Actual19 jobs remain under temporary registration holds; no GPU run was released during HTML edits. Execution remains immutable c21fb8a.
