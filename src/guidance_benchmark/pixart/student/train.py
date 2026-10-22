@@ -22,6 +22,7 @@ from guidance_benchmark.pixart.student.runtime import (
     StudentCheckpoint,
     StudentRuntime,
     GracefulStop,
+    install_signals,
 )
 
 
@@ -194,7 +195,7 @@ def worker(args: argparse.Namespace) -> None:
         args.arm,
         args.iterations,
     )
-    torch.use_deterministic_algorithms(True, warn_only=True)
+    torch.use_deterministic_algorithms(True, warn_only=False)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     try:
@@ -243,7 +244,13 @@ def compare_states(left: Any, right: Any, path: str = "state") -> None:
             or left.dtype != right.dtype
         ):
             raise ValueError("resume tensor mismatch " + path)
-        torch.testing.assert_close(left, right, atol=1e-4, rtol=1e-3, equal_nan=False)
+        torch.testing.assert_close(
+            left,
+            right,
+            atol=1e-4 if left.is_floating_point() else 0,
+            rtol=1e-3 if left.is_floating_point() else 0,
+            equal_nan=False,
+        )
     elif isinstance(left, np.ndarray):
         np.testing.assert_array_equal(left, right)
     elif isinstance(left, dict):
@@ -329,7 +336,10 @@ def preflight(root: Path, arm: str, seed: int) -> None:
         outcome = json.loads(existing.read_text())
         if outcome["status"] == "resume_ready":
             launch(root, target, arm, seed, cfg["preflight_steps"], continuation=True)
-        if json.loads(existing.read_text())["status"] != "completed":
+        status = json.loads(existing.read_text())["status"]
+        if status == "resume_ready":
+            raise GracefulStop("preflight checkpoint ready for next allocation")
+        if status != "completed":
             raise ValueError("actual-device preflight failed")
     left = StudentCheckpoint(base / "full", fp).latest()
     right = StudentCheckpoint(base / "split", fp).latest()
@@ -359,6 +369,7 @@ def preflight(root: Path, arm: str, seed: int) -> None:
 
 
 def main() -> None:
+    install_signals()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

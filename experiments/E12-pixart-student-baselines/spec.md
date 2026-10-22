@@ -72,8 +72,12 @@ rejects before use. Resume preparation from committed rows.
 Before bulk formal training,run a bounded actual-device5-iteration fit and
 interrupted recovery check through the same real runtime,without promoting
 its weights to formal initialization. A mismatch/nonfinite/OOM stops that arm;
-no silent fallback. Record FP16 nondeterminism and bitwise-vs-tolerance resume
-limits. CPU fixtures do not establish actual CUDA/8-bit equivalence.
+no silent fallback. Compare recovered model/optimizer/scaler/RNG leaves at atol1e-4/rtol1e-3
+for floating tensors and exact equality for integer/RNG arrays and scalars.
+Training uses torch.use_deterministic_algorithms(True,warn_only=False)
+to enable deterministic attention backward explicitly,as the saved M2 PyTorch
+warning recommends. Unsupported nondeterministic kernels fail closed. Teacher
+controls retain frozen warn-only behavior. Record FP16/cross-device limits. CPU fixtures do not establish actual CUDA/8-bit equivalence.
 
 ## Teacher caption/box factorial
 
@@ -96,6 +100,24 @@ and actual before/after/applied perturbation arrays for first3 fixed dev rows,
 first generation seed only. These arrays are diagnostic,not new model inputs.
 No invented intermediate RGB progression; decoding a noisy state is not a clean
 teacher preview. Never present an old-caption output under the augmented caption.
+
+A fifth technical reference uses the original caption/no nudges with base seed
++1000000,under the same E11 seed derivation. It supplies an independent-noise
+teacher feature reference for KID excess: subtract original-vs-reference KID
+from each arm/student-vs-reference KID. It is not another caption/box arm.
+
+## Fixed qualitative advertisement demo
+
+For presentation only,first3 development categories in file order. Neutral
+caption `A photo of a {category}.`;explicit caption `A {category} on the left,
+leaving room for text.`;same left rectangle[16,128,240,432] at512px;single base
+seed9803 with the same paired derivation and complete caption/box factorial
+plus technical reference. All15 outputs are retained in a separate demo store,
+never mixed with64-prompt statistics or used for selection. The prompted and
+prompted+box panels share exactly the explicit caption/noise. Diagnostics/arrays
+are saved using the same first3 rule. No blank-space metric is registered; do
+not claim compliance with text-space/margin requirements from detector CSR.
+No cherry-picking or substitution of an old-caption output into this demo.
 
 ## Evaluation and predeclared decisions
 
@@ -140,7 +162,7 @@ Validate complete checkpoints even if a finished marker exists. Signal/graceful
 stop before10h45m saves a complete bounded state and resume_ready outcome.
 
 Finite scheduler plan: conditioning preparation plus one continuation; teacher
-controls depend on completed preparation; six training arms in two dependency
+controls run independently in parallel with conditioning;student heads join both prerequisites; six training arms in two dependency
 lanes with one12h continuation each. Concurrency<=2 jobs,2CPU/job plus local2CPU.
 Use hold_jid only for ordering; each task validates its own prerequisite outcome
 and artifact hashes before allocating models. Fatal predecessor state stops;
@@ -155,3 +177,35 @@ Measured M2 seconds/iteration12.83746287212125 TDM and18.20114475429873 GAD impl
 evaluation. budget.json computes exact values and an explicit1.75 hardware/IO
 margin plus preparation/evaluation allowance. Finite queued walltime caps are
 ceilings,not expected resource consumption. Stop/resume rather than weaken settings.
+
+## Pre-run engineering clarifications
+
+Teacher controls and conditioning run as two independent GPU prerequisites,
+with a shared metadata lock. Student lanes join both completed prerequisites.
+Two CPU-only presentation refresh jobs run after teacher controls and final
+aggregation; they read existing outputs only. Concurrent usage is at most two
+2-core GPU jobs plus a2-core renderer and the desktop's2-core verification cap.
+Execution uses a detached immutable shared-storage checkout of the verified
+commit,with runtime/data/environment symlinks; later presentation/doc commits
+cannot change queued scientific code. A presentation refresh never advances
+a scientific gate or generates model outputs. Final CPU aggregation reports
+incomplete/failed arms even when a predecessor failed.
+
+## Pre-run review corrections
+
+Controls and final student evaluation check the allocation-wide stop deadline
+before model setup and between atomic generation/scoring units. A graceful
+stop publishes resume_ready; committed generations are never repeated merely
+because scoring was interrupted. Final aggregation derives expected identities
+from registered sources and validated final checkpoints, revalidates all teacher,
+demo, student and trace artifacts, and reports every registered seed explicitly.
+Fingerprints include transitive response code and frozen E10 calibration.
+Traced and ordinary controls share the same generation timing boundary; trace
+copy overhead is recorded inside denoising. Retrieval includes conditioning
+transfer/noise preparation, decode includes CPU PNG-array conversion, evaluation
+is separate. Initial zero-guidance validation is setup work excluded from the
+steady generation total and recorded separately. Invalid tokens invalidate
+guided arms; unguided arms retain normal generation and diagnostic flags.
+Fresh means an independent run from original pretrained PixArt weights, never
+random initialization or a released GAD student. Compatible-student adaptation
+is a later generalization study, not the primary controlled comparison.

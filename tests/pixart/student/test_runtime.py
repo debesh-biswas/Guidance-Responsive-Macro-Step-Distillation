@@ -28,7 +28,9 @@ class RuntimeTests(unittest.TestCase):
                         torch=torch.get_rng_state(), cuda=[], numpy=None, python=None
                     ),
                     timings=[1.0] * step,
-                    optimizer_step_skipped=[],
+                    optimizer_step_skipped=[
+                        dict(optimizer=False, optimizer_d=False) for _ in range(step)
+                    ],
                 )
 
             store.save(state(2))
@@ -116,3 +118,18 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(last.checkpoint.latest()["step"], 4)
             for name in ("optimizer", "optimizer_d"):
                 self.assertTrue(resumed[name].state)
+
+    def test_recovery_rejects_missing_optimizer_step_history(self) -> None:
+        m = importlib.import_module("guidance_benchmark.pixart.student.runtime")
+        state = dict(
+            step=2,
+            models=dict(unet={}, unet_fake={}),
+            optimizers=dict(optimizer={}, optimizer_d={}),
+            scheduler={},
+            scaler=None,
+            rng=dict(torch=torch.get_rng_state(), cuda=[], numpy=None, python=None),
+            timings=[1.0, 1.0],
+            optimizer_step_skipped=[],
+        )
+        with self.assertRaises(ValueError):
+            m.StudentCheckpoint.validate(state)

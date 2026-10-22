@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-22 00:46 UTC — E12 fresh students and finite queue verified
+
+- **Unit / branch:** E12-pixart-student-baselines; preregistration7fd5f96, core9013255. Fresh independent TDM/GAD initialize original pretrained PixArt, never random/released GAD weights; compatible adaptation deferred. User authorizes finite queue without another approval and commits without pushing.
+- **Implementation:** New control/evaluation/orchestration/queue adapters and three SCC scripts. Paired original/spatial × box factorial, separate fixed first3 left-layout demos, actual five-nudge traces; six fresh2000-attempt students, two2-core GPU lanes, atomic recovery and actual-device split-resume preflight. Disk SQLite cache, full checkpoint/source/input hashes, explicit failed/missing seeds, setup/retrieval/denoise/decode/evaluator timing and paired differences. Frozen earlier sources byte-identical to main.
+- **Review / verification:** Fresh read-only review found four Important issues, all addressed: evaluation graceful boundaries, aggregate artifact readiness, transitive source/calibration fingerprints, timing/paired reports. Initial regression RED3failures2errors, then GREEN;21 focused tests pass. Full supported suite218 passed106.363s; .venv-t2i tiny CPU smoke passes10 fixture images/four attempts/resume/cache reuse. Sequential2-core affinity/BLAS/inter-op1. Ruff format/default/annotations and shell syntax pass; full type checker unavailable, no dependencies added. verification.json records evidence and frozen digests.
+- **Budget / limits:** Generated M2 accounting budget about98.5GPU-h including margin; finite16GPU slots*12h plus3CPU jobs, max2 concurrentGPU jobs,2CPU each. Actual48GB fit,CUDA/8-bit resume and throughput remain preflight questions; no batch/precision fallback. E11 remains closed-negative, confirmation/test unopened and response-equipped integration blocked.
+- **Next:** Commit verified source, create immutable detached shared checkout, submit19 slots initially held, record actual IDs/JOB_LOG. Then rewrite narrative offline HTML, commit and release recorded holds; no push or background monitoring.
+
 ## 2026-10-22 00:20 UTC — E12 conditioning and restartable student adapters implemented
 
 - **Unit / branch:** E12-pixart-student-baselines; preregistration7fd5f96. Implementing reviewed plan task3; no new jobs/models run.

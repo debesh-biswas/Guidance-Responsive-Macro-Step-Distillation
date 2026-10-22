@@ -24,9 +24,32 @@ def config() -> dict[str, Any]:
         training_rows=128000,
         checkpoint_interval=125,
         parameter_count=610856096,
+        student_lr=4e-6,
+        fake_lr=2e-5,
+        betas=[0.9, 0.999],
+        cfg=4.5,
+        h=0.01,
+        gradient_clip=1.0,
+        total_steps=900,
+        teacher_steps=20,
+        student_steps=4,
+        precompute_batch=4,
+        cache_shape=[120, 4096],
+        cache_dtype="float16",
+        free_space_gib=500,
+        soft_stop_seconds=38700,
+        order_seed=20261021,
+        development_seeds=[9203, 9209, 9221],
+        development_count=64,
+        preflight_steps=5,
     )
     if any(value.get(k) != v for k, v in fixed.items()):
         raise ValueError("registered E12 configuration changed")
+    if set(value["input_sha256"]) != {
+        "data/coco2017-prompts/train_prompt.jsonl",
+        "data/e11-pixart-prompts/development.jsonl",
+    }:
+        raise ValueError("unregistered data boundary")
     return value
 
 
@@ -52,6 +75,11 @@ def spatial_row(row: dict[str, Any]) -> dict[str, Any]:
     category = row["category"]
     if not category or category.casefold() not in row["prompt"].casefold():
         raise ValueError("category absent from original caption")
+    if row.get("scope") == "E12-qualitative-demo":
+        expected = f"A {category} on the left, leaving room for text."
+        if row.get("spatial_prompt") != expected:
+            raise ValueError("fixed demo prompt changed")
+        return dict(row, prompt=expected)
     return dict(
         row,
         prompt=row["prompt"]
@@ -84,10 +112,45 @@ def sources() -> dict[str, str]:
         UNIT / "spec.md",
         UNIT / "config.json",
         Path("scripts/active/run_e12_scc.sh"),
+        Path("scripts/active/run_e12_report_scc.sh"),
+        Path("scripts/active/run_e12_presentation_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
         Path("src/guidance_benchmark/core/cpu_budget.py"),
         Path("src/guidance_benchmark/core/io.py"),
         *Path("src/guidance_benchmark/pixart/layout").glob("*.py"),
+        *Path("src/guidance_benchmark/pixart/response").glob("*.py"),
+        Path("experiments/E10-pixart-layout-headroom/confirmation-summary.json"),
+        Path("experiments/E10-pixart-layout-headroom/detector-label-map.json"),
         *Path("src/guidance_benchmark/pixart").glob("*.py"),
     ]
     return {str(p): digest(p) for p in sorted(paths) if p.exists()}
+
+
+def check_predecessors(root: Path, identifiers: str | None, continuation: bool) -> None:
+    """SGE hold_jid orders jobs but does not propagate predecessor exit status."""
+    if not identifiers:
+        return
+    for job in identifiers.split(":"):
+        if not job.isdecimal():
+            raise ValueError("invalid predecessor job identifier")
+        path = root / "jobs" / (job + ".json")
+        if not path.exists():
+            raise ValueError("predecessor has no committed application outcome")
+        record = json.loads(path.read_text())
+        if record.get("job_id") != job or record.get("status") not in (
+            ("completed", "resume_ready") if continuation else ("completed",)
+        ):
+            raise ValueError("predecessor failed or requires additional recovery")
+
+
+def demo_rows(development: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        dict(
+            row,
+            scope="E12-qualitative-demo",
+            prompt=f"A photo of a {row['category']}.",
+            spatial_prompt=f"A {row['category']} on the left, leaving room for text.",
+            box_xyxy_512=[16.0, 128.0, 240.0, 432.0],
+        )
+        for row in development[:3]
+    ]

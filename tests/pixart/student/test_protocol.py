@@ -47,3 +47,44 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(len({r["image_id"] for r in a}), 8)
         with self.assertRaises(ValueError):
             p.ordered_rows(rows, 21, 23)
+
+    def test_scheduler_dependency_checks_actual_outcomes(self) -> None:
+        import tempfile
+        import json
+        from pathlib import Path
+
+        p = importlib.import_module("guidance_benchmark.pixart.student.protocol")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "jobs").mkdir()
+            (root / "jobs/1.json").write_text(
+                json.dumps(dict(job_id="1", status="failed"))
+            )
+            with self.assertRaises(ValueError):
+                p.check_predecessors(root, "1", False)
+            (root / "jobs/1.json").write_text(
+                json.dumps(dict(job_id="1", status="resume_ready"))
+            )
+            p.check_predecessors(root, "1", True)
+            with self.assertRaises(ValueError):
+                p.check_predecessors(root, "1", False)
+            with self.assertRaises(ValueError):
+                p.check_predecessors(root, "../private", True)
+
+    def test_fixed_ad_demo_keeps_prompted_guided_inputs_equal(self) -> None:
+        p = importlib.import_module("guidance_benchmark.pixart.student.protocol")
+        row = dict(
+            prompt="Old caption",
+            category="sandwich",
+            category_id=54,
+            image_id=1,
+            caption_id=2,
+            box_xyxy_512=[0.0, 0.0, 100.0, 100.0],
+        )
+        demo = p.demo_rows([row])[0]
+        self.assertEqual(demo["prompt"], "A photo of a sandwich.")
+        self.assertEqual(
+            demo["spatial_prompt"], "A sandwich on the left, leaving room for text."
+        )
+        self.assertEqual(demo["box_xyxy_512"], [16.0, 128.0, 240.0, 432.0])
+        self.assertEqual(p.spatial_row(demo)["prompt"], demo["spatial_prompt"])

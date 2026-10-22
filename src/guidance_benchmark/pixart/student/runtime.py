@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import json
+import signal
 import random
 import time
 from pathlib import Path
@@ -12,6 +13,22 @@ from guidance_benchmark.core.io import _atomic_json, _atomic_torch_save
 from guidance_benchmark.pixart.annotations import digest
 from guidance_benchmark.pixart.runtime import Checkpoint, Runtime, rng_state
 from guidance_benchmark.pixart.student.protocol import step_seed
+
+
+_STOP_REQUESTED = False
+
+
+def stopping() -> bool:
+    return _STOP_REQUESTED
+
+
+def install_signals() -> None:
+    def request_stop(signum: int, frame: Any) -> None:
+        global _STOP_REQUESTED
+        _STOP_REQUESTED = True
+
+    for signum in (signal.SIGTERM, signal.SIGUSR1, signal.SIGUSR2):
+        signal.signal(signum, request_stop)
 
 
 class GracefulStop(Exception):
@@ -57,6 +74,10 @@ class StudentCheckpoint(Checkpoint):
             or set(state["optimizers"]) != {"optimizer", "optimizer_d"}
         ):
             raise ValueError("incomplete recovery state")
+        if len(state["optimizer_step_skipped"]) != state["step"] or set(
+            state["rng"]
+        ) != {"torch", "cuda", "numpy", "python"}:
+            raise ValueError("recovery RNG/optimizer history mismatch")
         if len(state["timings"]) != state["step"]:
             raise ValueError("recovery cursor/history mismatch")
 
@@ -127,7 +148,9 @@ class StudentRuntime(Runtime):
             or step == self.checkpoint.fingerprint["iterations"]
         )
         if step < self.checkpoint.fingerprint["iterations"] and (
-            step >= self.stop_step or self.clock() - self.started_job >= self.deadline
+            step >= self.stop_step
+            or stopping()
+            or self.clock() - self.started_job >= self.deadline
         ):
             if not checkpoint_due:
                 self.checkpoint.save(self.state(step))

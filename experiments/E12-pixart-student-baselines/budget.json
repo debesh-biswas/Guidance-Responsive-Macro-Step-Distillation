@@ -10,11 +10,12 @@
     "tdm": 7.131923817845139,
     "gad": 10.111747085721516
   },
-  "training_gpu_hours": 51.731012710699964,
+  "training_gpu_hours": 51.73101271069997,
   "hardware_io_factor": 1.75,
   "preparation_and_evaluation_allowance_gpu_hours": 8.0,
-  "expected_total_gpu_hours": 98.52927224372493,
-  "source": "experiments/M2-pixart-gad-setup/summary.md",
+  "expected_total_gpu_hours": 98.52927224372495,
+  "source": "experiments/M2-pixart-gad-setup/jobs/8157531.json",
+  "source_sha256": "2b0e11c152fad1c947e57826780d8655fc63f1f6984886d76495ac4c2f7cb51f",
   "raw_embedding_upper_bound_bytes": 125829120000,
   "checkpoint_and_cache_reserve_gib": 500,
   "limitation": "M2 small A100 timing excludes checkpoint IO. Full48GB throughput/fit unverified; not a guarantee."

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import gc
+import fcntl
 import json
 import shutil
 import time
@@ -15,7 +16,7 @@ from guidance_benchmark.pixart.layout.assets import preflight, cache_path
 from guidance_benchmark.pixart.runtime import CachedEncoder
 from guidance_benchmark.pixart.student.conditioning import ConditioningStore
 from guidance_benchmark.pixart.student.protocol import config, sources, ordered_rows
-from guidance_benchmark.pixart.student.runtime import GracefulStop
+from guidance_benchmark.pixart.student.runtime import GracefulStop, stopping
 
 EXTRA_PROMPTS = [
     "",
@@ -40,8 +41,6 @@ def data(root: Path) -> dict[str, Any]:
         ) or value["sha256"] != digest(path):
             raise ValueError("training order/config mismatch")
         return value
-    if path.exists():
-        raise ValueError("uncommitted training caption order; audit partial output")
     rows = [
         json.loads(line)
         for line in Path("data/coco2017-prompts/train_prompt.jsonl")
@@ -58,9 +57,16 @@ def data(root: Path) -> dict[str, Any]:
     if {r["image_id"] for r in chosen} & {r["image_id"] for r in dev}:
         raise ValueError("train/development image overlap")
     root.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".jsonl.tmp")
-    tmp.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in chosen))
-    tmp.replace(path)
+    content = "".join(json.dumps(row, sort_keys=True) + "\n" for row in chosen)
+    if path.exists():
+        if path.read_text() != content:
+            raise ValueError(
+                "orphaned training order differs from registered deterministic order"
+            )
+    else:
+        tmp = path.with_suffix(".jsonl.tmp")
+        tmp.write_text(content)
+        tmp.replace(path)
     value = dict(
         sha256=digest(path),
         count=len(chosen),
@@ -75,6 +81,13 @@ def data(root: Path) -> dict[str, Any]:
 
 
 def common(root: Path) -> dict[str, Any]:
+    root.mkdir(parents=True, exist_ok=True)
+    with (root / "metadata.lock").open("a") as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX)
+        return _common(root)
+
+
+def _common(root: Path) -> dict[str, Any]:
     if (root / "report.json").exists() and not (root / "prepared.json").exists():
         raise ValueError("foreign output root")
     cfg = config()
@@ -86,7 +99,10 @@ def common(root: Path) -> dict[str, Any]:
         for p in tiny.rglob("*")
         if p.is_file() and p.suffix in (".json", ".safetensors")
     }
+    from guidance_benchmark.pixart.response.protocol import calibration
+
     fp = dict(
+        calibration=calibration(),
         unit="E12",
         config=cfg,
         sources=sources(),
@@ -187,7 +203,7 @@ def embeddings(root: Path, prepared: dict[str, Any], started: float) -> dict[str
                     )
                     for index, embedding in zip(needed, value):
                         store.put(keys[index], embedding)
-                if time.monotonic() - started >= cfg["soft_stop_seconds"]:
+                if stopping() or time.monotonic() - started >= cfg["soft_stop_seconds"]:
                     raise GracefulStop("conditioning rows atomically saved")
                 if offset % 256 == 0:
                     _atomic_json(
