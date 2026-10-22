@@ -4,6 +4,34 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E12 finite GPU and presentation queue
+
+Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Two GPU lanes,2cores/job,12h ceiling; starts/ends/actual GPU/runtime pending. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
+
+| Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8238963|prepare|2026-10-22T00:47:25.223398+00:00|2 / 1|pending / pending|pending / pending|
+|8238964|prepare-continue|2026-10-22T00:47:25.309813+00:00|2 / 1|pending / pending|pending / pending|
+|8238965|controls|2026-10-22T00:47:25.369231+00:00|2 / 1|pending / pending|pending / pending|
+|8238966|controls-continue|2026-10-22T00:47:25.427892+00:00|2 / 1|pending / pending|pending / pending|
+|8238967|presentation-teacher|2026-10-22T00:47:25.519959+00:00|2 / 0|pending / pending|pending / pending|
+|8238968|train-9601-tdm|2026-10-22T00:47:25.580137+00:00|2 / 1|pending / pending|pending / pending|
+|8238969|train-9601-tdm-continue|2026-10-22T00:47:25.654618+00:00|2 / 1|pending / pending|pending / pending|
+|8238970|train-9601-gad|2026-10-22T00:47:25.730643+00:00|2 / 1|pending / pending|pending / pending|
+|8238971|train-9601-gad-continue|2026-10-22T00:47:25.822199+00:00|2 / 1|pending / pending|pending / pending|
+|8238972|train-9613-tdm|2026-10-22T00:47:25.883317+00:00|2 / 1|pending / pending|pending / pending|
+|8238973|train-9613-tdm-continue|2026-10-22T00:47:25.943213+00:00|2 / 1|pending / pending|pending / pending|
+|8238975|train-9613-gad|2026-10-22T00:47:26.003959+00:00|2 / 1|pending / pending|pending / pending|
+|8238976|train-9613-gad-continue|2026-10-22T00:47:26.113629+00:00|2 / 1|pending / pending|pending / pending|
+|8238977|train-9623-tdm|2026-10-22T00:47:26.205920+00:00|2 / 1|pending / pending|pending / pending|
+|8238978|train-9623-tdm-continue|2026-10-22T00:47:26.268032+00:00|2 / 1|pending / pending|pending / pending|
+|8238979|train-9623-gad|2026-10-22T00:47:26.327548+00:00|2 / 1|pending / pending|pending / pending|
+|8238980|train-9623-gad-continue|2026-10-22T00:47:26.385408+00:00|2 / 1|pending / pending|pending / pending|
+|8238981|report|2026-10-22T00:47:26.443527+00:00|2 / 0|pending / pending|pending / pending|
+|8238982|presentation-final|2026-10-22T00:47:26.536488+00:00|2 / 0|pending / pending|pending / pending|
+
+Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
+
 ## Job 8213632 — E11 repaired frozen-sampler development
 
 - **Description / branch / authorization:** E11-pixart-window-response; user says so run it after repaird5df58f and about6h estimate. First train/dev sampling checks run before bulk generation. Development only; confirmation/test remain locked.

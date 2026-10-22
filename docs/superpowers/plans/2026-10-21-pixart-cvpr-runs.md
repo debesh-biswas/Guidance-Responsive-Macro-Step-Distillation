@@ -86,8 +86,8 @@ Expected: saved fixture reports reproduce; failures observable; sources untouche
 Files: E12 verification.json,jobs/*.json,JOB_LOG.md,UPDATES.md,finite submission plan.
 - [x] Sequential two-core full suite/static checks/shell syntax; fresh branch review.
 - [x] Fix material findings with regression tests and rerun affected checks.
-- [ ] Commit execution sources before submitting; read-only SCC queue dedup check.
-- [ ] Queue common conditioning/control prerequisite then6 matched arm/seed runs
+- [x] Commit execution sources before submitting; read-only SCC queue dedup check.
+- [x] Queue common conditioning/control prerequisite then6 matched arm/seed runs
   in2 finite dependency lanes with validated continuation slots; log actual IDs,
   submission times,resources,source commits,expected duration and outputs.
 Expected: qstat confirms actual queued jobs and dependencies; no local model runs.
@@ -164,3 +164,7 @@ Expected: portable offline HTML suitable for professor,all pending claims explic
 - Task4: complete. Task5 verification:218/218 full suite106.363s,21 focused pass,
   .venv-t2i CPU smoke10 fixture images/4 attempted iterations/resume/idempotency.
   All4 Important review findings fixed; GPU evidence remains a batch gate.
+
+- Task5: complete sourcec21fb8a,218 tests/smoke/static/fresh review. Actual19jobs
+  submitted under registration holds; queue.json/JOB_LOG contain real IDs. Task6
+  begins only after this queueing,as requested. Release after presentation commit.

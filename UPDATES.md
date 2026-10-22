@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-22 00:47 UTC — E12 finite jobs submitted under registration holds
+
+- **Branch / execution:** E12-pixart-student-baselines, verified immutable c21fb8a shared checkout. All19 qsub calls returned actual IDs; no duplicate E11 job. User desktop was the only queued job before submission. Exact IDs/dependencies/submit times/scripts/resources and address in E12/queue.json and jobs/*.json; JOB_LOG.md updated.
+- **IDs:** Preparation8238963/8238964; teacher8238965/8238966; teacher presentation8238967; student heads8238968,8238970,8238972,8238975,8238977,8238979 with paired continuation slots; final report8238981,presentation8238982. All held intentionally, no training started by this submission.
+- **Verification / limits:** Source checkout clean with symlinked existing runtime paths. qsub accepted2cores and12h/GPU or1h/CPU resources,begin/end/abort email. Actual GPU,start/end/runtime pending. No protected data/model calls locally,no push.
+- **Next:** Rewrite and verify narrative HTML with pending-job labels,commit it,then release only these19 recorded holds and verify queue once. Expected total98.5GPU-h,not an overnight completion promise.
+
 ## 2026-10-22 00:46 UTC — E12 fresh students and finite queue verified
 
 - **Unit / branch:** E12-pixart-student-baselines; preregistration7fd5f96, core9013255. Fresh independent TDM/GAD initialize original pretrained PixArt, never random/released GAD weights; compatible adaptation deferred. User authorizes finite queue without another approval and commits without pushing.

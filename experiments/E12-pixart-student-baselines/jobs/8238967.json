@@ -1,0 +1,49 @@
+{
+  "job_id": "8238967",
+  "unit": "E12-pixart-student-baselines",
+  "role": "presentation-teacher",
+  "action": "presentation",
+  "seed": null,
+  "arm": null,
+  "continuation": false,
+  "dependencies": [
+    "8238966"
+  ],
+  "status": "submitted_registration_hold",
+  "submitted_utc": "2026-10-22T00:47:25.519959+00:00",
+  "submitted_local": "2026-10-21T20:47:25.519959-04:00",
+  "execution_commit": "c21fb8a1d59d0138784a79d0b8f303999115f38e",
+  "git_dirty": false,
+  "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a",
+  "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a/scripts/active/run_e12_presentation_scc.sh",
+  "script_sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a",
+    "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+    "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+    "E12_ACTION": "presentation",
+    "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+    "E12_PREDECESSOR": "8238966"
+  },
+  "resources": {
+    "cores": 2,
+    "gpus": 0,
+    "gpu_memory": null,
+    "host_memory_gib": 16,
+    "walltime_hours": 1
+  },
+  "notification": {
+    "address": "dbeeby@bu.edu",
+    "events": [
+      "begin",
+      "end",
+      "abort"
+    ]
+  },
+  "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+  "start_utc": null,
+  "end_utc": null,
+  "gpu": null,
+  "actual_runtime_seconds": null,
+  "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback"
+}
