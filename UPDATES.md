@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 20:11 UTC — E12 first student running; teacher controls completed
+
+- **Scope / branch:** E12-pixart-student-baselines afterb5bc959,user requests status. Read-only scheduler/accounting and saved JSON inspection,no model calls,new sampling/evaluation/jobs or scheduler mutations.
+- **Actual status:** {'completed': 5, 'running': 1, 'waiting_for_dependencies': 13}. Finished8256978/79 preparation,8256980/81 controls,8256982 viewer all scheduler failed0/exit0. Teacher report completed,960teacher+15demo images saved. First TDM9601 job8256983 running on L40S/scc-502;13 successors dependency-held,no GAD student started.
+- **Actual GPU preflight:** Continuous-vs-interrupted5 attempts passed atol1e-4/rtol1e-3,610856096parameters/model,2CPUthreads/interop1; peak allocated GPU~24GB fits L40S. Formal worker statusrunning; first125-attempt checkpoint pointer absent at observation,so no fabricated progress count. Five-step timings estimate12.9–16.0h/2000attempts BEFORE checkpoint/evaluation and substantial setup; not a precise ETA. Whole-study98.53GPU-h remains planning-only.
+- **Records / limits:** Saved sanitized snapshot/accounting,queue/per-job state and JOB_LOG with scheduler start/end/runtime,GPU and exits. Use scheduler durations; application start timestamps occur after setup. Earlier batch accounting syntax attempts were rejected,then supported -o owner/full-date query succeeded; no job state changed. No tests/smokes/numerical libraries or protected archives read. Next check after several hours or end email; no automatic resubmission,push or merge.
+
 ## 2026-10-23 05:40 UTC — E12 corrected replacement queue released
 
 - **Branch / registration:** E12-pixart-student-baselines after1f7ee18; immutable scientific sourcede8493e,metric preregistration8d54d84. User-approved submission complete. qrls returned success for exactly8256978–8256996; no other user/desktop jobs touched.

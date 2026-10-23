@@ -6,31 +6,31 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue — attempt 2
 
-**Last checked 2026-10-23T05:40:45.204050+00:00:** registration holds released for all19 replacement IDs8256978–8256996; scheduler snapshot {'qw': 1, 'hqw': 18}. Preparation8256978 first; all successors serialized by dependencies. Live8core/64GiB/48h GPU and2core/16GiB/1h CPU requests,script/env/source/dependencies and begin/end/abort email verified before release. Expected98.53GPU-hours (~4.1days serial),excluding queue/CPU time.125-attempt checkpoints,46h45m soft stop,finite validated resume. Metrics: IoU0.30/center,retained0.50,teacher-reference FID/KID. GPU/start/end/runtime filled when observed; no background monitoring. Executionde8493e; registration1f7ee18.
+**Last checked 2026-10-23T20:11:29.450579+00:00:** {'completed': 5, 'running': 1, 'waiting_for_dependencies': 13}. Preparation and teacher controls completed;960teacher PNGs+15demo PNGs saved; presentation8256982 exit0. TDM9601 job8256983 running on NVIDIA L40S/scc-502. Actual GPU fit and continuous-vs-interrupted5-attempt resume preflight passed. Formal125-attempt checkpoint pointer present=False; do not infer a step count before it is saved. Preflight-only training estimate12.9–16.0h for2000 attempts before IO/evaluation; substantial setup time already observed. No GAD student started. Accounting/GPU/start/end/runtime records updated below. Evidence: `experiments/E12-pixart-student-baselines/status/20261023T201129Z-attempt2-progress.json`. No background log monitoring or scheduler changes.
 
 Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
 
 | Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8256978|prepare|2026-10-23T05:38:25.943427+00:00|8 / 1|pending / pending|pending / pending|
-|8256979|prepare-continue|2026-10-23T05:38:26.145593+00:00|8 / 1|pending / pending|pending / pending|
-|8256980|controls|2026-10-23T05:38:26.235674+00:00|8 / 1|pending / pending|pending / pending|
-|8256981|controls-continue|2026-10-23T05:38:26.342413+00:00|8 / 1|pending / pending|pending / pending|
-|8256982|presentation-teacher|2026-10-23T05:38:26.427529+00:00|2 / 0|pending / pending|pending / pending|
-|8256983|train-9601-tdm|2026-10-23T05:38:26.499836+00:00|8 / 1|pending / pending|pending / pending|
-|8256984|train-9601-tdm-continue|2026-10-23T05:38:26.594639+00:00|8 / 1|pending / pending|pending / pending|
-|8256985|train-9601-gad|2026-10-23T05:38:26.653519+00:00|8 / 1|pending / pending|pending / pending|
-|8256986|train-9601-gad-continue|2026-10-23T05:38:26.711314+00:00|8 / 1|pending / pending|pending / pending|
-|8256987|train-9613-tdm|2026-10-23T05:38:26.770366+00:00|8 / 1|pending / pending|pending / pending|
-|8256988|train-9613-tdm-continue|2026-10-23T05:38:26.886147+00:00|8 / 1|pending / pending|pending / pending|
-|8256989|train-9613-gad|2026-10-23T05:38:26.986797+00:00|8 / 1|pending / pending|pending / pending|
-|8256990|train-9613-gad-continue|2026-10-23T05:38:27.043443+00:00|8 / 1|pending / pending|pending / pending|
-|8256991|train-9623-tdm|2026-10-23T05:38:27.098804+00:00|8 / 1|pending / pending|pending / pending|
-|8256992|train-9623-tdm-continue|2026-10-23T05:38:27.185426+00:00|8 / 1|pending / pending|pending / pending|
-|8256993|train-9623-gad|2026-10-23T05:38:27.242292+00:00|8 / 1|pending / pending|pending / pending|
-|8256994|train-9623-gad-continue|2026-10-23T05:38:27.300056+00:00|8 / 1|pending / pending|pending / pending|
-|8256995|report|2026-10-23T05:38:27.395396+00:00|2 / 0|pending / pending|pending / pending|
-|8256996|presentation-final|2026-10-23T05:38:27.466527+00:00|2 / 0|pending / pending|pending / pending|
+|8256978|prepare (completed)|2026-10-23T05:38:25.943427+00:00|8 / 1|2026-10-23T05:41:08+00:00 / 2026-10-23T09:47:51+00:00|NVIDIA L40S / 14803s|
+|8256979|prepare-continue (completed)|2026-10-23T05:38:26.145593+00:00|8 / 1|2026-10-23T09:48:36+00:00 / 2026-10-23T14:15:45+00:00|NVIDIA L40S / 16029s|
+|8256980|controls (completed)|2026-10-23T05:38:26.235674+00:00|8 / 1|2026-10-23T14:16:24+00:00 / 2026-10-23T14:37:56+00:00|NVIDIA L40S / 1292s|
+|8256981|controls-continue (completed)|2026-10-23T05:38:26.342413+00:00|8 / 1|2026-10-23T14:38:15+00:00 / 2026-10-23T14:38:50+00:00|NVIDIA L40S / 35s|
+|8256982|presentation-teacher (completed)|2026-10-23T05:38:26.427529+00:00|2 / 0|2026-10-23T14:40:31+00:00 / 2026-10-23T14:40:59+00:00|CPU / 28s|
+|8256983|train-9601-tdm (running)|2026-10-23T05:38:26.499836+00:00|8 / 1|2026-10-23T14:46:27+00:00 / pending|NVIDIA L40S / running|
+|8256984|train-9601-tdm-continue (waiting_for_dependencies)|2026-10-23T05:38:26.594639+00:00|8 / 1|pending / pending|pending / pending|
+|8256985|train-9601-gad (waiting_for_dependencies)|2026-10-23T05:38:26.653519+00:00|8 / 1|pending / pending|pending / pending|
+|8256986|train-9601-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:26.711314+00:00|8 / 1|pending / pending|pending / pending|
+|8256987|train-9613-tdm (waiting_for_dependencies)|2026-10-23T05:38:26.770366+00:00|8 / 1|pending / pending|pending / pending|
+|8256988|train-9613-tdm-continue (waiting_for_dependencies)|2026-10-23T05:38:26.886147+00:00|8 / 1|pending / pending|pending / pending|
+|8256989|train-9613-gad (waiting_for_dependencies)|2026-10-23T05:38:26.986797+00:00|8 / 1|pending / pending|pending / pending|
+|8256990|train-9613-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:27.043443+00:00|8 / 1|pending / pending|pending / pending|
+|8256991|train-9623-tdm (waiting_for_dependencies)|2026-10-23T05:38:27.098804+00:00|8 / 1|pending / pending|pending / pending|
+|8256992|train-9623-tdm-continue (waiting_for_dependencies)|2026-10-23T05:38:27.185426+00:00|8 / 1|pending / pending|pending / pending|
+|8256993|train-9623-gad (waiting_for_dependencies)|2026-10-23T05:38:27.242292+00:00|8 / 1|pending / pending|pending / pending|
+|8256994|train-9623-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:27.300056+00:00|8 / 1|pending / pending|pending / pending|
+|8256995|report (waiting_for_dependencies)|2026-10-23T05:38:27.395396+00:00|2 / 0|pending / pending|pending / pending|
+|8256996|presentation-final (waiting_for_dependencies)|2026-10-23T05:38:27.466527+00:00|2 / 0|pending / pending|pending / pending|
 
 Execution commit `de8493e1d017a7b43a354261da467f5e64a89df1` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
 
