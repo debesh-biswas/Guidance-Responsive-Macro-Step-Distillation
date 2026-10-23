@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-23 — E12 scheduling verification provenance clarified
+
+- **Branch / commit:** E12-pixart-student-baselines after707f023. An additional digest check against original pre-presentation verification failed on historical E11 viewer artifacts,which earlier presentation commits intentionally updated. This was a comparison-baseline mismatch,not a new executable change.
+- **Verification:** Every file in that earlier frozen manifest now byte-compared with scheduling preregistration863f631; all match. scheduling-verification.json records checked count and pre-existing presentation differences. Default lint/format,shell syntax and diff checks pass;231-test suite and CPU smoke evidence unchanged. No jobs submitted; requested metric clarification still pending.
+- **Next:** Settle metric amendment,then register/test it before replacement submission. No protected data,model runs,push or unrelated edits.
+
 ## 2026-10-23 05:19 UTC — E12 scheduling repair verified; metric clarification pending
 
 - **Scope / branch:** E12-pixart-student-baselines after863f631. User authorizes correct→verify→resubmit,then steers to relaxed placement metrics and FID plus an unnamed second realism measure before running. Required metric/reference clarification pending; no new jobs submitted.
