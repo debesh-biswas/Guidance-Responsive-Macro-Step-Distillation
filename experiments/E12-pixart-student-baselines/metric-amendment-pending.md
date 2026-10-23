@@ -1,17 +1,18 @@
-# Metric amendment pending — no replacement jobs submitted
+# Approved E12 metric amendment — registered2026-10-23
 
-User requests relaxed IoU/placement evaluation and FID plus a second realism
-metric before resubmission. An asynchronous clarification is pending. The
-existing E12 scheduling amendment is verified; the scientific metric amendment
-is not registered or implemented yet.
+User explicitly approves the proposed metrics and instructs implementation,
+verification,submission and JOB_LOG update. The protocol is registered in spec.md
+and config.json before replacement jobs. Use existing generated teacher reference
+and frozen features; no new dataset/model/dependency. This filename is retained
+for existing links and historical context; the amendment is no longer pending.
 
-Proposed placement report: IoU>=0.30 plus object-center-in-target placement,
+Registered placement report: IoU>=0.30 plus object-center-in-target placement,
 continuous maximum target-category IoU,and retained original IoU>=0.50 for
 comparison. Keep category confidence>=0.30 unless separately agreed. Preserve
 all original E10/E11 outcomes and existing E12 quality gates; do not reinterpret
 past failed runs as passing under a newly chosen rule.
 
-Proposed second distribution metric: KID,which is already present. FID and KID
+Registered second distribution metric: KID,which is already present. FID and KID
 need an explicit reference distribution. Existing frozen Inception features are
 from torchvision ImageNet weights and current KID compares generated teacher
 outputs. A Frechet distance computed from these same features must be labeled
@@ -28,6 +29,9 @@ compares generated to real distributions; [KID](https://arxiv.org/abs/1801.01401
 is a separate kernel distribution metric. Neither alone certifies the realism
 of a particular image card.
 
-Next: settle the requested IoU threshold/other placement changes,the second
-metric and real-versus-teacher reference; register and test that bounded E12
-amendment before creating the replacement execution checkout and submitting.
+Implementation: E12-only PlacementEvaluator records the frozen detector output
+without an extra call,checks original0.50 CSR consistency,and normalizes int0/1
+to the E12 boolean boundary. The report includes separate0.30/center rates with
+Wilson intervals,mean max IoU,raw teacher-reference FID/KID and original calibrated
+KID excess; failures stay in denominators and incomplete distances are null.
+Next: full verification and immutable replacement submission per approved queue.

@@ -43,3 +43,14 @@
 - [ ] Submit19 replacement slots held,archive canceled queue/release,commit metadata. Expected19 real unique IDs.
 - [ ] Audit all live resources,mail,dependencies and worker settings before release; expected exact matches and serial ordering.
 - [ ] Release only recorded19 user holds,verify first ready/rest dependency-held,and record actual IDs and estimates. No local tests overlap running8core allocation.
+
+### Approved continuation: E12 metrics, then Task2 submission
+
+**Spec:** spec.md Metric amendment2026-10-23; user approves exact proposed metrics.
+**Interfaces:** student/metrics.py placement_metrics,frechet_distance,DetectionRecorder,PlacementEvaluator; controls.report_units adds per-seed/aggregate fields and metric_protocol; evaluate uses E12 wrapper and preserves quality gates.
+
+- [x] Register amendment before runs; no new dependencies or real-image archive.
+- [x] Five regression tests RED: missing metric API/report fields.
+- [ ] Implement metrics/recorder and pipeline wiring; preserve E1–E11 paths.
+- [ ] Full sequential2core suite,tiny CPU smoke,lint/shell; fresh metric review.
+- [ ] Continue Task2: verify all3scripts suitable via qsub -w v,clean execution checkout,explicit new-attempt held19slots,record/audit/commit,release/verify/update job log.

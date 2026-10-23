@@ -1,7 +1,7 @@
 {
   "checked_utc": "2026-10-23T05:19:52.607732+00:00",
   "registration_commit": "863f631",
-  "status": "scheduling_verified_metric_amendment_pending",
+  "status": "verified_ready_for_replacement_submission",
   "full_suite": {
     "passed": 231,
     "seconds": 113.222,
@@ -103,7 +103,7 @@
   "gpu_host_memory_gib": 64,
   "review": "Independent read-only review found no Critical or Important scheduling defects; minor test/documentation gaps noted in report.",
   "type_checker": "mypy/pyright unavailable; no dependencies added. Ruff/default and ANN excluding existing dynamic-Any rule passed.",
-  "pending": "User requested relaxed placement metrics and FID plus unnamed second realism metric; clarification pending. No replacement submitted.",
+  "pending": null,
   "earlier_files_unchanged_from_scheduling_base": {
     "commit": "863f631",
     "count": 182,
@@ -114,5 +114,7 @@
       "experiments/E11-pixart-window-response/make_explainer.py"
     ],
     "note": "Original pre-presentation verification includes viewer artifacts later intentionally changed in earlier commits. Scheduling base comparison is the relevant unchanged-code check."
-  }
+  },
+  "metric_registration_commit": "8d54d84",
+  "metric_verification": "experiments/E12-pixart-student-baselines/metric-verification.json"
 }

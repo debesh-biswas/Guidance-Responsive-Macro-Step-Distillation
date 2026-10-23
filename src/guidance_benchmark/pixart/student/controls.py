@@ -20,6 +20,12 @@ from guidance_benchmark.pixart.response.backend import WindowGenerator
 from guidance_benchmark.pixart.response.protocol import noise_seed
 from guidance_benchmark.pixart.student.protocol import spatial_row, config
 from guidance_benchmark.pixart.student.runtime import GracefulStop, stopping
+from guidance_benchmark.pixart.student.metrics import (
+    frechet_distance,
+    METRIC_PROTOCOL,
+    PLACEMENT_FIELDS,
+    DISTRIBUTION_FIELDS,
+)
 
 TEACHER_METHODS = (
     "original",
@@ -237,11 +243,32 @@ def report_units(
                 if complete
                 else None,
             )
+            for field, source in (
+                ("placement_iou_030", "placement_iou_030"),
+                ("placement_center", "placement_center"),
+                ("mean_max_target_iou", "max_target_iou"),
+            ):
+                measured = all(s is not None for s in scores) and all(
+                    source in s for s in valid
+                )
+                value = (
+                    sum(float(s[source]) for s in valid) / count if measured else None
+                )
+                record[field] = value
+                if field != "mean_max_target_iou":
+                    record[field + "_wilson95"] = (
+                        wilson(round(value * count), count)
+                        if value is not None
+                        else None
+                    )
             if complete and ref_complete:
                 a = np.stack([store.feature(key(seed, r, method)) for r in rows])
                 b = np.stack([teacher.feature(key(seed, r, "reference")) for r in rows])
                 c = np.stack([teacher.feature(key(seed, r, "original")) for r in rows])
                 record["kid_excess"] = kid(a, b) - kid(c, b)
+                record["kid_teacher_reference"] = kid(a, b)
+                record["fid_teacher_reference"] = frechet_distance(a, b)
+                record["distribution_feature_dimension"] = a.shape[1]
                 teacher_clip = float(np.mean([s["clip"] for s in baseline]))
                 record["clip_ratio"] = (
                     record["clip"] / teacher_clip if teacher_clip > 0 else None
@@ -259,6 +286,7 @@ def report_units(
                 }
             else:
                 record.update(kid_excess=None, clip_ratio=None)
+                record.update({field: None for field in DISTRIBUTION_FIELDS})
             original_csr = sum(bool(s and s.get("csr")) for s in baseline) / count
             record["paired_csr_difference"] = csr - original_csr
             timing = {}
@@ -305,6 +333,8 @@ def report_units(
             "clip_ratio",
             "generation_seconds_mean",
             "paired_csr_difference",
+            *PLACEMENT_FIELDS,
+            *DISTRIBUTION_FIELDS,
         ):
             values = [r[metric] for r in per]
             stats[metric] = (
@@ -333,6 +363,7 @@ def report_units(
                 statistics=mean_std(values),
             )
     return dict(
+        metric_protocol=dict(METRIC_PROTOCOL),
         paired_csr_differences=paired_differences,
         status="completed"
         if all(r["complete"] for r in result.values())

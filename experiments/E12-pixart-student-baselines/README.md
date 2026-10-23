@@ -104,5 +104,11 @@ Presentation jobs only read saved outputs and rebuild the offline HTML after
 teacher completion and final aggregation. No monitoring loop or model calls
 are used for presentation. Official tests and confirmation data stay unopened.
 
-Scheduling repair verified; replacement submission currently waits for the
-[user-requested metric amendment](metric-amendment-pending.md). No new jobs submitted.
+Scheduling repair and the [approved metric amendment](metric-amendment-pending.md)
+are registered. E12 reports IoU>=0.30 placement,object-center placement,continuous
+max IoU and retained original IoU>=0.50 CSR. Detector boxes/scores/labels are saved
+from the actual frozen detector call. FID and KID use the existing independent-
+noise teacher reference and frozen torchvision Inception features; they measure
+teacher-relative distribution similarity,not real-image realism or externally
+comparable canonical FID. Reports label implementation/reference/sample count;
+existing calibrated CLIP/KID eligibility gates remain unchanged.

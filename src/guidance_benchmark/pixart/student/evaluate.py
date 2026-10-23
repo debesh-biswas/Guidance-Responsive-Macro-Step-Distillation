@@ -26,6 +26,12 @@ from guidance_benchmark.pixart.student.controls import (
 )
 from guidance_benchmark.pixart.student.protocol import config, spatial_row, demo_rows
 from guidance_benchmark.pixart.student.runtime import StudentCheckpoint, GracefulStop
+from guidance_benchmark.pixart.student.metrics import (
+    PlacementEvaluator,
+    PLACEMENT_FIELDS,
+    DISTRIBUTION_FIELDS,
+    METRIC_PROTOCOL,
+)
 
 
 def rows() -> list[dict[str, Any]]:
@@ -82,7 +88,7 @@ def teacher(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
         + demo_rows(development)
         + [spatial_row(r) for r in demo_rows(development)],
     )
-    evaluator = ExternalEvaluator(prepared["evaluator"])
+    evaluator = PlacementEvaluator(prepared["evaluator"])
     setup = time.perf_counter() - started
     try:
         demo = Store(
@@ -301,7 +307,7 @@ def student(
     start = time.perf_counter()
     backend = FreshStudent(prepared["models"]["teacher"], development, state)
     del state
-    evaluator = ExternalEvaluator(prepared["evaluator"])
+    evaluator = PlacementEvaluator(prepared["evaluator"])
     setup = time.perf_counter() - start
     try:
         collect_units(
@@ -361,6 +367,10 @@ def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
                     kid_excess=None,
                     generation_seconds_mean=None,
                     clip_ratio=None,
+                    **{
+                        field: None
+                        for field in (*PLACEMENT_FIELDS, *DISTRIBUTION_FIELDS)
+                    },
                 )
             per.append(item)
         complete = len(per) == len(cfg["seeds"]) and all(r["complete"] for r in per)
@@ -374,6 +384,8 @@ def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
                 "kid_excess",
                 "generation_seconds_mean",
                 "clip_ratio",
+                *PLACEMENT_FIELDS,
+                *DISTRIBUTION_FIELDS,
             )
         }
         # Mean seed ratios are descriptive; eligibility uses pooled caption CLIP.
@@ -403,6 +415,7 @@ def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
             statistics=stats,
         )
     report = dict(
+        metric_protocol=dict(METRIC_PROTOCOL),
         status="completed"
         if all(v["complete"] for v in result.values())
         else "incomplete",

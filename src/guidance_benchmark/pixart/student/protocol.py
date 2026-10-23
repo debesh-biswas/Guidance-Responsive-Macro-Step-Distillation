@@ -43,6 +43,18 @@ def config() -> dict[str, Any]:
         development_seeds=[9203, 9209, 9221],
         development_count=64,
         preflight_steps=5,
+        placement_metrics=dict(
+            confidence=0.30,
+            iou_primary=0.30,
+            iou_comparison=0.50,
+            object_center="inclusive clipped box center in target",
+        ),
+        distribution_metrics=dict(
+            fid="teacher-reference torchvision-Inception avgpool FP64 empirical Frechet; low-rank SVD",
+            kid="frozen polynomial MMD; raw and calibrated excess",
+            reference="registered independent-noise teacher",
+            scope="descriptive; not real-image realism or canonical published FID",
+        ),
     )
     if any(value.get(k) != v for k, v in fixed.items()):
         raise ValueError("registered E12 configuration changed")
