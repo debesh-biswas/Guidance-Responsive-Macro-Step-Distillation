@@ -99,5 +99,17 @@
   "input_sha256": {
     "data/coco2017-prompts/train_prompt.jsonl": "7469320f2d07d75b98c4e74c7414515bf1756e3d0907ebf9905b2f197dbac2ac",
     "data/e11-pixart-prompts/development.jsonl": "76157abd8ba8e85dafd41f61431b7902af69c1e9392547f7530a1d8d19173dbb"
+  },
+  "placement_metrics": {
+    "confidence": 0.3,
+    "iou_primary": 0.3,
+    "iou_comparison": 0.5,
+    "object_center": "inclusive clipped box center in target"
+  },
+  "distribution_metrics": {
+    "fid": "teacher-reference torchvision-Inception avgpool FP64 empirical Frechet; low-rank SVD",
+    "kid": "frozen polynomial MMD; raw and calibrated excess",
+    "reference": "registered independent-noise teacher",
+    "scope": "descriptive; not real-image realism or canonical published FID"
   }
 }

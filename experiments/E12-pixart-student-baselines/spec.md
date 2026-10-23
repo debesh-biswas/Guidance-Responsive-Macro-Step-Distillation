@@ -234,3 +234,40 @@ Replacement submission requires explicit new-attempt and verifies old IDs are
 absent; partial new submissions resume idempotently. All replacements initially
 held; register metadata,verify every live request and predecessor,and only then
 release the explicit recorded IDs. Begin/end/abort email remains dbeeby@bu.edu.
+
+## Metric amendment — 2026-10-23, before replacement runs
+
+Authority: user explicitly approves IoU>=0.30,object-center placement,FID plus
+existing KID,and retained IoU>=0.50,then directs submission and JOB_LOG update.
+Use the existing registered independent-noise teacher reference; no real-image
+archive or new feature model/dependency is introduced. This is teacher-relative
+quality/distribution evidence,not a real-image realism certification or a
+standard externally comparable FID benchmark.
+
+E12-only evaluator wrapper reuses exactly one frozen detector call per image,
+plus unchanged frozen CLIP/Inception evaluations. Save detector outputs actually
+returned at the frozen confidence>=0.30 floor: boxes in512 coordinates,scores,
+labels,target detector label. Never invent detector boxes. For correct-category
+finite detections with confidence>=0.30,report placement_iou_030=any box IoU>=0.30;
+placement_center=any valid clipped box center inclusively inside the target;
+max_target_iou=maximum IoU or0 if no eligible detection. Existing csr remains the
+original IoU>=0.50 rule. These are separate outcomes; do not OR them together or
+reinterpret E10/E11 decisions. All failed/invalid requested images count as zero
+for placement rates and mean maximum IoU. Wilson95 intervals accompany both new
+binary rates. Missing uncomputed scores are null,never fabricated successes.
+
+Compute fid_teacher_reference from the same frozen torchvision ImageNet
+Inception-v3 avgpool2048 features,FP64 empirical means and unbiased covariances:
+||mu_x-mu_y||^2+tr(Cx)+tr(Cy)-2tr((Cx^0.5 Cy Cx^0.5)^0.5).
+Use the equivalent low-rank nuclear norm of the cross-product of centered feature
+matrices to support rank-deficient64-image sets without2048-square roots or any
+new dependency. Per seed,compare every arm to the registered independent-noise
+teacher reference,including reference-to-itself0; save raw kid_teacher_reference
+alongside existing calibrated kid_excess. Per-seed64 images and sample mean/std
+over3 registered seeds; existing demo has3 images and is labeled qualitative.
+Require complete finite feature sets for distances; otherwise report null and
+failure counts. Label feature extractor/reference/sample count everywhere these
+scores appear; finite-sample FID is descriptive and no new quality threshold is
+selected from it. It is not canonical TensorFlow/clean-FID and must not be compared
+numerically with published FID. Frozen CLIP/KID student eligibility gates,all
+training settings,seeds,data hashes and E10/E11 evaluators remain unchanged.

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 05:27 UTC — E12 approved metric amendment registered
+
+- **Scope / authority:** E12-pixart-student-baselines afterf34142e. User explicitly approves IoU>=0.30,object-center placement,FID+existing KID and retained IoU>=0.50; instructs implement then submit and update job log. No new scheduler approval needed.
+- **Registration:** New E12-only detector-output recorder; exact saved confidence>=0.30 boxes/scores/labels,target label. Separate relaxed IoU and center rates plus continuous max IoU; original csr still frozen0.50. All failures retained,Wilson intervals,per-seed/sample mean-std. No retroactive E10/E11 outcome change.
+- **Distribution scope:** Reuse frozen torchvision Inception features and existing independent-noise teacher reference. FP64 low-rank Frechet distance labeled fid_teacher_reference,raw KID plus calibrated excess. Descriptive teacher-relative quality,not standard real-image FID or individual-image realism proof; no new reference dataset/model/dependency. Original quality gates/training/splits unchanged.
+- **Next:** Tests-first implementation and full sequential2core verification/fresh review; then new clean immutable checkout,held19-slot replacement,live resource/dependency audit,metadata commit and release. No models or new jobs run yet; old attempt remains canceled.
+
 ## 2026-10-23 — E12 scheduling verification provenance clarified
 
 - **Branch / commit:** E12-pixart-student-baselines after707f023. An additional digest check against original pre-presentation verification failed on historical E11 viewer artifacts,which earlier presentation commits intentionally updated. This was a comparison-baseline mismatch,not a new executable change.
