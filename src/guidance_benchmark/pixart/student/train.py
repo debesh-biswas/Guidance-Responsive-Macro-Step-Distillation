@@ -280,7 +280,7 @@ def launch(
         sys.executable,
         "scripts/e8_cpu_guard.py",
         "--cores",
-        os.environ["NSLOTS"],
+        "2",
         "--module",
         "guidance_benchmark.pixart.student.train",
         "--",

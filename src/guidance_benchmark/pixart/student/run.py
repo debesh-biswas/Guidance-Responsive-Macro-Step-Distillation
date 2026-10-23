@@ -19,6 +19,7 @@ from guidance_benchmark.pixart.student.protocol import (
     ROOT,
     dependency_ready,
     check_predecessors,
+    validate_allocation,
 )
 from guidance_benchmark.pixart.student import prepare, evaluate, train
 from guidance_benchmark.pixart.student.runtime import (
@@ -66,8 +67,7 @@ def verified_training(root: Path, seed: int, arm: str) -> bool:
 def execute(args: argparse.Namespace) -> None:
     started = time.monotonic()
     os.environ["E12_JOB_MONOTONIC"] = str(started)
-    if not os.environ.get("JOB_ID") or os.environ.get("NSLOTS") != "2":
-        raise PermissionError("E12 requires approved SCC allocation with exactly2cores")
+    resources = validate_allocation(args.action, os.environ)
     if args.action != "aggregate":
         if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
             raise PermissionError("one allocated GPU required")
@@ -143,9 +143,10 @@ def execute(args: argparse.Namespace) -> None:
             gpu=torch.cuda.get_device_name() if args.action != "aggregate" else None,
             cuda_runtime=torch.version.cuda,
             library_versions=prepared["fingerprint"]["versions"],
-            allocated_cores=2,
+            allocated_cores=resources["cores"],
+            worker_cores=resources["worker_cores"],
             allocated_gpus=0 if args.action == "aggregate" else 1,
-            walltime_seconds=3600 if args.action == "aggregate" else 43200,
+            walltime_seconds=resources["walltime_hours"] * 3600,
             loaded_modules=os.environ.get("LOADEDMODULES", ""),
             expected_previous_job=os.environ.get("E12_PREDECESSOR"),
             previous_outcome=prior,

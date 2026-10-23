@@ -3,11 +3,11 @@
 #$ -cwd
 #$ -o runs
 #$ -j y
-#$ -l h_rt=12:00:00
+#$ -l h_rt=48:00:00
 #$ -l gpus=1
 #$ -l gpu_memory=48G
-#$ -l mem_per_core=32G
-#$ -pe omp 2
+#$ -l mem_per_core=8G
+#$ -pe omp 8
 #$ -m bea
 #$ -M dbeeby@bu.edu
 #$ -notify

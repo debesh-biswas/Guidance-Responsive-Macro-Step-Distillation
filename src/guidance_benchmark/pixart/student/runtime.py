@@ -103,7 +103,7 @@ class StudentRuntime(Runtime):
         self.clock = clock
         self.started_job = clock()
         self.seed = fingerprint["seed"]
-        self.deadline = fingerprint.get("soft_stop_seconds", 38700)
+        self.deadline = fingerprint.get("soft_stop_seconds", 168300)
         self.stop_step = fingerprint.get("stop_step", fingerprint["iterations"])
         self.losses = saved.get("losses", []) if saved else []
         self.checkpoint.extra_state = dict(losses=self.losses)

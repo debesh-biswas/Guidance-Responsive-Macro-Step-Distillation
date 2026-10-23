@@ -4,6 +4,14 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E12 replacement preparation — not submitted
+
+Corrected GPU request8cores*8G/core=64GiB,one>=48GB GPU,48h; serial allocations,
+numeric workers2cores;46h45m checkpoint/stop deadline. All3 scripts passed SCC
+validation-only checks. Existing total estimate98.53GPU-h is about4.1days serial
+compute plus queue/CPU time. Original19 jobs remain canceled. Replacement awaits
+the newly requested metric amendment; no new ID/start/end/GPU/runtime yet.
+
 ## E12 finite GPU and presentation queue
 
 **Last checked 2026-10-23T05:08:41.098541+00:00:** all19 E12 experiment jobs canceled at user request before starting; verified absent from scheduler. No GPU allocated; actual execution runtime0s. End times in registry mark cancellation confirmation, not training completion. Desktop sessions preserved. General L40S/H200 queues verified to allow48h walltime. Evidence: `experiments/E12-pixart-student-baselines/cancellation.json`. No replacement submitted.

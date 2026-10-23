@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import random
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 from guidance_benchmark.pixart.annotations import digest
@@ -37,7 +38,7 @@ def config() -> dict[str, Any]:
         cache_shape=[120, 4096],
         cache_dtype="float16",
         free_space_gib=500,
-        soft_stop_seconds=38700,
+        soft_stop_seconds=168300,
         order_seed=20261021,
         development_seeds=[9203, 9209, 9221],
         development_count=64,
@@ -51,6 +52,33 @@ def config() -> dict[str, Any]:
     }:
         raise ValueError("unregistered data boundary")
     return value
+
+
+def allocation_resources(action: str) -> dict[str, Any]:
+    """Keep allocated RAM separate from the two-core numerical worker budget."""
+    if action not in ("prepare", "controls", "train", "aggregate", "presentation"):
+        raise ValueError("unregistered E12 allocation action")
+    gpu = action in ("prepare", "controls", "train")
+    return dict(
+        cores=8 if gpu else 2,
+        gpus=1 if gpu else 0,
+        gpu_memory="48G" if gpu else None,
+        mem_per_core="8G",
+        host_memory_gib=64 if gpu else 16,
+        walltime_hours=48 if gpu else 1,
+        worker_cores=2,
+    )
+
+
+def validate_allocation(action: str, environment: Mapping[str, str]) -> dict[str, Any]:
+    resources = allocation_resources(action)
+    if not environment.get("JOB_ID") or environment.get("NSLOTS") != str(
+        resources["cores"]
+    ):
+        raise PermissionError(
+            f"E12 {action} requires approved SCC allocation with exactly{resources['cores']}cores"
+        )
+    return resources
 
 
 def ordered_rows(

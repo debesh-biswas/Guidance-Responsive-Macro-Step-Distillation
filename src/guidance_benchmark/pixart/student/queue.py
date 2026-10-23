@@ -6,14 +6,20 @@ import json
 import logging
 import re
 import subprocess
-from dataclasses import dataclass
+import getpass
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 from zoneinfo import ZoneInfo
 from guidance_benchmark.core.io import _atomic_json
 from guidance_benchmark.pixart.annotations import digest
-from guidance_benchmark.pixart.student.protocol import config, UNIT
+from guidance_benchmark.pixart.student.protocol import (
+    config,
+    UNIT,
+    allocation_resources,
+)
 
 
 @dataclass(frozen=True)
@@ -24,8 +30,9 @@ class Job:
     continuation: bool = False
     seed: int | None = None
     arm: str | None = None
-    cores: int = 2
+    cores: int = 8
     gpu: bool = True
+    ordering_dependencies: tuple[str, ...] = ()
 
 
 def plan_jobs() -> list[Job]:
@@ -34,7 +41,13 @@ def plan_jobs() -> list[Job]:
         Job("prepare-continue", "prepare", ("prepare",), True),
         Job("controls", "controls"),
         Job("controls-continue", "controls", ("controls",), True),
-        Job("presentation-teacher", "presentation", ("controls-continue",), gpu=False),
+        Job(
+            "presentation-teacher",
+            "presentation",
+            ("controls-continue",),
+            cores=2,
+            gpu=False,
+        ),
     ]
     previous = {arm: "controls-continue" for arm in ("tdm", "gad")}
     for seed in config()["seeds"]:
@@ -56,13 +69,19 @@ def plan_jobs() -> list[Job]:
             ]
             previous[arm] = role + "-continue"
     jobs += [
-        Job("report", "aggregate", tuple(previous.values()), gpu=False),
-        Job("presentation-final", "presentation", ("report",), gpu=False),
+        Job("report", "aggregate", tuple(previous.values()), cores=2, gpu=False),
+        Job("presentation-final", "presentation", ("report",), cores=2, gpu=False),
     ]
-    return jobs
+    # Total ordering includes CPU work. Scientific outcomes still use dependencies.
+    return [
+        replace(job, ordering_dependencies=(jobs[i - 1].role,) if i else ())
+        for i, job in enumerate(jobs)
+    ]
 
 
 class Scheduler(Protocol):
+    def active_ids(self, identifiers: list[str]) -> set[str]: ...
+
     def submit(
         self,
         job: Job,
@@ -73,6 +92,16 @@ class Scheduler(Protocol):
 
 
 class SGE:
+    def active_ids(self, identifiers: list[str]) -> set[str]:
+        raw = subprocess.check_output(
+            ["qstat", "-xml", "-u", getpass.getuser()], text=True
+        )
+        live = {
+            node.findtext("JB_job_number")
+            for node in ET.fromstring(raw).findall(".//job_list")
+        }
+        return set(identifiers) & live
+
     def submit(
         self,
         job: Job,
@@ -106,7 +135,13 @@ class SGE:
 
 
 def enqueue(
-    execution: Path, presentation: Path, cache: Path, root: Path, scheduler: Scheduler
+    execution: Path,
+    presentation: Path,
+    cache: Path,
+    root: Path,
+    scheduler: Scheduler,
+    *,
+    new_attempt: bool = False,
 ) -> dict[str, Any]:
     if not all(p.is_absolute() for p in (execution, presentation, cache, root)):
         raise ValueError("absolute existing shared SCC paths required")
@@ -128,6 +163,46 @@ def enqueue(
             jobs={},
         )
     )
+    if old.get("status") == "cancelled_before_start":
+        if not new_attempt:
+            raise ValueError("canceled queue requires explicit --new-attempt")
+        if any(
+            rec.get("status") != "cancelled_before_start"
+            for rec in old["jobs"].values()
+        ):
+            raise ValueError(
+                "replacement requires every prior job canceled before start"
+            )
+        if scheduler.active_ids([rec["job_id"] for rec in old["jobs"].values()]):
+            raise ValueError("prior canceled jobs still exist in scheduler")
+        attempt = old.get("attempt", 1)
+        archive = UNIT / "attempts" / f"queue-{attempt}.json"
+        if archive.exists() and json.loads(archive.read_text()) != old:
+            raise ValueError("prior queue archive differs; refusing overwrite")
+        _atomic_json(old, archive)
+        release = UNIT / "release.json"
+        if release.exists():
+            release_archive = UNIT / "attempts" / f"release-{attempt}.json"
+            saved = json.loads(release.read_text())
+            if (
+                release_archive.exists()
+                and json.loads(release_archive.read_text()) != saved
+            ):
+                raise ValueError("prior release archive differs; refusing overwrite")
+            _atomic_json(saved, release_archive)
+        old = dict(
+            execution_commit=source_commit,
+            execution_repo=str(execution),
+            output_root=str(root),
+            jobs={},
+            attempt=attempt + 1,
+            replaces_queue=str(archive),
+        )
+        _atomic_json(old, path)
+    elif new_attempt:
+        raise ValueError(
+            "new attempt requires an entirely canceled queue; resume partial submissions without --new-attempt"
+        )
     if (
         old["execution_commit"] != source_commit
         or old["execution_repo"] != str(execution)
@@ -138,6 +213,8 @@ def enqueue(
         if job.role in old["jobs"]:
             continue
         deps = [old["jobs"][name]["job_id"] for name in job.dependencies]
+        ordering = [old["jobs"][name]["job_id"] for name in job.ordering_dependencies]
+        scheduler_deps = list(dict.fromkeys(deps + ordering))
         basename = (
             "run_e12_presentation_scc.sh"
             if job.action == "presentation"
@@ -162,7 +239,7 @@ def enqueue(
         if job.arm is not None:
             environment["E12_ARM"] = job.arm
         started = datetime.now(timezone.utc)
-        identifier = scheduler.submit(job, script, environment, deps)
+        identifier = scheduler.submit(job, script, environment, scheduler_deps)
         record = dict(
             job_id=identifier,
             unit="E12-pixart-student-baselines",
@@ -172,6 +249,8 @@ def enqueue(
             arm=job.arm,
             continuation=job.continuation,
             dependencies=deps,
+            ordering_dependencies=ordering,
+            scheduler_dependencies=scheduler_deps,
             status="submitted_registration_hold",
             submitted_utc=started.isoformat(),
             submitted_local=started.astimezone(
@@ -183,13 +262,7 @@ def enqueue(
             script=str(script),
             script_sha256=digest(script),
             environment=environment,
-            resources=dict(
-                cores=2,
-                gpus=1 if job.gpu else 0,
-                gpu_memory="48G" if job.gpu else None,
-                host_memory_gib=64 if job.gpu else 16,
-                walltime_hours=12 if job.gpu else 1,
-            ),
+            resources=allocation_resources(job.action),
             notification=dict(
                 address="dbeeby@bu.edu", events=["begin", "end", "abort"]
             ),
@@ -209,7 +282,9 @@ def enqueue(
 def update_log(queue: dict[str, Any]) -> None:
     path = Path("JOB_LOG.md")
     old = path.read_text()
-    heading = "## E12 finite GPU and presentation queue"
+    heading = (
+        f"## E12 finite GPU and presentation queue — attempt {queue.get('attempt', 1)}"
+    )
     if heading in old:
         raise ValueError(
             "E12 queue log already exists; update existing records rather than duplicate"
@@ -218,7 +293,7 @@ def update_log(queue: dict[str, Any]) -> None:
         heading,
         "",
         "Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. "
-        "Two GPU lanes,2cores/job,12h ceiling; starts/ends/actual GPU/runtime pending. "
+        "Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. "
         "Second slots resume only validated graceful checkpoints or verify completed no-op. "
         "Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. "
         "Begin/end/abort email dbeeby@bu.edu; no background log monitoring.",
@@ -228,7 +303,7 @@ def update_log(queue: dict[str, Any]) -> None:
     ]
     for role, record in queue["jobs"].items():
         lines.append(
-            f"|{record['job_id']}|{role}|{record['submitted_utc']}|2 / {record['resources']['gpus']}|pending / pending|pending / pending|"
+            f"|{record['job_id']}|{role}|{record['submitted_utc']}|{record['resources']['cores']} / {record['resources']['gpus']}|pending / pending|pending / pending|"
         )
     lines += [
         "",
@@ -246,6 +321,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submit", action="store_true")
+    parser.add_argument("--new-attempt", action="store_true")
     parser.add_argument("--execution-repo", type=Path)
     parser.add_argument("--presentation-repo", type=Path)
     parser.add_argument("--cache", type=Path)
@@ -263,7 +339,12 @@ def main() -> None:
     ):
         parser.error("submission requires all shared paths")
     queue = enqueue(
-        args.execution_repo, args.presentation_repo, args.cache, args.root, SGE()
+        args.execution_repo,
+        args.presentation_repo,
+        args.cache,
+        args.root,
+        SGE(),
+        new_attempt=args.new_attempt,
     )
     update_log(queue)
     logging.getLogger("e12.queue").info(
