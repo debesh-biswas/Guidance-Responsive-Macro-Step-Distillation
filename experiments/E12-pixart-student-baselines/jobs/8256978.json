@@ -1,0 +1,52 @@
+{
+  "job_id": "8256978",
+  "unit": "E12-pixart-student-baselines",
+  "role": "prepare",
+  "action": "prepare",
+  "seed": null,
+  "arm": null,
+  "continuation": false,
+  "dependencies": [],
+  "ordering_dependencies": [],
+  "scheduler_dependencies": [],
+  "status": "submitted_registration_hold",
+  "submitted_utc": "2026-10-23T05:38:25.943427+00:00",
+  "submitted_local": "2026-10-23T01:38:25.943427-04:00",
+  "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "git_dirty": false,
+  "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+  "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+  "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+    "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+    "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+    "E12_ACTION": "prepare",
+    "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation"
+  },
+  "resources": {
+    "cores": 8,
+    "gpus": 1,
+    "gpu_memory": "48G",
+    "mem_per_core": "8G",
+    "host_memory_gib": 64,
+    "walltime_hours": 48,
+    "worker_cores": 2
+  },
+  "notification": {
+    "address": "dbeeby@bu.edu",
+    "events": [
+      "begin",
+      "end",
+      "abort"
+    ]
+  },
+  "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+  "start_utc": null,
+  "end_utc": null,
+  "gpu": null,
+  "actual_runtime_seconds": null,
+  "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+  "scheduler_state": "hqw",
+  "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+}

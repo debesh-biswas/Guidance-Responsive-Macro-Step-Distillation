@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 05:39 UTC — E12 corrected replacements submitted held and audited
+
+- **Scope / branch:** E12-pixart-student-baselines,verified scientific executionde8493e1d017a7b43a354261da467f5e64a89df1 in clean immutable .worktrees/E12-execution-de8493e. User explicitly directs submit after approved metric changes. Original canceled19 records/queue/release preserved; attempt2 archive prevents stale-release confusion.
+- **Actual IDs:** preparation8256978/8256979; controls8256980/8256981; teacher viewer8256982; TDM heads8256983/8256987/8256991 and GAD heads8256985/8256989/8256993 with paired continuation IDs; report8256995,final viewer8256996. All19 qsub calls accepted,all19 still hqw under registration hold,no job started.
+- **Verified resources:** Every live qstat request exactly matches registry: GPU8cores,8G/core=64GiB,one>=48GB GPU,172800s; CPU2cores/16GiB/3600s. All scientific and serial ordering dependencies match; presentation barrier excluded from model-outcome inputs. Correct GRMD_REPO/HF_HOME/seed/arm/resume env,script hashes,projectcs505am,emailabe dbeeby@bu.edu. No overlapping allocation allowed. replacement-audit.json,queue/per-job records and JOB_LOG updated; release.json explicitly marks attempt2 held,old release archived.
+- **Next / limits:** Commit registration/audit,then qrls only these19 IDs and verify once. Local tests/smokes already complete and will not overlap8core execution. Expected98.53GPU-h(~4.1serialdays) plus wait/CPU stages; actualGPU/start/end/runtime pending. Formal CUDA memory/8bit resume remain preflight gates. No protected archives,deps,push or merge; sidechat-md untouched.
+
 ## 2026-10-23 05:37 UTC — E12 approved metrics verified before replacement
 
 - **Scope / branch:** E12-pixart-student-baselines after8d54d84. Approved relaxed placement and teacher-reference FID/KID implemented without earlier evaluator/source changes. User submission authorization persists.

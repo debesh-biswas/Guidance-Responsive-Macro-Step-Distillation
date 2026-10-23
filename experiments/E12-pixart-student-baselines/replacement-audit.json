@@ -1,0 +1,444 @@
+{
+  "checked_utc": "2026-10-23T05:39:46.227181+00:00",
+  "attempt": 2,
+  "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "jobs": [
+    {
+      "role": "prepare",
+      "job_id": "8256978",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G",
+        "gpus": "1",
+        "h_rt": "172800",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [],
+      "scientific_dependencies": [],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "prepare-continue",
+      "job_id": "8256979",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "h_rt": "172800",
+        "gpus": "1",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256978"
+      ],
+      "scientific_dependencies": [
+        "8256978"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "controls",
+      "job_id": "8256980",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G",
+        "gpus": "1",
+        "h_rt": "172800",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256979"
+      ],
+      "scientific_dependencies": [],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "controls-continue",
+      "job_id": "8256981",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "h_rt": "172800",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "gpus": "1",
+        "mem_per_core": "8G",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256980"
+      ],
+      "scientific_dependencies": [
+        "8256980"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "presentation-teacher",
+      "job_id": "8256982",
+      "state": "hqw",
+      "cores": 2,
+      "hard_resources": {
+        "h_rt": "3600",
+        "no_gpu": "TRUE",
+        "mem_per_core": "8G"
+      },
+      "scheduler_dependencies": [
+        "8256981"
+      ],
+      "scientific_dependencies": [
+        "8256981"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9601-tdm",
+      "job_id": "8256983",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_compute_capability": "3.5",
+        "h_rt": "172800",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpus": "1"
+      },
+      "scheduler_dependencies": [
+        "8256979",
+        "8256981",
+        "8256982"
+      ],
+      "scientific_dependencies": [
+        "8256979",
+        "8256981"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9601-tdm-continue",
+      "job_id": "8256984",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpus": "1",
+        "h_rt": "172800",
+        "gpu_compute_capability": "3.5",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G"
+      },
+      "scheduler_dependencies": [
+        "8256983"
+      ],
+      "scientific_dependencies": [
+        "8256983"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9601-gad",
+      "job_id": "8256985",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "h_rt": "172800",
+        "gpus": "1",
+        "gpu_compute_capability": "3.5",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G"
+      },
+      "scheduler_dependencies": [
+        "8256979",
+        "8256981",
+        "8256984"
+      ],
+      "scientific_dependencies": [
+        "8256979",
+        "8256981"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9601-gad-continue",
+      "job_id": "8256986",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_compute_capability": "3.5",
+        "h_rt": "172800",
+        "gpus": "1",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE"
+      },
+      "scheduler_dependencies": [
+        "8256985"
+      ],
+      "scientific_dependencies": [
+        "8256985"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9613-tdm",
+      "job_id": "8256987",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpus": "1",
+        "h_rt": "172800",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256984",
+        "8256986"
+      ],
+      "scientific_dependencies": [
+        "8256984"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9613-tdm-continue",
+      "job_id": "8256988",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "nvlink": "FALSE",
+        "gpu_compute_capability": "3.5",
+        "h_rt": "172800",
+        "gpus": "1"
+      },
+      "scheduler_dependencies": [
+        "8256987"
+      ],
+      "scientific_dependencies": [
+        "8256987"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9613-gad",
+      "job_id": "8256989",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "nvlink": "FALSE",
+        "gpu_compute_capability": "3.5",
+        "h_rt": "172800",
+        "gpus": "1"
+      },
+      "scheduler_dependencies": [
+        "8256986",
+        "8256988"
+      ],
+      "scientific_dependencies": [
+        "8256986"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9613-gad-continue",
+      "job_id": "8256990",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_compute_capability": "3.5",
+        "mem_per_core": "8G",
+        "gpus": "1",
+        "nvlink": "FALSE",
+        "gpu_memory": "48G",
+        "h_rt": "172800"
+      },
+      "scheduler_dependencies": [
+        "8256989"
+      ],
+      "scientific_dependencies": [
+        "8256989"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9623-tdm",
+      "job_id": "8256991",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "h_rt": "172800",
+        "mem_per_core": "8G",
+        "gpus": "1",
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256988",
+        "8256990"
+      ],
+      "scientific_dependencies": [
+        "8256988"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9623-tdm-continue",
+      "job_id": "8256992",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_memory": "48G",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpus": "1",
+        "h_rt": "172800",
+        "gpu_compute_capability": "3.5"
+      },
+      "scheduler_dependencies": [
+        "8256991"
+      ],
+      "scientific_dependencies": [
+        "8256991"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9623-gad",
+      "job_id": "8256993",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "h_rt": "172800",
+        "gpus": "1",
+        "gpu_compute_capability": "3.5",
+        "nvlink": "FALSE",
+        "mem_per_core": "8G",
+        "gpu_memory": "48G"
+      },
+      "scheduler_dependencies": [
+        "8256990",
+        "8256992"
+      ],
+      "scientific_dependencies": [
+        "8256990"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "train-9623-gad-continue",
+      "job_id": "8256994",
+      "state": "hqw",
+      "cores": 8,
+      "hard_resources": {
+        "gpu_compute_capability": "3.5",
+        "mem_per_core": "8G",
+        "gpus": "1",
+        "nvlink": "FALSE",
+        "gpu_memory": "48G",
+        "h_rt": "172800"
+      },
+      "scheduler_dependencies": [
+        "8256993"
+      ],
+      "scientific_dependencies": [
+        "8256993"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "report",
+      "job_id": "8256995",
+      "state": "hqw",
+      "cores": 2,
+      "hard_resources": {
+        "no_gpu": "TRUE",
+        "h_rt": "3600",
+        "mem_per_core": "8G"
+      },
+      "scheduler_dependencies": [
+        "8256992",
+        "8256994"
+      ],
+      "scientific_dependencies": [
+        "8256992",
+        "8256994"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    },
+    {
+      "role": "presentation-final",
+      "job_id": "8256996",
+      "state": "hqw",
+      "cores": 2,
+      "hard_resources": {
+        "h_rt": "3600",
+        "no_gpu": "TRUE",
+        "mem_per_core": "8G"
+      },
+      "scheduler_dependencies": [
+        "8256995"
+      ],
+      "scientific_dependencies": [
+        "8256995"
+      ],
+      "environment_matches": true,
+      "script_hash_matches": true,
+      "mail": "abe:dbeeby@bu.edu"
+    }
+  ],
+  "all_19_held": true,
+  "serial_max_allocated_cores": 8,
+  "old_attempt_archived": true
+}

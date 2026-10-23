@@ -4,13 +4,42 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
-## E12 replacement preparation — not submitted
+## E12 finite GPU and presentation queue — attempt 2
+
+**Verified 2026-10-23T05:39:46.227181+00:00:** all19 replacement jobs submitted and held pending registration commit. Exact live8-core/64GiB/48h GPU and2-core/16GiB/1h CPU requests,dependencies,source paths and begin/end/abort email verified. No job started. Expected98.53GPU-hours (~4.1days serial),excluding queue and CPU stages. Atomic125-attempt recovery,46h45m soft stop,finite validated continuation. Metrics now IoU0.30/center plus retained0.50,teacher-reference FID/KID; no real-image realism claim. Audit: `experiments/E12-pixart-student-baselines/replacement-audit.json`.
+
+Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
+
+| Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8256978|prepare|2026-10-23T05:38:25.943427+00:00|8 / 1|pending / pending|pending / pending|
+|8256979|prepare-continue|2026-10-23T05:38:26.145593+00:00|8 / 1|pending / pending|pending / pending|
+|8256980|controls|2026-10-23T05:38:26.235674+00:00|8 / 1|pending / pending|pending / pending|
+|8256981|controls-continue|2026-10-23T05:38:26.342413+00:00|8 / 1|pending / pending|pending / pending|
+|8256982|presentation-teacher|2026-10-23T05:38:26.427529+00:00|2 / 0|pending / pending|pending / pending|
+|8256983|train-9601-tdm|2026-10-23T05:38:26.499836+00:00|8 / 1|pending / pending|pending / pending|
+|8256984|train-9601-tdm-continue|2026-10-23T05:38:26.594639+00:00|8 / 1|pending / pending|pending / pending|
+|8256985|train-9601-gad|2026-10-23T05:38:26.653519+00:00|8 / 1|pending / pending|pending / pending|
+|8256986|train-9601-gad-continue|2026-10-23T05:38:26.711314+00:00|8 / 1|pending / pending|pending / pending|
+|8256987|train-9613-tdm|2026-10-23T05:38:26.770366+00:00|8 / 1|pending / pending|pending / pending|
+|8256988|train-9613-tdm-continue|2026-10-23T05:38:26.886147+00:00|8 / 1|pending / pending|pending / pending|
+|8256989|train-9613-gad|2026-10-23T05:38:26.986797+00:00|8 / 1|pending / pending|pending / pending|
+|8256990|train-9613-gad-continue|2026-10-23T05:38:27.043443+00:00|8 / 1|pending / pending|pending / pending|
+|8256991|train-9623-tdm|2026-10-23T05:38:27.098804+00:00|8 / 1|pending / pending|pending / pending|
+|8256992|train-9623-tdm-continue|2026-10-23T05:38:27.185426+00:00|8 / 1|pending / pending|pending / pending|
+|8256993|train-9623-gad|2026-10-23T05:38:27.242292+00:00|8 / 1|pending / pending|pending / pending|
+|8256994|train-9623-gad-continue|2026-10-23T05:38:27.300056+00:00|8 / 1|pending / pending|pending / pending|
+|8256995|report|2026-10-23T05:38:27.395396+00:00|2 / 0|pending / pending|pending / pending|
+|8256996|presentation-final|2026-10-23T05:38:27.466527+00:00|2 / 0|pending / pending|pending / pending|
+
+Execution commit `de8493e1d017a7b43a354261da467f5e64a89df1` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
+
+## E12 replacement preparation — superseded by attempt 2
 
 Corrected GPU request8cores*8G/core=64GiB,one>=48GB GPU,48h; serial allocations,
 numeric workers2cores;46h45m checkpoint/stop deadline. All3 scripts passed SCC
 validation-only checks. Existing total estimate98.53GPU-h is about4.1days serial
-compute plus queue/CPU time. Original19 jobs remain canceled. Replacement awaits
-the newly requested metric amendment; no new ID/start/end/GPU/runtime yet.
+compute plus queue/CPU time. Original19 jobs remain canceled. Metric amendment is now registered and verified; attempt2 IDs and current status are above.
 
 ## E12 finite GPU and presentation queue
 
