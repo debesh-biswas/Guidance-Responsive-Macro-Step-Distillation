@@ -31,7 +31,7 @@
   ],
   "cache_dtype": "float16",
   "free_space_gib": 500,
-  "soft_stop_seconds": 38700,
+  "soft_stop_seconds": 168300,
   "training_rows": 128000,
   "order_seed": 20261021,
   "development_seeds": [

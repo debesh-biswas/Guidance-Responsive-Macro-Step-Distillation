@@ -159,17 +159,22 @@ Atomic inactive-slot checkpoint of both models,both8-bit optimizers,scaler,
 scheduler,batch cursor,RNG/history every125 attempted iterations and final.
 Alternate based on active pointer,not step parity; hash before pointer publication.
 Validate complete checkpoints even if a finished marker exists. Signal/graceful
-stop before10h45m saves a complete bounded state and resume_ready outcome.
+stop before46h45m saves a complete bounded state and resume_ready outcome.
 
-Finite scheduler plan: conditioning preparation plus one continuation; teacher
-controls run independently in parallel with conditioning;student heads join both prerequisites; six training arms in two dependency
-lanes with one12h continuation each. Concurrency<=2 jobs,2CPU/job plus local2CPU.
+Finite scheduler plan (amended2026-10-23 before replacement runs): retain16 GPU
+slots and3 CPU-only slots,with one finite continuation per scientific task.
+Serialize ALL allocations in deterministic job-list order,including presentation
+and report slots. GPU slots allocate8 cores*8G/core=64GiB host RAM and one>=48GB
+GPU; CPU-only slots allocate2 cores*8G/core=16GiB. Numeric workers remain capped
+at2 cores. Never overlap verification/smoke with an8-core formal allocation.
+Scheduler ordering dependencies are distinct from scientific predecessors:
+CPU-only presentation must not be treated as a scientific outcome prerequisite.
 Use hold_jid only for ordering; each task validates its own prerequisite outcome
 and artifact hashes before allocating models. Fatal predecessor state stops;
 completed validated training makes continuation a documented no-op. Do not let
 scheduler completion imply scientific success. No endless auto-resubmission.
 
-SCC project cs505am,one>=48GB GPU,2 cores,mem_per_core32G(64GB),12h,mail begin/end/
+SCC project cs505am,one>=48GB GPU,8 cores,mem_per_core8G(64GB),48h,mail begin/end/
 abort dbeeby@bu.edu. Offline HF_HOME user-chosen existing cache. Earlier M2 used
 A10080GB;48GB fit remains a real-device preflight question,not a measured fact.
 Measured M2 seconds/iteration12.83746287212125 TDM and18.20114475429873 GAD imply
@@ -180,11 +185,11 @@ ceilings,not expected resource consumption. Stop/resume rather than weaken setti
 
 ## Pre-run engineering clarifications
 
-Teacher controls and conditioning run as two independent GPU prerequisites,
-with a shared metadata lock. Student lanes join both completed prerequisites.
-Two CPU-only presentation refresh jobs run after teacher controls and final
-aggregation; they read existing outputs only. Concurrent usage is at most two
-2-core GPU jobs plus a2-core renderer and the desktop's2-core verification cap.
+Teacher controls and conditioning remain independent scientific prerequisites,
+but run serially for resource eligibility. All8-core GPU and2-core CPU slots
+share a single ordering chain; only one allocation runs at a time. Two CPU-only
+presentation refreshes read saved outputs after teacher controls and final
+aggregation. Declared eight-core total formal allocation limit is preserved.
 Execution uses a detached immutable shared-storage checkout of the verified
 commit,with runtime/data/environment symlinks; later presentation/doc commits
 cannot change queued scientific code. A presentation refresh never advances
@@ -209,3 +214,23 @@ guided arms; unguided arms retain normal generation and diagnostic flags.
 Fresh means an independent run from original pretrained PixArt weights, never
 random initialization or a released GAD student. Compatible-student adaptation
 is a later generalization study, not the primary controlled comparison.
+
+## Scheduling amendment — 2026-10-23, before replacement submission
+
+Authority: user explicitly requests correcting,verifying,and resubmitting jobs.
+Original19 jobs canceled before start; no E12 outputs/checkpoints exist. SCC
+non-consumable mem_per_core32G excluded general GPUs; all3 matching accessible
+queue instances were disabled. Verified general L40S/H200 walltime is48h.
+Use48h slots with soft_stop_seconds168300(46h45m),retaining75min shutdown margin,
+atomic125-attempt checkpoints and one finite validated continuation per task.
+This changes scheduling and interruption timing only; hypotheses,batch64,
+2000 attempted updates,all3 seeds,objective,precision,input hashes,evaluators,
+metrics,selection and protected-data boundaries stay frozen. Sixteen48h GPU
+slots give a768GPU-hour worst-case queued ceiling,not expected usage; empirical
+planning estimate remains98.53GPU-hours,approximately4.1days serial compute
+excluding queue waits and CPU stages. Do not spend the ceiling to extend training.
+Preserve canceled queue/release records under attempts/ and retain old jobs/ IDs.
+Replacement submission requires explicit new-attempt and verifies old IDs are
+absent; partial new submissions resume idempotently. All replacements initially
+held; register metadata,verify every live request and predecessor,and only then
+release the explicit recorded IDs. Begin/end/abort email remains dbeeby@bu.edu.

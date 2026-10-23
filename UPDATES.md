@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 05:15 UTC — E12 scheduling amendment registered before replacement
+
+- **Scope / authority:** Continue E12-pixart-student-baselines afteraf364e5; user requests correction,verification,then replacement submission. Explicitly use available general GPUs rather than32G/core-only disabled queues.
+- **Registered amendment:** GPU8cores*8G=64GiB,one>=48GB GPU,48h; CPU2cores/16GiB/1h. Serialize every GPU/CPU allocation; numeric workers remain2cores. Separate scheduling barriers from scientific dependencies; soft stop46h45m(168300s),125-attempt checkpoints and finite continuation retained. Frozen scientific settings/data/gates unchanged.
+- **Files / budget:** E12 spec/config and bounded implementation plan registered. Sixteen GPU slots now768h worst-case ceiling; expected empirical total remains98.53GPU-h(~4.1days serial excluding waits). Archive canceled attempt and preserve old job IDs. SCC supports48h on verified general L40S/H200; live exact eligibility still to recheck before submit.
+- **Verification / next:** Existing queue test passes before changes under2core guard. Implement regression tests first,full supported checks/tiny CPU smoke and fresh review,then held replacements from clean immutable source. No model runs/submission yet; no deps/push or unrelated changes.
+
 ## 2026-10-23 05:08 UTC — E12 pending queue canceled at user request
 
 - **Scope / branch:** E12-pixart-student-baselines after8837fd0. User explicitly requests canceling jobs after incompatible-memory diagnosis and notes48h walltime. Canceled exactly19 registered E12 jobs,successors first; three unrelated desktop sessions preserved.
