@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-23 05:04 UTC — E12 scheduling eligibility blocker confirmed
+
+- **Scope / branch:** E12-pixart-student-baselines after e73f2a0; user requests a complete scheduling check. Read-only SCC queries plus persistent diagnosis/status records; no scheduler or scientific source changes. Existing sidechat-md untouched.
+- **Finding:** GPU jobs request mem_per_core=32G, a non-consumable minimum host attribute. This excludes general L40S/A100 (8G/core) and inspected H200 nodes (16/24G/core). Exact user-accessible 48G-GPU/32G-core/12h matching queues are cds-gpu-pub@scc-711, iris-gpu-pub@scc-303 and ivcbuyin-pub@scc-b01; all three disabled. Earlier status/availability reports missed this check. This is a verified eligibility blocker, not merely a GPU shortage.
+- **Audit / files:** All19 live dependency lists and registered script hashes match. Two heads qw,17 successors hqw; no execution started. Project/email/resources correct as registered; general L40S/H200 48h ceiling accommodates12h. Immutable c21fb8a checkout clean, runtime paths present, shared free storage6169GiB; project storage quota unverified. Saved sanitized status JSON and scheduling-diagnosis.md; queue/per-job metadata and JOB_LOG refreshed.
+- **Verification:** Sequential two-core-capped Python audit validates live IDs/dependencies/script hashes and XML queue states; JSON and git diff checks pass. No application code changed, so model/test suite not rerun. No logs monitored, model calls, protected data, dependencies or job mutations.
+- **Next:** Amend scheduling explicitly before queue repair. Preserve64GiB via8cores*8G with serialized GPU/CPU allocations, or4cores*16G with narrower eligible GPUs and concurrency controls; retaining2cores*8G would reduce memory to16GiB and requires fit evidence. Do not silently shrink memory or exceed eight allocated batch cores. Actual CUDA fit/resume/throughput remain pending. No push or merge of incomplete E12.
+
 ## 2026-10-22 15:39 UTC — E12 status: prerequisites still awaiting allocation
 
 - **Scope / branch:** E12-pixart-student-baselines after9387d83; status collection and persistent job-log update only. Unrelated untracked sidechat-md preserved.

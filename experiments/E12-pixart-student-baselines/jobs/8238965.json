@@ -45,5 +45,5 @@
   "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
   "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
   "scheduler_state": "qw",
-  "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+  "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
 }

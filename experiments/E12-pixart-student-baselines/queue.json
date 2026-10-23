@@ -50,7 +50,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "qw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "prepare-continue": {
       "job_id": "8238964",
@@ -103,7 +103,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "controls": {
       "job_id": "8238965",
@@ -152,7 +152,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "qw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "controls-continue": {
       "job_id": "8238966",
@@ -205,7 +205,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "presentation-teacher": {
       "job_id": "8238967",
@@ -257,7 +257,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9601-tdm": {
       "job_id": "8238968",
@@ -312,7 +312,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9601-tdm-continue": {
       "job_id": "8238969",
@@ -367,7 +367,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9601-gad": {
       "job_id": "8238970",
@@ -422,7 +422,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9601-gad-continue": {
       "job_id": "8238971",
@@ -477,7 +477,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9613-tdm": {
       "job_id": "8238972",
@@ -531,7 +531,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9613-tdm-continue": {
       "job_id": "8238973",
@@ -586,7 +586,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9613-gad": {
       "job_id": "8238975",
@@ -640,7 +640,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9613-gad-continue": {
       "job_id": "8238976",
@@ -695,7 +695,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9623-tdm": {
       "job_id": "8238977",
@@ -749,7 +749,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9623-tdm-continue": {
       "job_id": "8238978",
@@ -804,7 +804,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9623-gad": {
       "job_id": "8238979",
@@ -858,7 +858,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "train-9623-gad-continue": {
       "job_id": "8238980",
@@ -913,7 +913,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "report": {
       "job_id": "8238981",
@@ -966,7 +966,7 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     },
     "presentation-final": {
       "job_id": "8238982",
@@ -1018,9 +1018,9 @@
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+      "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
     }
   },
   "registration_hold_released_utc": "2026-10-22T00:56:18.061107+00:00",
-  "last_checked_utc": "2026-10-22T15:39:29.990019+00:00"
+  "last_checked_utc": "2026-10-23T05:04:09.893267+00:00"
 }
