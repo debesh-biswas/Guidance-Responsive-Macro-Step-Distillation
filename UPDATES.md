@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 05:40 UTC — E12 corrected replacement queue released
+
+- **Branch / registration:** E12-pixart-student-baselines after1f7ee18; immutable scientific sourcede8493e,metric preregistration8d54d84. User-approved submission complete. qrls returned success for exactly8256978–8256996; no other user/desktop jobs touched.
+- **Live verification:** One immediate qstat XML snapshot: {'qw': 1, 'hqw': 18}. At most one running allocation; all other experiment jobs remain ordered by declared dependencies. release.json and timestamped status snapshot preserve evidence; queue/per-job records and JOB_LOG updated. End/GPU/runtime remain pending until actual records exist. No background log monitoring or local numerical verification after release.
+- **Protocol / estimate:** IoU>=0.30 and center placement with retained0.50,actual detector records,teacher-reference torchvision-feature FID/KID. Frozen quality gates and E1–E11 outcomes unchanged. GPU8cores*8G64GiB,48h,2numericworkers; serial GPU/CPU allocations,46h45m shutdown,125-attempt atomic checkpoints and bounded validated continuation; emailabe dbeeby@bu.edu. Expected98.53GPU-hours(~4.1serialdays),queue/CPU time extra; actual CUDA fit/resume/throughput remain gated at runtime.
+- **Next:** Wait for begin email or requested status check; inspect saved outcomes only when asked. No auto-resubmission,protected archives,deps,push or merge. Source/metadata committed; full237test suite+2extra recovery checks and CPU smoke already verified before release.
+
 ## 2026-10-23 05:39 UTC — E12 corrected replacements submitted held and audited
 
 - **Scope / branch:** E12-pixart-student-baselines,verified scientific executionde8493e1d017a7b43a354261da467f5e64a89df1 in clean immutable .worktrees/E12-execution-de8493e. User explicitly directs submit after approved metric changes. Original canceled19 records/queue/release preserved; attempt2 archive prevents stale-release confusion.

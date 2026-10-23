@@ -1,6 +1,7 @@
 {
   "attempt": 2,
-  "status": "registration_held_not_released",
+  "status": "registration_holds_released",
+  "released_utc": "2026-10-23T05:40:45.204050+00:00",
   "job_ids": [
     "8256978",
     "8256979",
@@ -22,6 +23,12 @@
     "8256995",
     "8256996"
   ],
-  "checked_utc": "2026-10-23T05:39:46.227181+00:00",
-  "previous_release_archive": "experiments/E12-pixart-student-baselines/attempts/release-1.json"
+  "registration_commit": "1f7ee18",
+  "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "qrls_stdout": "modified hold of job 8256978\nmodified hold of job 8256979\nmodified hold of job 8256980\nmodified hold of job 8256981\nmodified hold of job 8256982\nmodified hold of job 8256983\nmodified hold of job 8256984\nmodified hold of job 8256985\nmodified hold of job 8256986\nmodified hold of job 8256987\nmodified hold of job 8256988\nmodified hold of job 8256989\nmodified hold of job 8256990\nmodified hold of job 8256991\nmodified hold of job 8256992\nmodified hold of job 8256993\nmodified hold of job 8256994\nmodified hold of job 8256995\nmodified hold of job 8256996\n",
+  "qrls_stderr": "",
+  "verified_scheduler_counts": {
+    "qw": 1,
+    "hqw": 18
+  }
 }

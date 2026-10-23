@@ -1,0 +1,105 @@
+{
+  "checked_utc": "2026-10-23T05:40:45.204050+00:00",
+  "attempt": 2,
+  "counts": {
+    "qw": 1,
+    "hqw": 18
+  },
+  "jobs": {
+    "prepare": {
+      "job_id": "8256978",
+      "state": "qw",
+      "status": "queued"
+    },
+    "prepare-continue": {
+      "job_id": "8256979",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "controls": {
+      "job_id": "8256980",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "controls-continue": {
+      "job_id": "8256981",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "presentation-teacher": {
+      "job_id": "8256982",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9601-tdm": {
+      "job_id": "8256983",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9601-tdm-continue": {
+      "job_id": "8256984",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9601-gad": {
+      "job_id": "8256985",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9601-gad-continue": {
+      "job_id": "8256986",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9613-tdm": {
+      "job_id": "8256987",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9613-tdm-continue": {
+      "job_id": "8256988",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9613-gad": {
+      "job_id": "8256989",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9613-gad-continue": {
+      "job_id": "8256990",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9623-tdm": {
+      "job_id": "8256991",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9623-tdm-continue": {
+      "job_id": "8256992",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9623-gad": {
+      "job_id": "8256993",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "train-9623-gad-continue": {
+      "job_id": "8256994",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "report": {
+      "job_id": "8256995",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    },
+    "presentation-final": {
+      "job_id": "8256996",
+      "state": "hqw",
+      "status": "waiting_for_dependencies"
+    }
+  }
+}

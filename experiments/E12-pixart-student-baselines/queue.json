@@ -14,7 +14,7 @@
       "dependencies": [],
       "ordering_dependencies": [],
       "scheduler_dependencies": [],
-      "status": "submitted_registration_hold",
+      "status": "queued",
       "submitted_utc": "2026-10-23T05:38:25.943427+00:00",
       "submitted_local": "2026-10-23T01:38:25.943427-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -52,8 +52,9 @@
       "gpu": null,
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "scheduler_state": "qw",
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "prepare-continue": {
       "job_id": "8256979",
@@ -72,7 +73,7 @@
       "scheduler_dependencies": [
         "8256978"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.145593+00:00",
       "submitted_local": "2026-10-23T01:38:26.145593-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -113,7 +114,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "controls": {
       "job_id": "8256980",
@@ -130,7 +132,7 @@
       "scheduler_dependencies": [
         "8256979"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.235674+00:00",
       "submitted_local": "2026-10-23T01:38:26.235674-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -169,7 +171,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "controls-continue": {
       "job_id": "8256981",
@@ -188,7 +191,7 @@
       "scheduler_dependencies": [
         "8256980"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.342413+00:00",
       "submitted_local": "2026-10-23T01:38:26.342413-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -229,7 +232,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "presentation-teacher": {
       "job_id": "8256982",
@@ -248,7 +252,7 @@
       "scheduler_dependencies": [
         "8256981"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.427529+00:00",
       "submitted_local": "2026-10-23T01:38:26.427529-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -288,7 +292,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9601-tdm": {
       "job_id": "8256983",
@@ -310,7 +315,7 @@
         "8256981",
         "8256982"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.499836+00:00",
       "submitted_local": "2026-10-23T01:38:26.499836-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -352,7 +357,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9601-tdm-continue": {
       "job_id": "8256984",
@@ -371,7 +377,7 @@
       "scheduler_dependencies": [
         "8256983"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.594639+00:00",
       "submitted_local": "2026-10-23T01:38:26.594639-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -414,7 +420,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9601-gad": {
       "job_id": "8256985",
@@ -436,7 +443,7 @@
         "8256981",
         "8256984"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.653519+00:00",
       "submitted_local": "2026-10-23T01:38:26.653519-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -478,7 +485,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9601-gad-continue": {
       "job_id": "8256986",
@@ -497,7 +505,7 @@
       "scheduler_dependencies": [
         "8256985"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.711314+00:00",
       "submitted_local": "2026-10-23T01:38:26.711314-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -540,7 +548,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-tdm": {
       "job_id": "8256987",
@@ -560,7 +569,7 @@
         "8256984",
         "8256986"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.770366+00:00",
       "submitted_local": "2026-10-23T01:38:26.770366-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -602,7 +611,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-tdm-continue": {
       "job_id": "8256988",
@@ -621,7 +631,7 @@
       "scheduler_dependencies": [
         "8256987"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.886147+00:00",
       "submitted_local": "2026-10-23T01:38:26.886147-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -664,7 +674,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-gad": {
       "job_id": "8256989",
@@ -684,7 +695,7 @@
         "8256986",
         "8256988"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:26.986797+00:00",
       "submitted_local": "2026-10-23T01:38:26.986797-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -726,7 +737,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-gad-continue": {
       "job_id": "8256990",
@@ -745,7 +757,7 @@
       "scheduler_dependencies": [
         "8256989"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.043443+00:00",
       "submitted_local": "2026-10-23T01:38:27.043443-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -788,7 +800,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm": {
       "job_id": "8256991",
@@ -808,7 +821,7 @@
         "8256988",
         "8256990"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.098804+00:00",
       "submitted_local": "2026-10-23T01:38:27.098804-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -850,7 +863,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm-continue": {
       "job_id": "8256992",
@@ -869,7 +883,7 @@
       "scheduler_dependencies": [
         "8256991"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.185426+00:00",
       "submitted_local": "2026-10-23T01:38:27.185426-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -912,7 +926,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad": {
       "job_id": "8256993",
@@ -932,7 +947,7 @@
         "8256990",
         "8256992"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.242292+00:00",
       "submitted_local": "2026-10-23T01:38:27.242292-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -974,7 +989,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad-continue": {
       "job_id": "8256994",
@@ -993,7 +1009,7 @@
       "scheduler_dependencies": [
         "8256993"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.300056+00:00",
       "submitted_local": "2026-10-23T01:38:27.300056-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -1036,7 +1052,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "report": {
       "job_id": "8256995",
@@ -1057,7 +1074,7 @@
         "8256992",
         "8256994"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.395396+00:00",
       "submitted_local": "2026-10-23T01:38:27.395396-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -1097,7 +1114,8 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "presentation-final": {
       "job_id": "8256996",
@@ -1116,7 +1134,7 @@
       "scheduler_dependencies": [
         "8256995"
       ],
-      "status": "submitted_registration_hold",
+      "status": "waiting_for_dependencies",
       "submitted_utc": "2026-10-23T05:38:27.466527+00:00",
       "submitted_local": "2026-10-23T01:38:27.466527-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -1156,11 +1174,13 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+      "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     }
   },
   "attempt": 2,
   "replaces_queue": "experiments/E12-pixart-student-baselines/attempts/queue-1.json",
-  "status": "registration_held_verified",
-  "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+  "status": "released",
+  "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
 }

@@ -27,22 +27,22 @@
 **Files:** protocol.py,queue.py,run.py,train.py under src/guidance_benchmark/pixart/student; scripts/active/run_e12_scc.sh; tests/pixart/student/test_queue.py and scheduling tests; E12 README,budget generator and verification metadata.
 **Interfaces:** Job.ordering_dependencies for scheduler only; allocation_resources(action) and validate_allocation(action,environment); enqueue(...,new_attempt=False).
 
-- [ ] Write failing tests: full graph maximum weighted concurrency<=8,all CPU barriers; science-vs-order separation;8/2core allocation validation;48h/168300s consistency;worker subprocess2core cap;explicit replacement archives and absent-ID checks;idempotent partial queue.
-- [ ] Run focused tests and observe RED.
-- [ ] Implement minimal repair and regenerate budget/docs.
-- [ ] Run focused/full supported suites,tiny CPU smoke,Ruff/shell/JSON checks sequentially under2cores. Expected all pass; frozen E1–E11 paths unchanged.
-- [ ] Fresh final reviewer checks changed scheduling/runtime paths; fix important findings with regression tests. Commit verified source and UPDATES.
+- [x] Write failing tests: full graph maximum weighted concurrency<=8,all CPU barriers; science-vs-order separation;8/2core allocation validation;48h/168300s consistency;worker subprocess2core cap;explicit replacement archives and absent-ID checks;idempotent partial queue.
+- [x] Run focused tests and observe RED.
+- [x] Implement minimal repair and regenerate budget/docs.
+- [x] Run focused/full supported suites,tiny CPU smoke,Ruff/shell/JSON checks sequentially under2cores. Expected all pass; frozen E1–E11 paths unchanged.
+- [x] Fresh final reviewer checks changed scheduling/runtime paths; fix important findings with regression tests. Commit verified source and UPDATES.
 
 ### Task 2: Validate SCC eligibility and replace queue
 
 **Files:** immutable execution checkout; E12 jobs/,queue/release/attempt records; JOB_LOG.md,UPDATES.md.
 **Interfaces:** verified Task1 checkout and explicit new-attempt enqueue.
 
-- [ ] Validate general enabled queue eligibility for8G/core,48G GPU,48h and eight slots; expected at least one enabled compatible queue.
-- [ ] Create clean immutable checkout with existing ignored runtime symlinks; verify source and shell hashes.
-- [ ] Submit19 replacement slots held,archive canceled queue/release,commit metadata. Expected19 real unique IDs.
-- [ ] Audit all live resources,mail,dependencies and worker settings before release; expected exact matches and serial ordering.
-- [ ] Release only recorded19 user holds,verify first ready/rest dependency-held,and record actual IDs and estimates. No local tests overlap running8core allocation.
+- [x] Validate general enabled queue eligibility for8G/core,48G GPU,48h and eight slots; expected at least one enabled compatible queue.
+- [x] Create clean immutable checkout with existing ignored runtime symlinks; verify source and shell hashes.
+- [x] Submit19 replacement slots held,archive canceled queue/release,commit metadata. Expected19 real unique IDs.
+- [x] Audit all live resources,mail,dependencies and worker settings before release; expected exact matches and serial ordering.
+- [x] Release only recorded19 user holds,verify first ready/rest dependency-held,and record actual IDs and estimates. No local tests overlap running8core allocation.
 
 ### Approved continuation: E12 metrics, then Task2 submission
 
@@ -51,6 +51,8 @@
 
 - [x] Register amendment before runs; no new dependencies or real-image archive.
 - [x] Five regression tests RED: missing metric API/report fields.
-- [ ] Implement metrics/recorder and pipeline wiring; preserve E1–E11 paths.
-- [ ] Full sequential2core suite,tiny CPU smoke,lint/shell; fresh metric review.
-- [ ] Continue Task2: verify all3scripts suitable via qsub -w v,clean execution checkout,explicit new-attempt held19slots,record/audit/commit,release/verify/update job log.
+- [x] Implement metrics/recorder and pipeline wiring; preserve E1–E11 paths.
+- [x] Full sequential2core suite,tiny CPU smoke,lint/shell; fresh metric review.
+- [x] Continue Task2: verify all3scripts suitable via qsub -w v,clean execution checkout,explicit new-attempt held19slots,record/audit/commit,release/verify/update job log.
+
+Completion: corrected sources de8493e; audited registration1f7ee18; all19 attempt2 IDs8256978–8256996 released2026-10-23T05:40:45Z. Immediate snapshot1queued/18dependency-held. Experimental results remain pending; no merge/push.

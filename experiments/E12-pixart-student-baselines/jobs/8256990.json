@@ -15,7 +15,7 @@
   "scheduler_dependencies": [
     "8256989"
   ],
-  "status": "submitted_registration_hold",
+  "status": "waiting_for_dependencies",
   "submitted_utc": "2026-10-23T05:38:27.043443+00:00",
   "submitted_local": "2026-10-23T01:38:27.043443-04:00",
   "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -58,5 +58,6 @@
   "actual_runtime_seconds": null,
   "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
   "scheduler_state": "hqw",
-  "last_checked_utc": "2026-10-23T05:39:46.227181+00:00"
+  "last_checked_utc": "2026-10-23T05:40:45.204050+00:00",
+  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
 }
