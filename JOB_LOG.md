@@ -6,7 +6,7 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue
 
-**Last checked 2026-10-23T05:04:09.893267+00:00:** 2 E12 jobs queued,17 waiting for dependencies,0 running. Scheduling defect confirmed: mem_per_core=32G excludes general GPU nodes; all3 user-accessible matching queue instances are disabled. All19 live dependency lists and saved script hashes match registration. No scheduler changes made. Evidence: `experiments/E12-pixart-student-baselines/status/20261023T050409Z-scheduling-diagnosis.json`. Start/end/GPU/runtime remain pending.
+**Last checked 2026-10-23T05:08:41.098541+00:00:** all19 E12 experiment jobs canceled at user request before starting; verified absent from scheduler. No GPU allocated; actual execution runtime0s. End times in registry mark cancellation confirmation, not training completion. Desktop sessions preserved. General L40S/H200 queues verified to allow48h walltime. Evidence: `experiments/E12-pixart-student-baselines/cancellation.json`. No replacement submitted.
 
 
 Registration holds released at `2026-10-22T00:56:18.061107+00:00`. One queue verification: preparation8238963 and controls8238965 are `qw`; successors are `hqw` on their declared dependencies. Actual starts,GPUs,ends and runtimes remain pending. No background monitoring.
@@ -16,25 +16,25 @@ Fresh original-PixArt TDM/GAD students; independent baselines after negative E11
 
 | Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8238963|prepare|2026-10-22T00:47:25.223398+00:00|2 / 1|pending / pending|pending / pending|
-|8238964|prepare-continue|2026-10-22T00:47:25.309813+00:00|2 / 1|pending / pending|pending / pending|
-|8238965|controls|2026-10-22T00:47:25.369231+00:00|2 / 1|pending / pending|pending / pending|
-|8238966|controls-continue|2026-10-22T00:47:25.427892+00:00|2 / 1|pending / pending|pending / pending|
-|8238967|presentation-teacher|2026-10-22T00:47:25.519959+00:00|2 / 0|pending / pending|pending / pending|
-|8238968|train-9601-tdm|2026-10-22T00:47:25.580137+00:00|2 / 1|pending / pending|pending / pending|
-|8238969|train-9601-tdm-continue|2026-10-22T00:47:25.654618+00:00|2 / 1|pending / pending|pending / pending|
-|8238970|train-9601-gad|2026-10-22T00:47:25.730643+00:00|2 / 1|pending / pending|pending / pending|
-|8238971|train-9601-gad-continue|2026-10-22T00:47:25.822199+00:00|2 / 1|pending / pending|pending / pending|
-|8238972|train-9613-tdm|2026-10-22T00:47:25.883317+00:00|2 / 1|pending / pending|pending / pending|
-|8238973|train-9613-tdm-continue|2026-10-22T00:47:25.943213+00:00|2 / 1|pending / pending|pending / pending|
-|8238975|train-9613-gad|2026-10-22T00:47:26.003959+00:00|2 / 1|pending / pending|pending / pending|
-|8238976|train-9613-gad-continue|2026-10-22T00:47:26.113629+00:00|2 / 1|pending / pending|pending / pending|
-|8238977|train-9623-tdm|2026-10-22T00:47:26.205920+00:00|2 / 1|pending / pending|pending / pending|
-|8238978|train-9623-tdm-continue|2026-10-22T00:47:26.268032+00:00|2 / 1|pending / pending|pending / pending|
-|8238979|train-9623-gad|2026-10-22T00:47:26.327548+00:00|2 / 1|pending / pending|pending / pending|
-|8238980|train-9623-gad-continue|2026-10-22T00:47:26.385408+00:00|2 / 1|pending / pending|pending / pending|
-|8238981|report|2026-10-22T00:47:26.443527+00:00|2 / 0|pending / pending|pending / pending|
-|8238982|presentation-final|2026-10-22T00:47:26.536488+00:00|2 / 0|pending / pending|pending / pending|
+|8238963|prepare (canceled)|2026-10-22T00:47:25.223398+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238964|prepare-continue (canceled)|2026-10-22T00:47:25.309813+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238965|controls (canceled)|2026-10-22T00:47:25.369231+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238966|controls-continue (canceled)|2026-10-22T00:47:25.427892+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238967|presentation-teacher (canceled)|2026-10-22T00:47:25.519959+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238968|train-9601-tdm (canceled)|2026-10-22T00:47:25.580137+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238969|train-9601-tdm-continue (canceled)|2026-10-22T00:47:25.654618+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238970|train-9601-gad (canceled)|2026-10-22T00:47:25.730643+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238971|train-9601-gad-continue (canceled)|2026-10-22T00:47:25.822199+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238972|train-9613-tdm (canceled)|2026-10-22T00:47:25.883317+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238973|train-9613-tdm-continue (canceled)|2026-10-22T00:47:25.943213+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238975|train-9613-gad (canceled)|2026-10-22T00:47:26.003959+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238976|train-9613-gad-continue (canceled)|2026-10-22T00:47:26.113629+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238977|train-9623-tdm (canceled)|2026-10-22T00:47:26.205920+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238978|train-9623-tdm-continue (canceled)|2026-10-22T00:47:26.268032+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238979|train-9623-gad (canceled)|2026-10-22T00:47:26.327548+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238980|train-9623-gad-continue (canceled)|2026-10-22T00:47:26.385408+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238981|report (canceled)|2026-10-22T00:47:26.443527+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238982|presentation-final (canceled)|2026-10-22T00:47:26.536488+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
 
 Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
 

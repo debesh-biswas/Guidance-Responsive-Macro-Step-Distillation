@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-23 05:08 UTC — E12 pending queue canceled at user request
+
+- **Scope / branch:** E12-pixart-student-baselines after8837fd0. User explicitly requests canceling jobs after incompatible-memory diagnosis and notes48h walltime. Canceled exactly19 registered E12 jobs,successors first; three unrelated desktop sessions preserved.
+- **Evidence / files:** qdel exit0 confirms all19 deleted; fresh qstat XML confirms all19 absent. All were qw/hqw before cancellation,so execution runtime0s,no GPU allocated,no scientific outputs lost. cancellation.json preserves sanitized before/deletion/after evidence; queue/per-job records and JOB_LOG updated. End times are cancellation-confirmation observations,not training completion timestamps. Historical submission/resource records retained.
+- **Walltime / next:** qconf verifies h_rt48:00:00 on general L40S and H200 queues; earlier12h was our requested ceiling. No replacement submitted. Prepare a registered scheduling amendment preserving64GiB on eligible hosts and respecting eight total allocated batch cores; longer walltime alone does not fix32G/core mismatch. Longer job slots also require updating10h45m graceful-stop configuration and finite continuation plan deliberately.
+- **Verification / limits:** Two-core-capped sequential metadata audit; all19 absent,JSON consistency and diff checks pass. No application code changed/tests rerun,no models/protected archives/dependencies/push. Existing E12 source/runtime preflight questions remain open; sidechat-md untouched.
+
 ## 2026-10-23 05:04 UTC — E12 scheduling eligibility blocker confirmed
 
 - **Scope / branch:** E12-pixart-student-baselines after e73f2a0; user requests a complete scheduling check. Read-only SCC queries plus persistent diagnosis/status records; no scheduler or scientific source changes. Existing sidechat-md untouched.
