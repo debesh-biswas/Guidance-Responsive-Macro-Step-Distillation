@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-24 15:28 UTC — E12 first TDM finished; first GAD running with checkpoint
+
+- **Scope / branch:** E12-pixart-student-baselines after12ea6dd,user requests status. Read-only scheduler/accounting and saved JSON inspection;no models,sampling,evaluation,tests or scheduler changes.
+- **Actual status:** {'completed': 7, 'running': 1, 'waiting_for_dependencies': 11}. TDM9601 jobs8256983/84 completed scheduler failed0/exit0;training2000 attempted iterations,1997 student and2000 fake applied updates,final checkpoint pointer and completed evaluation report saved. No all-seed quality/superiority claim from this single seed. Earlier preparation/teacher/viewer remain completed.
+- **Running:** GAD9601 job8256985 on L40S/scc-501,last saved203/2000 attempts. Actual-device resume preflight passed;checkpoint pointer and target file exist(no large checkpoint loaded/rehash locally). Measured mean26.461907s/attempt implies~13.2training hours left before checkpoint/evaluation;saved progress may lag.11 successors held normally;no failed job observed.
+- **Records / next:** Saved timestamped sanitized accounting/progress snapshot,queue/per-job records and JOB_LOG with authoritative scheduler allocation times,runtimes,GPU and exit codes. Existing student report retained;no new metric calculation/model calls. Commit without push;check again in4–6h or at email notification. No auto-resubmission,protected data,dependencies or merge.
+
 ## 2026-10-23 20:11 UTC — E12 first student running; teacher controls completed
 
 - **Scope / branch:** E12-pixart-student-baselines afterb5bc959,user requests status. Read-only scheduler/accounting and saved JSON inspection,no model calls,new sampling/evaluation/jobs or scheduler mutations.
