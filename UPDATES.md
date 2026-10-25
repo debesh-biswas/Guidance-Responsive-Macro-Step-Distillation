@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-25 03:52 UTC — E12 first GAD nearing training completion
+
+- **Scope / branch:** E12-pixart-student-baselines after8ed3adb,user status request. One live scheduler snapshot and existing timing/outcome/checkpoint JSON only;no logs,model calls,weights,tests or scheduler mutations.
+- **Actual state:** {'completed': 7, 'running': 1, 'waiting_for_dependencies': 11}. TDM9601 remains completed2000 attempts with saved evaluation. GAD9601 job8256985 on L40S,last saved1863/2000(93.2%),checkpoint target file present. Mean26.718496s/attempt implies~1.0h remaining training BEFORE checkpoint/evaluation overhead;last saved step can lag. No failure observed,no new completed job/accounting update needed.
+- **Files / next:** Timestamped sanitized status snapshot,queue/per-job last-check metadata and JOB_LOG updated. Completed GPU/start/end/runtime records retained. Dependency chain will advance through8256986 then TDM9613 automatically. Check after1–2h or completion email;no automatic resubmission,push or merge. Earlier scientific gates unchanged.
+
 ## 2026-10-24 15:28 UTC — E12 first TDM finished; first GAD running with checkpoint
 
 - **Scope / branch:** E12-pixart-student-baselines after12ea6dd,user requests status. Read-only scheduler/accounting and saved JSON inspection;no models,sampling,evaluation,tests or scheduler changes.

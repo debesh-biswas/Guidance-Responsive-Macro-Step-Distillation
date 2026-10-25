@@ -53,7 +53,7 @@
       "actual_runtime_seconds": 14803.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-505.scc.bu.edu",
       "scheduler_failed": "0",
@@ -121,7 +121,7 @@
       "actual_runtime_seconds": 16029.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-512.scc.bu.edu",
       "scheduler_failed": "0",
@@ -185,7 +185,7 @@
       "actual_runtime_seconds": 1292.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-509.scc.bu.edu",
       "scheduler_failed": "0",
@@ -253,7 +253,7 @@
       "actual_runtime_seconds": 35.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-509.scc.bu.edu",
       "scheduler_failed": "0",
@@ -320,7 +320,7 @@
       "actual_runtime_seconds": 28.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-pi1.scc.bu.edu",
       "scheduler_failed": "0",
@@ -389,7 +389,7 @@
       "actual_runtime_seconds": 67105.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "execution_queue": "l40s@scc-502.scc.bu.edu",
       "hostname": "scc-502.scc.bu.edu",
@@ -460,7 +460,7 @@
       "actual_runtime_seconds": 4134.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-505.scc.bu.edu",
       "exit_status": 0,
@@ -532,7 +532,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "r",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "execution_queue": "l40s@scc-501.scc.bu.edu",
       "hostname": "scc-501",
@@ -598,7 +598,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-tdm": {
@@ -661,7 +661,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-tdm-continue": {
@@ -724,7 +724,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-gad": {
@@ -787,7 +787,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9613-gad-continue": {
@@ -850,7 +850,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm": {
@@ -913,7 +913,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm-continue": {
@@ -976,7 +976,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad": {
@@ -1039,7 +1039,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad-continue": {
@@ -1102,7 +1102,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "report": {
@@ -1164,7 +1164,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "presentation-final": {
@@ -1224,13 +1224,13 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     }
   },
   "attempt": 2,
   "replaces_queue": "experiments/E12-pixart-student-baselines/attempts/queue-1.json",
   "status": "running",
-  "last_checked_utc": "2026-10-24T15:28:53.783057+00:00",
+  "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
   "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
 }
