@@ -6,7 +6,7 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue — attempt 2
 
-**Last checked 2026-10-25T03:52:35.891876+00:00:** {'completed': 7, 'running': 1, 'waiting_for_dependencies': 11}. TDM9601 finished2000 attempts and evaluation. GAD9601 job8256985 running on NVIDIA L40S/scc-501,last saved1863/2000(93.2%). Checkpoint file exists. Remaining training estimate~1.0h at measured throughput,plus checkpoint/evaluation overhead;saved timing can lag. No failed job observed;11 successors dependency-held and will advance automatically. Evidence: `experiments/E12-pixart-student-baselines/status/20261025T035235Z-attempt2-progress.json`. Previously recorded completed start/end/GPU/runtimes unchanged;no new completed allocation since last check. No logs/models read or scheduler changes.
+**Last checked 2026-10-26T15:48:04.812109+00:00:** {'completed': 11, 'running': 1, 'waiting_for_dependencies': 7}. Three student runs finished2000 attempts and saved evaluation: TDM9601,GAD9601,TDM9613. GAD9613 job8256989 running on NVIDIA A10080GB/scc-212,last saved1124/2000(56.2%),checkpoint exists;~4.8training hours remain at measured throughput before checkpoint/evaluation overhead. Seed9623 TDM/GAD await dependencies. Newly completed allocation GPU/start/end/runtime and exit0 accounting updated below;no failure observed. Evidence: `experiments/E12-pixart-student-baselines/status/20261026T154804Z-attempt2-progress.json`. No logs/models or scheduler mutations.
 
 Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
 
@@ -19,11 +19,11 @@ Fresh original-PixArt TDM/GAD students; independent baselines after negative E11
 |8256982|presentation-teacher (completed)|2026-10-23T05:38:26.427529+00:00|2 / 0|2026-10-23T14:40:31+00:00 / 2026-10-23T14:40:59+00:00|CPU / 28s|
 |8256983|train-9601-tdm (completed)|2026-10-23T05:38:26.499836+00:00|8 / 1|2026-10-23T14:46:27+00:00 / 2026-10-24T09:24:52+00:00|NVIDIA L40S / 67105s|
 |8256984|train-9601-tdm-continue (completed)|2026-10-23T05:38:26.594639+00:00|8 / 1|2026-10-24T09:27:13+00:00 / 2026-10-24T10:36:07+00:00|NVIDIA L40S / 4134s|
-|8256985|train-9601-gad (running)|2026-10-23T05:38:26.653519+00:00|8 / 1|2026-10-24T10:38:36+00:00 / pending|NVIDIA L40S / running|
-|8256986|train-9601-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:26.711314+00:00|8 / 1|pending / pending|pending / pending|
-|8256987|train-9613-tdm (waiting_for_dependencies)|2026-10-23T05:38:26.770366+00:00|8 / 1|pending / pending|pending / pending|
-|8256988|train-9613-tdm-continue (waiting_for_dependencies)|2026-10-23T05:38:26.886147+00:00|8 / 1|pending / pending|pending / pending|
-|8256989|train-9613-gad (waiting_for_dependencies)|2026-10-23T05:38:26.986797+00:00|8 / 1|pending / pending|pending / pending|
+|8256985|train-9601-gad (completed)|2026-10-23T05:38:26.653519+00:00|8 / 1|2026-10-24T10:38:36+00:00 / 2026-10-25T04:57:25+00:00|NVIDIA L40S / 65929s|
+|8256986|train-9601-gad-continue (completed)|2026-10-23T05:38:26.711314+00:00|8 / 1|2026-10-25T05:01:44+00:00 / 2026-10-25T06:15:51+00:00|NVIDIA A40 / 4447s|
+|8256987|train-9613-tdm (completed)|2026-10-23T05:38:26.770366+00:00|8 / 1|2026-10-25T06:20:11+00:00 / 2026-10-26T04:07:13+00:00|NVIDIA A40 / 78422s|
+|8256988|train-9613-tdm-continue (completed)|2026-10-23T05:38:26.886147+00:00|8 / 1|2026-10-26T04:08:52+00:00 / 2026-10-26T05:18:02+00:00|NVIDIA A100 80GB PCIe / 4150s|
+|8256989|train-9613-gad (running)|2026-10-23T05:38:26.986797+00:00|8 / 1|2026-10-26T05:20:06+00:00 / pending|NVIDIA A100 80GB PCIe / running|
 |8256990|train-9613-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:27.043443+00:00|8 / 1|pending / pending|pending / pending|
 |8256991|train-9623-tdm (waiting_for_dependencies)|2026-10-23T05:38:27.098804+00:00|8 / 1|pending / pending|pending / pending|
 |8256992|train-9623-tdm-continue (waiting_for_dependencies)|2026-10-23T05:38:27.185426+00:00|8 / 1|pending / pending|pending / pending|

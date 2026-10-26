@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-26 15:48 UTC — E12 three students finished; second GAD running
+
+- **Scope / branch:** E12-pixart-student-baselines after00ca97b,user status request. Read-only SCC/accounting and saved JSON/checkpoint-pointer inspection;no logs,model calls,weights,sampling,evaluation,tests or scheduler changes.
+- **Actual state:** {'completed': 11, 'running': 1, 'waiting_for_dependencies': 7}. Student TDM9601,GAD9601 andTDM9613 each completed2000 attempted iterations,final checkpoints and evaluation reports. GAD9601 applied1996student/2000fake updates;TDM9613 applied1997student/2000fake;all counts retain FP16 skipped attempts. Newly finished8256985/86/87/88 scheduler failed0/exit0. No all-seed eligibility/superiority conclusion yet.
+- **Running:** GAD9613 job8256989 on NVIDIA A10080GB PCIe/scc-212,last saved1124/2000(56.2%),checkpoint file exists. Mean19.628811s/attempt implies~4.8h training left before checkpoint/evaluation;last saved count may lag. Both9623 runs remain pending;7 successor jobs dependency-held,no failure observed.
+- **Records / next:** Timestamped sanitized status/accounting snapshot,queue/per-job GPU/host/start/end/runtimes and JOB_LOG updated. No local numerical/model work or protected data. Check after5–6h or email notification;dependency chain advances automatically. No repair/resubmission,push or merge.
+
 ## 2026-10-25 03:52 UTC — E12 first GAD nearing training completion
 
 - **Scope / branch:** E12-pixart-student-baselines after8ed3adb,user status request. One live scheduler snapshot and existing timing/outcome/checkpoint JSON only;no logs,model calls,weights,tests or scheduler mutations.

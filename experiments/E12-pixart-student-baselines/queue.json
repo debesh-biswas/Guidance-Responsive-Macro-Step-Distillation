@@ -53,7 +53,7 @@
       "actual_runtime_seconds": 14803.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-505.scc.bu.edu",
       "scheduler_failed": "0",
@@ -121,7 +121,7 @@
       "actual_runtime_seconds": 16029.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-512.scc.bu.edu",
       "scheduler_failed": "0",
@@ -185,7 +185,7 @@
       "actual_runtime_seconds": 1292.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-509.scc.bu.edu",
       "scheduler_failed": "0",
@@ -253,7 +253,7 @@
       "actual_runtime_seconds": 35.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-509.scc.bu.edu",
       "scheduler_failed": "0",
@@ -320,7 +320,7 @@
       "actual_runtime_seconds": 28.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-pi1.scc.bu.edu",
       "scheduler_failed": "0",
@@ -389,7 +389,7 @@
       "actual_runtime_seconds": 67105.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "execution_queue": "l40s@scc-502.scc.bu.edu",
       "hostname": "scc-502.scc.bu.edu",
@@ -460,7 +460,7 @@
       "actual_runtime_seconds": 4134.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": null,
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "hostname": "scc-505.scc.bu.edu",
       "exit_status": 0,
@@ -490,7 +490,7 @@
         "8256981",
         "8256984"
       ],
-      "status": "running",
+      "status": "completed",
       "submitted_utc": "2026-10-23T05:38:26.653519+00:00",
       "submitted_local": "2026-10-23T01:38:26.653519-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -527,16 +527,21 @@
       },
       "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
       "start_utc": "2026-10-24T10:38:36+00:00",
-      "end_utc": null,
+      "end_utc": "2026-10-25T04:57:25+00:00",
       "gpu": "NVIDIA L40S",
-      "actual_runtime_seconds": null,
+      "actual_runtime_seconds": 65929.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "r",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
       "execution_queue": "l40s@scc-501.scc.bu.edu",
-      "hostname": "scc-501",
-      "application_status": "running"
+      "hostname": "scc-501.scc.bu.edu",
+      "application_status": "completed",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "95.251G",
+      "application_start_utc": "2026-10-24T11:44:12.564933+00:00",
+      "application_end_utc": "2026-10-25T04:57:23.949262+00:00"
     },
     "train-9601-gad-continue": {
       "job_id": "8256986",
@@ -555,7 +560,7 @@
       "scheduler_dependencies": [
         "8256985"
       ],
-      "status": "waiting_for_dependencies",
+      "status": "completed",
       "submitted_utc": "2026-10-23T05:38:26.711314+00:00",
       "submitted_local": "2026-10-23T01:38:26.711314-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -592,14 +597,21 @@
         ]
       },
       "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
-      "start_utc": null,
-      "end_utc": null,
-      "gpu": null,
-      "actual_runtime_seconds": null,
+      "start_utc": "2026-10-25T05:01:44+00:00",
+      "end_utc": "2026-10-25T06:15:51+00:00",
+      "gpu": "NVIDIA A40",
+      "actual_runtime_seconds": 4447.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
-      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-217.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "35.582G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-25T06:14:10.720877+00:00",
+      "application_end_utc": "2026-10-25T06:15:50.668346+00:00"
     },
     "train-9613-tdm": {
       "job_id": "8256987",
@@ -619,7 +631,7 @@
         "8256984",
         "8256986"
       ],
-      "status": "waiting_for_dependencies",
+      "status": "completed",
       "submitted_utc": "2026-10-23T05:38:26.770366+00:00",
       "submitted_local": "2026-10-23T01:38:26.770366-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -655,14 +667,21 @@
         ]
       },
       "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
-      "start_utc": null,
-      "end_utc": null,
-      "gpu": null,
-      "actual_runtime_seconds": null,
+      "start_utc": "2026-10-25T06:20:11+00:00",
+      "end_utc": "2026-10-26T04:07:13+00:00",
+      "gpu": "NVIDIA A40",
+      "actual_runtime_seconds": 78422.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
-      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-217.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "87.031G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-25T07:43:16.419860+00:00",
+      "application_end_utc": "2026-10-26T04:07:12.335422+00:00"
     },
     "train-9613-tdm-continue": {
       "job_id": "8256988",
@@ -681,7 +700,7 @@
       "scheduler_dependencies": [
         "8256987"
       ],
-      "status": "waiting_for_dependencies",
+      "status": "completed",
       "submitted_utc": "2026-10-23T05:38:26.886147+00:00",
       "submitted_local": "2026-10-23T01:38:26.886147-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -718,14 +737,21 @@
         ]
       },
       "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
-      "start_utc": null,
-      "end_utc": null,
-      "gpu": null,
-      "actual_runtime_seconds": null,
+      "start_utc": "2026-10-26T04:08:52+00:00",
+      "end_utc": "2026-10-26T05:18:02+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 4150.0,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
-      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-212.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "35.001G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-26T05:16:03.257773+00:00",
+      "application_end_utc": "2026-10-26T05:18:01.739080+00:00"
     },
     "train-9613-gad": {
       "job_id": "8256989",
@@ -745,7 +771,7 @@
         "8256986",
         "8256988"
       ],
-      "status": "waiting_for_dependencies",
+      "status": "running",
       "submitted_utc": "2026-10-23T05:38:26.986797+00:00",
       "submitted_local": "2026-10-23T01:38:26.986797-04:00",
       "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -781,14 +807,17 @@
         ]
       },
       "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
-      "start_utc": null,
+      "start_utc": "2026-10-26T05:20:06+00:00",
       "end_utc": null,
-      "gpu": null,
+      "gpu": "NVIDIA A100 80GB PCIe",
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-      "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
-      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
+      "scheduler_state": "r",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "a100@scc-212.scc.bu.edu",
+      "hostname": "scc-212",
+      "application_status": "running"
     },
     "train-9613-gad-continue": {
       "job_id": "8256990",
@@ -850,7 +879,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm": {
@@ -913,7 +942,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-tdm-continue": {
@@ -976,7 +1005,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad": {
@@ -1039,7 +1068,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "train-9623-gad-continue": {
@@ -1102,7 +1131,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "report": {
@@ -1164,7 +1193,7 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     },
     "presentation-final": {
@@ -1224,13 +1253,13 @@
       "actual_runtime_seconds": null,
       "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
       "scheduler_state": "hqw",
-      "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+      "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
       "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
     }
   },
   "attempt": 2,
   "replaces_queue": "experiments/E12-pixart-student-baselines/attempts/queue-1.json",
   "status": "running",
-  "last_checked_utc": "2026-10-25T03:52:35.891876+00:00",
+  "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
   "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
 }
