@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-27 15:05 UTC — E12 all TDM finished; final GAD awaits continuation check
+
+- **Scope / branch:** E12-pixart-student-baselines afterca493be,user status request. Read-only SCC/accounting and saved JSON/checkpoint-pointer inspection;no logs,models,weights,sampling,evaluation,tests or scheduler mutations. Unrelated sweep/desktop jobs untouched.
+- **Actual state:** {'completed': 14, 'running': 1, 'waiting_for_dependencies': 4}. Five of six students finished2000attempts with saved evaluation: TDM9601/9613/9623 andGAD9601/9613. Newly completed TDM9623 job8256991 scheduler failed0/exit0,1996student/2000fake applied updates,final checkpoint exists. Source/student quality gates unchanged;final all-seed comparison unavailable until last GAD finishes.
+- **Remaining:** Completed-state continuation8256992 running on a100@scc-212;no extra2000-update training implied. Final GAD9623 job8256993 and8256994 continuation,report8256995,viewer8256996 dependency-held. Earlier GAD throughput gives10.8–14.9h training once that worker starts,BEFORE queue/setup/checkpoint/evaluation. No precise start/end ETA or failure observed.
+- **Files / next:** Timestamped sanitized accounting/status snapshot,queue/per-job GPU/start/end/runtime and JOB_LOG refreshed. Dependency chain continues automatically;check after final GAD begin email or several hours. Keep project paths in place;no resubmission,push,merge or protected data access.
+
 ## 2026-10-27 04:03 UTC — E12 four students finished; final seed still active
 
 - **Scope / branch:** E12-pixart-student-baselines after8672749,user asks whether all runs complete. Read-only scheduler/accounting and saved JSON only;no models,logs,weights,sampling,evaluation,tests or scheduler changes. Unrelated user sweep/desktop jobs left untouched.
