@@ -16,7 +16,7 @@
     "8256988",
     "8256990"
   ],
-  "status": "waiting_for_dependencies",
+  "status": "running",
   "submitted_utc": "2026-10-23T05:38:27.098804+00:00",
   "submitted_local": "2026-10-23T01:38:27.098804-04:00",
   "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
@@ -52,12 +52,15 @@
     ]
   },
   "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
-  "start_utc": null,
+  "start_utc": "2026-10-26T21:58:40+00:00",
   "end_utc": null,
-  "gpu": null,
+  "gpu": "NVIDIA A100 80GB PCIe",
   "actual_runtime_seconds": null,
   "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
-  "scheduler_state": "hqw",
-  "last_checked_utc": "2026-10-26T15:48:04.812109+00:00",
-  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00"
+  "scheduler_state": "r",
+  "last_checked_utc": "2026-10-27T04:03:35.524703+00:00",
+  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+  "execution_queue": "a100@scc-212.scc.bu.edu",
+  "hostname": "scc-212",
+  "application_status": "running"
 }

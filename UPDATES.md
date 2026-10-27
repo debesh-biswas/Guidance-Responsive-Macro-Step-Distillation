@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-27 04:03 UTC — E12 four students finished; final seed still active
+
+- **Scope / branch:** E12-pixart-student-baselines after8672749,user asks whether all runs complete. Read-only scheduler/accounting and saved JSON only;no models,logs,weights,sampling,evaluation,tests or scheduler changes. Unrelated user sweep/desktop jobs left untouched.
+- **Actual status:** {'completed': 13, 'running': 1, 'waiting_for_dependencies': 5}. Four of six2000-attempt students completed with saved evaluations:TDM/GAD9601 and9613. GAD9613 applied1997student/2000fake updates;newly finished8256989/90 scheduler failed0/exit0,allocation times/GPU/runtimes recorded. All-seed comparison/quality conclusions remain pending.
+- **Remaining:** TDM9623 job8256991 on A10080GB/scc-212,phaserestart_preflight;saved full5-attempt preflight completed and split-resume preflight running. No formal2000-attempt progress record yet;do not invent a completion percentage or precise ETA. GAD9623 and final aggregate/presentation still dependency-held;final report absent. No E12 failure observed.
+- **Files / next:** Timestamped sanitized snapshot,queue/per-job metadata and JOB_LOG updated. Keep active repository/data/cache/checkpoint paths in place;postpone migration until remaining jobs/report finish. No cancellation/resubmission,push,merge or protected data access.
+
 ## 2026-10-26 15:48 UTC — E12 three students finished; second GAD running
 
 - **Scope / branch:** E12-pixart-student-baselines after00ca97b,user status request. Read-only SCC/accounting and saved JSON/checkpoint-pointer inspection;no logs,model calls,weights,sampling,evaluation,tests or scheduler changes.
