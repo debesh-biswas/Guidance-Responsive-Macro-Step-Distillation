@@ -6,7 +6,7 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue — attempt 2
 
-**Last checked 2026-10-27T15:05:46.144044+00:00:** {'completed': 14, 'running': 1, 'waiting_for_dependencies': 4}. Five of six students completed2000 attempts and saved evaluation: allTDM seeds and GAD9601/9613. TDM9623 job8256991 exit0,final checkpoint/evaluation saved;continuation8256992 running completed-state checks. Final GAD9623 job8256993 not started,then8256994 continuation and final report/viewer8256995/96. Prior GAD throughput suggests10.8–14.9h training once formal training starts,plus queue/setup/checkpoint/evaluation;not a start ETA. No E12 failure observed. Evidence: `experiments/E12-pixart-student-baselines/status/20261027T150546Z-attempt2-progress.json`. Completed allocation GPU/start/end/runtime updated;no logs/models or scheduler changes.
+**Last checked 2026-10-28T15:08:22.276283+00:00:** {'completed': 15, 'running': 1, 'waiting_for_dependencies': 3}. Five of six students completed/evaluated. Last GAD9623 job8256993 running on NVIDIA L40S/scc-510,last saved1569/2000(78.5%),checkpoint exists,actual GPU resume preflight passed. Approximately3.2training hours remain at measured speed,plus checkpoint/evaluation and continuation/report overhead. TDM continuation8256992 completed exit0;GPU/start/end/runtime recorded below. Three successor jobs8256994/95/96 dependency-held;final aggregate report absent,no E12 failure observed. Evidence: `experiments/E12-pixart-student-baselines/status/20261028T150822Z-attempt2-progress.json`. No logs/models or scheduler changes.
 
 Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
 
@@ -26,8 +26,8 @@ Fresh original-PixArt TDM/GAD students; independent baselines after negative E11
 |8256989|train-9613-gad (completed)|2026-10-23T05:38:26.986797+00:00|8 / 1|2026-10-26T05:20:06+00:00 / 2026-10-26T20:34:02+00:00|NVIDIA A100 80GB PCIe / 54836s|
 |8256990|train-9613-gad-continue (completed)|2026-10-23T05:38:27.043443+00:00|8 / 1|2026-10-26T20:35:08+00:00 / 2026-10-26T21:56:36+00:00|NVIDIA A100 80GB PCIe / 4888s|
 |8256991|train-9623-tdm (completed)|2026-10-23T05:38:27.098804+00:00|8 / 1|2026-10-26T21:58:40+00:00 / 2026-10-27T14:10:24+00:00|NVIDIA A100 80GB PCIe / 58304s|
-|8256992|train-9623-tdm-continue (running)|2026-10-23T05:38:27.185426+00:00|8 / 1|2026-10-27T14:11:13+00:00 / pending|pending / running|
-|8256993|train-9623-gad (waiting_for_dependencies)|2026-10-23T05:38:27.242292+00:00|8 / 1|pending / pending|pending / pending|
+|8256992|train-9623-tdm-continue (completed)|2026-10-23T05:38:27.185426+00:00|8 / 1|2026-10-27T14:11:13+00:00 / 2026-10-27T15:55:16+00:00|NVIDIA A100 80GB PCIe / 6243s|
+|8256993|train-9623-gad (running)|2026-10-23T05:38:27.242292+00:00|8 / 1|2026-10-27T15:59:28+00:00 / pending|NVIDIA L40S / running|
 |8256994|train-9623-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:27.300056+00:00|8 / 1|pending / pending|pending / pending|
 |8256995|report (waiting_for_dependencies)|2026-10-23T05:38:27.395396+00:00|2 / 0|pending / pending|pending / pending|
 |8256996|presentation-final (waiting_for_dependencies)|2026-10-23T05:38:27.466527+00:00|2 / 0|pending / pending|pending / pending|

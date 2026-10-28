@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-28 15:08 UTC — E12 last GAD training at 78.5 percent
+
+- **Scope / branch:** E12-pixart-student-baselines afterebe4adb,user status request. Read-only SCC/accounting and saved JSON/checkpoint pointer;no logs,models,weights,sampling,evaluation,tests or scheduler changes. Unrelated desktop jobs untouched.
+- **Actual state:** {'completed': 15, 'running': 1, 'waiting_for_dependencies': 3}. Five of six student runs remain completed with evaluation. TDM completed-state continuation8256992 finished scheduler failed0/exit0;actualGPU(A10080GB),allocation start/end/runtime recorded. Last GAD9623 job8256993 on L40S/scc-510,last saved1569/2000(78.5%),atomic checkpoint file exists and actual-device resume preflight passed.
+- **Estimate / remaining:** Mean26.737523s/attempt implies~3.2h training BEFORE checkpoint/evaluation overhead. Then8256994 validated continuation,8256995 final aggregation and8256996 viewer remain queued on dependencies;final aggregate absent,no E12 failure observed. Saved progress can lag,so no precise completion ETA or scientific conclusion yet.
+- **Files / next:** Timestamped sanitized status/accounting snapshot,queue/per-job metadata and JOB_LOG updated. Check after4–5h or end email;keep project paths until report jobs finish. No resubmission,push,merge or protected data access.
+
 ## 2026-10-27 15:05 UTC — E12 all TDM finished; final GAD awaits continuation check
 
 - **Scope / branch:** E12-pixart-student-baselines afterca493be,user status request. Read-only SCC/accounting and saved JSON/checkpoint-pointer inspection;no logs,models,weights,sampling,evaluation,tests or scheduler mutations. Unrelated sweep/desktop jobs untouched.
