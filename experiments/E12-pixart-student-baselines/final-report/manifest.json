@@ -1,0 +1,117 @@
+{
+  "status": "completed",
+  "generated_utc": "2026-10-29T04:36:22.706742+00:00",
+  "original_execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
+  "full_runtime_manifest": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json",
+  "full_runtime_manifest_sha256": "0afd5aa5a75eab4a70c84fc47dcf39ba27be554c28687f2073d2b92f0a4741c5",
+  "input_manifest_sha256": "edbd4540e46b0883de8f8490604ec9d9345dc156ccf27d3ea6886efc4ce33c13",
+  "input_records": 2760,
+  "checkpoint_audit": [
+    {
+      "seed": 9601,
+      "arm": "tdm",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA L40S",
+      "file": "results/E12-pixart-student-baselines/training/9601/tdm/checkpoint-slot-1.pt",
+      "sha256": "cc9882a5807eaec4eda8b64bdc033ab963a2a018b5625865811a7903fc48b88d",
+      "pointer_sha256": "7f8350d27f97d9cb5e62741e59071e3002a2d39d5a5bc5b3ae94ddc9c160ecf0",
+      "metadata_validated": true
+    },
+    {
+      "seed": 9601,
+      "arm": "gad",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1996,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA L40S",
+      "file": "results/E12-pixart-student-baselines/training/9601/gad/checkpoint-slot-1.pt",
+      "sha256": "894a1b7693ce685a3072ef041de81f1eb1d3dd91cfe50cca781c721a7b32de21",
+      "pointer_sha256": "751a9d7c349e49a4513788ff2ea79eca316c82935a6974f79a1c531a1998286f",
+      "metadata_validated": true
+    },
+    {
+      "seed": 9613,
+      "arm": "tdm",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA A40",
+      "file": "results/E12-pixart-student-baselines/training/9613/tdm/checkpoint-slot-1.pt",
+      "sha256": "0076bb6d0f3565f7ae64f3370c30ff773bcffe8b62fa067b562874af39dae93d",
+      "pointer_sha256": "3e32587bbc0368903282663d8e634ae6f9cbbde4930e064f796435833867a3e7",
+      "metadata_validated": true
+    },
+    {
+      "seed": 9613,
+      "arm": "gad",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "file": "results/E12-pixart-student-baselines/training/9613/gad/checkpoint-slot-1.pt",
+      "sha256": "71a4433a50b4879c0d4bec73e0d9aea60fe88c7b181677fd1ab515687604af13",
+      "pointer_sha256": "10384ad16b2475f72ad7d1c2375e495df405e93e02deb9cf04d52da56853dbcc",
+      "metadata_validated": true
+    },
+    {
+      "seed": 9623,
+      "arm": "tdm",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1996,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "file": "results/E12-pixart-student-baselines/training/9623/tdm/checkpoint-slot-1.pt",
+      "sha256": "4ab0721dc21cac453975960846d47efb1a9a98ea14a6c1e1e67fb8c6be9cbdbc",
+      "pointer_sha256": "df9ddc625fcb5104fa2b8baba2cfbdefef21cdee1e0e58a28ea48dcebb90fdba",
+      "metadata_validated": true
+    },
+    {
+      "seed": 9623,
+      "arm": "gad",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA L40S",
+      "file": "results/E12-pixart-student-baselines/training/9623/gad/checkpoint-slot-1.pt",
+      "sha256": "272d3d1b56e62b56eeab8028eb40960f0fea8ab2fdb06dabdad1ca2ebbc75704",
+      "pointer_sha256": "11f987f0ade985a21c9fbf11dcc4d56150a05ae13bb61dbcefb5f3ecee08e862",
+      "metadata_validated": true
+    }
+  ],
+  "code_sha256": {
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/__init__.py": "4aa5eaafcabafa441d1ae652c5a17def04d170c8b1b6c43d3c076577ad2614c7",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/conditioning.py": "3650e461e65c3668d771cb0a1b69c8ecfd8b0500f57874dccadd57d8459652fa",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/controls.py": "b3be56bb82560a3f467def79b33b2351656b3c3cba9fbfad4ab604bee11d457b",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/evaluate.py": "584226f1aab6d66ecbf945d763b77c11963fa81bf3486f1f279f237c69a6944c",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/metrics.py": "d4cb822cb0e95b87add7a9fd79d3288094776953751e244ecc2ddc3b9a86efea",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/prepare.py": "b24707c5374647eb063f9609207e2c310ebc0517cb68a1818c4bd170b6937527",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/protocol.py": "2b020461af86d4092992746defaa4f0a2645c17d47b31834a26140acc7da9c70",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/queue.py": "712d1f53848d0c87cee0208fd47eb1dbe96e6e59f3d49c620a34756a6970b8ae",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/reporting.py": "7f53cdfe7a59913ea0eda81171ba7ba11cf8192f3222dd7bff5fc0e5db9e9ed0",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/run.py": "e12c380819e0425d9a0932fd50375d8ef742f52874bce45f9b78391e98b496bd",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/runtime.py": "0988721058df6108c878fd04127b12b49a2e2de5c2aaf2c4852c42ce194e71dd",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/saved_report.py": "45b157c8f79a9f29038eb3355431cea3181dabec114416368a53f34fbf2aa4aa",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/smoke.py": "b2f6d5540b535e7be7d0f96d73afc63754e68d2131ee27d172792e12f9f79e13",
+    "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/src/guidance_benchmark/pixart/student/train.py": "32a871c7351e732de2795a41208deec6663b114c9aca638a6ced1b955bfb5106"
+  },
+  "roundtrip_tolerance": {
+    "absolute": 1e-12,
+    "relative": 1e-12
+  },
+  "actual_allocated_gpu_hours": 134.4411111111111,
+  "original_reports_preserved": true,
+  "model_calls": 0,
+  "verification": {
+    "full_suite": 249,
+    "cpu_threads": 2,
+    "interop_threads": 1
+  },
+  "output_sha256": {
+    "report.md": "569328aadd84b0c9a9c5b35fddb089676e848bf9c1c12119abce546022391db1",
+    "report.json": "e35ff311e283659079f5f3da24d6f81444e28fe767bb5ff9c831a70557a10063",
+    "teacher-report.json": "5c82ffeb7152428c2524a87b4d5c7c2291e58573ed522581b09d2898a75c7e5d"
+  }
+}

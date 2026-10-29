@@ -66,5 +66,8 @@
   "application_status": "completed",
   "application_start_utc": "2026-10-28T20:51:18.780868+00:00",
   "application_end_utc": "2026-10-28T20:53:02.739223+00:00",
-  "scientific_report_status": "incomplete"
+  "scientific_report_status": "completed_after_saved_only_repair",
+  "original_scientific_report_status": "incomplete",
+  "corrected_report_path": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json",
+  "report_repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747"
 }

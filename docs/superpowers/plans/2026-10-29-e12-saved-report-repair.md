@@ -29,14 +29,16 @@ Teacher/demo unit checksums and frozen report SHA passed. Exactly20 recomputed t
 
 ### Task 1: Correct report roundtrip and checkpoint metadata validation
 
-- [ ] Regression tests: accept FP64 rounding but reject altered counts,structure,null/nonfinite/material metric changes; teacher/student roundtrip uses authenticated canonical report.
-- [ ] Metadata mmap uses identical checkpoint SHA/fingerprint/path checks and state validation; test corruption/mismatch/step readiness and no model constructor calls.
-- [ ] Observe RED,implement minimal fix,focused tests GREEN.
+- [x] Regression tests: accept FP64 rounding but reject altered counts,structure,null/nonfinite/material metric changes; teacher/student roundtrip uses authenticated canonical report.
+- [x] Metadata mmap uses identical checkpoint SHA/fingerprint/path checks and state validation; test corruption/mismatch/step readiness and no model constructor calls.
+- [x] Observe RED,implement minimal fix,focused tests GREEN.
 
 ### Task 2: Rebuild and deliver saved-only report
 
-- [ ] Add saved-only report entrypoint preserving original report.json,archiving no files destructively,and recording input/output/code hashes and repair provenance.
-- [ ] Validate all teacher/demo/student committed units and final checkpoint metadata;run aggregation with canonical per-seed values and frozen gates.
-- [ ] Generate short Markdown summary/tables from aggregate JSON,seeds,budget and accounting;explicitly label teacher-reference torchvision-feature FID/KID and development-only evidence.
-- [ ] Full supported suite,format/lint/annotations and tiny saved-only fixture smoke under two cores;fresh final review and any regression fixes.
-- [ ] Commit source/docs/handoff then execute saved-only rebuild,verify all seeds and output integrity,commit small generated summary/manifests and update JOB_LOG/UPDATES. No push.
+- [x] Add saved-only report entrypoint preserving original report.json,archiving no files destructively,and recording input/output/code hashes and repair provenance.
+- [x] Validate all teacher/demo/student committed units and final checkpoint metadata;run aggregation with canonical per-seed values and frozen gates.
+- [x] Generate short Markdown summary/tables from aggregate JSON,seeds,budget and accounting;explicitly label teacher-reference torchvision-feature FID/KID and development-only evidence.
+- [x] Full supported suite,format/lint/annotations and tiny saved-only fixture smoke under two cores;fresh final review and any regression fixes.
+- [x] Commit source/docs/handoff then execute saved-only rebuild,verify all seeds and output integrity,commit small generated summary/manifests and update JOB_LOG/UPDATES. No push.
+
+Completed: actual saved-only rebuild e739b5a validates all6checkpoints,2760input reference records and all outputs;bothquality gates pass. Original outputs and failed aggregate preserved. Final249-test suite passed;no model calls/new jobs.

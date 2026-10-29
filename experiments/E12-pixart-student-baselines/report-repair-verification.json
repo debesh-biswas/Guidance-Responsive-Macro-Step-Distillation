@@ -12,5 +12,21 @@
   "earlier_files_byte_identical": 182,
   "scientific_gates_unchanged": true,
   "model_calls": 0,
-  "recorded_absolute_paths": "Actual run recorded12 source paths inside immutable checkout. Boundary-normalizing regression RED\u2192GREEN; outside/parent escapes still rejected."
+  "recorded_absolute_paths": "Actual run recorded12 source paths inside immutable checkout. Boundary-normalizing regression RED\u2192GREEN; outside/parent escapes still rejected.",
+  "actual_rebuild": {
+    "status": "completed",
+    "report": "results/E12-pixart-student-baselines/report-repaired/report.json",
+    "manifest_sha256": "0afd5aa5a75eab4a70c84fc47dcf39ba27be554c28687f2073d2b92f0a4741c5",
+    "repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
+    "input_records_verified": 2760,
+    "checkpoints_validated": 6,
+    "all_output_hashes_verified": true,
+    "all_input_reference_hashes_unchanged": true,
+    "original_reports_preserved": true,
+    "model_calls": 0,
+    "eligibility": {
+      "tdm": true,
+      "gad": true
+    }
+  }
 }

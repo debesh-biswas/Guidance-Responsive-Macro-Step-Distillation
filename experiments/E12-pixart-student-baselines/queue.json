@@ -1314,12 +1314,18 @@
   },
   "attempt": 2,
   "replaces_queue": "experiments/E12-pixart-student-baselines/attempts/queue-1.json",
-  "status": "allocations_completed_report_incomplete",
+  "status": "completed",
   "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
   "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
-  "scientific_report_status": "incomplete",
-  "scientific_report_errors": [
+  "scientific_report_status": "completed",
+  "scientific_report_errors": [],
+  "actual_allocated_gpu_hours": 134.4411111111111,
+  "original_scientific_report_status": "incomplete",
+  "original_scientific_report_errors": [
     "teacher prerequisite: teacher report/unit integrity changed"
   ],
-  "actual_allocated_gpu_hours": 134.4411111111111
+  "final_report_path": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json",
+  "final_report_manifest": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json",
+  "report_repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
+  "report_repaired_utc": "2026-10-29T04:36:22.706742+00:00"
 }

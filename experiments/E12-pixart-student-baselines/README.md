@@ -1,5 +1,13 @@
 # E12: independent fresh students and prompt/box controls
 
+**Final status:** All six students and all19 SCC allocations finished. The saved-only
+report repair is verified;bothTDM/GAD satisfy the frozen baseline-quality gates.
+Read the [final report](final-report/report.md),[student metrics](final-report/report.json),
+[teacher controls](final-report/teacher-report.json) and [provenance](final-report/manifest.json).
+Original runtime report.json is retained as the historical incomplete aggregate;
+the current corrected runtime report is report-repaired/report.json. No training
+or generation was repeated;E11 response transfer remains blocked.
+
 Registered before implementation in7fd5f96; subsequent pre-run engineering and
 qualitative-demo clarifications are committed before any formal GPU call.
 See spec.md,config.json,budget.json and sources.md. This study is NOT a successful
