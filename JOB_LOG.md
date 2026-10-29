@@ -4,6 +4,77 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E12 finite GPU and presentation queue — attempt 2
+
+**Final report verified 2026-10-29T04:36:22.706742+00:00:** all19 E12 allocations and all6students complete;final report repaired from existing outputs without models/training/sampling. BothTDM/GAD pass frozen baseline-quality gates. Root report.json remains the original incomplete record;current validated report is `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json`,readable copy `experiments/E12-pixart-student-baselines/final-report/report.md`. Six final checkpoints SHA/fingerprint/state-validated,2760input reference hashes unchanged,all original frozen reports preserved;FP64 report roundtrip tolerance only(no metric/gate changes). Actual allocatedGPU time134.441h;all job GPU/start/end/runtime/exit records below unchanged. No GAD superiority or response-transfer claim. Repair commite739b5ac0a37d9df354e76121841bb016fd7f747;full provenance `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json`.
+
+Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
+
+| Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8256978|prepare (completed)|2026-10-23T05:38:25.943427+00:00|8 / 1|2026-10-23T05:41:08+00:00 / 2026-10-23T09:47:51+00:00|NVIDIA L40S / 14803s|
+|8256979|prepare-continue (completed)|2026-10-23T05:38:26.145593+00:00|8 / 1|2026-10-23T09:48:36+00:00 / 2026-10-23T14:15:45+00:00|NVIDIA L40S / 16029s|
+|8256980|controls (completed)|2026-10-23T05:38:26.235674+00:00|8 / 1|2026-10-23T14:16:24+00:00 / 2026-10-23T14:37:56+00:00|NVIDIA L40S / 1292s|
+|8256981|controls-continue (completed)|2026-10-23T05:38:26.342413+00:00|8 / 1|2026-10-23T14:38:15+00:00 / 2026-10-23T14:38:50+00:00|NVIDIA L40S / 35s|
+|8256982|presentation-teacher (completed)|2026-10-23T05:38:26.427529+00:00|2 / 0|2026-10-23T14:40:31+00:00 / 2026-10-23T14:40:59+00:00|CPU / 28s|
+|8256983|train-9601-tdm (completed)|2026-10-23T05:38:26.499836+00:00|8 / 1|2026-10-23T14:46:27+00:00 / 2026-10-24T09:24:52+00:00|NVIDIA L40S / 67105s|
+|8256984|train-9601-tdm-continue (completed)|2026-10-23T05:38:26.594639+00:00|8 / 1|2026-10-24T09:27:13+00:00 / 2026-10-24T10:36:07+00:00|NVIDIA L40S / 4134s|
+|8256985|train-9601-gad (completed)|2026-10-23T05:38:26.653519+00:00|8 / 1|2026-10-24T10:38:36+00:00 / 2026-10-25T04:57:25+00:00|NVIDIA L40S / 65929s|
+|8256986|train-9601-gad-continue (completed)|2026-10-23T05:38:26.711314+00:00|8 / 1|2026-10-25T05:01:44+00:00 / 2026-10-25T06:15:51+00:00|NVIDIA A40 / 4447s|
+|8256987|train-9613-tdm (completed)|2026-10-23T05:38:26.770366+00:00|8 / 1|2026-10-25T06:20:11+00:00 / 2026-10-26T04:07:13+00:00|NVIDIA A40 / 78422s|
+|8256988|train-9613-tdm-continue (completed)|2026-10-23T05:38:26.886147+00:00|8 / 1|2026-10-26T04:08:52+00:00 / 2026-10-26T05:18:02+00:00|NVIDIA A100 80GB PCIe / 4150s|
+|8256989|train-9613-gad (completed)|2026-10-23T05:38:26.986797+00:00|8 / 1|2026-10-26T05:20:06+00:00 / 2026-10-26T20:34:02+00:00|NVIDIA A100 80GB PCIe / 54836s|
+|8256990|train-9613-gad-continue (completed)|2026-10-23T05:38:27.043443+00:00|8 / 1|2026-10-26T20:35:08+00:00 / 2026-10-26T21:56:36+00:00|NVIDIA A100 80GB PCIe / 4888s|
+|8256991|train-9623-tdm (completed)|2026-10-23T05:38:27.098804+00:00|8 / 1|2026-10-26T21:58:40+00:00 / 2026-10-27T14:10:24+00:00|NVIDIA A100 80GB PCIe / 58304s|
+|8256992|train-9623-tdm-continue (completed)|2026-10-23T05:38:27.185426+00:00|8 / 1|2026-10-27T14:11:13+00:00 / 2026-10-27T15:55:16+00:00|NVIDIA A100 80GB PCIe / 6243s|
+|8256993|train-9623-gad (completed)|2026-10-23T05:38:27.242292+00:00|8 / 1|2026-10-27T15:59:28+00:00 / 2026-10-28T18:26:36+00:00|NVIDIA L40S / 95228s|
+|8256994|train-9623-gad-continue (completed)|2026-10-23T05:38:27.300056+00:00|8 / 1|2026-10-28T18:28:09+00:00 / 2026-10-28T20:43:52+00:00|NVIDIA L40S / 8143s|
+|8256995|report (completed; report incomplete)|2026-10-23T05:38:27.395396+00:00|2 / 0|2026-10-28T20:47:28+00:00 / 2026-10-28T20:53:07+00:00|CPU / 339s|
+|8256996|presentation-final (completed)|2026-10-23T05:38:27.466527+00:00|2 / 0|2026-10-28T20:56:48+00:00 / 2026-10-28T20:57:17+00:00|CPU / 29s|
+
+Execution commit `de8493e1d017a7b43a354261da467f5e64a89df1` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
+
+## E12 replacement preparation — superseded by attempt 2
+
+Corrected GPU request8cores*8G/core=64GiB,one>=48GB GPU,48h; serial allocations,
+numeric workers2cores;46h45m checkpoint/stop deadline. All3 scripts passed SCC
+validation-only checks. Existing total estimate98.53GPU-h is about4.1days serial
+compute plus queue/CPU time. Original19 jobs remain canceled. Metric amendment is now registered and verified; attempt2 IDs and current status are above.
+
+## E12 finite GPU and presentation queue
+
+**Last checked 2026-10-23T05:08:41.098541+00:00:** all19 E12 experiment jobs canceled at user request before starting; verified absent from scheduler. No GPU allocated; actual execution runtime0s. End times in registry mark cancellation confirmation, not training completion. Desktop sessions preserved. General L40S/H200 queues verified to allow48h walltime. Evidence: `experiments/E12-pixart-student-baselines/cancellation.json`. No replacement submitted.
+
+
+Registration holds released at `2026-10-22T00:56:18.061107+00:00`. One queue verification: preparation8238963 and controls8238965 are `qw`; successors are `hqw` on their declared dependencies. Actual starts,GPUs,ends and runtimes remain pending. No background monitoring.
+
+
+Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Two GPU lanes,2cores/job,12h ceiling; starts/ends/actual GPU/runtime pending. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
+
+| Job | Brief description | Submitted UTC | Cores / GPU | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8238963|prepare (canceled)|2026-10-22T00:47:25.223398+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238964|prepare-continue (canceled)|2026-10-22T00:47:25.309813+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238965|controls (canceled)|2026-10-22T00:47:25.369231+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238966|controls-continue (canceled)|2026-10-22T00:47:25.427892+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238967|presentation-teacher (canceled)|2026-10-22T00:47:25.519959+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238968|train-9601-tdm (canceled)|2026-10-22T00:47:25.580137+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238969|train-9601-tdm-continue (canceled)|2026-10-22T00:47:25.654618+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238970|train-9601-gad (canceled)|2026-10-22T00:47:25.730643+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238971|train-9601-gad-continue (canceled)|2026-10-22T00:47:25.822199+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238972|train-9613-tdm (canceled)|2026-10-22T00:47:25.883317+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238973|train-9613-tdm-continue (canceled)|2026-10-22T00:47:25.943213+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238975|train-9613-gad (canceled)|2026-10-22T00:47:26.003959+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238976|train-9613-gad-continue (canceled)|2026-10-22T00:47:26.113629+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238977|train-9623-tdm (canceled)|2026-10-22T00:47:26.205920+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238978|train-9623-tdm-continue (canceled)|2026-10-22T00:47:26.268032+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238979|train-9623-gad (canceled)|2026-10-22T00:47:26.327548+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238980|train-9623-gad-continue (canceled)|2026-10-22T00:47:26.385408+00:00|2 / 1|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238981|report (canceled)|2026-10-22T00:47:26.443527+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+|8238982|presentation-final (canceled)|2026-10-22T00:47:26.536488+00:00|2 / 0|not started / 2026-10-23T05:08:41.098541+00:00 (cancel confirmed)|not allocated / 0s|
+
+Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-c21fb8a`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
+
 ## Job 8213632 — E11 repaired frozen-sampler development
 
 - **Description / branch / authorization:** E11-pixart-window-response; user says so run it after repaird5df58f and about6h estimate. First train/dev sampling checks run before bulk generation. Development only; confirmation/test remain locked.

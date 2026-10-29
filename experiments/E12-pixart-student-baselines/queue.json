@@ -1,0 +1,1331 @@
+{
+  "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+  "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+  "jobs": {
+    "prepare": {
+      "job_id": "8256978",
+      "unit": "E12-pixart-student-baselines",
+      "role": "prepare",
+      "action": "prepare",
+      "seed": null,
+      "arm": null,
+      "continuation": false,
+      "dependencies": [],
+      "ordering_dependencies": [],
+      "scheduler_dependencies": [],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:25.943427+00:00",
+      "submitted_local": "2026-10-23T01:38:25.943427-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "prepare",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T05:41:08+00:00",
+      "end_utc": "2026-10-23T09:47:51+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 14803.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-505.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "34.546G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-23T05:42:03.688362+00:00",
+      "application_end_utc": "2026-10-23T09:47:45.849856+00:00"
+    },
+    "prepare-continue": {
+      "job_id": "8256979",
+      "unit": "E12-pixart-student-baselines",
+      "role": "prepare-continue",
+      "action": "prepare",
+      "seed": null,
+      "arm": null,
+      "continuation": true,
+      "dependencies": [
+        "8256978"
+      ],
+      "ordering_dependencies": [
+        "8256978"
+      ],
+      "scheduler_dependencies": [
+        "8256978"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.145593+00:00",
+      "submitted_local": "2026-10-23T01:38:26.145593-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "prepare",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256978",
+        "E12_CONTINUATION": "1"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T09:48:36+00:00",
+      "end_utc": "2026-10-23T14:15:45+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 16029.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-512.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "8.453G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-23T13:13:06.217999+00:00",
+      "application_end_utc": "2026-10-23T14:15:33.933935+00:00"
+    },
+    "controls": {
+      "job_id": "8256980",
+      "unit": "E12-pixart-student-baselines",
+      "role": "controls",
+      "action": "controls",
+      "seed": null,
+      "arm": null,
+      "continuation": false,
+      "dependencies": [],
+      "ordering_dependencies": [
+        "8256979"
+      ],
+      "scheduler_dependencies": [
+        "8256979"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.235674+00:00",
+      "submitted_local": "2026-10-23T01:38:26.235674-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "controls",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T14:16:24+00:00",
+      "end_utc": "2026-10-23T14:37:56+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 1292.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-509.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "59.407G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-23T14:17:05.281281+00:00",
+      "application_end_utc": "2026-10-23T14:37:52.286352+00:00"
+    },
+    "controls-continue": {
+      "job_id": "8256981",
+      "unit": "E12-pixart-student-baselines",
+      "role": "controls-continue",
+      "action": "controls",
+      "seed": null,
+      "arm": null,
+      "continuation": true,
+      "dependencies": [
+        "8256980"
+      ],
+      "ordering_dependencies": [
+        "8256980"
+      ],
+      "scheduler_dependencies": [
+        "8256980"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.342413+00:00",
+      "submitted_local": "2026-10-23T01:38:26.342413-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "controls",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256980",
+        "E12_CONTINUATION": "1"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T14:38:15+00:00",
+      "end_utc": "2026-10-23T14:38:50+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 35.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-509.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "8.088G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-23T14:38:32.580726+00:00",
+      "application_end_utc": "2026-10-23T14:38:49.789159+00:00"
+    },
+    "presentation-teacher": {
+      "job_id": "8256982",
+      "unit": "E12-pixart-student-baselines",
+      "role": "presentation-teacher",
+      "action": "presentation",
+      "seed": null,
+      "arm": null,
+      "continuation": false,
+      "dependencies": [
+        "8256981"
+      ],
+      "ordering_dependencies": [
+        "8256981"
+      ],
+      "scheduler_dependencies": [
+        "8256981"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.427529+00:00",
+      "submitted_local": "2026-10-23T01:38:26.427529-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_presentation_scc.sh",
+      "script_sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "presentation",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256981"
+      },
+      "resources": {
+        "cores": 2,
+        "gpus": 0,
+        "gpu_memory": null,
+        "mem_per_core": "8G",
+        "host_memory_gib": 16,
+        "walltime_hours": 1,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T14:40:31+00:00",
+      "end_utc": "2026-10-23T14:40:59+00:00",
+      "gpu": null,
+      "actual_runtime_seconds": 28.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-pi1.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "3.791G"
+    },
+    "train-9601-tdm": {
+      "job_id": "8256983",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9601-tdm",
+      "action": "train",
+      "seed": 9601,
+      "arm": "tdm",
+      "continuation": false,
+      "dependencies": [
+        "8256979",
+        "8256981"
+      ],
+      "ordering_dependencies": [
+        "8256982"
+      ],
+      "scheduler_dependencies": [
+        "8256979",
+        "8256981",
+        "8256982"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.499836+00:00",
+      "submitted_local": "2026-10-23T01:38:26.499836-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256979:8256981",
+        "E12_SEED": "9601",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-23T14:46:27+00:00",
+      "end_utc": "2026-10-24T09:24:52+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 67105.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "l40s@scc-502.scc.bu.edu",
+      "hostname": "scc-502.scc.bu.edu",
+      "application_status": "completed",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "87.094G",
+      "application_start_utc": "2026-10-23T16:14:15.353438+00:00",
+      "application_end_utc": "2026-10-24T09:24:50.491380+00:00"
+    },
+    "train-9601-tdm-continue": {
+      "job_id": "8256984",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9601-tdm-continue",
+      "action": "train",
+      "seed": 9601,
+      "arm": "tdm",
+      "continuation": true,
+      "dependencies": [
+        "8256983"
+      ],
+      "ordering_dependencies": [
+        "8256983"
+      ],
+      "scheduler_dependencies": [
+        "8256983"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.594639+00:00",
+      "submitted_local": "2026-10-23T01:38:26.594639-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256983",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9601",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-24T09:27:13+00:00",
+      "end_utc": "2026-10-24T10:36:07+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 4134.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-505.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "36.366G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-24T10:34:19.233995+00:00",
+      "application_end_utc": "2026-10-24T10:36:06.085394+00:00"
+    },
+    "train-9601-gad": {
+      "job_id": "8256985",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9601-gad",
+      "action": "train",
+      "seed": 9601,
+      "arm": "gad",
+      "continuation": false,
+      "dependencies": [
+        "8256979",
+        "8256981"
+      ],
+      "ordering_dependencies": [
+        "8256984"
+      ],
+      "scheduler_dependencies": [
+        "8256979",
+        "8256981",
+        "8256984"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.653519+00:00",
+      "submitted_local": "2026-10-23T01:38:26.653519-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256979:8256981",
+        "E12_SEED": "9601",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-24T10:38:36+00:00",
+      "end_utc": "2026-10-25T04:57:25+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 65929.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "l40s@scc-501.scc.bu.edu",
+      "hostname": "scc-501.scc.bu.edu",
+      "application_status": "completed",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "95.251G",
+      "application_start_utc": "2026-10-24T11:44:12.564933+00:00",
+      "application_end_utc": "2026-10-25T04:57:23.949262+00:00"
+    },
+    "train-9601-gad-continue": {
+      "job_id": "8256986",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9601-gad-continue",
+      "action": "train",
+      "seed": 9601,
+      "arm": "gad",
+      "continuation": true,
+      "dependencies": [
+        "8256985"
+      ],
+      "ordering_dependencies": [
+        "8256985"
+      ],
+      "scheduler_dependencies": [
+        "8256985"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.711314+00:00",
+      "submitted_local": "2026-10-23T01:38:26.711314-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256985",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9601",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-25T05:01:44+00:00",
+      "end_utc": "2026-10-25T06:15:51+00:00",
+      "gpu": "NVIDIA A40",
+      "actual_runtime_seconds": 4447.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-217.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "35.582G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-25T06:14:10.720877+00:00",
+      "application_end_utc": "2026-10-25T06:15:50.668346+00:00"
+    },
+    "train-9613-tdm": {
+      "job_id": "8256987",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9613-tdm",
+      "action": "train",
+      "seed": 9613,
+      "arm": "tdm",
+      "continuation": false,
+      "dependencies": [
+        "8256984"
+      ],
+      "ordering_dependencies": [
+        "8256986"
+      ],
+      "scheduler_dependencies": [
+        "8256984",
+        "8256986"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.770366+00:00",
+      "submitted_local": "2026-10-23T01:38:26.770366-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256984",
+        "E12_SEED": "9613",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-25T06:20:11+00:00",
+      "end_utc": "2026-10-26T04:07:13+00:00",
+      "gpu": "NVIDIA A40",
+      "actual_runtime_seconds": 78422.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-217.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "87.031G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-25T07:43:16.419860+00:00",
+      "application_end_utc": "2026-10-26T04:07:12.335422+00:00"
+    },
+    "train-9613-tdm-continue": {
+      "job_id": "8256988",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9613-tdm-continue",
+      "action": "train",
+      "seed": 9613,
+      "arm": "tdm",
+      "continuation": true,
+      "dependencies": [
+        "8256987"
+      ],
+      "ordering_dependencies": [
+        "8256987"
+      ],
+      "scheduler_dependencies": [
+        "8256987"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.886147+00:00",
+      "submitted_local": "2026-10-23T01:38:26.886147-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256987",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9613",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-26T04:08:52+00:00",
+      "end_utc": "2026-10-26T05:18:02+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 4150.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-212.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "35.001G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-26T05:16:03.257773+00:00",
+      "application_end_utc": "2026-10-26T05:18:01.739080+00:00"
+    },
+    "train-9613-gad": {
+      "job_id": "8256989",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9613-gad",
+      "action": "train",
+      "seed": 9613,
+      "arm": "gad",
+      "continuation": false,
+      "dependencies": [
+        "8256986"
+      ],
+      "ordering_dependencies": [
+        "8256988"
+      ],
+      "scheduler_dependencies": [
+        "8256986",
+        "8256988"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:26.986797+00:00",
+      "submitted_local": "2026-10-23T01:38:26.986797-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256986",
+        "E12_SEED": "9613",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-26T05:20:06+00:00",
+      "end_utc": "2026-10-26T20:34:02+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 54836.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "a100@scc-212.scc.bu.edu",
+      "hostname": "scc-212.scc.bu.edu",
+      "application_status": "completed",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "95.314G",
+      "application_start_utc": "2026-10-26T06:20:11.915386+00:00",
+      "application_end_utc": "2026-10-26T20:34:00.775917+00:00"
+    },
+    "train-9613-gad-continue": {
+      "job_id": "8256990",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9613-gad-continue",
+      "action": "train",
+      "seed": 9613,
+      "arm": "gad",
+      "continuation": true,
+      "dependencies": [
+        "8256989"
+      ],
+      "ordering_dependencies": [
+        "8256989"
+      ],
+      "scheduler_dependencies": [
+        "8256989"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.043443+00:00",
+      "submitted_local": "2026-10-23T01:38:27.043443-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256989",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9613",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-26T20:35:08+00:00",
+      "end_utc": "2026-10-26T21:56:36+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 4888.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-212.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "36.593G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-26T21:54:58.954887+00:00",
+      "application_end_utc": "2026-10-26T21:56:35.586521+00:00"
+    },
+    "train-9623-tdm": {
+      "job_id": "8256991",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9623-tdm",
+      "action": "train",
+      "seed": 9623,
+      "arm": "tdm",
+      "continuation": false,
+      "dependencies": [
+        "8256988"
+      ],
+      "ordering_dependencies": [
+        "8256990"
+      ],
+      "scheduler_dependencies": [
+        "8256988",
+        "8256990"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.098804+00:00",
+      "submitted_local": "2026-10-23T01:38:27.098804-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256988",
+        "E12_SEED": "9623",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-26T21:58:40+00:00",
+      "end_utc": "2026-10-27T14:10:24+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 58304.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "a100@scc-212.scc.bu.edu",
+      "hostname": "scc-212.scc.bu.edu",
+      "application_status": "completed",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "87.158G",
+      "application_start_utc": "2026-10-26T23:42:09.413137+00:00",
+      "application_end_utc": "2026-10-27T14:10:21.754688+00:00"
+    },
+    "train-9623-tdm-continue": {
+      "job_id": "8256992",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9623-tdm-continue",
+      "action": "train",
+      "seed": 9623,
+      "arm": "tdm",
+      "continuation": true,
+      "dependencies": [
+        "8256991"
+      ],
+      "ordering_dependencies": [
+        "8256991"
+      ],
+      "scheduler_dependencies": [
+        "8256991"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.185426+00:00",
+      "submitted_local": "2026-10-23T01:38:27.185426-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256991",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9623",
+        "E12_ARM": "tdm"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-27T14:11:13+00:00",
+      "end_utc": "2026-10-27T15:55:16+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "actual_runtime_seconds": 6243.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "a100@scc-212.scc.bu.edu",
+      "hostname": "scc-212.scc.bu.edu",
+      "exit_status": 0,
+      "scheduler_failed": "0",
+      "max_virtual_memory": "36.424G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-27T15:53:35.102422+00:00",
+      "application_end_utc": "2026-10-27T15:55:15.741669+00:00"
+    },
+    "train-9623-gad": {
+      "job_id": "8256993",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9623-gad",
+      "action": "train",
+      "seed": 9623,
+      "arm": "gad",
+      "continuation": false,
+      "dependencies": [
+        "8256990"
+      ],
+      "ordering_dependencies": [
+        "8256992"
+      ],
+      "scheduler_dependencies": [
+        "8256990",
+        "8256992"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.242292+00:00",
+      "submitted_local": "2026-10-23T01:38:27.242292-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256990",
+        "E12_SEED": "9623",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-27T15:59:28+00:00",
+      "end_utc": "2026-10-28T18:26:36+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 95228.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "execution_queue": "l40s@scc-510.scc.bu.edu",
+      "hostname": "scc-510.scc.bu.edu",
+      "application_status": "completed",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "96.510G",
+      "application_start_utc": "2026-10-27T18:04:18.887765+00:00",
+      "application_end_utc": "2026-10-28T18:26:31.395705+00:00"
+    },
+    "train-9623-gad-continue": {
+      "job_id": "8256994",
+      "unit": "E12-pixart-student-baselines",
+      "role": "train-9623-gad-continue",
+      "action": "train",
+      "seed": 9623,
+      "arm": "gad",
+      "continuation": true,
+      "dependencies": [
+        "8256993"
+      ],
+      "ordering_dependencies": [
+        "8256993"
+      ],
+      "scheduler_dependencies": [
+        "8256993"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.300056+00:00",
+      "submitted_local": "2026-10-23T01:38:27.300056-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_scc.sh",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "train",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256993",
+        "E12_CONTINUATION": "1",
+        "E12_SEED": "9623",
+        "E12_ARM": "gad"
+      },
+      "resources": {
+        "cores": 8,
+        "gpus": 1,
+        "gpu_memory": "48G",
+        "mem_per_core": "8G",
+        "host_memory_gib": 64,
+        "walltime_hours": 48,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-28T18:28:09+00:00",
+      "end_utc": "2026-10-28T20:43:52+00:00",
+      "gpu": "NVIDIA L40S",
+      "actual_runtime_seconds": 8143.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-510.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "36.489G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-28T20:41:34.198328+00:00",
+      "application_end_utc": "2026-10-28T20:43:51.927999+00:00"
+    },
+    "report": {
+      "job_id": "8256995",
+      "unit": "E12-pixart-student-baselines",
+      "role": "report",
+      "action": "aggregate",
+      "seed": null,
+      "arm": null,
+      "continuation": false,
+      "dependencies": [
+        "8256992",
+        "8256994"
+      ],
+      "ordering_dependencies": [
+        "8256994"
+      ],
+      "scheduler_dependencies": [
+        "8256992",
+        "8256994"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.395396+00:00",
+      "submitted_local": "2026-10-23T01:38:27.395396-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_report_scc.sh",
+      "script_sha256": "d0da321094763ef82919bd02b8a633af16807c3d7a2ccd382be428f211b2fb85",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "aggregate",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256992:8256994"
+      },
+      "resources": {
+        "cores": 2,
+        "gpus": 0,
+        "gpu_memory": null,
+        "mem_per_core": "8G",
+        "host_memory_gib": 16,
+        "walltime_hours": 1,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-28T20:47:28+00:00",
+      "end_utc": "2026-10-28T20:53:07+00:00",
+      "gpu": null,
+      "actual_runtime_seconds": 339.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-pi3.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "3.782G",
+      "application_status": "completed",
+      "application_start_utc": "2026-10-28T20:51:18.780868+00:00",
+      "application_end_utc": "2026-10-28T20:53:02.739223+00:00",
+      "scientific_report_status": "incomplete"
+    },
+    "presentation-final": {
+      "job_id": "8256996",
+      "unit": "E12-pixart-student-baselines",
+      "role": "presentation-final",
+      "action": "presentation",
+      "seed": null,
+      "arm": null,
+      "continuation": false,
+      "dependencies": [
+        "8256995"
+      ],
+      "ordering_dependencies": [
+        "8256995"
+      ],
+      "scheduler_dependencies": [
+        "8256995"
+      ],
+      "status": "completed",
+      "submitted_utc": "2026-10-23T05:38:27.466527+00:00",
+      "submitted_local": "2026-10-23T01:38:27.466527-04:00",
+      "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+      "git_dirty": false,
+      "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+      "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_presentation_scc.sh",
+      "script_sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95",
+      "environment": {
+        "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+        "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+        "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+        "E12_ACTION": "presentation",
+        "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+        "E12_PREDECESSOR": "8256995"
+      },
+      "resources": {
+        "cores": 2,
+        "gpus": 0,
+        "gpu_memory": null,
+        "mem_per_core": "8G",
+        "host_memory_gib": 16,
+        "walltime_hours": 1,
+        "worker_cores": 2
+      },
+      "notification": {
+        "address": "dbeeby@bu.edu",
+        "events": [
+          "begin",
+          "end",
+          "abort"
+        ]
+      },
+      "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+      "start_utc": "2026-10-28T20:56:48+00:00",
+      "end_utc": "2026-10-28T20:57:17+00:00",
+      "gpu": null,
+      "actual_runtime_seconds": 29.0,
+      "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+      "scheduler_state": null,
+      "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+      "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+      "hostname": "scc-pi2.scc.bu.edu",
+      "scheduler_failed": "0",
+      "exit_status": 0,
+      "max_virtual_memory": "3.775G"
+    }
+  },
+  "attempt": 2,
+  "replaces_queue": "experiments/E12-pixart-student-baselines/attempts/queue-1.json",
+  "status": "completed",
+  "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+  "scientific_report_status": "completed",
+  "scientific_report_errors": [],
+  "actual_allocated_gpu_hours": 134.4411111111111,
+  "original_scientific_report_status": "incomplete",
+  "original_scientific_report_errors": [
+    "teacher prerequisite: teacher report/unit integrity changed"
+  ],
+  "final_report_path": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json",
+  "final_report_manifest": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json",
+  "report_repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
+  "report_repaired_utc": "2026-10-29T04:36:22.706742+00:00"
+}

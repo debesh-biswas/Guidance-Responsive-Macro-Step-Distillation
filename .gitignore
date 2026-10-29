@@ -12,3 +12,13 @@ models/
 .venv-t2i/
 third_party/
 hf_cache/
+
+# Immutable shared execution checkouts for queued SCC jobs
+.worktrees/
+
+# Runtime symlinks in detached execution checkouts
+/data
+/results
+/runs
+/third_party
+/.venv-t2i

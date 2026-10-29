@@ -1,0 +1,1318 @@
+{
+  "metric_protocol": {
+    "placement_primary": "correct category, confidence>=0.30, IoU>=0.30",
+    "placement_center": "correct category, confidence>=0.30, clipped box center in target (inclusive)",
+    "placement_comparison": "original csr: correct category, confidence>=0.30, IoU>=0.50",
+    "reference": "independent-noise teacher",
+    "feature_extractor": "frozen torchvision Inception-v3 ImageNet avgpool2048; same preprocessing as E10 KID",
+    "fid_definition": "FP64 empirical Gaussian Frechet distance; unbiased covariance, low-rank SVD",
+    "scope": "teacher-relative distribution comparison; not real-image realism or canonical published FID",
+    "uncertainty": "per-seed distances and mean/sample std; small development sample, descriptive only"
+  },
+  "paired_csr_differences": {
+    "spatial_minus_original": {
+      "per_seed": [
+        {
+          "seed": 9203,
+          "difference": 0.03125
+        },
+        {
+          "seed": 9209,
+          "difference": 0.0
+        },
+        {
+          "seed": 9221,
+          "difference": -0.03125
+        }
+      ],
+      "statistics": {
+        "mean": 0.0,
+        "std": 0.03125
+      }
+    },
+    "original_guided_minus_original": {
+      "per_seed": [
+        {
+          "seed": 9203,
+          "difference": 0.625
+        },
+        {
+          "seed": 9209,
+          "difference": 0.640625
+        },
+        {
+          "seed": 9221,
+          "difference": 0.609375
+        }
+      ],
+      "statistics": {
+        "mean": 0.625,
+        "std": 0.015625
+      }
+    },
+    "spatial_guided_minus_spatial": {
+      "per_seed": [
+        {
+          "seed": 9203,
+          "difference": 0.515625
+        },
+        {
+          "seed": 9209,
+          "difference": 0.65625
+        },
+        {
+          "seed": 9221,
+          "difference": 0.640625
+        }
+      ],
+      "statistics": {
+        "mean": 0.6041666666666666,
+        "std": 0.07707629472369137
+      }
+    },
+    "spatial_guided_minus_original_guided": {
+      "per_seed": [
+        {
+          "seed": 9203,
+          "difference": -0.078125
+        },
+        {
+          "seed": 9209,
+          "difference": 0.015625
+        },
+        {
+          "seed": 9221,
+          "difference": 0.0
+        }
+      ],
+      "statistics": {
+        "mean": -0.020833333333333332,
+        "std": 0.050227347713504976
+      }
+    }
+  },
+  "status": "completed",
+  "methods": {
+    "original": {
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.171875,
+          "csr_wilson95": [
+            0.09877742301244645,
+            0.282132116226582
+          ],
+          "clip": 0.31708536855876446,
+          "conditioning_clip": 0.31708536855876446,
+          "placement_iou_030": 0.46875,
+          "placement_iou_030_wilson95": [
+            0.35175987425176036,
+            0.5892791294852899
+          ],
+          "placement_center": 0.53125,
+          "placement_center_wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ],
+          "mean_max_target_iou": 0.26652216951306823,
+          "kid_excess": 0.0,
+          "kid_teacher_reference": -0.006764815376205657,
+          "fid_teacher_reference": 150.11390684348163,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 1.0,
+          "paired_csr_transitions": {
+            "00": 53,
+            "01": 0,
+            "10": 0,
+            "11": 11
+          },
+          "paired_csr_difference": 0.0,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0012339330278337002,
+              "remaining_mean": 0.0012292027517798402
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8257534499280155,
+              "remaining_mean": 0.8416889371934332
+            },
+            "decode_seconds": {
+              "cold_first": 0.03359854291193187,
+              "remaining_mean": 0.034716689305025195
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8605861919932067,
+              "remaining_mean": 0.8776348171652191
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.0652179301250726,
+              "remaining_mean": 0.07047079286227624
+            }
+          },
+          "generation_seconds_mean": 0.8773684323969064
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.078125,
+          "csr_wilson95": [
+            0.03383117690855046,
+            0.17019537354162906
+          ],
+          "clip": 0.31807147921063006,
+          "conditioning_clip": 0.31807147921063006,
+          "placement_iou_030": 0.40625,
+          "placement_iou_030_wilson95": [
+            0.2945690924971961,
+            0.5285479187139549
+          ],
+          "placement_center": 0.5,
+          "placement_center_wilson95": [
+            0.3810209474394701,
+            0.6189790525605299
+          ],
+          "mean_max_target_iou": 0.2347819813635554,
+          "kid_excess": 0.0,
+          "kid_teacher_reference": -0.00658509374106675,
+          "fid_teacher_reference": 152.83831232511227,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 1.0,
+          "paired_csr_transitions": {
+            "00": 59,
+            "01": 0,
+            "10": 0,
+            "11": 5
+          },
+          "paired_csr_difference": 0.0,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0015653269365429878,
+              "remaining_mean": 0.0012298170070622176
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8633653840515763,
+              "remaining_mean": 0.8579825774086491
+            },
+            "decode_seconds": {
+              "cold_first": 0.040240715024992824,
+              "remaining_mean": 0.0363020113787599
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.9051714029628783,
+              "remaining_mean": 0.8955142361089765
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.11805650102905929,
+              "remaining_mean": 0.07885184031467707
+            }
+          },
+          "generation_seconds_mean": 0.8956651293410687
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.125,
+          "csr_wilson95": [
+            0.06472242663330453,
+            0.22774561821129946
+          ],
+          "clip": 0.3139248045627028,
+          "conditioning_clip": 0.3139248045627028,
+          "placement_iou_030": 0.4375,
+          "placement_iou_030_wilson95": [
+            0.3229400970440308,
+            0.5591379104300699
+          ],
+          "placement_center": 0.609375,
+          "placement_center_wilson95": [
+            0.4869191788027247,
+            0.7194443081175993
+          ],
+          "mean_max_target_iou": 0.2740430716312584,
+          "kid_excess": 0.0,
+          "kid_teacher_reference": -0.005380893897524164,
+          "fid_teacher_reference": 145.5418580930281,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 1.0,
+          "paired_csr_transitions": {
+            "00": 56,
+            "01": 0,
+            "10": 0,
+            "11": 8
+          },
+          "paired_csr_difference": 0.0,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.001043949043378234,
+              "remaining_mean": 0.0010754788508786567
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8545476379804313,
+              "remaining_mean": 0.8589635308063219
+            },
+            "decode_seconds": {
+              "cold_first": 0.033546254970133305,
+              "remaining_mean": 0.033551543208193924
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8891378620173782,
+              "remaining_mean": 0.8935905421736635
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.06517129205167294,
+              "remaining_mean": 0.06620987258955008
+            }
+          },
+          "generation_seconds_mean": 0.8935209690462216
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.125,
+          "std": 0.046875
+        },
+        "clip": {
+          "mean": 0.31636055077736575,
+          "std": 0.0021662752066887786
+        },
+        "conditioning_clip": {
+          "mean": 0.31636055077736575,
+          "std": 0.0021662752066887786
+        },
+        "kid_excess": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "clip_ratio": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "generation_seconds_mean": {
+          "mean": 0.8888515102613989,
+          "std": 0.01000225793378662
+        },
+        "paired_csr_difference": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "placement_iou_030": {
+          "mean": 0.4375,
+          "std": 0.03125
+        },
+        "placement_center": {
+          "mean": 0.546875,
+          "std": 0.05633673867912483
+        },
+        "mean_max_target_iou": {
+          "mean": 0.258449074169294,
+          "std": 0.02083841293319701
+        },
+        "fid_teacher_reference": {
+          "mean": 149.498025753874,
+          "std": 3.687010066114129
+        },
+        "kid_teacher_reference": {
+          "mean": -0.006243601004932191,
+          "std": 0.0007525108845814084
+        }
+      }
+    },
+    "spatial": {
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.203125,
+          "csr_wilson95": [
+            0.12273417819183653,
+            0.3171363573101416
+          ],
+          "clip": 0.3135089995339513,
+          "conditioning_clip": 0.3181855387520045,
+          "placement_iou_030": 0.40625,
+          "placement_iou_030_wilson95": [
+            0.2945690924971961,
+            0.5285479187139549
+          ],
+          "placement_center": 0.640625,
+          "placement_center_wilson95": [
+            0.518208506097791,
+            0.7471159770854825
+          ],
+          "mean_max_target_iou": 0.2642181813185999,
+          "kid_excess": 4.2374581445958626e-05,
+          "kid_teacher_reference": -0.006722440794759699,
+          "fid_teacher_reference": 148.75288903524688,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9887211162058069,
+          "paired_csr_transitions": {
+            "00": 50,
+            "01": 3,
+            "10": 1,
+            "11": 10
+          },
+          "paired_csr_difference": 0.03125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0012248659040778875,
+              "remaining_mean": 0.0012335218858742524
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8299046840984374,
+              "remaining_mean": 0.8407009853279248
+            },
+            "decode_seconds": {
+              "cold_first": 0.03345192805863917,
+              "remaining_mean": 0.03465292867021783
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8645816720090806,
+              "remaining_mean": 0.8765874768622102
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.0643338409718126,
+              "remaining_mean": 0.07122807291942457
+            }
+          },
+          "generation_seconds_mean": 0.87639988616138
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.078125,
+          "csr_wilson95": [
+            0.03383117690855046,
+            0.17019537354162906
+          ],
+          "clip": 0.31300205434672534,
+          "conditioning_clip": 0.31634330726228654,
+          "placement_iou_030": 0.40625,
+          "placement_iou_030_wilson95": [
+            0.2945690924971961,
+            0.5285479187139549
+          ],
+          "placement_center": 0.5,
+          "placement_center_wilson95": [
+            0.3810209474394701,
+            0.6189790525605299
+          ],
+          "mean_max_target_iou": 0.24373811831817077,
+          "kid_excess": 0.001334336679528203,
+          "kid_teacher_reference": -0.005250757061538547,
+          "fid_teacher_reference": 156.60650886260865,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9840619948808812,
+          "paired_csr_transitions": {
+            "00": 57,
+            "01": 2,
+            "10": 2,
+            "11": 3
+          },
+          "paired_csr_difference": 0.0,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0015536982100456953,
+              "remaining_mean": 0.0012282861862331629
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8589499518275261,
+              "remaining_mean": 0.8567725592477632
+            },
+            "decode_seconds": {
+              "cold_first": 0.040113921044394374,
+              "remaining_mean": 0.03621996779526983
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.9006174441892654,
+              "remaining_mean": 0.8942208186878512
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.11364416708238423,
+              "remaining_mean": 0.08071612108070107
+            }
+          },
+          "generation_seconds_mean": 0.8943207659613108
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.09375,
+          "csr_wilson95": [
+            0.04367825258519838,
+            0.18982879599645597
+          ],
+          "clip": 0.3131729157175869,
+          "conditioning_clip": 0.31675660284236073,
+          "placement_iou_030": 0.421875,
+          "placement_iou_030_wilson95": [
+            0.30869782474345486,
+            0.5438996845991709
+          ],
+          "placement_center": 0.625,
+          "placement_center_wilson95": [
+            0.502503786840045,
+            0.7333401982117536
+          ],
+          "mean_max_target_iou": 0.27229329831766536,
+          "kid_excess": -0.0012309779916521713,
+          "kid_teacher_reference": -0.006611871889176335,
+          "fid_teacher_reference": 150.26963443486193,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9976048759633274,
+          "paired_csr_transitions": {
+            "00": 54,
+            "01": 2,
+            "10": 4,
+            "11": 4
+          },
+          "paired_csr_difference": -0.03125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0010408279486000538,
+              "remaining_mean": 0.001109647871335111
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8588398399297148,
+              "remaining_mean": 0.857959775486961
+            },
+            "decode_seconds": {
+              "cold_first": 0.03348715114407241,
+              "remaining_mean": 0.033533485044562626
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8933679468464106,
+              "remaining_mean": 0.892602888076374
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.0646584511268884,
+              "remaining_mean": 0.06556078568396587
+            }
+          },
+          "generation_seconds_mean": 0.8926148421196558
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.125,
+          "std": 0.06810779599282303
+        },
+        "clip": {
+          "mean": 0.31322798986608785,
+          "std": 0.0002579209706241712
+        },
+        "conditioning_clip": {
+          "mean": 0.3170951496188839,
+          "std": 0.0009666512583904277
+        },
+        "kid_excess": {
+          "mean": 4.857775644066346e-05,
+          "std": 0.0012826685854414339
+        },
+        "clip_ratio": {
+          "mean": 0.9901293290166718,
+          "std": 0.00688038549020566
+        },
+        "generation_seconds_mean": {
+          "mean": 0.8877784980807822,
+          "std": 0.00989101364611603
+        },
+        "paired_csr_difference": {
+          "mean": 0.0,
+          "std": 0.03125
+        },
+        "placement_iou_030": {
+          "mean": 0.4114583333333333,
+          "std": 0.009021097956087904
+        },
+        "placement_center": {
+          "mean": 0.5885416666666666,
+          "std": 0.07707629472369137
+        },
+        "mean_max_target_iou": {
+          "mean": 0.26008319931814533,
+          "std": 0.014719821103157006
+        },
+        "fid_teacher_reference": {
+          "mean": 151.87634411090582,
+          "std": 4.166050057968852
+        },
+        "kid_teacher_reference": {
+          "mean": -0.006195023248491527,
+          "std": 0.0008196251244242796
+        }
+      }
+    },
+    "original_guided": {
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.796875,
+          "csr_wilson95": [
+            0.6828636426898583,
+            0.8772658218081634
+          ],
+          "clip": 0.3069050482008606,
+          "conditioning_clip": 0.3069050482008606,
+          "placement_iou_030": 0.9375,
+          "placement_iou_030_wilson95": [
+            0.8500251490779133,
+            0.9754287986033819
+          ],
+          "placement_center": 0.9375,
+          "placement_center_wilson95": [
+            0.8500251490779133,
+            0.9754287986033819
+          ],
+          "mean_max_target_iou": 0.613180979700144,
+          "kid_excess": 0.004033888311171019,
+          "kid_teacher_reference": -0.0027309270650346384,
+          "fid_teacher_reference": 177.785385417886,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9678940709116411,
+          "paired_csr_transitions": {
+            "00": 13,
+            "01": 40,
+            "10": 0,
+            "11": 11
+          },
+          "paired_csr_difference": 0.625,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0007852709386497736,
+              "remaining_mean": 0.0008647173332671324
+            },
+            "denoise_seconds": {
+              "cold_first": 1.1182848969474435,
+              "remaining_mean": 1.13502184960932
+            },
+            "decode_seconds": {
+              "cold_first": 0.033528445987030864,
+              "remaining_mean": 0.03456835719638519
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.1525987789500505,
+              "remaining_mean": 1.1704549196856244
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0020760027691721916,
+              "remaining_mean": 6.83905238965674e-05
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.06376435304991901,
+              "remaining_mean": 0.07218913020314796
+            }
+          },
+          "generation_seconds_mean": 1.170175917486631
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.71875,
+          "csr_wilson95": [
+            0.5986606971779259,
+            0.8140662766627217
+          ],
+          "clip": 0.30664642550982535,
+          "conditioning_clip": 0.30664642550982535,
+          "placement_iou_030": 0.9375,
+          "placement_iou_030_wilson95": [
+            0.8500251490779133,
+            0.9754287986033819
+          ],
+          "placement_center": 0.921875,
+          "placement_center_wilson95": [
+            0.8298046264583709,
+            0.9661688230914496
+          ],
+          "mean_max_target_iou": 0.5975075351933101,
+          "kid_excess": 0.002771412698042486,
+          "kid_teacher_reference": -0.003813681043024264,
+          "fid_teacher_reference": 173.51676926453868,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9640802321253112,
+          "paired_csr_transitions": {
+            "00": 18,
+            "01": 41,
+            "10": 0,
+            "11": 5
+          },
+          "paired_csr_difference": 0.640625,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0012457268312573433,
+              "remaining_mean": 0.0009309165216686707
+            },
+            "denoise_seconds": {
+              "cold_first": 1.1524434580933303,
+              "remaining_mean": 1.1517635711823546
+            },
+            "decode_seconds": {
+              "cold_first": 0.04011553805321455,
+              "remaining_mean": 0.036153823957734164
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.1938046819996089,
+              "remaining_mean": 1.1888481973012583
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.1141260270960629,
+              "remaining_mean": 0.08107421923029635
+            }
+          },
+          "generation_seconds_mean": 1.1889256423746701
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.734375,
+          "csr_wilson95": [
+            0.6151712627143486,
+            0.8270362092577739
+          ],
+          "clip": 0.3038247274234891,
+          "conditioning_clip": 0.3038247274234891,
+          "placement_iou_030": 0.921875,
+          "placement_iou_030_wilson95": [
+            0.8298046264583709,
+            0.9661688230914496
+          ],
+          "placement_center": 0.921875,
+          "placement_center_wilson95": [
+            0.8298046264583709,
+            0.9661688230914496
+          ],
+          "mean_max_target_iou": 0.5947771525262262,
+          "kid_excess": 0.0009155236363924679,
+          "kid_teacher_reference": -0.004465370261131696,
+          "fid_teacher_reference": 174.88253494034237,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9678264444465193,
+          "paired_csr_transitions": {
+            "00": 16,
+            "01": 40,
+            "10": 1,
+            "11": 7
+          },
+          "paired_csr_difference": 0.609375,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0008275858126580715,
+              "remaining_mean": 0.0008793501294262352
+            },
+            "denoise_seconds": {
+              "cold_first": 1.15259077004157,
+              "remaining_mean": 1.1532664356775404
+            },
+            "decode_seconds": {
+              "cold_first": 0.033501001074910164,
+              "remaining_mean": 0.03362467573467819
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.1869193660095334,
+              "remaining_mean": 1.1877704415736454
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.0653483469504863,
+              "remaining_mean": 0.06690880605610945
+            }
+          },
+          "generation_seconds_mean": 1.1877571435179561
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.75,
+          "std": 0.04133986423538423
+        },
+        "clip": {
+          "mean": 0.305792067044725,
+          "std": 0.0017086662380474196
+        },
+        "conditioning_clip": {
+          "mean": 0.305792067044725,
+          "std": 0.0017086662380474196
+        },
+        "kid_excess": {
+          "mean": 0.002573608215201991,
+          "std": 0.001568564477890702
+        },
+        "clip_ratio": {
+          "mean": 0.9666002491611572,
+          "std": 0.0021826606997909113
+        },
+        "generation_seconds_mean": {
+          "mean": 1.1822862344597524,
+          "std": 0.010504103021516838
+        },
+        "paired_csr_difference": {
+          "mean": 0.625,
+          "std": 0.015625
+        },
+        "placement_iou_030": {
+          "mean": 0.9322916666666666,
+          "std": 0.009021097956087904
+        },
+        "placement_center": {
+          "mean": 0.9270833333333334,
+          "std": 0.009021097956087904
+        },
+        "mean_max_target_iou": {
+          "mean": 0.6018218891398934,
+          "std": 0.00993153820634838
+        },
+        "fid_teacher_reference": {
+          "mean": 175.39489654092233,
+          "std": 2.1799442133839317
+        },
+        "kid_teacher_reference": {
+          "mean": -0.0036699927897301996,
+          "std": 0.0008761038955071871
+        }
+      }
+    },
+    "spatial_guided": {
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.71875,
+          "csr_wilson95": [
+            0.5986606971779259,
+            0.8140662766627217
+          ],
+          "clip": 0.30872193071991205,
+          "conditioning_clip": 0.31545058242045343,
+          "placement_iou_030": 0.890625,
+          "placement_iou_030_wilson95": [
+            0.7910135867310387,
+            0.945998866555832
+          ],
+          "placement_center": 0.90625,
+          "placement_center_wilson95": [
+            0.810171204003544,
+            0.9563217474148016
+          ],
+          "mean_max_target_iou": 0.5702540914291816,
+          "kid_excess": 0.0036203083467705177,
+          "kid_teacher_reference": -0.0031445070294351396,
+          "fid_teacher_reference": 180.45928137575504,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9736240184248601,
+          "paired_csr_transitions": {
+            "00": 18,
+            "01": 35,
+            "10": 0,
+            "11": 11
+          },
+          "paired_csr_difference": 0.546875,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0008092359639704227,
+              "remaining_mean": 0.0009721072597636117
+            },
+            "denoise_seconds": {
+              "cold_first": 1.118983673863113,
+              "remaining_mean": 1.1363820855557505
+            },
+            "decode_seconds": {
+              "cold_first": 0.03350551798939705,
+              "remaining_mean": 0.03500122854870463
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.153298265999183,
+              "remaining_mean": 1.1723554147045232
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.002511725528165698,
+              "remaining_mean": 7.67686352547672e-05
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.06309269112534821,
+              "remaining_mean": 0.07389903581878614
+            }
+          },
+          "generation_seconds_mean": 1.1720576467560022
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.734375,
+          "csr_wilson95": [
+            0.6151712627143486,
+            0.8270362092577739
+          ],
+          "clip": 0.3013690027873963,
+          "conditioning_clip": 0.3079361799173057,
+          "placement_iou_030": 0.890625,
+          "placement_iou_030_wilson95": [
+            0.7910135867310387,
+            0.945998866555832
+          ],
+          "placement_center": 0.90625,
+          "placement_center_wilson95": [
+            0.810171204003544,
+            0.9563217474148016
+          ],
+          "mean_max_target_iou": 0.5752334704932137,
+          "kid_excess": 0.0033472994112409005,
+          "kid_teacher_reference": -0.0032377943298258494,
+          "fid_teacher_reference": 180.4409213339619,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9474882926797307,
+          "paired_csr_transitions": {
+            "00": 17,
+            "01": 42,
+            "10": 0,
+            "11": 5
+          },
+          "paired_csr_difference": 0.65625,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0014978100080043077,
+              "remaining_mean": 0.001169067489663287
+            },
+            "denoise_seconds": {
+              "cold_first": 1.1515367899555713,
+              "remaining_mean": 1.1580599833405503
+            },
+            "decode_seconds": {
+              "cold_first": 0.04005151195451617,
+              "remaining_mean": 0.03723882638760621
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.193086105864495,
+              "remaining_mean": 1.1964668436012866
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.11440473794937134,
+              "remaining_mean": 0.08945893711735686
+            }
+          },
+          "generation_seconds_mean": 1.1964140195741493
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.734375,
+          "csr_wilson95": [
+            0.6151712627143486,
+            0.8270362092577739
+          ],
+          "clip": 0.30422682338394225,
+          "conditioning_clip": 0.3124870101455599,
+          "placement_iou_030": 0.90625,
+          "placement_iou_030_wilson95": [
+            0.810171204003544,
+            0.9563217474148016
+          ],
+          "placement_center": 0.9375,
+          "placement_center_wilson95": [
+            0.8500251490779133,
+            0.9754287986033819
+          ],
+          "mean_max_target_iou": 0.5946956745132331,
+          "kid_excess": 0.0019257410546140719,
+          "kid_teacher_reference": -0.003455152842910092,
+          "fid_teacher_reference": 176.99410772530155,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9691073115669537,
+          "paired_csr_transitions": {
+            "00": 16,
+            "01": 40,
+            "10": 1,
+            "11": 7
+          },
+          "paired_csr_difference": 0.609375,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0008639500010758638,
+              "remaining_mean": 0.001046390135935138
+            },
+            "denoise_seconds": {
+              "cold_first": 1.154774289112538,
+              "remaining_mean": 1.1547709646531277
+            },
+            "decode_seconds": {
+              "cold_first": 0.03380047995597124,
+              "remaining_mean": 0.03366059385284427
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.189437699969858,
+              "remaining_mean": 1.1894777975828639
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.06993282912299037,
+              "remaining_mean": 0.06918423241817408
+            }
+          },
+          "generation_seconds_mean": 1.1894771710576606
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.7291666666666666,
+          "std": 0.009021097956087904
+        },
+        "clip": {
+          "mean": 0.30477258563041687,
+          "std": 0.003706720871262135
+        },
+        "conditioning_clip": {
+          "mean": 0.31195792416110635,
+          "std": 0.003785037678681294
+        },
+        "kid_excess": {
+          "mean": 0.0029644496042084967,
+          "std": 0.000909846172696335
+        },
+        "clip_ratio": {
+          "mean": 0.9634065408905149,
+          "std": 0.013969363972105702
+        },
+        "generation_seconds_mean": {
+          "mean": 1.1859829457959374,
+          "std": 0.012548523094328348
+        },
+        "paired_csr_difference": {
+          "mean": 0.6041666666666666,
+          "std": 0.05487319662944135
+        },
+        "placement_iou_030": {
+          "mean": 0.8958333333333334,
+          "std": 0.009021097956087904
+        },
+        "placement_center": {
+          "mean": 0.9166666666666666,
+          "std": 0.018042195912175808
+        },
+        "mean_max_target_iou": {
+          "mean": 0.5800610788118762,
+          "std": 0.01291615645122273
+        },
+        "fid_teacher_reference": {
+          "mean": 179.2981034783395,
+          "std": 1.9953399698538474
+        },
+        "kid_teacher_reference": {
+          "mean": -0.0032791514007236935,
+          "std": 0.00015939890477138075
+        }
+      }
+    },
+    "reference": {
+      "complete": true,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.09375,
+          "csr_wilson95": [
+            0.04367825258519838,
+            0.18982879599645597
+          ],
+          "clip": 0.31216846173629165,
+          "conditioning_clip": 0.31216846173629165,
+          "placement_iou_030": 0.359375,
+          "placement_iou_030_wilson95": [
+            0.25288402291451745,
+            0.48179149390220904
+          ],
+          "placement_center": 0.53125,
+          "placement_center_wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ],
+          "mean_max_target_iou": 0.23697124752677906,
+          "kid_excess": -0.0060645312827514175,
+          "kid_teacher_reference": -0.012829346658957075,
+          "fid_teacher_reference": 0.0,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9844934288680003,
+          "paired_csr_transitions": {
+            "00": 51,
+            "01": 2,
+            "10": 7,
+            "11": 4
+          },
+          "paired_csr_difference": -0.078125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0007814920973032713,
+              "remaining_mean": 0.0010343064472729724
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8310888819396496,
+              "remaining_mean": 0.8425226201310695
+            },
+            "decode_seconds": {
+              "cold_first": 0.03346095513552427,
+              "remaining_mean": 0.035372158564213246
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8653314302209765,
+              "remaining_mean": 0.8789289756604131
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.06431268388405442,
+              "remaining_mean": 0.07518348024995436
+            }
+          },
+          "generation_seconds_mean": 0.8787165140129218
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.1875,
+          "csr_wilson95": [
+            0.11064643172948806,
+            0.29974360564101526
+          ],
+          "clip": 0.3127194084227085,
+          "conditioning_clip": 0.3127194084227085,
+          "placement_iou_030": 0.53125,
+          "placement_iou_030_wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ],
+          "placement_center": 0.625,
+          "placement_center_wilson95": [
+            0.502503786840045,
+            0.7333401982117536
+          ],
+          "mean_max_target_iou": 0.2967124614639805,
+          "kid_excess": -0.005760181136509335,
+          "kid_teacher_reference": -0.012345274877576085,
+          "fid_teacher_reference": 0.0,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9831733709630176,
+          "paired_csr_transitions": {
+            "00": 50,
+            "01": 9,
+            "10": 2,
+            "11": 3
+          },
+          "paired_csr_difference": 0.109375,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0010275030508637428,
+              "remaining_mean": 0.0012529230499196621
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8681123098358512,
+              "remaining_mean": 0.8592381733728366
+            },
+            "decode_seconds": {
+              "cold_first": 0.03587275184690952,
+              "remaining_mean": 0.03715898999426928
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.9050118098966777,
+              "remaining_mean": 0.8976496907934133
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.09089990006759763,
+              "remaining_mean": 0.08520884888010129
+            }
+          },
+          "generation_seconds_mean": 0.8977647239044018
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.203125,
+          "csr_wilson95": [
+            0.12273417819183653,
+            0.3171363573101416
+          ],
+          "clip": 0.31256410479545593,
+          "conditioning_clip": 0.31256410479545593,
+          "placement_iou_030": 0.453125,
+          "placement_iou_030_wilson95": [
+            0.3372944778061167,
+            0.5742640277994588
+          ],
+          "placement_center": 0.578125,
+          "placement_center_wilson95": [
+            0.456100315400829,
+            0.6913021752565451
+          ],
+          "mean_max_target_iou": 0.2920423303500953,
+          "kid_excess": -0.007422378218524095,
+          "kid_teacher_reference": -0.012803272116048259,
+          "fid_teacher_reference": 0.0,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9956655232480202,
+          "paired_csr_transitions": {
+            "00": 47,
+            "01": 9,
+            "10": 4,
+            "11": 4
+          },
+          "paired_csr_difference": 0.078125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0012802549172192812,
+              "remaining_mean": 0.001191565419532477
+            },
+            "denoise_seconds": {
+              "cold_first": 0.8591900558676571,
+              "remaining_mean": 0.8604325139599424
+            },
+            "decode_seconds": {
+              "cold_first": 0.03357713599689305,
+              "remaining_mean": 0.03357688405565799
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.8940474828705192,
+              "remaining_mean": 0.8952008463434934
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 0.0652387070003897,
+              "remaining_mean": 0.06677292591138255
+            }
+          },
+          "generation_seconds_mean": 0.8951828250392282
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.16145833333333334,
+          "std": 0.05915529526875285
+        },
+        "clip": {
+          "mean": 0.3124839916514854,
+          "std": 0.00028407595761709137
+        },
+        "conditioning_clip": {
+          "mean": 0.3124839916514854,
+          "std": 0.00028407595761709137
+        },
+        "kid_excess": {
+          "mean": -0.006415696879261616,
+          "std": 0.0008849930745457099
+        },
+        "clip_ratio": {
+          "mean": 0.987777441026346,
+          "std": 0.006863091072544905
+        },
+        "generation_seconds_mean": {
+          "mean": 0.8905546876521839,
+          "std": 0.010333117475984008
+        },
+        "paired_csr_difference": {
+          "mean": 0.036458333333333336,
+          "std": 0.10045469542700995
+        },
+        "placement_iou_030": {
+          "mean": 0.4479166666666667,
+          "std": 0.08605578980134534
+        },
+        "placement_center": {
+          "mean": 0.578125,
+          "std": 0.046875
+        },
+        "mean_max_target_iou": {
+          "mean": 0.2752420131136183,
+          "std": 0.03322560992829654
+        },
+        "fid_teacher_reference": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "kid_teacher_reference": {
+          "mean": -0.012659297884193807,
+          "std": 0.00027226422269718267
+        }
+      }
+    }
+  },
+  "limitation": "Development controls only; no matched-quality speedup or response-transfer claim."
+}

@@ -1,0 +1,344 @@
+{
+  "checked_utc": "2026-10-23T05:04:09.893267+00:00",
+  "git_commit": "e73f2a050f742c81212cc769ba84448c448bbb21",
+  "finding": "32G static per-core memory filter excludes general GPU hosts; all three matching accessible queue instances are disabled",
+  "matching_queue_instances": [
+    {
+      "name": "cds-gpu-pub@scc-711.scc.bu.edu",
+      "state": "d"
+    },
+    {
+      "name": "iris-gpu-pub@scc-303.scc.bu.edu",
+      "state": "d"
+    },
+    {
+      "name": "ivcbuyin-pub@scc-b01.scc.bu.edu",
+      "state": "d"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "8238963",
+      "role": "prepare",
+      "state": "qw",
+      "dependencies": [],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,mem_per_core=32G,gpus=1,nvlink=FALSE,gpu_memory=48G,h_rt=43200",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238964",
+      "role": "prepare-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238963"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,h_rt=43200,gpus=1,mem_per_core=32G,gpu_memory=48G,nvlink=FALSE",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238965",
+      "role": "controls",
+      "state": "qw",
+      "dependencies": [],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,h_rt=43200,gpus=1,mem_per_core=32G,gpu_memory=48G,nvlink=FALSE",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238966",
+      "role": "controls-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238965"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=43200,gpu_memory=48G,nvlink=FALSE,mem_per_core=32G,gpus=1,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238967",
+      "role": "presentation-teacher",
+      "state": "hqw",
+      "dependencies": [
+        "8238966"
+      ],
+      "dependencies_match": true,
+      "resources": "mem_per_core=8G,no_gpu=TRUE,h_rt=3600",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238968",
+      "role": "train-9601-tdm",
+      "state": "hqw",
+      "dependencies": [
+        "8238964",
+        "8238966"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,nvlink=FALSE,gpu_memory=48G,mem_per_core=32G,gpus=1,h_rt=43200",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238969",
+      "role": "train-9601-tdm-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238968"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=43200,mem_per_core=32G,gpus=1,gpu_memory=48G,nvlink=FALSE,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238970",
+      "role": "train-9601-gad",
+      "state": "hqw",
+      "dependencies": [
+        "8238964",
+        "8238966"
+      ],
+      "dependencies_match": true,
+      "resources": "gpus=1,mem_per_core=32G,nvlink=FALSE,gpu_memory=48G,h_rt=43200,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238971",
+      "role": "train-9601-gad-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238970"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=43200,mem_per_core=32G,gpus=1,gpu_memory=48G,nvlink=FALSE,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238972",
+      "role": "train-9613-tdm",
+      "state": "hqw",
+      "dependencies": [
+        "8238969"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,gpus=1,mem_per_core=32G,nvlink=FALSE,gpu_memory=48G,h_rt=43200",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238973",
+      "role": "train-9613-tdm-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238972"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,h_rt=43200,mem_per_core=32G,gpus=1,gpu_memory=48G,nvlink=FALSE",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238975",
+      "role": "train-9613-gad",
+      "state": "hqw",
+      "dependencies": [
+        "8238971"
+      ],
+      "dependencies_match": true,
+      "resources": "nvlink=FALSE,mem_per_core=32G,gpu_memory=48G,gpus=1,h_rt=43200,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238976",
+      "role": "train-9613-gad-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238975"
+      ],
+      "dependencies_match": true,
+      "resources": "mem_per_core=32G,nvlink=FALSE,gpu_memory=48G,gpu_compute_capability=3.5,h_rt=43200,gpus=1",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238977",
+      "role": "train-9623-tdm",
+      "state": "hqw",
+      "dependencies": [
+        "8238973"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_memory=48G,mem_per_core=32G,nvlink=FALSE,gpu_compute_capability=3.5,gpus=1,h_rt=43200",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238978",
+      "role": "train-9623-tdm-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238977"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=43200,gpu_memory=48G,nvlink=FALSE,mem_per_core=32G,gpus=1,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238979",
+      "role": "train-9623-gad",
+      "state": "hqw",
+      "dependencies": [
+        "8238976"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_compute_capability=3.5,h_rt=43200,gpu_memory=48G,nvlink=FALSE,gpus=1,mem_per_core=32G",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238980",
+      "role": "train-9623-gad-continue",
+      "state": "hqw",
+      "dependencies": [
+        "8238979"
+      ],
+      "dependencies_match": true,
+      "resources": "gpu_memory=48G,nvlink=FALSE,mem_per_core=32G,h_rt=43200,gpus=1,gpu_compute_capability=3.5",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238981",
+      "role": "report",
+      "state": "hqw",
+      "dependencies": [
+        "8238978",
+        "8238980"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=3600,mem_per_core=8G,no_gpu=TRUE",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    },
+    {
+      "job_id": "8238982",
+      "role": "presentation-final",
+      "state": "hqw",
+      "dependencies": [
+        "8238981"
+      ],
+      "dependencies_match": true,
+      "resources": "h_rt=3600,no_gpu=TRUE,mem_per_core=8G",
+      "parallel_environment": "omp range: 2",
+      "project": "cs505am",
+      "mail_options": "abe",
+      "mail_list": "dbeeby@bu.edu",
+      "script_exists": true,
+      "script_hash_matches": true
+    }
+  ],
+  "counts": {
+    "hqw": 17,
+    "qw": 2
+  },
+  "execution_checkout_clean": true,
+  "execution_commit_matches": true,
+  "runtime_paths_exist": {
+    ".venv-t2i/bin/python": true,
+    "data": true,
+    "results": true,
+    "runs": true,
+    "third_party": true
+  },
+  "output_root_exists": false,
+  "free_storage_gib": 6169.33,
+  "scheduler_changes": false,
+  "remaining_unverified": [
+    "Actual CUDA memory fit, CUDA resume, throughput and scientific outputs; no jobs have started.",
+    "Corrected resource request not applied or GPU-tested."
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "checked_utc": "2026-10-26T15:48:04.812109+00:00",
+  "attempt": 2,
+  "counts": {
+    "completed": 11,
+    "running": 1,
+    "waiting_for_dependencies": 7
+  },
+  "jobs": [
+    {
+      "job_id": "8256978",
+      "role": "prepare",
+      "status": "completed",
+      "start_utc": "2026-10-23T05:41:08+00:00",
+      "end_utc": "2026-10-23T09:47:51+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-505.scc.bu.edu",
+      "actual_runtime_seconds": 14803.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256979",
+      "role": "prepare-continue",
+      "status": "completed",
+      "start_utc": "2026-10-23T09:48:36+00:00",
+      "end_utc": "2026-10-23T14:15:45+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-512.scc.bu.edu",
+      "actual_runtime_seconds": 16029.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256980",
+      "role": "controls",
+      "status": "completed",
+      "start_utc": "2026-10-23T14:16:24+00:00",
+      "end_utc": "2026-10-23T14:37:56+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-509.scc.bu.edu",
+      "actual_runtime_seconds": 1292.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256981",
+      "role": "controls-continue",
+      "status": "completed",
+      "start_utc": "2026-10-23T14:38:15+00:00",
+      "end_utc": "2026-10-23T14:38:50+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-509.scc.bu.edu",
+      "actual_runtime_seconds": 35.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256982",
+      "role": "presentation-teacher",
+      "status": "completed",
+      "start_utc": "2026-10-23T14:40:31+00:00",
+      "end_utc": "2026-10-23T14:40:59+00:00",
+      "gpu": null,
+      "hostname": "scc-pi1.scc.bu.edu",
+      "actual_runtime_seconds": 28.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256983",
+      "role": "train-9601-tdm",
+      "status": "completed",
+      "start_utc": "2026-10-23T14:46:27+00:00",
+      "end_utc": "2026-10-24T09:24:52+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-502.scc.bu.edu",
+      "actual_runtime_seconds": 67105.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256984",
+      "role": "train-9601-tdm-continue",
+      "status": "completed",
+      "start_utc": "2026-10-24T09:27:13+00:00",
+      "end_utc": "2026-10-24T10:36:07+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-505.scc.bu.edu",
+      "actual_runtime_seconds": 4134.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256985",
+      "role": "train-9601-gad",
+      "status": "completed",
+      "start_utc": "2026-10-24T10:38:36+00:00",
+      "end_utc": "2026-10-25T04:57:25+00:00",
+      "gpu": "NVIDIA L40S",
+      "hostname": "scc-501.scc.bu.edu",
+      "actual_runtime_seconds": 65929.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256986",
+      "role": "train-9601-gad-continue",
+      "status": "completed",
+      "start_utc": "2026-10-25T05:01:44+00:00",
+      "end_utc": "2026-10-25T06:15:51+00:00",
+      "gpu": "NVIDIA A40",
+      "hostname": "scc-217.scc.bu.edu",
+      "actual_runtime_seconds": 4447.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256987",
+      "role": "train-9613-tdm",
+      "status": "completed",
+      "start_utc": "2026-10-25T06:20:11+00:00",
+      "end_utc": "2026-10-26T04:07:13+00:00",
+      "gpu": "NVIDIA A40",
+      "hostname": "scc-217.scc.bu.edu",
+      "actual_runtime_seconds": 78422.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256988",
+      "role": "train-9613-tdm-continue",
+      "status": "completed",
+      "start_utc": "2026-10-26T04:08:52+00:00",
+      "end_utc": "2026-10-26T05:18:02+00:00",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "hostname": "scc-212.scc.bu.edu",
+      "actual_runtime_seconds": 4150.0,
+      "exit_status": 0
+    },
+    {
+      "job_id": "8256989",
+      "role": "train-9613-gad",
+      "status": "running",
+      "start_utc": "2026-10-26T05:20:06+00:00",
+      "end_utc": null,
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "hostname": "scc-212",
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256990",
+      "role": "train-9613-gad-continue",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256991",
+      "role": "train-9623-tdm",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256992",
+      "role": "train-9623-tdm-continue",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256993",
+      "role": "train-9623-gad",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256994",
+      "role": "train-9623-gad-continue",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256995",
+      "role": "report",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    },
+    {
+      "job_id": "8256996",
+      "role": "presentation-final",
+      "status": "waiting_for_dependencies",
+      "start_utc": null,
+      "end_utc": null,
+      "gpu": null,
+      "hostname": null,
+      "actual_runtime_seconds": null,
+      "exit_status": null
+    }
+  ],
+  "accounting": {
+    "8256984": {
+      "jobnumber": "8256984",
+      "hostname": "scc-505.scc.bu.edu",
+      "start_time": "Sat Oct 24 05:27:13 2026",
+      "end_time": "Sat Oct 24 06:36:07 2026",
+      "failed": "0",
+      "exit_status": "0",
+      "ru_wallclock": "4134",
+      "maxvmem": "36.366G"
+    },
+    "8256985": {
+      "jobnumber": "8256985",
+      "hostname": "scc-501.scc.bu.edu",
+      "start_time": "Sat Oct 24 06:38:36 2026",
+      "end_time": "Sun Oct 25 00:57:25 2026",
+      "failed": "0",
+      "exit_status": "0",
+      "ru_wallclock": "65929",
+      "maxvmem": "95.251G"
+    },
+    "8256986": {
+      "jobnumber": "8256986",
+      "hostname": "scc-217.scc.bu.edu",
+      "start_time": "Sun Oct 25 01:01:44 2026",
+      "end_time": "Sun Oct 25 02:15:51 2026",
+      "failed": "0",
+      "exit_status": "0",
+      "ru_wallclock": "4447",
+      "maxvmem": "35.582G"
+    },
+    "8256987": {
+      "jobnumber": "8256987",
+      "hostname": "scc-217.scc.bu.edu",
+      "start_time": "Sun Oct 25 02:20:11 2026",
+      "end_time": "Mon Oct 26 00:07:13 2026",
+      "failed": "0",
+      "exit_status": "0",
+      "ru_wallclock": "78422",
+      "maxvmem": "87.031G"
+    },
+    "8256988": {
+      "jobnumber": "8256988",
+      "hostname": "scc-212.scc.bu.edu",
+      "start_time": "Mon Oct 26 00:08:52 2026",
+      "end_time": "Mon Oct 26 01:18:02 2026",
+      "failed": "0",
+      "exit_status": "0",
+      "ru_wallclock": "4150",
+      "maxvmem": "35.001G"
+    }
+  },
+  "students": [
+    {
+      "seed": 9601,
+      "arm": "tdm",
+      "status": "completed",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA L40S",
+      "start_utc": "2026-10-23T19:57:23.632213+00:00",
+      "end_utc": "2026-10-24T09:22:42.134488+00:00",
+      "last_saved_attempt": 2000,
+      "mean_seconds_per_iteration": 21.60393640738656,
+      "checkpoint_file_exists": true,
+      "evaluation_status": "completed"
+    },
+    {
+      "seed": 9601,
+      "arm": "gad",
+      "status": "completed",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1996,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA L40S",
+      "start_utc": "2026-10-24T13:32:16.218768+00:00",
+      "end_utc": "2026-10-25T04:54:41.182612+00:00",
+      "last_saved_attempt": 2000,
+      "mean_seconds_per_iteration": 26.73322304055028,
+      "checkpoint_file_exists": true,
+      "evaluation_status": "completed"
+    },
+    {
+      "seed": 9613,
+      "arm": "tdm",
+      "status": "completed",
+      "attempted_iterations": 2000,
+      "student_applied_updates": 1997,
+      "fake_applied_updates": 2000,
+      "gpu": "NVIDIA A40",
+      "start_utc": "2026-10-25T11:35:52.803275+00:00",
+      "end_utc": "2026-10-26T04:06:06.572929+00:00",
+      "last_saved_attempt": 2000,
+      "mean_seconds_per_iteration": 27.35007552420418,
+      "checkpoint_file_exists": true,
+      "evaluation_status": "completed"
+    },
+    {
+      "seed": 9613,
+      "arm": "gad",
+      "status": "running",
+      "attempted_iterations": null,
+      "student_applied_updates": null,
+      "fake_applied_updates": null,
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "start_utc": "2026-10-26T08:37:21.576352+00:00",
+      "end_utc": null,
+      "last_saved_attempt": 1124,
+      "mean_seconds_per_iteration": 19.628810815496912,
+      "checkpoint_file_exists": true
+    },
+    {
+      "seed": 9623,
+      "arm": "tdm",
+      "status": "not_started"
+    },
+    {
+      "seed": 9623,
+      "arm": "gad",
+      "status": "not_started"
+    }
+  ],
+  "active_remaining_training_hours_estimate": 4.776343965104249,
+  "estimate_limitation": "Saved timing can lag live progress; excludes checkpoint/evaluation overhead.",
+  "scheduler_changed": false,
+  "logs_monitored": false
+}

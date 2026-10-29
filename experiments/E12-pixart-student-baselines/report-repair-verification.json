@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-10-29T04:24:29.112809+00:00",
+  "full_suite": {
+    "passed": 249,
+    "seconds": 107.39,
+    "log": "results/E12-report-repair/full-suite-final.log"
+  },
+  "roundtrip_tests": "Initial3RED missing APIs/strictcomparison\u219213focusedGREEN;renderer2RED\u21925GREEN;review fixes3FAIL+1ERROR\u2192fullsuiteGREEN.",
+  "review": "Fresh reviewer3Important(output symlink preservation,negative outcome wording,teacher controls completeness) fixed with regression tests; allocation provenance note also fixed.",
+  "smoke": "Tiny checkpoint mmap/hash/mismatch fixtures and saved-only build fixture in full suite; model/evaluator constructors forbidden in fixture.",
+  "static": "Ruff format/default/ANN(ignore existing dynamicAny401),diff checks pass; full type checker unavailable,no dependencies added.",
+  "earlier_files_byte_identical": 182,
+  "scientific_gates_unchanged": true,
+  "model_calls": 0,
+  "recorded_absolute_paths": "Actual run recorded12 source paths inside immutable checkout. Boundary-normalizing regression RED\u2192GREEN; outside/parent escapes still rejected.",
+  "actual_rebuild": {
+    "status": "completed",
+    "report": "results/E12-pixart-student-baselines/report-repaired/report.json",
+    "manifest_sha256": "0afd5aa5a75eab4a70c84fc47dcf39ba27be554c28687f2073d2b92f0a4741c5",
+    "repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
+    "input_records_verified": 2760,
+    "checkpoints_validated": 6,
+    "all_output_hashes_verified": true,
+    "all_input_reference_hashes_unchanged": true,
+    "original_reports_preserved": true,
+    "model_calls": 0,
+    "eligibility": {
+      "tdm": true,
+      "gad": true
+    }
+  }
+}

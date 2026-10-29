@@ -1,0 +1,47 @@
+{
+  "checked_utc": "2026-10-23T05:37:49.968687+00:00",
+  "registered_commit": "8d54d84",
+  "full_suite": {
+    "passed": 237,
+    "seconds": 105.87,
+    "log": "results/E12-verification/approved-metrics-full-20261023.log"
+  },
+  "additional_submission_recovery_tests": 2,
+  "smoke": {
+    "status": "cpu_fixture_passed",
+    "images": 10,
+    "iterations": 4,
+    "resume_verified": true,
+    "cache_idempotency": true,
+    "real_models_called": false,
+    "real_data_read": false
+  },
+  "scc_validation_only": {
+    "run_e12_scc.sh": {
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c"
+    },
+    "run_e12_report_scc.sh": {
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "sha256": "d0da321094763ef82919bd02b8a633af16807c3d7a2ccd382be428f211b2fb85"
+    },
+    "run_e12_presentation_scc.sh": {
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95"
+    }
+  },
+  "earlier_files_unchanged_from_registration": 182,
+  "project_quota_report": {
+    "project": "/projectnb/cs505am",
+    "quota_GB": 13000,
+    "usage_GB": 6930.67,
+    "files": 3781804
+  },
+  "static": "Ruff format/default/ANN(excluding existing dynamic Any ANN401),shell syntax,diff checks pass; full type checker unavailable",
+  "review": "Fresh read-only review no Critical/Important metric defects; missing-score helper clarified with RED\u2192GREEN regression and full237 suite.",
+  "scope": "IoU0.30/center plus retained0.50; actual detector records; teacher-relative torchvision-feature FID and raw/excessKID; existing quality gates unchanged",
+  "gpu_validation": "Pending actual SCC GPU preflight: CUDA/48GB fit/resume/throughput not proven by CPU fixtures."
+}

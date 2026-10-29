@@ -1,0 +1,120 @@
+{
+  "checked_utc": "2026-10-23T05:19:52.607732+00:00",
+  "registration_commit": "863f631",
+  "status": "verified_ready_for_replacement_submission",
+  "full_suite": {
+    "passed": 231,
+    "seconds": 113.222,
+    "command": "PYTHONPATH=src MPLCONFIGDIR=/tmp/grmd-e12-mpl .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module unittest -- discover -s tests -v",
+    "log": "/tmp/e12-scheduling-full.log"
+  },
+  "focused_tests": 6,
+  "smoke": {
+    "status": "cpu_fixture_passed",
+    "real_models_called": false,
+    "real_data_read": false,
+    "images": 10,
+    "iterations": 4,
+    "resume_verified": true,
+    "cache_idempotency": true
+  },
+  "scc_validation_only": {
+    "run_e12_scc.sh": {
+      "mode": "validation only; no job submitted",
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "script_sha256": "0fca16dbce36b95bc6c0079d7651731b6318c52881862a78d1cdb71f0796300c"
+    },
+    "run_e12_report_scc.sh": {
+      "mode": "validation only; no job submitted",
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "script_sha256": "d0da321094763ef82919bd02b8a633af16807c3d7a2ccd382be428f211b2fb85"
+    },
+    "run_e12_presentation_scc.sh": {
+      "mode": "validation only; no job submitted",
+      "stdout": "verification: found suitable queue(s)\n",
+      "stderr": "",
+      "script_sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95"
+    }
+  },
+  "matching_general_queues": [
+    {
+      "name": "l40s@scc-501.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-502.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-503.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-504.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-505.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-506.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-510.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-511.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-512.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "l40s@scc-513.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "h200@scc-704.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "h200@scc-705.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "h200@scc-a03.scc.bu.edu",
+      "state": ""
+    },
+    {
+      "name": "h200@scc-a04.scc.bu.edu",
+      "state": ""
+    }
+  ],
+  "numeric_workers": 2,
+  "max_serial_allocated_cores": 8,
+  "gpu_slot_hours": 48,
+  "soft_stop_seconds": 168300,
+  "gpu_host_memory_gib": 64,
+  "review": "Independent read-only review found no Critical or Important scheduling defects; minor test/documentation gaps noted in report.",
+  "type_checker": "mypy/pyright unavailable; no dependencies added. Ruff/default and ANN excluding existing dynamic-Any rule passed.",
+  "pending": null,
+  "earlier_files_unchanged_from_scheduling_base": {
+    "commit": "863f631",
+    "count": 182,
+    "all_match": true,
+    "preexisting_presentation_differences_from_original_E12_verification": [
+      "experiments/E11-pixart-window-response/explainer-manifest.json",
+      "experiments/E11-pixart-window-response/explainer.html",
+      "experiments/E11-pixart-window-response/make_explainer.py"
+    ],
+    "note": "Original pre-presentation verification includes viewer artifacts later intentionally changed in earlier commits. Scheduling base comparison is the relevant unchanged-code check."
+  },
+  "metric_registration_commit": "8d54d84",
+  "metric_verification": "experiments/E12-pixart-student-baselines/metric-verification.json"
+}

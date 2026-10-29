@@ -1,0 +1,504 @@
+{
+  "metric_protocol": {
+    "placement_primary": "correct category, confidence>=0.30, IoU>=0.30",
+    "placement_center": "correct category, confidence>=0.30, clipped box center in target (inclusive)",
+    "placement_comparison": "original csr: correct category, confidence>=0.30, IoU>=0.50",
+    "reference": "independent-noise teacher",
+    "feature_extractor": "frozen torchvision Inception-v3 ImageNet avgpool2048; same preprocessing as E10 KID",
+    "fid_definition": "FP64 empirical Gaussian Frechet distance; unbiased covariance, low-rank SVD",
+    "scope": "teacher-relative distribution comparison; not real-image realism or canonical published FID",
+    "uncertainty": "per-seed distances and mean/sample std; small development sample, descriptive only"
+  },
+  "status": "completed",
+  "methods": {
+    "tdm": {
+      "complete": true,
+      "eligible_baseline": true,
+      "pooled_clip_ratio": 0.9950398138750738,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.25,
+          "csr_wilson95": [
+            0.16014926530970577,
+            0.36816276458669694
+          ],
+          "clip": 0.3173008654266596,
+          "conditioning_clip": 0.3173008654266596,
+          "placement_iou_030": 0.46875,
+          "placement_iou_030_wilson95": [
+            0.35175987425176036,
+            0.5892791294852899
+          ],
+          "placement_center": 0.5625,
+          "placement_center_wilson95": [
+            0.4408620895699301,
+            0.6770599029559693
+          ],
+          "mean_max_target_iou": 0.28715107867127015,
+          "kid_excess": 0.004191793523320442,
+          "kid_teacher_reference": -0.0025730218528852156,
+          "fid_teacher_reference": 166.65296088698076,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 1.0006796178230317,
+          "paired_csr_transitions": {
+            "00": 46,
+            "01": 7,
+            "10": 2,
+            "11": 9
+          },
+          "paired_csr_difference": 0.078125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.00624242308549583,
+              "remaining_mean": 0.0004659959388571599
+            },
+            "denoise_seconds": {
+              "cold_first": 0.46136432979255915,
+              "remaining_mean": 0.1032064753835873
+            },
+            "decode_seconds": {
+              "cold_first": 0.6170425859745592,
+              "remaining_mean": 0.03400716751754757
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.0846487889066339,
+              "remaining_mean": 0.13767959121319037
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 2.1755300648510456,
+              "remaining_mean": 0.06739696640417808
+            }
+          },
+          "generation_seconds_mean": 0.15247598492715042,
+          "model_seed": 9601,
+          "status": "validated"
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.171875,
+          "csr_wilson95": [
+            0.09877742301244645,
+            0.282132116226582
+          ],
+          "clip": 0.31433823774568737,
+          "conditioning_clip": 0.31433823774568737,
+          "placement_iou_030": 0.40625,
+          "placement_iou_030_wilson95": [
+            0.2945690924971961,
+            0.5285479187139549
+          ],
+          "placement_center": 0.578125,
+          "placement_center_wilson95": [
+            0.456100315400829,
+            0.6913021752565451
+          ],
+          "mean_max_target_iou": 0.2600734813942713,
+          "kid_excess": 0.001658170482224719,
+          "kid_teacher_reference": -0.004926923258842031,
+          "fid_teacher_reference": 142.63702447403352,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9882628852036416,
+          "paired_csr_transitions": {
+            "00": 52,
+            "01": 7,
+            "10": 1,
+            "11": 4
+          },
+          "paired_csr_difference": 0.09375,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.0012384940055198967,
+              "remaining_mean": 0.0006011301108325521
+            },
+            "denoise_seconds": {
+              "cold_first": 0.4234447159979027,
+              "remaining_mean": 0.158917426731297
+            },
+            "decode_seconds": {
+              "cold_first": 0.3736810959962895,
+              "remaining_mean": 0.059679826110599576
+            },
+            "end_to_end_seconds": {
+              "cold_first": 0.7983636790013406,
+              "remaining_mean": 0.21919823500040422
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 3.0934380700055044,
+              "remaining_mean": 0.09592814755506836
+            }
+          },
+          "generation_seconds_mean": 0.22824769506291887,
+          "model_seed": 9613,
+          "status": "validated"
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.15625,
+          "csr_wilson95": [
+            0.08714842338206585,
+            0.2642806177254878
+          ],
+          "clip": 0.3127349275164306,
+          "conditioning_clip": 0.3127349275164306,
+          "placement_iou_030": 0.53125,
+          "placement_iou_030_wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ],
+          "placement_center": 0.640625,
+          "placement_center_wilson95": [
+            0.518208506097791,
+            0.7471159770854825
+          ],
+          "mean_max_target_iou": 0.29971715005576327,
+          "kid_excess": 0.0010373667757601623,
+          "kid_teacher_reference": -0.0043435271217640015,
+          "fid_teacher_reference": 142.94102927194336,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9962096749636281,
+          "paired_csr_transitions": {
+            "00": 51,
+            "01": 5,
+            "10": 3,
+            "11": 5
+          },
+          "paired_csr_difference": 0.03125,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.06679894699482247,
+              "remaining_mean": 0.0006555996826916401
+            },
+            "denoise_seconds": {
+              "cold_first": 1.2323019840114284,
+              "remaining_mean": 0.16696553709611872
+            },
+            "decode_seconds": {
+              "cold_first": 0.7010934930003714,
+              "remaining_mean": 0.04009379769836198
+            },
+            "end_to_end_seconds": {
+              "cold_first": 2.0001936909975484,
+              "remaining_mean": 0.2077146749670935
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 1.8436326159862801,
+              "remaining_mean": 0.09895830984146053
+            }
+          },
+          "generation_seconds_mean": 0.23572215959256937,
+          "model_seed": 9623,
+          "status": "validated"
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.19270833333333334,
+          "std": 0.05022734771350497
+        },
+        "clip": {
+          "mean": 0.3147913435629259,
+          "std": 0.002316446828923133
+        },
+        "kid_excess": {
+          "mean": 0.0022957769271017745,
+          "std": 0.001671080043068703
+        },
+        "generation_seconds_mean": {
+          "mean": 0.20548194652754623,
+          "std": 0.04605638803562679
+        },
+        "clip_ratio": {
+          "mean": 0.9950507259967671,
+          "std": 0.006288973228293936
+        },
+        "placement_iou_030": {
+          "mean": 0.46875,
+          "std": 0.0625
+        },
+        "placement_center": {
+          "mean": 0.59375,
+          "std": 0.04133986423538423
+        },
+        "mean_max_target_iou": {
+          "mean": 0.2823139033737682,
+          "std": 0.020259659791803334
+        },
+        "fid_teacher_reference": {
+          "mean": 150.7436715443192,
+          "std": 13.778687175151386
+        },
+        "kid_teacher_reference": {
+          "mean": -0.003947824077830416,
+          "std": 0.0012258256937571087
+        }
+      }
+    },
+    "gad": {
+      "complete": true,
+      "eligible_baseline": true,
+      "pooled_clip_ratio": 0.9909814874893546,
+      "per_seed": [
+        {
+          "seed": 9203,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.171875,
+          "csr_wilson95": [
+            0.09877742301244645,
+            0.282132116226582
+          ],
+          "clip": 0.31327521428465843,
+          "conditioning_clip": 0.31327521428465843,
+          "placement_iou_030": 0.4375,
+          "placement_iou_030_wilson95": [
+            0.3229400970440308,
+            0.5591379104300699
+          ],
+          "placement_center": 0.53125,
+          "placement_center_wilson95": [
+            0.41072087051471007,
+            0.6482401257482395
+          ],
+          "mean_max_target_iou": 0.26744423518874016,
+          "kid_excess": 0.003089528280932896,
+          "kid_teacher_reference": -0.003675287095272761,
+          "fid_teacher_reference": 158.45929427573344,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9879838218602638,
+          "paired_csr_transitions": {
+            "00": 49,
+            "01": 4,
+            "10": 4,
+            "11": 7
+          },
+          "paired_csr_difference": 0.0,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.06305216997861862,
+              "remaining_mean": 0.000653179476983727
+            },
+            "denoise_seconds": {
+              "cold_first": 1.3861641460098326,
+              "remaining_mean": 0.1018857691263307
+            },
+            "decode_seconds": {
+              "cold_first": 0.3283720029867254,
+              "remaining_mean": 0.03394584568210005
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.777587822987698,
+              "remaining_mean": 0.13648473044824122
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 2.108954324037768,
+              "remaining_mean": 0.06654467377608406
+            }
+          },
+          "generation_seconds_mean": 0.16212696626917023,
+          "model_seed": 9601,
+          "status": "validated"
+        },
+        {
+          "seed": 9209,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.125,
+          "csr_wilson95": [
+            0.06472242663330453,
+            0.22774561821129946
+          ],
+          "clip": 0.3140805989969522,
+          "conditioning_clip": 0.3140805989969522,
+          "placement_iou_030": 0.40625,
+          "placement_iou_030_wilson95": [
+            0.2945690924971961,
+            0.5285479187139549
+          ],
+          "placement_center": 0.578125,
+          "placement_center_wilson95": [
+            0.456100315400829,
+            0.6913021752565451
+          ],
+          "mean_max_target_iou": 0.25988170610895983,
+          "kid_excess": 0.0026556425349979484,
+          "kid_teacher_reference": -0.003929451206068801,
+          "fid_teacher_reference": 148.63720935068923,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9874528825294798,
+          "paired_csr_transitions": {
+            "00": 56,
+            "01": 3,
+            "10": 0,
+            "11": 5
+          },
+          "paired_csr_difference": 0.046875,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.02093724298174493,
+              "remaining_mean": 0.0006602916802789661
+            },
+            "denoise_seconds": {
+              "cold_first": 0.5486910600156989,
+              "remaining_mean": 0.16520098876115674
+            },
+            "decode_seconds": {
+              "cold_first": 0.5933882270182949,
+              "remaining_mean": 0.040204256618698496
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.163015710975742,
+              "remaining_mean": 0.20606539325210235
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 2.5056326760095544,
+              "remaining_mean": 0.09894448311238122
+            }
+          },
+          "generation_seconds_mean": 0.22101774196653423,
+          "model_seed": 9613,
+          "status": "validated"
+        },
+        {
+          "seed": 9221,
+          "requested": 64,
+          "failures": 0,
+          "complete": true,
+          "csr": 0.171875,
+          "csr_wilson95": [
+            0.09877742301244645,
+            0.282132116226582
+          ],
+          "clip": 0.3131665342953056,
+          "conditioning_clip": 0.3131665342953056,
+          "placement_iou_030": 0.515625,
+          "placement_iou_030_wilson95": [
+            0.39581601478580125,
+            0.6336644833456737
+          ],
+          "placement_center": 0.625,
+          "placement_center_wilson95": [
+            0.502503786840045,
+            0.7333401982117536
+          ],
+          "mean_max_target_iou": 0.30209468297786757,
+          "kid_excess": 0.0034427787355459927,
+          "kid_teacher_reference": -0.0019381151619781711,
+          "fid_teacher_reference": 165.2405022602899,
+          "distribution_feature_dimension": 2048,
+          "clip_ratio": 0.9975845480943966,
+          "paired_csr_transitions": {
+            "00": 51,
+            "01": 5,
+            "10": 2,
+            "11": 6
+          },
+          "paired_csr_difference": 0.046875,
+          "timing": {
+            "retrieval_seconds": {
+              "cold_first": 0.03950121300294995,
+              "remaining_mean": 0.0007098904249095727
+            },
+            "denoise_seconds": {
+              "cold_first": 0.6869386560283601,
+              "remaining_mean": 0.1045792899149958
+            },
+            "decode_seconds": {
+              "cold_first": 0.8141297830152325,
+              "remaining_mean": 0.03365750636975651
+            },
+            "end_to_end_seconds": {
+              "cold_first": 1.5405694390065037,
+              "remaining_mean": 0.1389466734244562
+            },
+            "trace_overhead_seconds": {
+              "cold_first": 0.0,
+              "remaining_mean": 0.0
+            },
+            "evaluation_seconds": {
+              "cold_first": 2.776067705010064,
+              "remaining_mean": 0.06743411618905763
+            }
+          },
+          "generation_seconds_mean": 0.1608470291366757,
+          "model_seed": 9623,
+          "status": "validated"
+        }
+      ],
+      "statistics": {
+        "csr": {
+          "mean": 0.15625,
+          "std": 0.027063293868263706
+        },
+        "clip": {
+          "mean": 0.3135074491923054,
+          "std": 0.0004993279072377243
+        },
+        "kid_excess": {
+          "mean": 0.0030626498504922792,
+          "std": 0.000394255864979224
+        },
+        "generation_seconds_mean": {
+          "mean": 0.18133057912412673,
+          "std": 0.03437604879310031
+        },
+        "clip_ratio": {
+          "mean": 0.9910070841613802,
+          "std": 0.005702433514372879
+        },
+        "placement_iou_030": {
+          "mean": 0.453125,
+          "std": 0.05633673867912483
+        },
+        "placement_center": {
+          "mean": 0.578125,
+          "std": 0.046875
+        },
+        "mean_max_target_iou": {
+          "mean": 0.2764735414251892,
+          "std": 0.022508445800797038
+        },
+        "fid_teacher_reference": {
+          "mean": 157.44566862890417,
+          "std": 8.347928579859285
+        },
+        "kid_teacher_reference": {
+          "mean": -0.0031809511544399114,
+          "std": 0.0010838038692138694
+        }
+      }
+    }
+  },
+  "scientific_scope": "Independent baseline evidence; no ours-equipped student,confirmation or acceleration claim."
+}

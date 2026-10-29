@@ -1,0 +1,146 @@
+{
+  "unit_integrity": "passed",
+  "saved_report_sha_integrity": "passed",
+  "differences": [
+    {
+      "path": "/methods/original/per_seed/0/kid_teacher_reference",
+      "kind": "float",
+      "saved": -0.006764815376205657,
+      "recomputed": -0.006764815376206101,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/original/per_seed/2/kid_teacher_reference",
+      "kind": "float",
+      "saved": -0.005380893897524164,
+      "recomputed": -0.005380893897524608,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/original/statistics/kid_teacher_reference/mean",
+      "kind": "float",
+      "saved": -0.006243601004932191,
+      "recomputed": -0.006243601004932486,
+      "abs_difference": 2.957703526540456e-16
+    },
+    {
+      "path": "/methods/original/statistics/kid_teacher_reference/std",
+      "kind": "float",
+      "saved": 0.0007525108845814084,
+      "recomputed": 0.0007525108845813077,
+      "abs_difference": 1.0072238182390336e-16
+    },
+    {
+      "path": "/methods/spatial/per_seed/0/kid_excess",
+      "kind": "float",
+      "saved": 4.2374581445958626e-05,
+      "recomputed": 4.2374581446402715e-05,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/spatial/per_seed/2/kid_excess",
+      "kind": "float",
+      "saved": -0.0012309779916521713,
+      "recomputed": -0.0012309779916517272,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/spatial/statistics/kid_excess/mean",
+      "kind": "float",
+      "saved": 4.857775644066346e-05,
+      "recomputed": 4.857775644095952e-05,
+      "abs_difference": 2.960617319879011e-16
+    },
+    {
+      "path": "/methods/spatial/statistics/kid_excess/std",
+      "kind": "float",
+      "saved": 0.0012826685854414339,
+      "recomputed": 0.0012826685854412114,
+      "abs_difference": 2.224782857940255e-16
+    },
+    {
+      "path": "/methods/original_guided/per_seed/0/kid_excess",
+      "kind": "float",
+      "saved": 0.004033888311171019,
+      "recomputed": 0.004033888311171463,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/original_guided/per_seed/2/kid_excess",
+      "kind": "float",
+      "saved": 0.0009155236363924679,
+      "recomputed": 0.000915523636392912,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/original_guided/statistics/kid_excess/mean",
+      "kind": "float",
+      "saved": 0.002573608215201991,
+      "recomputed": 0.0025736082152022868,
+      "abs_difference": 2.957703526540456e-16
+    },
+    {
+      "path": "/methods/original_guided/statistics/kid_excess/std",
+      "kind": "float",
+      "saved": 0.001568564477890702,
+      "recomputed": 0.0015685644778906742,
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "path": "/methods/spatial_guided/per_seed/0/kid_excess",
+      "kind": "float",
+      "saved": 0.0036203083467705177,
+      "recomputed": 0.003620308346770962,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/spatial_guided/per_seed/2/kid_excess",
+      "kind": "float",
+      "saved": 0.0019257410546140719,
+      "recomputed": 0.001925741054614516,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/spatial_guided/statistics/kid_excess/mean",
+      "kind": "float",
+      "saved": 0.0029644496042084967,
+      "recomputed": 0.002964449604208793,
+      "abs_difference": 2.962040335230398e-16
+    },
+    {
+      "path": "/methods/spatial_guided/statistics/kid_excess/std",
+      "kind": "float",
+      "saved": 0.000909846172696335,
+      "recomputed": 0.0009098461726962416,
+      "abs_difference": 9.334980705100193e-17
+    },
+    {
+      "path": "/methods/reference/per_seed/0/kid_excess",
+      "kind": "float",
+      "saved": -0.0060645312827514175,
+      "recomputed": -0.006064531282750973,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/reference/per_seed/2/kid_excess",
+      "kind": "float",
+      "saved": -0.007422378218524095,
+      "recomputed": -0.007422378218523651,
+      "abs_difference": 4.440892098500626e-16
+    },
+    {
+      "path": "/methods/reference/statistics/kid_excess/mean",
+      "kind": "float",
+      "saved": -0.006415696879261616,
+      "recomputed": -0.006415696879261319,
+      "abs_difference": 2.96637714392034e-16
+    },
+    {
+      "path": "/methods/reference/statistics/kid_excess/std",
+      "kind": "float",
+      "saved": 0.0008849930745457099,
+      "recomputed": 0.0008849930745455455,
+      "abs_difference": 1.6447346956605102e-16
+    }
+  ]
+}

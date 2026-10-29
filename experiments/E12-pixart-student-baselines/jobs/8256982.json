@@ -1,0 +1,64 @@
+{
+  "job_id": "8256982",
+  "unit": "E12-pixart-student-baselines",
+  "role": "presentation-teacher",
+  "action": "presentation",
+  "seed": null,
+  "arm": null,
+  "continuation": false,
+  "dependencies": [
+    "8256981"
+  ],
+  "ordering_dependencies": [
+    "8256981"
+  ],
+  "scheduler_dependencies": [
+    "8256981"
+  ],
+  "status": "completed",
+  "submitted_utc": "2026-10-23T05:38:26.427529+00:00",
+  "submitted_local": "2026-10-23T01:38:26.427529-04:00",
+  "execution_commit": "de8493e1d017a7b43a354261da467f5e64a89df1",
+  "git_dirty": false,
+  "execution_repo": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+  "script": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e/scripts/active/run_e12_presentation_scc.sh",
+  "script_sha256": "03ea0626268193002e5d5f0029a430a58bd8e616c685b1f5ae6dc77ccb640d95",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e",
+    "HF_HOME": "/projectnb/cs505am/students/dbeeby/hf_cache",
+    "E12_RUN_ROOT": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+    "E12_ACTION": "presentation",
+    "E12_PRESENTATION_REPO": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+    "E12_PREDECESSOR": "8256981"
+  },
+  "resources": {
+    "cores": 2,
+    "gpus": 0,
+    "gpu_memory": null,
+    "mem_per_core": "8G",
+    "host_memory_gib": 16,
+    "walltime_hours": 1,
+    "worker_cores": 2
+  },
+  "notification": {
+    "address": "dbeeby@bu.edu",
+    "events": [
+      "begin",
+      "end",
+      "abort"
+    ]
+  },
+  "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines",
+  "start_utc": "2026-10-23T14:40:31+00:00",
+  "end_utc": "2026-10-23T14:40:59+00:00",
+  "gpu": null,
+  "actual_runtime_seconds": 28.0,
+  "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
+  "scheduler_state": null,
+  "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
+  "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
+  "hostname": "scc-pi1.scc.bu.edu",
+  "scheduler_failed": "0",
+  "exit_status": 0,
+  "max_virtual_memory": "3.791G"
+}

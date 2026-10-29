@@ -1,0 +1,122 @@
+{
+  "requested_utc": "2026-10-23T05:08:13.727097+00:00",
+  "reason": "User explicitly requested cancellation of all E12 experiment jobs after scheduling diagnosis",
+  "job_ids": [
+    "8238963",
+    "8238964",
+    "8238965",
+    "8238966",
+    "8238967",
+    "8238968",
+    "8238969",
+    "8238970",
+    "8238971",
+    "8238972",
+    "8238973",
+    "8238975",
+    "8238976",
+    "8238977",
+    "8238978",
+    "8238979",
+    "8238980",
+    "8238981",
+    "8238982"
+  ],
+  "before": {
+    "8238963": {
+      "state": "qw",
+      "name": "grmd-e12-prepare"
+    },
+    "8238964": {
+      "state": "hqw",
+      "name": "grmd-e12-prepare-continue"
+    },
+    "8238965": {
+      "state": "qw",
+      "name": "grmd-e12-controls"
+    },
+    "8238966": {
+      "state": "hqw",
+      "name": "grmd-e12-controls-continue"
+    },
+    "8238967": {
+      "state": "hqw",
+      "name": "grmd-e12-presentation-teacher"
+    },
+    "8238968": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9601-tdm"
+    },
+    "8238969": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9601-tdm-continue"
+    },
+    "8238970": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9601-gad"
+    },
+    "8238971": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9601-gad-continue"
+    },
+    "8238972": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9613-tdm"
+    },
+    "8238973": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9613-tdm-continue"
+    },
+    "8238975": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9613-gad"
+    },
+    "8238976": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9613-gad-continue"
+    },
+    "8238977": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9623-tdm"
+    },
+    "8238978": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9623-tdm-continue"
+    },
+    "8238979": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9623-gad"
+    },
+    "8238980": {
+      "state": "hqw",
+      "name": "grmd-e12-train-9623-gad-continue"
+    },
+    "8238981": {
+      "state": "hqw",
+      "name": "grmd-e12-report"
+    },
+    "8238982": {
+      "state": "hqw",
+      "name": "grmd-e12-presentation-final"
+    }
+  },
+  "returncode": 0,
+  "stdout": "dbeeby has deleted job 8238982\ndbeeby has deleted job 8238981\ndbeeby has deleted job 8238980\ndbeeby has deleted job 8238979\ndbeeby has deleted job 8238978\ndbeeby has deleted job 8238977\ndbeeby has deleted job 8238976\ndbeeby has deleted job 8238975\ndbeeby has deleted job 8238973\ndbeeby has deleted job 8238972\ndbeeby has deleted job 8238971\ndbeeby has deleted job 8238970\ndbeeby has deleted job 8238969\ndbeeby has deleted job 8238968\ndbeeby has deleted job 8238967\ndbeeby has deleted job 8238966\ndbeeby has deleted job 8238965\ndbeeby has deleted job 8238964\ndbeeby has deleted job 8238963\n",
+  "stderr": "",
+  "desktop_job_ids_excluded": [
+    "8247829",
+    "8248004",
+    "8249214"
+  ],
+  "verified_utc": "2026-10-23T05:08:41.098541+00:00",
+  "all_registered_jobs_absent": true,
+  "remaining_user_job_ids": [
+    "8247829",
+    "8248004",
+    "8249214"
+  ],
+  "walltime_limits_verified": {
+    "l40s": "48:00:00",
+    "h200": "48:00:00"
+  }
+}
