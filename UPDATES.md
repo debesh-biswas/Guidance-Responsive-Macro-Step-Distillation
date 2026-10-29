@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-29 05:36 UTC — A8 E11 saved-image placement reassessment registered
+
+- **Allocation / branch:** Next A8-e11-placement-reassessment from verified locally merged main d7d1c65(remote main fetched,ancestor). Unrelated sidechat-md remains untracked/untouched.
+- **E12 first:** Final report complete;published report/teacher/JSON hashes,full manifest SHA and2760input-reference hashes reverified,6checkpoint validation records present,bothbaselinequalitygates pass. No E12 change required.
+- **Scope / authority:** User explicitly requests identical detector-only reassessment of saved E11 learned/scalar/unguided/guided-teacher images under0.30IoU and center,retaining0.50;no training/new image generation. Register analysis/A8-e11-placement-reassessment/spec.md before implementation/inference:all768requested images,original3seeds/64rows,original detector pins/preprocessing/confidence,all failures/variance and strict-label concordance,immutable originals.
+- **Decision:** Separate post-hoc development result,originalE11 failure/confirmation closure preserved. Require both revised placement measures to beat scalar and retain original absolute/gain/headroom,MSE and quality gates before proposing only a tiny TDM/GAD compatibility test. No compatibility execution/full integration authorized.
+- **Budget / next:** One restartable detector-only SCC job2cores/16GiB/48GBGPU/1h,abe email,expected5–15min afterqueue,budget0.5GPU-h;per-image atomic outputs. Tests-first implementation/full2core verification/fresh review,then formal detector inference and generated report/conditional proposal. No dependencies,protected archives,push,deletions or generative calls.
+
 ## 2026-10-29 04:41 UTC — E12 merged locally and final report handoff verified
 
 - **Completed unit:** E12-pixart-student-baselines locally integrated into main by mergef11b3cf8af792231e6f2a8f9ecdb131bd8482404,closureffcf377,repairsourcee739b5a. Remote main fetched read-only and already ancestor of local main;no push. Scientific executionde8493e and all original outputs remain preserved.
