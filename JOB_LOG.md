@@ -4,6 +4,16 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## A8 saved E11 detector-only reassessment
+
+| Job | Brief description | Submitted UTC (recorded) | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8326145|Completed:768 saved E11 images, detector only; no failures|2026-10-29T05:51:13+00:00|2cores / 1GPU / 16GiB RAM / 1h requested|2026-10-29T05:56:35+00:00 / 2026-10-29T05:58:36+00:00|NVIDIA L40S (scc-510) / 121s; failed0,exit0|
+
+Completed with 768/768 scores,zero failures and zero strict-IoU label disagreements; actual allocation0.033611GPU-h,worker102.604s,maxvmem11.393G. Full source/hash verification passed. Learned response passes old quality/MSE gates but trails scalar under both diagnostic placement measures; no compatibility proposal. Official IoU≥0.50 remains unchanged pending user review.
+
+Initially held for registration, then released explicitly. Expected5–15min after queue; conservative0.5GPU-h budget. Frozen RT-DETR only; no training or image generation. Atomic per-image restart scores, validated input/code/model hashes, no automatic retries; begin/end/abort email dbeeby@bu.edu. Execution47c4424 at `.worktrees/A8-execution-47c4424`; outputs `results/A8-e11-placement-reassessment/final`. Queue list a40/a100/l40s/h200. No background log monitoring.
+
 ## E12 finite GPU and presentation queue — attempt 2
 
 **Final report verified 2026-10-29T04:36:22.706742+00:00:** all19 E12 allocations and all6students complete;final report repaired from existing outputs without models/training/sampling. BothTDM/GAD pass frozen baseline-quality gates. Root report.json remains the original incomplete record;current validated report is `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json`,readable copy `experiments/E12-pixart-student-baselines/final-report/report.md`. Six final checkpoints SHA/fingerprint/state-validated,2760input reference hashes unchanged,all original frozen reports preserved;FP64 report roundtrip tolerance only(no metric/gate changes). Actual allocatedGPU time134.441h;all job GPU/start/end/runtime/exit records below unchanged. No GAD superiority or response-transfer claim. Repair commite739b5ac0a37d9df354e76121841bb016fd7f747;full provenance `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json`.

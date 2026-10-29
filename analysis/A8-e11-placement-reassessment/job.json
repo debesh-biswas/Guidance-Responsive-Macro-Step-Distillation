@@ -1,0 +1,48 @@
+{
+  "job_id": "8326145",
+  "description": "A8 saved E11 four-method detector-only placement reassessment",
+  "submitted_recorded_at": "2026-10-29T05:51:31.994025+00:00",
+  "status": "completed",
+  "execution_commit": "47c4424",
+  "execution_checkout": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A8-execution-47c4424",
+  "resources": {
+    "cores": 2,
+    "gpu": 1,
+    "gpu_memory": "48G",
+    "memory_per_core": "8G",
+    "host_memory": "16G",
+    "walltime": "1h",
+    "queues": [
+      "a40",
+      "a100",
+      "l40s",
+      "h200"
+    ]
+  },
+  "email": "dbeeby@bu.edu",
+  "events": [
+    "begin",
+    "end",
+    "abort"
+  ],
+  "expected_runtime_minutes": [
+    5,
+    15
+  ],
+  "budget_gpu_hours": 0.5,
+  "output_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/A8-e11-placement-reassessment/final",
+  "start": "2026-10-29T05:56:35+00:00",
+  "end": "2026-10-29T05:58:36+00:00",
+  "actual_gpu": "NVIDIA L40S",
+  "actual_runtime_seconds": 121,
+  "submission_time_utc": "2026-10-29T05:51:13+00:00",
+  "release_confirmed": true,
+  "status_checked_at": "2026-10-29T05:54:11.278113+00:00",
+  "actual_gpu_hours": 0.03361111111111111,
+  "execution_runtime_seconds": 102.60370003001299,
+  "host": "scc-510.scc.bu.edu",
+  "scheduler_failed": 0,
+  "scheduler_exit_status": 0,
+  "accounting_source": "qacct -j 8326145 (observed after completion)",
+  "maxvmem": "11.393G"
+}
