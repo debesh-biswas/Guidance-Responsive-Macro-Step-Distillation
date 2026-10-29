@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-29 05:50 UTC — A8 detector-only reassessment implemented and verified
+
+- **Branch / spec:** A8-e11-placement-reassessment, preregistered cb8897d. Added isolated pixart/reassessment.py, ten static-fixture tests, run_a8_scc.sh and execution plan; existing E1–E12 tracked code/config/spec paths unchanged from d7d1c65. E12 final report already verified first; originals remain untouched.
+- **Provenance / recovery:** Inventory validates all768 saved images and5382 source references, committed E11/E10 manifests, original execution git blobs, exact detector weights/processor/versions, prompts/targets and paired noise. Atomic per-image scores retain actual detector boxes and all three placement measures. Resume rejects input/code/score mismatches, retains failures and the three-runtime-error stop. Failed detector initialization/inference now records terminal metadata.
+- **Verification:** Full supported258 tests passed108.315s; pinned .venv-t2i CPU smoke10 tests passed, including24 fixture images, generated report, complete replay without repeat inference, and failure/mismatch regressions. All sequential2core/BLAS2/interop1. Ruff format/default/annotations, shell syntax and diff checks pass; full type checker unavailable, no dependencies. Fresh review's three Important findings fixed and reviewed again with none remaining. Evidence: analysis/A8-e11-placement-reassessment/verification.json.
+- **Next / budget:** Commit verified source, create immutable execution checkout, submit one authorized detector-only SCC job2cores/16GiB/one48GB GPU/1h, begin/end/abort email; expected5–15min after queue, conservative0.5GPU-h. Record actualID before release. No training, new generated scientific images, quality-model calls, protected data, deletions or push. Preliminary inventory preserved; authoritative output root results/A8-e11-placement-reassessment/final. No placement conclusion before detector output.
+
 ## 2026-10-29 05:36 UTC — A8 E11 saved-image placement reassessment registered
 
 - **Allocation / branch:** Next A8-e11-placement-reassessment from verified locally merged main d7d1c65(remote main fetched,ancestor). Unrelated sidechat-md remains untracked/untouched.

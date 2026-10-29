@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-29T05:50:53.312237+00:00",
+  "stage": "pre-inference",
+  "full_suite": {
+    "tests": 258,
+    "seconds": 108.315,
+    "status": "passed",
+    "log": "/tmp/a8-full-tests.log"
+  },
+  "pinned_cpu_smoke": {
+    "tests": 10,
+    "status": "passed",
+    "fixture_images": 24,
+    "real_model_calls": 0,
+    "resume_no_duplicate_inference": true
+  },
+  "cpu": {
+    "affinity": 2,
+    "blas": 2,
+    "interop": 1,
+    "sequential": true
+  },
+  "static_checks": [
+    "ruff format",
+    "ruff default",
+    "ruff ANN excluding dynamic Any ANN401",
+    "bash -n",
+    "git diff --check"
+  ],
+  "type_checker": "unavailable; no dependency added",
+  "review": "No remaining Critical/Important issues after original-provenance, stop-resume and failed-terminal-record fixes",
+  "inventory": {
+    "path": "results/A8-e11-placement-reassessment/final/inventory.json",
+    "sha256": "5b58b09d29f08ccde03bb0e98115b9366e58315bc51cb916fc7de2c2bb7347d7",
+    "units": 768,
+    "source_hashes": 5382,
+    "fingerprint": "1cf7f1db6c4ed885ae55129bc5b0cb2aaeaea7e8c060a2e33c8e80dda56c5cfe",
+    "original_invalid": 0
+  },
+  "scheduler_validation": "qsub -w v: found suitable queue(s)",
+  "frozen_paths": "All existing tracked src/scripts/configs/experiments/tests/docs identical to main d7d1c65; only new isolated module/test/script/plan plus handoff logs",
+  "red_evidence": [
+    "missing module: 4 errors",
+    "source double-prefix regression: 1 failure",
+    "review regressions: 1 failure and 2 missing-API errors"
+  ]
+}
