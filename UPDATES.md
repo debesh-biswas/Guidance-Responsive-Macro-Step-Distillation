@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-29 14:33 UTC — A8 merged and verified; manual review ready
+
+- **Completed unit / merge:** A8-e11-placement-reassessment merged locally by 1cc2692016e2e0fea4964f90ed83619aed68c466;merged main full262tests passed116.278s under sequential2core/interop1. Frozen detector execution47c4424 and saved-only gallery builder6da781e retained. This final handoff changes only docs/verification metadata;no source or result change.
+- **Ready for review:** Complete offline192case/768image page and235554656byteZIP,all PNG/HTML/ZIP hashes verified,Firefoxrender inspected. See analysis/A8-e11-placement-reassessment/README.md,report.md,summary.json andmanual-review.json. E12 final report remains completed/verified;bothindependentbaselinequalitygates pass. Original E11 remainsnegative andalloriginals preserved.
+- **Decision / next:** Official E11 IoU≥0.50 unchanged. User will inspect all examples anddecide whetherto revise placementcriteria;0.30IoU/center remain diagnostic. Learned response trails scalar onboth revisedmeasures despitequality/MSEpass,so no studentcompatibilityproposal/execution. No pending A8compute. JOB_LOG records completed8326145,121sL40S,failed0/exit0. Keepbranch/executionworktree andunrelated sidechat-md;no push,deletion,newjobs,training orprotecteddata access.
+
 ## 2026-10-29 14:30 UTC — A8 complete offline review exported and verified before merge
 
 - **Deliverables:** All192paired cases/768original PNGs exported by committed gallery builder6da781e; no inference or image generation. Offline page results/A8-e11-placement-reassessment/review/index.html; portable e11-manual-review.zip235554656bytes. Every ZIP entry matches its original PNG/HTML hash; complete manifest and compact manual-review.json authenticate source detector records and all exported files.

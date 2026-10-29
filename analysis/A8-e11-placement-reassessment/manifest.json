@@ -14,8 +14,9 @@
     "report.md": "63b4f4dc525f017e06af2155a85b1d2671f81c4ffde1b498701546ec9780307a",
     "summary.json": "f565c153f148a0300fe916508c927ac2e0f8aedbe37d19a635204f7075836127",
     "job.json": "bd9cd876bb334efd72f1fabc2a9fb359b0e14d88635b7ac06940167ff7accfe4",
-    "verification.json": "5614c15fbf312510d5aa98b41d990bcfbdf26d10c816777c1f867830dbf9991a",
+    "verification.json": "e29ea688a4eac2585168e5879fd26c503be10ad833883af782d1afb10421fe0e",
     "result-verification.json": "6371afc8d917842cfb8b77bc52895bc2a81c587883e2ecc17f737eb557ba2c66",
     "manual-review.json": "73b7900af1f16afad3cf80fae5e6c27c6abd2cfb38d4397457ee7483f27af93f"
-  }
+  },
+  "merged_commit": "1cc2692016e2e0fea4964f90ed83619aed68c466"
 }

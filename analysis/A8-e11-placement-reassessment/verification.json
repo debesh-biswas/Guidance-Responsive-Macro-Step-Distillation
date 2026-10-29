@@ -89,5 +89,12 @@
       "screenshot_sha256": "6b073422775fc818e39b907fb61ed4607cdda5420196068378e7382da99f5c46",
       "initial_sandbox_browser": "IPC permission warnings and timeout; rerun outside Codex sandbox succeeded"
     }
+  },
+  "merged_main": {
+    "commit": "1cc2692016e2e0fea4964f90ed83619aed68c466",
+    "tests": 262,
+    "seconds": 116.278,
+    "status": "passed",
+    "log": "results/A8-e11-placement-reassessment/merged-tests.log"
   }
 }

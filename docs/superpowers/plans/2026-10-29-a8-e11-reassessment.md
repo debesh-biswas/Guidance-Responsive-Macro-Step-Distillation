@@ -13,7 +13,7 @@
 - [x] Commit verified code,prepare/checksum all original inputs,freeze executioncheckout,submitone shortSCCjob withabeemail,registerJOB_LOG before release.
 - [x] Wait/check state/progress JSON only(no log monitoring),validate outputs/original-preservation hashes,generate all-method paired report.
 - [x] Only ifjointrevisedrule passes:write small fixed8prompt TDM/GAD9601 compatibility proposal,no execution. Otherwise reportfailedgates.
-- [ ] Commit/merge bounded A8 unit into localmain,verifymerge,updateUPDATES/JOB_LOG;no push.
+- [x] Commit/merge bounded A8 unit into localmain,verifymerge,updateUPDATES/JOB_LOG;no push.
 
 ## User steering: complete manual review before any metric-policy change
 
