@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-29 14:30 UTC — A8 complete offline review exported and verified before merge
+
+- **Deliverables:** All192paired cases/768original PNGs exported by committed gallery builder6da781e; no inference or image generation. Offline page results/A8-e11-placement-reassessment/review/index.html; portable e11-manual-review.zip235554656bytes. Every ZIP entry matches its original PNG/HTML hash; complete manifest and compact manual-review.json authenticate source detector records and all exported files.
+- **User choice preserved:** Official E11 IoU≥0.50 unchanged. Page shows original0.50 and diagnostic0.30/center labels,maxIoU,exact prompts,actual targets and optional saved detector boxes for every case. The user will decide metric policy after manual review. Negative original E11 status,all original outputs and confirmation closure preserved;no compatibility proposal or integration.
+- **Verification:** Full262tests passed117.174s; fresh review no Important findings. Firefox offline/headless rendered first case correctly under2core affinity; screenshot visually inspected. Initial sandboxed browser hit IPC warnings/timeout; isolated-profile browser outside the Codex sandbox exited0. No model/network calls. Full input/cache/rebuilt-report verification and completed121s L40S allocation records retained. Frozen detector47c4424/spec/script byte-identical.
+- **Integration next:** Merge A8-e11-placement-reassessment into localmain,verify merged result and record mergeSHA. Remote main fetched and remains ancestor. Preserve execution checkout,branch and unrelated untracked sidechat-md. No push,deletion,new SCC job,training or protected archive access.
+
 ## 2026-10-29 14:25 UTC — A8 reassessment verified; complete manual-review export ready
 
 - **Outcome / provenance:** Detector-only job8326145 completed failed0/exit0 on NVIDIA L40S,scc-510; allocation2026-10-29T05:56:35–05:58:36UTC,121s(0.033611GPU-h),worker102.604s,maxvmem11.393G. All768 scores complete,no failures;all5382original hashes unchanged. Cache-only rebuild reproduces reportJSON andMarkdown exactly,zero original-IoU≥0.50 disagreements. Execution47c4424; E12 report verified first and remains unchanged.

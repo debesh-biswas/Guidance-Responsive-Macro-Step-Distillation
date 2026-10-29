@@ -64,5 +64,30 @@
     ],
     "green": true,
     "review": "No remaining Important findings; source detector JSON/commit SHA replay check verified"
+  },
+  "manual_review_export": {
+    "status": "verified",
+    "at": "2026-10-29T14:29:28.910007+00:00",
+    "cases": 192,
+    "images": 768,
+    "builder_commit": "6da781e3a43293fafec0c9d9be229bc62e947afe",
+    "model_calls": 0,
+    "original_threshold_unchanged": true,
+    "all_zip_entries_match_original_png_and_html_hashes": true,
+    "zip_bytes": 235554656,
+    "zip_sha256": "6156be09cd55dc5da1a6448468a26888e05af748ead781b4e57b00827d3d390a",
+    "zip_path": "results/A8-e11-placement-reassessment/review/e11-manual-review.zip",
+    "html_path": "results/A8-e11-placement-reassessment/review/index.html",
+    "html_sha256": "07908a7091366004b219d7733e708050e2af68cce8afbb18b0a27adae6b47d6a",
+    "full_manifest_path": "results/A8-e11-placement-reassessment/review/manifest.json",
+    "full_manifest_sha256": "29cf2366aaaf063b441c2eb8c7c8082e576795c14ec3caf098a7f2d51797ac5b",
+    "browser": {
+      "exit_code": 0,
+      "mode": "Firefox offline/headless under two-core affinity; isolated profile",
+      "first_case_visually_checked": true,
+      "screenshot": "results/A8-e11-placement-reassessment/review/browser-check.png",
+      "screenshot_sha256": "6b073422775fc818e39b907fb61ed4607cdda5420196068378e7382da99f5c46",
+      "initial_sandbox_browser": "IPC permission warnings and timeout; rerun outside Codex sandbox succeeded"
+    }
   }
 }
