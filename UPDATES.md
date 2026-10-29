@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-29 04:11 UTC — E12 saved-report repair diagnosis and acceptance recorded
+
+- **Scope / branch:** E12-pixart-student-baselines after5bc2f72;user requests finishing report. Continue same unfinished experiment unit;no training,sampling,model calls or new SCC jobs.
+- **Diagnosis:** Two-core saved-only teacher/demo validation passes unit checksums and frozen report SHA. Recomputed teacher report differs in20floating leaves only,max4.440892098500626e-16. Exact dict equality incorrectly classifies FP64 aggregation roundoff as changed units;no current evidence of image/feature/score corruption.
+- **Bounded repair:** Keep every artifact/fingerprint/checksum exact;accept abs1e-12/rel1e-12 finite floating report-roundtrip differences only,all structural/nonfloat values exact. Return authenticated canonical frozen per-seed reports to preserve original scores. Scientific thresholds/seeds/data/gates unchanged. Hash-check+memory-map final checkpoints for metadata-only offline validation;no model construction or inference.
+- **Plan / next:** docs/superpowers/plans/2026-10-29-e12-saved-report-repair.md records acceptance/tests. Add regressions first,then saved-only rebuilt JSON/Markdown/provenance in separate report-repaired directory,full verification and fresh review. Preserve failed aggregate,frozen reports and immutable execution source. CPUcap2/interop1,no dependencies/protected archives/deletions/push.
+
 ## 2026-10-29 04:04 UTC — E12 training and jobs finished; final report integrity blocked
 
 - **Scope / branch:** E12-pixart-student-baselines afteraae711f,user status request. One live scheduler snapshot,saved JSON/checkpoint-pointer reads,and final accounting. Systematic-debugging skill used to read unexpected final-report errors;no model calls,weights,logs,new metrics,evaluation,tests or scheduler changes.
