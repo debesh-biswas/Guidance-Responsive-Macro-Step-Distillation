@@ -6,7 +6,7 @@ status, and report paths after it leaves the scheduler.
 
 ## E12 finite GPU and presentation queue — attempt 2
 
-**Last checked 2026-10-28T15:08:22.276283+00:00:** {'completed': 15, 'running': 1, 'waiting_for_dependencies': 3}. Five of six students completed/evaluated. Last GAD9623 job8256993 running on NVIDIA L40S/scc-510,last saved1569/2000(78.5%),checkpoint exists,actual GPU resume preflight passed. Approximately3.2training hours remain at measured speed,plus checkpoint/evaluation and continuation/report overhead. TDM continuation8256992 completed exit0;GPU/start/end/runtime recorded below. Three successor jobs8256994/95/96 dependency-held;final aggregate report absent,no E12 failure observed. Evidence: `experiments/E12-pixart-student-baselines/status/20261028T150822Z-attempt2-progress.json`. No logs/models or scheduler changes.
+**Last checked 2026-10-29T04:04:28.120902+00:00:** all19 E12 allocations finished,none queued/running;all recorded scheduler failed0/exit0. All6students completed2000attempts,with checkpoints and per-seed evaluation saved. Final aggregate report is INCOMPLETE: `teacher prerequisite: teacher report/unit integrity changed` for all6report rows. Scheduler/app completion must not be interpreted as scientifically validated results. Final continuation/report/viewer GPU,start/end/runtime updated below. Total allocatedGPU time134.441h(includes setup/checkpoint/validation). Evidence: `experiments/E12-pixart-student-baselines/status/20261029T040428Z-attempt2-finished-report-incomplete.json`. Next:saved-output integrity diagnosis before any repair/retraining or migration. No model calls,logs or scheduler changes.
 
 Fresh original-PixArt TDM/GAD students; independent baselines after negative E11. Serial GPU/CPU allocations,GPU8cores/64GiB/48h,CPU2cores/16GiB/1h; numerical workers2cores. Second slots resume only validated graceful checkpoints or verify completed no-op. Measured compute floor51.73GPU-h before IO; conservative total budget in E12/budget.json. Begin/end/abort email dbeeby@bu.edu; no background log monitoring.
 
@@ -27,10 +27,10 @@ Fresh original-PixArt TDM/GAD students; independent baselines after negative E11
 |8256990|train-9613-gad-continue (completed)|2026-10-23T05:38:27.043443+00:00|8 / 1|2026-10-26T20:35:08+00:00 / 2026-10-26T21:56:36+00:00|NVIDIA A100 80GB PCIe / 4888s|
 |8256991|train-9623-tdm (completed)|2026-10-23T05:38:27.098804+00:00|8 / 1|2026-10-26T21:58:40+00:00 / 2026-10-27T14:10:24+00:00|NVIDIA A100 80GB PCIe / 58304s|
 |8256992|train-9623-tdm-continue (completed)|2026-10-23T05:38:27.185426+00:00|8 / 1|2026-10-27T14:11:13+00:00 / 2026-10-27T15:55:16+00:00|NVIDIA A100 80GB PCIe / 6243s|
-|8256993|train-9623-gad (running)|2026-10-23T05:38:27.242292+00:00|8 / 1|2026-10-27T15:59:28+00:00 / pending|NVIDIA L40S / running|
-|8256994|train-9623-gad-continue (waiting_for_dependencies)|2026-10-23T05:38:27.300056+00:00|8 / 1|pending / pending|pending / pending|
-|8256995|report (waiting_for_dependencies)|2026-10-23T05:38:27.395396+00:00|2 / 0|pending / pending|pending / pending|
-|8256996|presentation-final (waiting_for_dependencies)|2026-10-23T05:38:27.466527+00:00|2 / 0|pending / pending|pending / pending|
+|8256993|train-9623-gad (completed)|2026-10-23T05:38:27.242292+00:00|8 / 1|2026-10-27T15:59:28+00:00 / 2026-10-28T18:26:36+00:00|NVIDIA L40S / 95228s|
+|8256994|train-9623-gad-continue (completed)|2026-10-23T05:38:27.300056+00:00|8 / 1|2026-10-28T18:28:09+00:00 / 2026-10-28T20:43:52+00:00|NVIDIA L40S / 8143s|
+|8256995|report (completed; report incomplete)|2026-10-23T05:38:27.395396+00:00|2 / 0|2026-10-28T20:47:28+00:00 / 2026-10-28T20:53:07+00:00|CPU / 339s|
+|8256996|presentation-final (completed)|2026-10-23T05:38:27.466527+00:00|2 / 0|2026-10-28T20:56:48+00:00 / 2026-10-28T20:57:17+00:00|CPU / 29s|
 
 Execution commit `de8493e1d017a7b43a354261da467f5e64a89df1` in immutable `/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E12-execution-de8493e`. Outputs: `results/E12-pixart-student-baselines/`; exact dependencies/scripts/resources/submit times are in `experiments/E12-pixart-student-baselines/jobs/`. All jobs initially held for registration and presentation commit,then released together; no additional approval required.
 

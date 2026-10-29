@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-29 04:04 UTC — E12 training and jobs finished; final report integrity blocked
+
+- **Scope / branch:** E12-pixart-student-baselines afteraae711f,user status request. One live scheduler snapshot,saved JSON/checkpoint-pointer reads,and final accounting. Systematic-debugging skill used to read unexpected final-report errors;no model calls,weights,logs,new metrics,evaluation,tests or scheduler changes.
+- **Actual completion:** All19 E12 allocations finished with recorded scheduler failed0/exit0;none remain queued/running. All6students completed2000attempts,have final checkpoint files and completed per-seed evaluation reports. Last GAD9623 applied1997student/2000fake updates. Final8256993/94/95/96 GPU/start/end/runtime/exit accounting recorded;total allocated134.441111GPU-h includes setup/checkpoint/validation,not solely training.
+- **Blocking evidence:** Final report.json statusincomplete;all6rows show teacher prerequisite:teacher report/unit integrity changed. aggregate-outcome and scheduler exit0 mean software returned,not that scientific validation passed. Do not call eligible_baseline=false a measured quality failure when the reference-integrity prerequisite prevented evaluation. Cause(data mutation,numerical comparison,or other reporting issue)not established by current saved errors.
+- **Records / next:** Timestamped sanitized completion/accounting snapshot,queue/per-job GPU/times/runtime,JOB_LOG updated. Preserve all artifacts/frozen report. Next bounded work:diagnose saved teacher report vs unit comparison without training/sampling,then repair only if evidence supports it. E12 remains unmerged/incomplete scientifically;defer migration until integrity issue understood. No resubmission,push,merge or protected data access.
+
 ## 2026-10-28 15:08 UTC — E12 last GAD training at 78.5 percent
 
 - **Scope / branch:** E12-pixart-student-baselines afterebe4adb,user status request. Read-only SCC/accounting and saved JSON/checkpoint pointer;no logs,models,weights,sampling,evaluation,tests or scheduler changes. Unrelated desktop jobs untouched.

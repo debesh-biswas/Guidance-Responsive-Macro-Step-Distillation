@@ -58,7 +58,7 @@
   "actual_runtime_seconds": 6243.0,
   "recovery": "finite dependency slot; actual predecessor outcomes plus config/source/hash-validated checkpoints; no automatic scientific fallback",
   "scheduler_state": null,
-  "last_checked_utc": "2026-10-28T15:08:22.276283+00:00",
+  "last_checked_utc": "2026-10-29T04:04:28.120902+00:00",
   "registration_hold_released_utc": "2026-10-23T05:40:45.204050+00:00",
   "execution_queue": "a100@scc-212.scc.bu.edu",
   "hostname": "scc-212.scc.bu.edu",
