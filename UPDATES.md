@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-10-29 04:41 UTC — E12 merged locally and final report handoff verified
+
+- **Completed unit:** E12-pixart-student-baselines locally integrated into main by mergef11b3cf8af792231e6f2a8f9ecdb131bd8482404,closureffcf377,repairsourcee739b5a. Remote main fetched read-only and already ancestor of local main;no push. Scientific executionde8493e and all original outputs remain preserved.
+- **Merged verification:** Reviewed branch and merge trees identical;full supported249tests passed106.894s again on main under sequential2core/interop1. Published report/JSON/teacher-report hashes independently verified;manifest and repair verification record merge reference. This final handoff is a docs/metadata-only continuation on E12 branch fast-forwarded back to main,not a source change.
+- **Deliverables:** experiments/E12-pixart-student-baselines/final-report/report.md with all6seeds,gates,teacher placement/CLIP/paired contrasts,teacher-relative FID/KID,applied/skipped updates and allocatedGPU cost;pairedJSON+provenance alongside. JOB_LOG points to corrected saved-only runtime report. Bothbaselinequalitygates pass;noGADsuperiority,response-transfer or canonicalreal-imageFID claim. E11 remainsclosed-negative.
+- **Next:** Review report,then separately scope migration or a preregistered follow-up. No pending E12 compute or report integrity issue. Keep branch and execution worktrees for reproducibility;unrelated sidechat-md untouched. No dependencies,protected archives,deletions or new jobs.
+
 ## 2026-10-29 04:36 UTC — E12 final report repaired and verified from saved outputs
 
 - **Scope / branch:** E12-pixart-student-baselines aftere739b5a;user-requested report completion achieved without training,sampling,evaluation model calls or SCC submission. Original executionde8493e retained;report-only repair e739b5ac0a37d9df354e76121841bb016fd7f747.

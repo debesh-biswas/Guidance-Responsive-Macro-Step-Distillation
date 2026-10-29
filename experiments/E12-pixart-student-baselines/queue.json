@@ -1327,5 +1327,6 @@
   "final_report_path": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/report.json",
   "final_report_manifest": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation/results/E12-pixart-student-baselines/report-repaired/manifest.json",
   "report_repair_commit": "e739b5ac0a37d9df354e76121841bb016fd7f747",
-  "report_repaired_utc": "2026-10-29T04:36:22.706742+00:00"
+  "report_repaired_utc": "2026-10-29T04:36:22.706742+00:00",
+  "local_main_integration_commit": "f11b3cf8af792231e6f2a8f9ecdb131bd8482404"
 }

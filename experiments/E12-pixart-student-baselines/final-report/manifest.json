@@ -107,11 +107,16 @@
   "verification": {
     "full_suite": 249,
     "cpu_threads": 2,
-    "interop_threads": 1
+    "interop_threads": 1,
+    "merged_full_suite": {
+      "passed": 249,
+      "seconds": 106.894
+    }
   },
   "output_sha256": {
     "report.md": "569328aadd84b0c9a9c5b35fddb089676e848bf9c1c12119abce546022391db1",
     "report.json": "e35ff311e283659079f5f3da24d6f81444e28fe767bb5ff9c831a70557a10063",
     "teacher-report.json": "5c82ffeb7152428c2524a87b4d5c7c2291e58573ed522581b09d2898a75c7e5d"
-  }
+  },
+  "integration_commit": "f11b3cf8af792231e6f2a8f9ecdb131bd8482404"
 }
