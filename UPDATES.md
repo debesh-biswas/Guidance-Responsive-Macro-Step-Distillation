@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-29 05:51 UTC — A8 detector job registered before release
+
+- **Branch / execution:** A8-e11-placement-reassessment; verified implementation47c4424 frozen in .worktrees/A8-execution-47c4424, tracked tree clean. Registered spec cb8897d. Immutable script passed qsub -w v again; submitted initially held as actual job8326145.
+- **Resources / records:** Projectcs505am,2cores,8G/core=16GiB host RAM,one≥48GB GPU,a40/a100/l40s/h200,1h maximum,abe email dbeeby@bu.edu. Expected5–15min after queue,0.5GPU-h budget. JOB_LOG.md and analysis/A8-e11-placement-reassessment/job.json record actualID and pending start/end/hardware/runtime. Authoritative inventory768 units/5382hashes, output results/A8-e11-placement-reassessment/final; preliminary inventory retained.
+- **Next:** Release only8326145 after this registration commit, inspect scheduler/progress/result JSON without logs, then verify strict-label concordance and original-source hashes, report both revised metric gates and unchanged quality. No student compatibility execution, training, generative calls or protected data access. E12 final remains verified; original E11 failure preserved.
+
 ## 2026-10-29 05:50 UTC — A8 detector-only reassessment implemented and verified
 
 - **Branch / spec:** A8-e11-placement-reassessment, preregistered cb8897d. Added isolated pixart/reassessment.py, ten static-fixture tests, run_a8_scc.sh and execution plan; existing E1–E12 tracked code/config/spec paths unchanged from d7d1c65. E12 final report already verified first; originals remain untouched.
