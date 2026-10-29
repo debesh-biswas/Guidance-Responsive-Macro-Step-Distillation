@@ -112,3 +112,29 @@ noise teacher reference and frozen torchvision Inception features; they measure
 teacher-relative distribution similarity,not real-image realism or externally
 comparable canonical FID. Reports label implementation/reference/sample count;
 existing calibrated CLIP/KID eligibility gates remain unchanged.
+
+## Saved-only final-report repair
+
+The original scheduler aggregate used exact dict equality for recomputed
+floating statistics. Authenticated teacher/demo units and frozen report SHA
+passed;20 float leaves differed by at most4.440892098500626e-16. The repair
+keeps all input/checkpoint hashes exact,allows only finite aggregate roundoff
+at abs/rel1e-12,and retains canonical published per-seed values. Metric and
+quality gates are unchanged. No retraining or sampling is needed.
+
+Rebuild to a **fresh empty output directory** (prior outputs are preserved):
+
+```bash
+PYTHONPATH=src .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 2 \
+ --module guidance_benchmark.pixart.student.saved_report -- \
+ --root results/E12-pixart-student-baselines \
+ --output <fresh-output-directory> \
+ --execution-repo .worktrees/E12-execution-de8493e
+```
+
+This hashes active checkpoints and memory-maps their scalar/state metadata;
+it never constructs models or runs generation. Original report.json,frozen
+teacher/student reports,and immutable execution source remain unchanged.
+The new JSON/Markdown/teacher report,allocation snapshot and provenance manifest
+form the repaired report. Full runtime manifests and large checkpoints stay
+ignored;small final summaries are committed after actual rebuild verification.

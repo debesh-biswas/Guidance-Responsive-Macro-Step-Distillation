@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-10-29 04:24 UTC — E12 saved-report repair code verified
+
+- **Scope / branch:** E12-pixart-student-baselines afterda3c7ff;continue authorized report completion from saved outputs only. No models,training,sampling or SCC jobs.
+- **Repair:** New finite-float report comparator(abs/rel1e-12) preserves strict schema/count/type/null checks and exact unit/source/checkpoint hashes;authenticated canonical reports returned. Optional hash-verified checkpoint mmap validates step2000,completion outcome,resolved and pointer hashes without materializing model storage. Saved-only CLI writes fresh separate report directory,authenticates immutable execution and unchanged active dependencies,checks input hashes before/after,preserves original incomplete aggregate/frozen reports,records code/input/output/checkpoint/allocation provenance.
+- **Reporting:** Generated Markdown retains all seeds,quality gates,negative/mixed outcomes,teacher placement+bothCLIP views,paired contrasts/transitions and teacher-reference FID/KID limits. Symlink-resolved protected input stores and nonempty outputs rejected. No learned-response/acceleration/superiority claim.
+- **Verification:** Full supported suite248passed106.152s,including tiny saved-only build and mmap/corruption fixtures,under sequential2core/interop1. Initial RED and review regression evidence recorded. Fresh review3Important issues all fixed with regression tests;allocation provenance note also fixed. Ruff format/default/annotations,diff checks pass;full type checker unavailable. 182earlier files unchanged. report-repair-diagnosis.json and verification.json preserve evidence;ignored full log retained.
+- **Next:** Commit verified source,run saved-only CLI once with .venv-t2i to fresh report-repaired directory;verify all6seeds/gates/input/output hashes,commit small generated final report/manifest and update JOB_LOG. No deletion,dependencies,protected archives,push or merge yet.
+
 ## 2026-10-29 04:11 UTC — E12 saved-report repair diagnosis and acceptance recorded
 
 - **Scope / branch:** E12-pixart-student-baselines after5bc2f72;user requests finishing report. Continue same unfinished experiment unit;no training,sampling,model calls or new SCC jobs.

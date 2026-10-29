@@ -81,8 +81,25 @@ class StudentCheckpoint(Checkpoint):
         if len(state["timings"]) != state["step"]:
             raise ValueError("recovery cursor/history mismatch")
 
-    def latest(self) -> dict[str, Any] | None:
-        value = super().latest()
+    def latest(self, *, metadata_only: bool = False) -> dict[str, Any] | None:
+        if metadata_only:
+            # Streaming SHA stays exact; mmap avoids materializing model storages
+            # when a saved-only report checks scalar checkpoint metadata.
+            pointer = self.root / "latest.json"
+            if not pointer.exists():
+                return None
+            meta = json.loads(pointer.read_text())
+            if (
+                meta["fingerprint"] != self.fingerprint
+                or Path(meta["file"]).name != meta["file"]
+            ):
+                raise ValueError("resume fingerprint/path mismatch")
+            path = self.root / meta["file"]
+            if digest(path) != meta["sha256"]:
+                raise ValueError("checkpoint integrity mismatch")
+            value = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
+        else:
+            value = super().latest()
         if value is not None:
             self.validate(value)
         return value

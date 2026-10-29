@@ -26,6 +26,7 @@ from guidance_benchmark.pixart.student.controls import (
 )
 from guidance_benchmark.pixart.student.protocol import config, spatial_row, demo_rows
 from guidance_benchmark.pixart.student.runtime import StudentCheckpoint, GracefulStop
+from guidance_benchmark.pixart.student.reporting import assert_report_equivalent
 from guidance_benchmark.pixart.student.metrics import (
     PlacementEvaluator,
     PLACEMENT_FIELDS,
@@ -203,7 +204,12 @@ class FreshStudent(TeacherGenerator):
 
 
 def final_checkpoint(
-    root: Path, prepared: dict[str, Any], arm: str, seed: int
+    root: Path,
+    prepared: dict[str, Any],
+    arm: str,
+    seed: int,
+    *,
+    metadata_only: bool = False,
 ) -> tuple[dict[str, Any], str]:
     cfg = config()
     directory = root / "training" / str(seed) / arm
@@ -218,12 +224,24 @@ def final_checkpoint(
     )
     if fp != expected:
         raise ValueError("evaluation checkpoint config changed")
-    state = StudentCheckpoint(directory, fp).latest()
+    checkpoint = StudentCheckpoint(directory, fp)
+    state = (
+        checkpoint.latest(metadata_only=True) if metadata_only else checkpoint.latest()
+    )
     if state is None or state["step"] != cfg["iterations"]:
         raise ValueError("exact final checkpoint required")
     from guidance_benchmark.pixart.annotations import digest
 
     model_hash = digest(directory / "latest.json")
+    if metadata_only:
+        outcome = json.loads((directory / "outcome.json").read_text())
+        if (
+            outcome.get("status") != "completed"
+            or outcome.get("attempted_iterations") != cfg["iterations"]
+            or outcome.get("latest_sha256") != model_hash
+            or outcome.get("fingerprint_sha256") != digest(directory / "resolved.json")
+        ):
+            raise ValueError("final checkpoint completion provenance mismatch")
     return state, model_hash
 
 
@@ -248,9 +266,9 @@ def validated_teacher(
     report = report_units(
         store, development, cfg["development_seeds"], TEACHER_METHODS, store
     )
-    if store.frozen("report") != report:
-        raise ValueError("teacher report/unit integrity changed")
-    return report
+    canonical = store.frozen("report")
+    assert_report_equivalent(canonical, report, "teacher")
+    return canonical
 
 
 def validated_student(
@@ -259,8 +277,12 @@ def validated_student(
     arm: str,
     seed: int,
     development: list[dict[str, Any]],
+    *,
+    metadata_only: bool = False,
 ) -> dict[str, Any]:
-    state, model_hash = final_checkpoint(root, prepared, arm, seed)
+    state, model_hash = final_checkpoint(
+        root, prepared, arm, seed, metadata_only=metadata_only
+    )
     del state
     generation_seed = config()["development_seeds"][config()["seeds"].index(seed)]
     ledger = validate_store(
@@ -278,9 +300,9 @@ def validated_student(
         TEACHER_METHODS,
     )
     report = report_units(ledger, development, [generation_seed], (arm,), reference)
-    if ledger.frozen("report") != report:
-        raise ValueError("student report/unit integrity changed")
-    return report
+    canonical = ledger.frozen("report")
+    assert_report_equivalent(canonical, report, "student")
+    return canonical
 
 
 def student(
@@ -329,7 +351,13 @@ def student(
         torch.cuda.empty_cache()
 
 
-def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
+def aggregate(
+    root: Path,
+    prepared: dict[str, Any],
+    *,
+    metadata_only: bool = False,
+    output_path: Path | None = None,
+) -> dict[str, Any]:
     from guidance_benchmark.core.io import _atomic_json
     from guidance_benchmark.pixart.layout.metrics import mean_std
 
@@ -349,7 +377,9 @@ def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
             try:
                 if reference_error:
                     raise ValueError("teacher prerequisite: " + reference_error)
-                report = validated_student(root, prepared, arm, seed, development)
+                report = validated_student(
+                    root, prepared, arm, seed, development, metadata_only=metadata_only
+                )
                 item = dict(
                     report["methods"][arm]["per_seed"][0],
                     model_seed=seed,
@@ -422,5 +452,7 @@ def aggregate(root: Path, prepared: dict[str, Any]) -> dict[str, Any]:
         methods=result,
         scientific_scope="Independent baseline evidence; no ours-equipped student,confirmation or acceleration claim.",
     )
-    _atomic_json(report, root / "report.json")
+    _atomic_json(
+        report, output_path if output_path is not None else root / "report.json"
+    )
     return report
