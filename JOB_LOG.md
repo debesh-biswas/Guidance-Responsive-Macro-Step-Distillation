@@ -8,7 +8,9 @@ status, and report paths after it leaves the scheduler.
 
 | Job | Brief description | Submitted UTC (recorded) | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8326145|Rescore768 saved E11 images; IoU≥0.30, center and retained IoU≥0.50|2026-10-29T05:51:31.994025+00:00|2cores / 1≥48GBGPU / 16GiB RAM / 1h|pending / pending|pending / pending|
+|8326145|Completed:768 saved E11 images, detector only; no failures|2026-10-29T05:51:13+00:00|2cores / 1GPU / 16GiB RAM / 1h requested|2026-10-29T05:56:35+00:00 / 2026-10-29T05:58:36+00:00|NVIDIA L40S (scc-510) / 121s; failed0,exit0|
+
+Completed with 768/768 scores,zero failures and zero strict-IoU label disagreements; actual allocation0.033611GPU-h,worker102.604s,maxvmem11.393G. Full source/hash verification passed. Learned response passes old quality/MSE gates but trails scalar under both diagnostic placement measures; no compatibility proposal. Official IoU≥0.50 remains unchanged pending user review.
 
 Initially held for registration, then released explicitly. Expected5–15min after queue; conservative0.5GPU-h budget. Frozen RT-DETR only; no training or image generation. Atomic per-image restart scores, validated input/code/model hashes, no automatic retries; begin/end/abort email dbeeby@bu.edu. Execution47c4424 at `.worktrees/A8-execution-47c4424`; outputs `results/A8-e11-placement-reassessment/final`. Queue list a40/a100/l40s/h200. No background log monitoring.
 

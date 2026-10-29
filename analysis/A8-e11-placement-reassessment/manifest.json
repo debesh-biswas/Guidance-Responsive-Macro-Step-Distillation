@@ -1,0 +1,17 @@
+{
+  "source_report": "results/A8-e11-placement-reassessment/final/report.json",
+  "source_report_sha256": "66c5811140e833ab3ccd4979c79ddfb400ec71cf229f5f15b05ef81f57430b7d",
+  "source_inventory": "results/A8-e11-placement-reassessment/final/inventory.json",
+  "source_inventory_sha256": "5b58b09d29f08ccde03bb0e98115b9366e58315bc51cb916fc7de2c2bb7347d7",
+  "full_runtime_manifest": "results/A8-e11-placement-reassessment/final/manifest.json",
+  "full_runtime_manifest_sha256": "3c78748d54947210a991fc22d7a44986dbc47aa506a992a8d54e238a82ed6a80",
+  "detector_execution_commit": "47c4424f0151bd8c722bce69e235b3c3e8dd6681",
+  "job_id": "8326145",
+  "original_status_preserved": "development_response_failed",
+  "official_iou_threshold_unchanged": true,
+  "package_files": {
+    "report.md": "63b4f4dc525f017e06af2155a85b1d2671f81c4ffde1b498701546ec9780307a",
+    "summary.json": "f565c153f148a0300fe916508c927ac2e0f8aedbe37d19a635204f7075836127",
+    "result-verification.json": "6371afc8d917842cfb8b77bc52895bc2a81c587883e2ecc17f737eb557ba2c66"
+  }
+}

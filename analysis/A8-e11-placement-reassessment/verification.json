@@ -43,5 +43,26 @@
     "missing module: 4 errors",
     "source double-prefix regression: 1 failure",
     "review regressions: 1 failure and 2 missing-API errors"
-  ]
+  ],
+  "final_full_suite": {
+    "tests": 259,
+    "seconds": 111.782,
+    "status": "passed",
+    "log": "/tmp/a8-final-full-tests.log"
+  },
+  "gallery_final_suite": {
+    "tests": 262,
+    "seconds": 117.174,
+    "status": "passed",
+    "log": "results/A8-e11-placement-reassessment/final-tests.log"
+  },
+  "gallery_checks": {
+    "red": [
+      "missing gallery module:3errors",
+      "original-output directory guard:1failure",
+      "cached source-score corruption:1failure"
+    ],
+    "green": true,
+    "review": "No remaining Important findings; source detector JSON/commit SHA replay check verified"
+  }
 }

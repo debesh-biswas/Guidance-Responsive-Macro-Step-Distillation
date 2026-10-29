@@ -1,0 +1,34 @@
+{
+  "status": "verified",
+  "at": "2026-10-29T05:59:41.184414+00:00",
+  "records": 768,
+  "original_source_hashes": 5382,
+  "original_sources_unchanged": true,
+  "detector_assets_verified": true,
+  "code_fingerprint_verified": true,
+  "raw_detection_record_hashes_verified": true,
+  "rebuilt_report_exact": true,
+  "rebuilt_markdown_exact": true,
+  "retained_iou050_disagreements": 0,
+  "inference_calls_during_verification": 0,
+  "compatibility_proposal_eligible": false,
+  "cpu": {
+    "cores": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "thread_environment": {
+      "OMP_NUM_THREADS": "2",
+      "OMP_THREAD_LIMIT": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "BLIS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "NUMEXPR_MAX_THREADS": "2"
+    }
+  },
+  "report_sha256": "66c5811140e833ab3ccd4979c79ddfb400ec71cf229f5f15b05ef81f57430b7d",
+  "inventory_sha256": "5b58b09d29f08ccde03bb0e98115b9366e58315bc51cb916fc7de2c2bb7347d7"
+}
