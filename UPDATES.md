@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-10-29 04:29 UTC — E12 saved-source path normalization verified
+
+- **Scope / branch:** E12-pixart-student-baselines after6908a2c,same report repair. First actual rebuild stopped safely before creating output:original provenance contains12absolute student-module paths inside the immutable execution checkout. The initial adapter accepted relative paths only.
+- **Fix / evidence:** Normalize both formats relative to resolved execution root,verify exact immutable SHA,and compare active dependencies using normalized names. Reject absolute paths outside checkout,symlink/parent escapes;report-only allowlist unchanged. New boundary regression observed RED then full249tests pass107.390s under2cores;Ruff/default/annotations and diff checks pass. No source inputs,models or original reports changed by failed attempt.
+- **Next:** Commit this verified boundary fix,rerun saved-only build to still-fresh report-repaired directory;no training,sampling,SCC submissions,dependencies,protected data,push or merge.
+
 ## 2026-10-29 04:24 UTC — E12 saved-report repair code verified
 
 - **Scope / branch:** E12-pixart-student-baselines afterda3c7ff;continue authorized report completion from saved outputs only. No models,training,sampling or SCC jobs.

@@ -434,3 +434,31 @@ class ReportRepairTests(unittest.TestCase):
             checkpoint_audit=[],
         )
         return report, teacher, provenance
+
+    def test_execution_provenance_accepts_only_in_checkout_absolute_paths(self) -> None:
+        module = importlib.import_module(
+            "guidance_benchmark.pixart.student.saved_report"
+        )
+        from guidance_benchmark.pixart.annotations import digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            execution = Path(tmp) / "execution"
+            relative = Path("src/guidance_benchmark/pixart/student/evaluate.py")
+            source = execution / relative
+            source.parent.mkdir(parents=True)
+            source.write_text("original fixture source")
+            with patch.object(
+                module.subprocess, "check_output", return_value="original-commit\n"
+            ):
+                self.assertEqual(
+                    module.verify_execution(execution, {str(source): digest(source)}),
+                    "original-commit",
+                )
+                outside = Path(tmp) / "outside.py"
+                outside.write_text("untrusted")
+                with self.assertRaises(ValueError):
+                    module.verify_execution(execution, {str(outside): digest(outside)})
+                with self.assertRaises(ValueError):
+                    module.verify_execution(
+                        execution, {"../outside.py": digest(outside)}
+                    )

@@ -43,13 +43,23 @@ def validate_output_directory(root: Path, output: Path) -> None:
 
 def verify_execution(execution: Path, expected: dict[str, str]) -> str:
     """Authenticate recorded code; only this explicit reporting repair may differ."""
+    execution = execution.resolve()
     for name, sha in expected.items():
         relative = Path(name)
-        if relative.is_absolute() or ".." in relative.parts:
+        if ".." in relative.parts:
             raise ValueError("unsafe execution provenance path")
-        if digest(execution / relative) != sha:
+        source = (
+            relative.resolve()
+            if relative.is_absolute()
+            else (execution / relative).resolve()
+        )
+        try:
+            relative = source.relative_to(execution)
+        except ValueError as exc:
+            raise ValueError("unsafe execution provenance path") from exc
+        if digest(source) != sha:
             raise ValueError("immutable execution source changed: " + name)
-        if name not in REPAIRED_SOURCES and digest(relative) != sha:
+        if str(relative) not in REPAIRED_SOURCES and digest(relative) != sha:
             raise ValueError("unregistered reporting dependency changed: " + name)
     return subprocess.check_output(
         ["git", "-C", str(execution), "rev-parse", "HEAD"], text=True
