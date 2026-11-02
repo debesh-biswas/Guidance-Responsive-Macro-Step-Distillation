@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 21:57 UTC — A9 released; waiting for CPU scheduling
+
+- **Actual state:** Job 8403957 was released after registration commit 3fae6ae and remains queued (qw) at 2026-11-02T21:57:01.645959+00:00. No execution host/start time, verification report or new analysis metrics yet. Job JSON and JOB_LOG reflect queued state; other user jobs untouched.
+- **Verified / unverified:** Eleven focused fixtures and lint/shell checks pass; full suite and real saved-input collection/FID/KID remain pending. Immutable execution ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49; registered spec 5929e21. No model work or desktop full-suite execution.
+- **Precise next step:** After scheduling, inspect atomic verification and analysis result JSONs (not logs); verify all seeds/methods, original-source hashes and E12 concordance, publish the generated report/summary, complete accounting and locally merge A9 only if verification passes. Expected 10–15 minutes after start; queue duration unknown. Work remains on its dedicated branch; no push or deletion.
+
 ## 2026-11-02 21:53 UTC — A9 CPU job 8403957 registered before release
 
 - **Branch / execution:** A9-pixart-placement-quality-scorecard; immutable source ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49, dedicated detached execution checkout recorded in analysis/A9-pixart-placement-quality-scorecard/job.json. Live held request audited against exact Git-derived SHA, clean tracked tree, project cs599bg, 2 slots, 16 GiB, no_gpu=TRUE, 1h and email abe.
