@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-02 23:09 UTC — A9 desktop execution registered
+
+- **Actual execution:** Parent8397728, immutable232824d8d4ec3bb51e0eb5c917ffe9bb8212a004, checkout recorded in desktop.json and JOB_LOG. No new scheduler submission. Canceled queued8403957 remains preserved in job.json.
+- **Next:** Launch sequential two-core full verification then four-core saved-output scorecard with16GiB virtual-address ceiling; expected5–15min. Save terminal launcher and phase JSONs; no log monitoring, models, downloads or protected data. Merge only after full verification and result authentication.
+
 ## 2026-11-02 23:06 UTC — A9 desktop launcher reviewed and ready
 
 - **Implementation:** Added core/execution_budget.py and static guard fixture; explicit --desktop in verification and analysis, actual parent job provenance, unchanged strict batch defaults. scripts/active/run_a9_desktop.sh runs two-core verification then four-core analysis sequentially, inter-op1, all BLAS pools capped by existing guard, offline/no GPU, 16GiB virtual-address ceiling per process. No metric or original experiment code changed.
