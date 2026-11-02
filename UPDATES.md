@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 23:18 UTC — A9 merged and verified; unit complete
+
+- **Completed unit:** A9-pixart-placement-quality-scorecard merged locally by 92c5ad357f3a0bd05205093c56b8f4405bf7ecfb. Merged source/scripts/tests/configs/experiments byte-identical to fully verified desktop execution232824d8d4ec3bb51e0eb5c917ffe9bb8212a004; report/summary, runtime input manifest and full289-test result hashes verified again after merge. Metadata-only handoff adds no source changes or repeat full suite.
+- **Final records:** Generated report/summary/provenance in analysis/A9-pixart-placement-quality-scorecard; completed JOB_LOG with actual local start/end234.563s, noGPU, tests2cores then analysis4cores. Canceled queued8403957 retained, genuine desktop8397728 recorded. All30groups complete and originals preserved.
+- **Next recommended step:** Review the generated scorecard and complete saved-image manual review before any separately registered metric-policy/compatibility experiment. Current evidence does not justify response integration: learned trails scalar at all four IoU cutoffs; original E11 remains failed, official0.50 and existing quality gates unchanged, confirmation closed. No new run, push or cleanup authorized by this closure. Branches/worktrees/backups and unrelated sidechat-md retained.
+
 ## 2026-11-02 23:18 UTC — A9 final evidence review passed; ready to merge
 
 - **Review:** Read-only final review found no Important gaps in the ten-method/three-seed report, runtime/input provenance, unchanged original outcomes or interpretation. No metrics recomputed for review. Remote fetched; main has no incoming changes.
