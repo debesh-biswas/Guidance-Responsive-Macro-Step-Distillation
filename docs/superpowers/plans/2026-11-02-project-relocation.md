@@ -11,3 +11,7 @@
 - [ ] Apply backed-up local repairs. Verify both environments/entrypoints, worktree links and readable saved A8/E12 artifacts through root mapping; no large-checkpoint hashing or model calls.
 - [ ] Full suite, static/shell checks and fresh review. Verify offline gallery hashes; record missing cache/GPU/large-weight validation limits.
 - [ ] Update UPDATES.md, commit and merge locally; verify merged state. No jobs.
+
+## Authorized cache restoration
+
+User explicitly authorizes re-downloading the missing model cache. Restore only the original pinned teacher/detector/CLIP plus original M2 GAD andTAESDXL snapshots and frozen Inception file. docs/operations/cache-restoration-plan.json records32 HFfiles(25,064,555,663bytes) plus atmost150MiBInception; expected10–40min,zeroGPUhours,newignoredhf_cache directory. Onecore/onefile atatime,publicanonymous downloads,disableXet/implicit token lookup,per-file atomic progress andvalidated resume. Verify everyfile against original SHA256 or pinned Git/LFS object hash; preserveoriginal scientific manifests. No dependencies/models/inference/training/jobs. Do not repeat full-suite tests on the fragile desktop; report remaining integration verification.

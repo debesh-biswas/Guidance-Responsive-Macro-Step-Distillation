@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-02 17:55 UTC — CHORE1 exact cache re-download authorized and prepared
+
+- **Authority / budget:** User explicitly requests re-download of missing cache. Registered docs/operations/cache-restoration-plan.json:32HFfiles25,064,555,663bytes plus frozenInception≤150MiB(~25GBtotal),onecore/onefileatatime,expected10–40min,zeroGPUhours;~604GBfilesystem space available atcheck. Target ignoredrepo/hf_cache,not inaccessible oldproject. Restore original teacher/detector/CLIP plus legacyGAD/TAESDXL pins;no modelcalls/dependencies/jobs.
+- **Implementation / recovery:** New core/cache_restore.py reads exactregistered files,checks originalSHA256 or pinnedGit/LFSobjecthash,records atomicperfile progress andvalidates plan/code/cache onresume. HF nativeincomplete downloads resume; corruptcompletefiles are preserved and rejected. Anonymous tokenFalse avoids stale oldtoken lookup;Xet/implicitcredentials/progressbartelemetry disabled. Smallfilesfirst; bounded-memory streaming,onecoreaffinity onEVERY command.
+- **Verification:** Four network-freetests observedREDmissingmodule thenGREEN0.123s;Ruffformat/default pass,annotation/diff checks next. Fresh review no Important findings,read-onlyunderonecore. No repeated fullsuite on fragile desktop. Original reports/checkpoints/pins unchanged.
+- **Next:** Commit restoration source+plan,download,verifyall33files fully (not tensorloading),rerun mappedmigration audit withnewcache mapping,update startupinstructions andhandoff. KeepunfinishedCHORE1branch untilsafe remaining integrationverification;no automaticjobsubmission,training,sampling or deletion.
+
+## 2026-11-02 17:15 UTC — CHORE1 desktop interruption checked; stricter one-core operation
+
+- **Observed:** User reports desktop crashed and confirms5core limit. Previous allocation8396790 accounting confirms5slots,failed100/exit137,2516s wall and15983.810s totalCPU(whole-session average~6.35cores). This covers all desktop processes; it does not identify the agent-only CPU contribution or establish CPU/RAM as the kill cause. Numeric commands used2core affinity/BLAS/interop1, but utility commands were not uniformly affinity-capped. Record: results/CHORE1-project-relocation/desktop-crash-accounting.json.
+- **Preserved state:**54 backed-up migration repairs applied,zero remaining local path repairs. Initial269tests passed114.219s; repeated final suite interrupted,not reported passing. Final saved-reference audit10501checks:10466hashes match,29externalHFcache PermissionErrors,6largecheckpoints readable but not rehashed/loaded. No models or jobs launched. Bothenvironment activation/import checks andpublicCLI passed.
+- **Current branch / next:** CHORE1-project-relocation remains unfinished after implementationea23472; final audit anchor addition andoperations docs remain uncommitted. No merge/push. Keep all work/backups andunrelated sidechat-md. Every further command uses1core affinity,sequentially;avoid further full-suite repeats on this desktop. Resolve missingHFcache location withuser; finish light verification/docs safely or separately scope a batch verification ifneeded. No inference/training/downloads.
+
 ## 2026-11-02 16:45 UTC — CHORE1 reversible relocation repairs verified before application
 
 - **Implementation:** New core/relocation.py and active/audit_project_relocation.py map exact historical roots, back up generated environment text, repair runtime symlinks atomically and verify saved outputs without tensor/model loading. Original science manifests remain untouched. Large weights/checkpoints receive size/readability checks; normal files including review ZIP receive streaming SHA256.
