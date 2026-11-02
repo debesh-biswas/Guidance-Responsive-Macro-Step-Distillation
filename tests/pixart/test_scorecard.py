@@ -238,6 +238,12 @@ class ScorecardTests(unittest.TestCase):
                     {"JOB_ID": "fixture", "VERIFY_PROJECT": "fixture", "NSLOTS": "2"},
                 ),
                 patch.object(m.subprocess, "check_output", side_effect=git),
+                patch.object(m.os, "sched_getaffinity", return_value={0}),
+                patch.object(
+                    m,
+                    "runtime_environment",
+                    return_value=dict(torch_threads=1, torch_interop_threads=1),
+                ),
                 patch.object(
                     m, "context", side_effect=RuntimeError("injected metadata failure")
                 ),

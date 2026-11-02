@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 
 from guidance_benchmark.core.io import _atomic_json
+from guidance_benchmark.core.execution_budget import validate_execution_budget
 from guidance_benchmark.core.relocation import RootMapping, resolve_reference
 from guidance_benchmark.pixart.annotations import digest
 from guidance_benchmark.pixart.layout.metrics import kid, mean_std, wilson
@@ -561,6 +562,7 @@ def run(ctx: dict[str, Any], output: Path) -> dict[str, Any]:
         str(p): digest(p)
         for p in (
             Path(__file__),
+            Path("src/guidance_benchmark/core/execution_budget.py"),
             SPEC,
             Path("src/guidance_benchmark/pixart/student/metrics.py"),
             Path("src/guidance_benchmark/pixart/layout/metrics.py"),
@@ -778,6 +780,7 @@ def main() -> None:
         default=Path("results/A9-pixart-placement-quality-scorecard"),
     )
     parser.add_argument("--expected-commit")
+    parser.add_argument("--desktop", action="store_true")
     args = parser.parse_args()
     if args.action == "inspect":
         ctx = context(args.e11, args.e12, args.a8)
@@ -799,16 +802,23 @@ def main() -> None:
     dirty = subprocess.check_output(
         ["git", "status", "--porcelain", "--untracked-files=no"], text=True
     ).strip()
-    if (
-        not os.environ.get("JOB_ID")
-        or args.expected_commit != commit
-        or dirty
-        or len(os.sched_getaffinity(0)) != 1
-    ):
+    if not os.environ.get("JOB_ID") or args.expected_commit != commit or dirty:
         raise ValueError(
-            "formal scorecard requires immutable approved one-core CPU batch execution"
+            "formal scorecard requires an immutable approved CPU execution"
         )
+    environment = runtime_environment()
+    initial_affinity = sorted(os.sched_getaffinity(0))
+    resources = validate_execution_budget(
+        args.desktop,
+        int(os.environ.get("NSLOTS", "0")),
+        initial_affinity,
+        environment["torch_threads"],
+        environment["torch_interop_threads"],
+        "analysis",
+    )
     metadata = dict(
+        execution_type=resources["execution_type"],
+        resources=resources,
         job_id=os.environ["JOB_ID"],
         project=os.environ.get("VERIFY_PROJECT"),
         commit=commit,
@@ -826,6 +836,11 @@ def main() -> None:
     try:
         ctx = context(args.e11, args.e12, args.a8)
         result = run(ctx, args.output)
+        if (
+            sorted(os.sched_getaffinity(0)) != initial_affinity
+            or runtime_environment() != environment
+        ):
+            raise ValueError("analysis CPU budget changed during execution")
         metadata["status"] = result["status"]
     except BaseException as exc:
         metadata.update(

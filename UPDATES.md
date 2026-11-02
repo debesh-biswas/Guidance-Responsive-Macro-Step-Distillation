@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 23:06 UTC — A9 desktop launcher reviewed and ready
+
+- **Implementation:** Added core/execution_budget.py and static guard fixture; explicit --desktop in verification and analysis, actual parent job provenance, unchanged strict batch defaults. scripts/active/run_a9_desktop.sh runs two-core verification then four-core analysis sequentially, inter-op1, all BLAS pools capped by existing guard, offline/no GPU, 16GiB virtual-address ceiling per process. No metric or original experiment code changed.
+- **Verification:** Sixteen focused tests passed0.262s on one core; default lint, formatting, shell syntax and diff checks pass. Read-only final review reports no Important findings. Synthetic batch-metadata fixture now independent of outer worker affinity. Full suite and real metrics remain pending.
+- **Next:** Freeze this source commit and start user-approved desktop execution under parent8397728; queue8403957 already canceled. Save per-phase progress/results, then verify originals and report accounting before merge. No separate scheduler job ID/email is fabricated for local execution.
+
 ## 2026-11-02 23:00 UTC — A9 desktop execution explicitly authorized
 
 - **Authority / resources:** User reports eight desktop cores and requests the job locally capped at four. Scheduler confirms current parent desktop8397728, eight slots, projectcs599bg, scc-ge4. Physical available host memory ~173GiB; no desktop-specific RAM reservation was exposed, so this is not a reserved-memory claim.

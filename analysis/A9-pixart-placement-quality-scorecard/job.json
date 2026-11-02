@@ -12,7 +12,7 @@
   "submission_response": "Your job 8403957 (\"grmd-a9-scorecard\") has been submitted",
   "submitted_utc": "2026-11-02T21:52:36+00:00",
   "audit_utc": "2026-11-02T21:53:02.000857+00:00",
-  "status": "queued",
+  "status": "canceled_before_start",
   "resources": {
     "cpu_slots": 2,
     "worker_cores": 1,
@@ -26,8 +26,9 @@
     15
   ],
   "start": null,
-  "end": null,
-  "runtime_seconds": null,
+  "end": "2026-11-02T23:06:35.004864+00:00",
+  "runtime_seconds": 0,
   "last_checked_utc": "2026-11-02T21:57:01.645959+00:00",
-  "hold_released": true
+  "hold_released": true,
+  "cancellation_reason": "User requests local desktop calculation capped at four cores; queued copy canceled and confirmed absent."
 }
