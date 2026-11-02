@@ -47,5 +47,6 @@
     "submissions": 0
   },
   "cache_restoration": "docs/operations/cache-restoration-result.json",
-  "integration_state": "CHORE1 remains on its committed work branch; final combined suite/merge deferred after desktop interruption."
+  "integration_state": "Full277-test CPU batch verification passed; local merge follows with identical source.",
+  "final_verification": "docs/operations/final-verification.json"
 }

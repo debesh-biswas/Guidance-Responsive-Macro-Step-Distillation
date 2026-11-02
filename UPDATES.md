@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 18:38 UTC — CHORE1 full CPU batch verification passed; ready for merge
+
+- **Verified result:** Job8399826 onp-int/scc-pi2 completed277/277tests,zero failures/errors/skips; workeraffinity[0],torch1/interop1 preserved. Schedulerfailed0/exit0,allocation2026-11-02T18:31:17→18:35:31UTC,254s,2slots/16GiBrequested,noGPU,maxvmem8.762G,187.706CPUseconds. Source4f7013866da9d0a0006e52f6bc280b4375452456;current source/tests/configs/scripts/experiments byte-identical byGitdiff. No desktopfullsuite orrealexperiment.
+- **Records:** docs/operations/final-verification.json authenticatesfullruntime report andaccounting;verification-job.json,project-relocation docs/JSON andJOB_LOG completed. All33restoredcachefiles previouslyfullhashverified;10501mapped references verifywithreportedlargefilelimits. Sixhistoricaltrainingcheckpoints stillnotfreshlyfullhashed/loaded;noGPUreadinessclaim.
+- **Next:** Commitclosure,mergeCHORE1 locallyinto main,verifyidenticalmergedsource andreport hasheswithoutrepeatdesktoptests,preservebranches/worktrees/backups/sidechat-md,nopush/deletion. ThenallocateA9 andpreregistersaved-onlyFID/KID+IoU.50/.30/.20/.15 scorecard forE11/E12 (recommendedscope,notusercountermanded),originalgates unchanged. No newgeneration/training.
+
 ## 2026-11-02 18:30 UTC — CHORE1 CPU verification8399826 registered before release
 
 - **Actual request:** Approved CPU-only verification8399826,cs599bg,2slots×8G=16GiB,1hceiling,onecoreworker/BLAS/interop1,no_gpuTRUE,emailabe dbeeby@bu.edu. Expected5–10min afterqueue. Immutable execution4f7013866da9d0a0006e52f6bc280b4375452456;live qstat environment/commit/project/resources/mail/clean-tree assertions allpass. JOB_LOG anddocs/operations/verification-job.json record ID/pending timings/output path.

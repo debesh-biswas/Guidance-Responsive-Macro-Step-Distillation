@@ -8,7 +8,7 @@ status, and report paths after it leaves the scheduler.
 
 | Job | Brief description | Submitted / recorded UTC | Resources | Start / end | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8399826|Final complete static/synthetic test suite, initially held|2026-11-02T18:30:22.411063+00:00|2allocatedCPUslots / 1worker / 16GiB / 1h / noGPU|pending / pending|none requested / pending|
+|8399826|Completed: full277 static/synthetic tests passed|2026-11-02T18:29:16+00:00|2allocatedCPUslots / 1worker / 16GiB / 1h / noGPU|2026-11-02T18:31:17+00:00 / 2026-11-02T18:35:31+00:00|CPU,scc-pi2 / 254s / failed0,exit0|
 |8399772|Canceled while held: incorrect expected-commit value; never ran|2026-11-02T18:28:14+00:00|same CPU request|not started / cancellation confirmed|not allocated / 0s|
 
 Expected5–10min after queue. Registered execution4f7013866da9d0a0006e52f6bc280b4375452456 at `.worktrees/CHORE1-verification-4f70138`; offline worker onecore/BLAS1/interop1,no real experiment or downloads. Begin/end/abort email dbeeby@bu.edu. Atomic per-test report `results/CHORE1-project-relocation/verification/8399826/report.json`. CPUjob remains held until this registration commit; request audited against exact GitSHA,cs599bg,16GiB,no_gpuTRUE,emailabe. No test log monitoring; inspect scheduler/result JSON. Prior held request canceled because SCC policy forbids editing its environment; zero compute consumed.

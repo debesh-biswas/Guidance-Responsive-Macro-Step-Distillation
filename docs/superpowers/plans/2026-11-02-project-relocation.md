@@ -9,7 +9,7 @@
 - [x] Implement isolated relocation utility/CLI; preserve original reports/configs/checkpoints and frozen execution source.
 - [x] Require explicit SCC project on future E12 CLI submission, preserving historical submission records.
 - [x] Apply backed-up local repairs. Verify both environments/entrypoints, worktree links and readable saved A8/E12 artifacts through root mapping; no large-checkpoint hashing or model calls.
-- [ ] Full suite, static/shell checks and fresh review. Verify offline gallery hashes; record missing cache/GPU/large-weight validation limits.
+- [x] Full suite, static/shell checks and fresh review. Verify offline gallery hashes; record missing cache/GPU/large-weight validation limits.
 - [ ] Update UPDATES.md, commit and merge locally; verify merged state. No jobs.
 
 ## Authorized cache restoration
@@ -23,3 +23,5 @@ Cache restoration completed with33authenticated files. Metadata preflight andall
 User explicitly saysrun it after proposed separateCPU verification job. Use2slots×8G=16GiB host,zeroGPUs,1hceiling,onecoreworker/BLAS/inter-op1,offlineimmutablecheckout,emailabe. Expected5–10min afterqueue. Fourstaticrunnerfixtures verifytruthful success/failure,empty-suite refusal,classsetup errors andfailedaffinitypostcheck; no localfullsuite. RegisterrealjobID before releasing heldsubmission. User's explicitauthorization overridesstale manual-only SCC reachability statementforthis job. Mergeonlyaftercompletepassingresult andschedulerexit0; preservefrozeninputs/backups/worktrees,neverpush/delete.
 
 Useralso requests expandedFID+KID andIoU≥.50/.30/.20/.15 scorecard. Finish/mergeCHORE1 first,thenregister separateA9 saved-outputanalysis; preserveoriginalgates andlabelteacher-reference distances explicitly. Scope clarificationpending (recommendedbothE11/E12). No newgeneration ortraining.
+
+FinalCPUjob8399826 completed all277tests withzero failures/errors andschedulerexit0. Source4f7013866da9d0a0006e52f6bc280b4375452456 unchanged sinceexecution. Request2slots/16GiB,noGPU; workeronecore. Account254s. Readyforlocalmergewithsource-tree comparison,withoutrepeatingthefullsuiteonthedesktop.

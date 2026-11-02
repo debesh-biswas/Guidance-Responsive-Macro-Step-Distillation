@@ -1,6 +1,6 @@
 {
   "job_id": "8399826",
-  "status": "held_registered_before_release",
+  "status": "completed_passed",
   "submission_local": "Mon Nov  2 13:29:16 2026",
   "recorded_utc": "2026-11-02T18:30:22.411063+00:00",
   "project": "cs599bg",
@@ -19,10 +19,10 @@
   "mail_events": "abe",
   "requested_resources": "mem_per_core=8G,h_rt=3600,no_gpu=TRUE",
   "output": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/CHORE1-project-relocation/verification/8399826",
-  "start": null,
-  "end": null,
-  "actual_runtime_seconds": null,
-  "actual_gpu": "none requested",
+  "start": "2026-11-02T18:31:17+00:00",
+  "end": "2026-11-02T18:35:31+00:00",
+  "actual_runtime_seconds": 254,
+  "actual_gpu": "none (CPU only)",
   "cancelled_attempt": {
     "job_id": "8399772",
     "status": "cancelled_while_held",
@@ -30,5 +30,30 @@
     "allocated": false,
     "runtime_seconds": 0
   },
-  "live_request_verified": true
+  "live_request_verified": true,
+  "host": "scc-pi2.scc.bu.edu",
+  "scheduler_exit_status": 0,
+  "scheduler_failed": 0,
+  "tests_passed": 277,
+  "worker_affinity": [
+    0
+  ],
+  "accounting": {
+    "job_id": "8399826",
+    "source": "qacct -j 8399826",
+    "project": "cs599bg",
+    "queue": "p-int",
+    "host": "scc-pi2.scc.bu.edu",
+    "slots": 2,
+    "gpus": 0,
+    "submitted_utc": "2026-11-02T18:29:16+00:00",
+    "start_utc": "2026-11-02T18:31:17+00:00",
+    "end_utc": "2026-11-02T18:35:31+00:00",
+    "wall_seconds": 254,
+    "cpu_seconds": 187.706,
+    "failed": 0,
+    "exit_status": 0,
+    "maxvmem": "8.762G",
+    "allocated_cpu_hours": 0.1411111111111111
+  }
 }

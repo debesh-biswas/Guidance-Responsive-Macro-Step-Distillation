@@ -53,3 +53,7 @@ For an existing migrated cache add both `--old-cache-root <original-HF_HOME>` an
 ## Future SCC allocation selection
 
 `cs599bg` exists and the current account is listed in its ACL. Future E12 queue CLI submissions require an explicit `--project cs599bg`. New queue/job records retain that project; resuming a partial registry with a different or unrecorded project is rejected. Historical queue/job records are preserved. Direct qsub calls must explicitly pass the approved `-P <project>`; retained historical scripts may document their original allocation. This document is not approval to submit or reopen completed experiments.
+
+## Final batch verification
+
+The complete277-test static/synthetic suite passed in CPU-only job8399826 on a separate compute node, with one-core worker/BLAS/inter-op1. Scheduler failed0/exit0,254sallocation,16GiBrequested,maxvmem8.762G; no desktop full-suite rerun. See [generated final verification](final-verification.json). Model cache files were authenticated during restoration; six historical training checkpoints have not received a new fullhash/resume/GPU check.

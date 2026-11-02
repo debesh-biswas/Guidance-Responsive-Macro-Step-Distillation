@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "execution": {
+    "job_id": "8399826",
+    "project": "cs599bg",
+    "commit": "4f7013866da9d0a0006e52f6bc280b4375452456",
+    "tracked_dirty": false,
+    "host": "scc-pi2",
+    "python": "3.12.11",
+    "torch": "2.9.1+cu128",
+    "gpu": "none (CPU-only job)",
+    "resources": {
+      "allocated_cores": 2,
+      "worker_cores": 1,
+      "host_memory": "16GiB",
+      "walltime": "1h",
+      "gpus": 0
+    },
+    "cpu_affinity": [
+      0
+    ],
+    "torch_threads": 1,
+    "interop_threads": 1,
+    "sources": {
+      "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/CHORE1-verification-4f70138/scripts/active/verify_project_relocation.py": "8c48109f90ae6dce9b1524943d4b934cedc3bdd835b83bde3501e06389614e5f",
+      "scripts/e8_cpu_guard.py": "66e48d036fa04e12375ebf259848755e80a0ab18a6ce9b88f0558d34e662bfbf"
+    },
+    "scope": "Default static/synthetic unit suite only; no formal experiments, pretrained downloads or GPU execution",
+    "status": "passed",
+    "start": "2026-11-02T18:31:48.953008+00:00",
+    "planned": 277,
+    "completed": 277,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "updated_at": "2026-11-02T18:35:30.525049+00:00",
+    "last_test": "test_relocation.RelocationTests.test_repair_rejects_changed_plan_and_verifier_preserves_original_metadata",
+    "all_tests_accounted_for": true,
+    "end": "2026-11-02T18:35:30.525035+00:00",
+    "final_cpu_affinity": [
+      0
+    ]
+  },
+  "scheduler": {
+    "job_id": "8399826",
+    "source": "qacct -j 8399826",
+    "project": "cs599bg",
+    "queue": "p-int",
+    "host": "scc-pi2.scc.bu.edu",
+    "slots": 2,
+    "gpus": 0,
+    "submitted_utc": "2026-11-02T18:29:16+00:00",
+    "start_utc": "2026-11-02T18:31:17+00:00",
+    "end_utc": "2026-11-02T18:35:31+00:00",
+    "wall_seconds": 254,
+    "cpu_seconds": 187.706,
+    "failed": 0,
+    "exit_status": 0,
+    "maxvmem": "8.762G",
+    "allocated_cpu_hours": 0.1411111111111111
+  },
+  "full_report": "results/CHORE1-project-relocation/verification/8399826/report.json",
+  "full_report_sha256": "643c87c55913d8f286c6dac74064e7597017c0e3a51f22d2a56342bd75ca20dd",
+  "source_unchanged_after_execution": true,
+  "verification_scope": "277 full static/synthetic tests; no formal scientific experiment, pretrained model loading or downloads",
+  "limits": [
+    "No GPU inference/training smoke or full rehash/resume of six historical training checkpoints."
+  ]
+}
