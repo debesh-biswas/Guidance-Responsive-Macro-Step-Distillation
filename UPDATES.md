@@ -1,5 +1,61 @@
 # Project Updates
 
+## 2026-11-02 23:18 UTC — A9 final evidence review passed; ready to merge
+
+- **Review:** Read-only final review found no Important gaps in the ten-method/three-seed report, runtime/input provenance, unchanged original outcomes or interpretation. No metrics recomputed for review. Remote fetched; main has no incoming changes.
+- **Verified result:** Full289 tests passed at two cores; saved-output analysis completed all30 groups at four cores, no GPU/models; total234.563s. Public report/summary/manifest and completed JOB_LOG authenticated. Source232824d remains byte-identical to executed tree; report hashes checked before commit.
+- **Integration:** Commit generated A9 artifacts, merge A9-pixart-placement-quality-scorecard locally into main, verify merged code and output hashes, record mergeSHA. Preserve all branches/execution checkouts and sidechat-md; no push, deletions, new jobs or new gate decision.
+
+## 2026-11-02 23:16 UTC — A9 desktop scorecard completed and authenticated
+
+- **Execution / verification:** User-approved desktop parent8397728, frozen source232824d8d4ec3bb51e0eb5c917ffe9bb8212a004. Local start 2026-11-02T23:09:58.686748+00:00, end 2026-11-02T23:13:53.250475+00:00, runtime 234.563s, exit0, no GPU. Full289/289 tests passed, zero errors/failures/skips, exact initial/final affinity[0,1]. Analysis89.471s at affinity[0,1,2,3], PyTorch/BLAS4 and inter-op1; memory ceiling16GiB per process. Queued8403957 canceled before allocation. JOB_LOG and desktop.json completed.
+- **Outputs / evidence:** Generated analysis/A9-pixart-placement-quality-scorecard/report.md, summary.json and manifest.json. All10methods×3seeds,192 requested images/method, zero failures, all FID/KID available;16341 input hashes authenticated before/after. Same saved Inception extractor confirmed. All18 E12 distribution groups reproduce original metrics within registered1e-12 tolerance. Thirty group pointers and source code hashes verified; report Markdown roundtrip identical; ten small original report/provenance anchors rechecked at publication.
+- **Generated placement evidence (fractions; mean±sample std fields):** {"e11_learned": {"iou_015": {"mean": 0.7916666666666666, "std": 0.03252603124165832}, "iou_020": {"mean": 0.734375, "std": 0.046875}, "iou_030": {"mean": 0.5625, "std": 0.015625}, "iou_050": {"mean": 0.2760416666666667, "std": 0.023867581744561665}}, "e11_oracle": {"iou_015": {"mean": 0.9583333333333334, "std": 0.023867581744561665}, "iou_020": {"mean": 0.953125, "std": 0.027063293868263706}, "iou_030": {"mean": 0.9270833333333334, "std": 0.023867581744561665}, "iou_050": {"mean": 0.7291666666666666, "std": 0.03252603124165832}}, "e11_scalar": {"iou_015": {"mean": 0.8645833333333334, "std": 0.023867581744561665}, "iou_020": {"mean": 0.796875, "std": 0.0}, "iou_030": {"mean": 0.6614583333333334, "std": 0.039322054350368486}, "iou_050": {"mean": 0.3177083333333333, "std": 0.047735163489123336}}}
+- **Interpretation / limits:** Learned response trails scalar at all four cutoffs; lower thresholds do not reverse that descriptive result. Five-nudge teacher has stronger placement but larger teacher-reference FID/KID distance. Both fresh student baseline gates remain as originally reported; no superiority or response-integration claim. Teacher-reference distances are not canonical real-image FID or individual realism; n64/seed remains small. Original E11 failure/official0.50 rule and all quality gates preserved; confirmation closed.
+- **Next:** Commit generated artifacts and final review, locally merge bounded A9, verify merge source equals tested232824d and report hashes. No new model runs, protected data, push, branch/worktree deletion or change to unrelated sidechat-md.
+
+## 2026-11-02 23:09 UTC — A9 desktop execution registered
+
+- **Actual execution:** Parent8397728, immutable232824d8d4ec3bb51e0eb5c917ffe9bb8212a004, checkout recorded in desktop.json and JOB_LOG. No new scheduler submission. Canceled queued8403957 remains preserved in job.json.
+- **Next:** Launch sequential two-core full verification then four-core saved-output scorecard with16GiB virtual-address ceiling; expected5–15min. Save terminal launcher and phase JSONs; no log monitoring, models, downloads or protected data. Merge only after full verification and result authentication.
+
+## 2026-11-02 23:06 UTC — A9 desktop launcher reviewed and ready
+
+- **Implementation:** Added core/execution_budget.py and static guard fixture; explicit --desktop in verification and analysis, actual parent job provenance, unchanged strict batch defaults. scripts/active/run_a9_desktop.sh runs two-core verification then four-core analysis sequentially, inter-op1, all BLAS pools capped by existing guard, offline/no GPU, 16GiB virtual-address ceiling per process. No metric or original experiment code changed.
+- **Verification:** Sixteen focused tests passed0.262s on one core; default lint, formatting, shell syntax and diff checks pass. Read-only final review reports no Important findings. Synthetic batch-metadata fixture now independent of outer worker affinity. Full suite and real metrics remain pending.
+- **Next:** Freeze this source commit and start user-approved desktop execution under parent8397728; queue8403957 already canceled. Save per-phase progress/results, then verify originals and report accounting before merge. No separate scheduler job ID/email is fabricated for local execution.
+
+## 2026-11-02 23:00 UTC — A9 desktop execution explicitly authorized
+
+- **Authority / resources:** User reports eight desktop cores and requests the job locally capped at four. Scheduler confirms current parent desktop8397728, eight slots, projectcs599bg, scc-ge4. Physical available host memory ~173GiB; no desktop-specific RAM reservation was exposed, so this is not a reserved-memory claim.
+- **Duplicate prevention:** Canceled8403957 while queued and confirmed absent before any local run; no outputs or allocation used. Other user jobs untouched. Execution-only amendment recorded in A9 spec before new metric computation.
+- **Plan / next:** Add explicit desktop invocation validation and honest parent-allocation provenance; preserve batch defaults. Verify guards with tiny fixtures. Commit/freeze, run full static suite sequentially at two cores, then saved-only scorecard at four cores, inter-op1/BLAS caps. No model calls or new images. Expected5–15min. Publish/verify generated reports and merge only on full success.
+
+## 2026-11-02 21:57 UTC — A9 released; waiting for CPU scheduling
+
+- **Actual state:** Job 8403957 was released after registration commit 3fae6ae and remains queued (qw) at 2026-11-02T21:57:01.645959+00:00. No execution host/start time, verification report or new analysis metrics yet. Job JSON and JOB_LOG reflect queued state; other user jobs untouched.
+- **Verified / unverified:** Eleven focused fixtures and lint/shell checks pass; full suite and real saved-input collection/FID/KID remain pending. Immutable execution ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49; registered spec 5929e21. No model work or desktop full-suite execution.
+- **Precise next step:** After scheduling, inspect atomic verification and analysis result JSONs (not logs); verify all seeds/methods, original-source hashes and E12 concordance, publish the generated report/summary, complete accounting and locally merge A9 only if verification passes. Expected 10–15 minutes after start; queue duration unknown. Work remains on its dedicated branch; no push or deletion.
+
+## 2026-11-02 21:53 UTC — A9 CPU job 8403957 registered before release
+
+- **Branch / execution:** A9-pixart-placement-quality-scorecard; immutable source ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49, dedicated detached execution checkout recorded in analysis/A9-pixart-placement-quality-scorecard/job.json. Live held request audited against exact Git-derived SHA, clean tracked tree, project cs599bg, 2 slots, 16 GiB, no_gpu=TRUE, 1h and email abe.
+- **Next:** Release only 8403957 after registration commit; expected 10–15 minutes after queue, full static suite then saved-only analysis sequentially, one-core worker. JOB_LOG records actual ID and pending timings. No models, inference, training, new images, protected archives or original-output changes.
+
+## 2026-11-02 21:52 UTC — A9 saved-output implementation reviewed
+
+- **Branch / registered spec:** A9-pixart-placement-quality-scorecard; spec committed as 5929e21 before implementation or new metric computation. Added isolated pixart/scorecard.py, eleven static-fixture tests and scripts/active/run_a9_scc.sh. Original E11/E12 code, outputs and gates preserved; unrelated sidechat-md untouched.
+- **Behavior:** Authenticated saved detector records and features; all ten methods, three seeds, fixed 64 rows; IoU 0.50/0.30/0.20/0.15 and center rates plus common teacher-reference FID/KID. Atomic per-seed resume binds source/input hashes and current numerical environment. Invalid authenticated features/incompatible E11 extractors retain placement with unavailable distances; integrity corruption fails closed. Original E12 distance concordance required.
+- **Verification:** Eleven tiny fixtures passed in 0.237s under one-core affinity/BLAS/inter-op limits; default and annotation Ruff, formatting, shell syntax and diff checks pass. Read-only review identified environment identity and feature-unavailability gaps, now fixed and re-reviewed with no Important findings. No real new metrics or model calls yet; full supported suite deferred to CPU batch to protect desktop. Standalone type checker unavailable; no dependencies added.
+- **Budget / next:** Freeze committed source, submit one initially held CPU request on cs599bg: 2 slots, 16 GiB, 1h ceiling, worker one core, no GPU, email begin/end/abort. Expected 10–15 minutes after scheduling, full suite then saved analysis sequentially. Record and audit exact Git-derived SHA/job ID before release. No training, generation, detector inference, downloads, protected data or retrospective pass decision.
+
+## 2026-11-02 18:46 UTC — A9 expanded placement and quality scorecard registered
+
+- **Allocation / branch:** NextA9-pixart-placement-quality-scorecard fromcleantrackedmain6b8ed09 afterCHORE1merge50af7eb and277-test CPUverification8399826. Unrelatedsidechat-md untouched. UserasksFID+KID andIoU≥0.50/0.30/0.20/0.15;scopeclarificationrecommendedbothE11/E12 withno narrower instruction,so registerboth(all10distinct methods includingE12teachercontrols).
+- **Protocol:** analysis/A9-pixart-placement-quality-scorecard/spec.md fixedbeforeimplementation/computation. Exact64devrows×3base seeds,originalmodelseeds/checkpoints,all192images/method. SavedA8/E12actual detectorrecords only,confidence≥.30,all4IoUs/center/maxIoU,mean±std/Wilson/retaineddenominators. FID+KID fromsavedInceptionfeatures againstcommonfixedE12independentteacherreference,withcross-extractor compatibility andoriginalE12roundoff concordance.
+- **Limits / decision:** Post-hoc descriptive scorecard only,originalE11negative/IoU.50 andallqualitygates preserved. Teacher-referenceFID/KID are notreal-imageFID or individualrealism;no newqualitythresholds,winner orconfirmation/integration claim. No model/detector/training/sampling/download/officialtest/confirmation/weight reads.
+- **Budget / next:** Tests-first implementation/readonlyreview,oneCPUjob2slots/16GiB/1h,workeronecore,expected10–15min includingsupportedfullsuite thenanalysissequentially,emailabe. Per-groupatomicresults/validatedreuse. Commit specnow; no realmetrics computedyet. No push/delete.
+
 ## 2026-11-02 18:42 UTC — CHORE1 migration merged and verified; ready for A9
 
 - **Completed unit:** CHORE1-project-relocation locally merged by50af7eb7b256343df2630c594a1e69302d206010. Merged source/scripts/tests/configs/experiments/packaging byte-identical to passingCPUexecution4f7013866da9d0a0006e52f6bc280b4375452456;runtimeverification reportSHA andschedulerexit0 checkedaftermerge. Full277tests passedonCPUjob8399826 withonecoreworker,notonthedesktop. Metadata-onlyhandoff follows,no source changes/retests needed.

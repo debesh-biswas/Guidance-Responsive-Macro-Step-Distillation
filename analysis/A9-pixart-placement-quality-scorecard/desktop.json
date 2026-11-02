@@ -1,0 +1,18 @@
+{
+  "commit": "232824d8d4ec3bb51e0eb5c917ffe9bb8212a004",
+  "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-desktop-232824d",
+  "parent_job_id": "8397728",
+  "execution_type": "desktop",
+  "verification_cores": 2,
+  "analysis_cores": 4,
+  "virtual_address_limit_gib": 16,
+  "output": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard",
+  "project": "cs599bg",
+  "start": "2026-11-02T23:09:58.686748+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "end": "2026-11-02T23:13:53.250475+00:00",
+  "runtime_seconds": 234.56276971206535,
+  "verification_passed": 289,
+  "analysis_groups_completed": 30
+}

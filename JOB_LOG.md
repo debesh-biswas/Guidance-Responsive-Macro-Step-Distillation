@@ -4,6 +4,22 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## A9 local desktop execution — parent allocation 8397728
+
+| Parent job / local run | Brief description | Registered UTC | CPU limits | Start / end UTC | GPU / runtime |
+|---|---|---|---|---|---|
+|8397728 / A9-desktop|Completed:289 tests passed,30 scorecard groups|2026-11-02T23:09:51.153321+00:00|2-core verification, then 4-core analysis; sequential; allocation8 cores|2026-11-02T23:09:58.686748+00:00 / 2026-11-02T23:13:53.250475+00:00|none / 234.563s (local run)|
+
+User explicitly requested desktop execution. Source `232824d8d4ec3bb51e0eb5c917ffe9bb8212a004` frozen in `/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-desktop-232824d`. Sixteen-GiB virtual-address ceiling per process, offline, inter-op1. Actual local run234.563s (verification120.008s, analysis89.471s, remainder startup). Exit0; no GPU. All16341 recorded source references authenticated and unchanged; all30 groups complete. Expected5–15min; output `results/A9-pixart-placement-quality-scorecard`, per-phase JSONs. This is the existing desktop allocation, not a newly submitted scheduler job; no separate scheduler notification. Queued duplicate8403957 canceled before starting. No models or new images.
+
+## A9 saved-output placement and FID/KID scorecard — CPU only
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | GPU / runtime |
+|---|---|---|---|---|---|
+|8403957|Canceled while queued: moving to user-approved desktop execution|2026-11-02T21:52:36+00:00|2 slots / 1 worker / 16 GiB / 1h / no GPU|never started / canceled before allocation|none / 0s|
+
+Expected 10–15 minutes after scheduling. Immutable execution `ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49`; begin/end/abort email to dbeeby@bu.edu. Held request audited for exact source SHA, project cs599bg, no_gpu=TRUE, RAM, slots and mail. Full tests and analysis run sequentially on one core. Atomic per-group resume; no training, sampling, detector inference or downloads. Output `results/A9-pixart-placement-quality-scorecard`; job registration preceded release, and the request was canceled before starting at the user’s request. No background log monitoring.
+
 ## CHORE1 final migration verification — CPU only
 
 | Job | Brief description | Submitted / recorded UTC | Resources | Start / end | Actual GPU / runtime |
