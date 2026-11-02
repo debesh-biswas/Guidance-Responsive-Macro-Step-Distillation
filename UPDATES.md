@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-02 21:52 UTC — A9 saved-output implementation reviewed
+
+- **Branch / registered spec:** A9-pixart-placement-quality-scorecard; spec committed as 5929e21 before implementation or new metric computation. Added isolated pixart/scorecard.py, eleven static-fixture tests and scripts/active/run_a9_scc.sh. Original E11/E12 code, outputs and gates preserved; unrelated sidechat-md untouched.
+- **Behavior:** Authenticated saved detector records and features; all ten methods, three seeds, fixed 64 rows; IoU 0.50/0.30/0.20/0.15 and center rates plus common teacher-reference FID/KID. Atomic per-seed resume binds source/input hashes and current numerical environment. Invalid authenticated features/incompatible E11 extractors retain placement with unavailable distances; integrity corruption fails closed. Original E12 distance concordance required.
+- **Verification:** Eleven tiny fixtures passed in 0.237s under one-core affinity/BLAS/inter-op limits; default and annotation Ruff, formatting, shell syntax and diff checks pass. Read-only review identified environment identity and feature-unavailability gaps, now fixed and re-reviewed with no Important findings. No real new metrics or model calls yet; full supported suite deferred to CPU batch to protect desktop. Standalone type checker unavailable; no dependencies added.
+- **Budget / next:** Freeze committed source, submit one initially held CPU request on cs599bg: 2 slots, 16 GiB, 1h ceiling, worker one core, no GPU, email begin/end/abort. Expected 10–15 minutes after scheduling, full suite then saved analysis sequentially. Record and audit exact Git-derived SHA/job ID before release. No training, generation, detector inference, downloads, protected data or retrospective pass decision.
+
 ## 2026-11-02 18:46 UTC — A9 expanded placement and quality scorecard registered
 
 - **Allocation / branch:** NextA9-pixart-placement-quality-scorecard fromcleantrackedmain6b8ed09 afterCHORE1merge50af7eb and277-test CPUverification8399826. Unrelatedsidechat-md untouched. UserasksFID+KID andIoU≥0.50/0.30/0.20/0.15;scopeclarificationrecommendedbothE11/E12 withno narrower instruction,so registerboth(all10distinct methods includingE12teachercontrols).
