@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-02 18:27 UTC — CHORE1 CPU verification job approved and prepared
+
+- **Authority / scope:** User explicitly saysrun it forproposed separateSCCCPU verification. Prepared active/verify_relocation_scc.sh andverify_project_relocation.py:2slots×8G=16GiB,zeroGPUs,1hceiling,onecoreworker/BLAS/inter-op1,offlinecache,expected5–10min afterqueue,emailabe dbeeby@bu.edu. Plan docs/operations/verification-job-plan.json. No desktopfullsuite orformalexperiment.
+- **Reliable accounting:** Atomicpertest progress,planned/completedcounts,failures/errors/skips,terminalstatus andpost-suiteaffinity check. Expectedimmutablecommit/cleantrackedcheckout validated. Tiny4runnerfixtures pass0.032s(onecore,stdlibonly); reviewRED1failure1missingAPI→fixed; finalreview noImportantfindings. Default/annotationlint,shellsyntax anddiffcheck pass.
+- **Next:** Commit/freeze source,validateSCCrequest,submitoneCPUjob initiallyheld,recordID/resources inJOB_LOG/UPDATES beforeexplicitrelease. Userapprovaloverridesstale manual-only reachability statementforthis job. MergeCHORE1 onlyafterfullpass andschedulerexit0. No GPU,pretrainedmodelcalls,training,downloads,deps,push ordeletions.
+- **Steering:** Useralso requestsFID+KID andplacementIoU≥0.50/0.30/0.20/0.15. ExistingE12teacher-relativeFID/KID confirmed inreport; planseparateA9 saved-outputscorecard afterCHORE1merge,notretrospectivegatechanges. Clarificationpending onE11/E12coverage;recommendedboth. No scientificmetric codechangedhere.
+
 ## 2026-11-02 18:08 UTC — CHORE1 original model cache restored and verified
 
 - **Completed cache recovery:** User-authorized restoredbc3c83 completed2026-11-02T17:56:04.825041+00:00→2026-11-02T18:02:03.446517+00:00,elapsed358.621s. Generated33files/25173505410bytes at/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache;all fullSHA256 or pinnedGit/LFSobject checks pass,zero modelcalls,onecoreaffinity0/onefileworker,no GPU/dependency/jobs. Original scientific manifests/checkpoints unchanged. Atomicprogress andHFpartialdownloads retained forvalidatedresume.
