@@ -65,5 +65,7 @@
   "verification_scope": "277 full static/synthetic tests; no formal scientific experiment, pretrained model loading or downloads",
   "limits": [
     "No GPU inference/training smoke or full rehash/resume of six historical training checkpoints."
-  ]
+  ],
+  "merged_commit": "50af7eb7b256343df2630c594a1e69302d206010",
+  "merged_source_equals_verified_execution": true
 }

@@ -47,6 +47,6 @@
     "submissions": 0
   },
   "cache_restoration": "docs/operations/cache-restoration-result.json",
-  "integration_state": "Full277-test CPU batch verification passed; local merge follows with identical source.",
+  "integration_state": "Completed locally: merged 50af7eb7b256343df2630c594a1e69302d206010; source matches passing277-test batch4f70138.",
   "final_verification": "docs/operations/final-verification.json"
 }

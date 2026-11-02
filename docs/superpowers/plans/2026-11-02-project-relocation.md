@@ -10,7 +10,7 @@
 - [x] Require explicit SCC project on future E12 CLI submission, preserving historical submission records.
 - [x] Apply backed-up local repairs. Verify both environments/entrypoints, worktree links and readable saved A8/E12 artifacts through root mapping; no large-checkpoint hashing or model calls.
 - [x] Full suite, static/shell checks and fresh review. Verify offline gallery hashes; record missing cache/GPU/large-weight validation limits.
-- [ ] Update UPDATES.md, commit and merge locally; verify merged state. No jobs.
+- [x] Update UPDATES.md, commit and merge locally; verify merged state. No jobs.
 
 ## Authorized cache restoration
 

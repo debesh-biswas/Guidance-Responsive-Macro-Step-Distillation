@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 18:42 UTC — CHORE1 migration merged and verified; ready for A9
+
+- **Completed unit:** CHORE1-project-relocation locally merged by50af7eb7b256343df2630c594a1e69302d206010. Merged source/scripts/tests/configs/experiments/packaging byte-identical to passingCPUexecution4f7013866da9d0a0006e52f6bc280b4375452456;runtimeverification reportSHA andschedulerexit0 checkedaftermerge. Full277tests passedonCPUjob8399826 withonecoreworker,notonthedesktop. Metadata-onlyhandoff follows,no source changes/retests needed.
+- **Runtime restored:**54backed-up environment/linkrepairs;33exactpinnedcachefilesfullhashauthenticated;10501mappedreferences verifiedwithdocumentedlargefilelimits. BothPythonenvironments/publicCLI andofflineM2metadatapreflight pass. Cacheatignoredrepo/hf_cache,userhasexportedHF_HOME/HF_HUB_CACHE. Sixhistoricaltrainingcheckpoints notfreshlyfullhashed/resumed,noGPUexecutionclaim. No scientificresults/gates changed.
+- **Next:** AllocateA9 oncleanmain foruser-requestedFID+KID andplacementIoU≥.50/.30/.20/.15 scorecard acrosssavedE11/E12;existingteacher-referencefeatures,explicitlimitations,allmethods/seeds,no modelcalls. Preserveoriginalresults. Keepbranches/executioncheckouts/backups andsidechat-md;no push/delete. NewCPUanalysis spec beforecomputation/submission.
+
 ## 2026-11-02 18:38 UTC — CHORE1 full CPU batch verification passed; ready for merge
 
 - **Verified result:** Job8399826 onp-int/scc-pi2 completed277/277tests,zero failures/errors/skips; workeraffinity[0],torch1/interop1 preserved. Schedulerfailed0/exit0,allocation2026-11-02T18:31:17→18:35:31UTC,254s,2slots/16GiBrequested,noGPU,maxvmem8.762G,187.706CPUseconds. Source4f7013866da9d0a0006e52f6bc280b4375452456;current source/tests/configs/scripts/experiments byte-identical byGitdiff. No desktopfullsuite orrealexperiment.
