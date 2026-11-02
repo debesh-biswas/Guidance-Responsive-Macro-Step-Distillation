@@ -1,0 +1,246 @@
+{
+  "purpose": "Restore the exact original model cache after project relocation; no model calls",
+  "cache_relative": "hf_cache",
+  "max_workers": 1,
+  "cpu_cores": 1,
+  "models": [
+    {
+      "role": "teacher",
+      "repo": "PixArt-alpha/PixArt-XL-2-512x512",
+      "revision": "50f702106901db6d0f8b67eb88e814c56ded2692",
+      "files": [
+        {
+          "name": "asset/samples.txt",
+          "bytes": 10758,
+          "sha256": "5d8a1434775b136f9adeac48260101a2e818e5c3b98dbbda12b6e84718ea1bae",
+          "git_blob_sha1": "0f1ed18e8b2e6041d04ae6403d138ab208ae88df"
+        },
+        {
+          "name": "model_index.json",
+          "bytes": 452,
+          "sha256": "f6b39e79583fd99411c375f14f147a729a54c14de13446bd5055a2bd97758fc9",
+          "git_blob_sha1": "6a4b4ac47a0314dd0ba264b21c36a023096f3b8b"
+        },
+        {
+          "name": "scheduler/scheduler_config.json",
+          "bytes": 655,
+          "sha256": "ec1638ad7fce60b92870623ae6d9472ca4f005cdb2694b74cf86ae78e1d1e0d5",
+          "git_blob_sha1": "5ea179c71754d1edbb1e2772820a56a077ac0a76"
+        },
+        {
+          "name": "text_encoder/config.json",
+          "bytes": 907,
+          "sha256": "d8be7dff041b002da571ae25d5db1d8befa52229f36dd1485fd4823405867c95",
+          "git_blob_sha1": "4fc0e8f013b328569f8e40eeab9f63f95ee04314"
+        },
+        {
+          "name": "text_encoder/model-00001-of-00004.safetensors",
+          "bytes": 4989319680,
+          "sha256": "7a68b2c8c080696a10109612a649bc69330991ecfea65930ccfdfbdb011f2686",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "text_encoder/model-00002-of-00004.safetensors",
+          "bytes": 4999830656,
+          "sha256": "b8ed6556d7507e38af5b428c605fb2a6f2bdb7e80bd481308b865f7a40c551ca",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "text_encoder/model-00003-of-00004.safetensors",
+          "bytes": 4865612720,
+          "sha256": "c831635f83041f83faf0024b39c6ecb21b45d70dd38a63ea5bac6c7c6e5e558c",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "text_encoder/model-00004-of-00004.safetensors",
+          "bytes": 4194506688,
+          "sha256": "02a5f2d69205be92ad48fe5d712d38c2ff55627969116aeffc58bd75a28da468",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "text_encoder/model.safetensors.index.json",
+          "bytes": 19886,
+          "sha256": "a545bb25dc0f423d84be7b577311bba8bb7c6931f1eefcea65fc8b0a61a60a76",
+          "git_blob_sha1": "0900b8ebd70052d4cccc2eacf6e07d75bb1f9cb8"
+        },
+        {
+          "name": "tokenizer/added_tokens.json",
+          "bytes": 2593,
+          "sha256": "ea5a91a3234f66ea642c8e672d67f0f493759a9bee6910ae304ea9b9492118b5",
+          "git_blob_sha1": "3f5132007c4fcf42b75b65c8b6aa49c7098bcdf4"
+        },
+        {
+          "name": "tokenizer/special_tokens_map.json",
+          "bytes": 2543,
+          "sha256": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+          "git_blob_sha1": "17ade346a1042cbe0c1436f5bedcbd85c099d582"
+        },
+        {
+          "name": "tokenizer/spiece.model",
+          "bytes": 791656,
+          "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "bytes": 20489,
+          "sha256": "8bb1eeedbfe7bec47a052a5ae3dc5e29a6a02080e2bf42d4d8c9ea9f8e442c51",
+          "git_blob_sha1": "4f29bb2fa1e4cd7c74ef1447fdf60681bb62259f"
+        },
+        {
+          "name": "transformer/config.json",
+          "bytes": 718,
+          "sha256": "237b803d57ace9c5a9f0df06c8f108c57e9f92b6c781b984728fc954d9fd9495",
+          "git_blob_sha1": "7e61bba63a958cd0340860e5ea610079bf8ee060"
+        },
+        {
+          "name": "transformer/diffusion_pytorch_model.safetensors",
+          "bytes": 2445458680,
+          "sha256": "13105448f416eb9d80206c0941cc48c1df4bd962ece461960a70866f62286ace",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "vae/config.json",
+          "bytes": 759,
+          "sha256": "01b6999783749a4bc27c448dc23a235783c1fbb25721c4db609d4e1aa5d4442c",
+          "git_blob_sha1": "6f7c5f4f3692933d48551e36bbd3b5b3786e0c41"
+        },
+        {
+          "name": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 334643268,
+          "sha256": "703abdcd7c389316b5128faa9b750a530ea1680b453170b27afebac5e4db30c4",
+          "git_blob_sha1": null
+        }
+      ]
+    },
+    {
+      "role": "detector",
+      "repo": "PekingU/rtdetr_r50vd",
+      "revision": "df939e661d8c52e80608d1ec566561aabd25a4e7",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 5113,
+          "sha256": "2ed2a305c51eef46715eb755a02b2a266ecfb752936cc9574bb5714601c2742d",
+          "git_blob_sha1": "9b36a8585ec3dd2dc6483a7ed5b855f732abc287"
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 172175856,
+          "sha256": "5263d5521eff3e356f6cd8a371fd5dfb891725beda5f713674f79669115cdc64",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "preprocessor_config.json",
+          "bytes": 841,
+          "sha256": "ffb4b9461a1dad746be8f0f9c8330ed7743a1ba5fba4f75c232cd281b3d4c64a",
+          "git_blob_sha1": "0eaa5c051317a3725f47218ae30b6e654f0ece36"
+        }
+      ]
+    },
+    {
+      "role": "clip",
+      "repo": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 4186,
+          "sha256": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+          "git_blob_sha1": "a2a88b96561196777ca173b15309ea859f4d2ce0"
+        },
+        {
+          "name": "merges.txt",
+          "bytes": 524657,
+          "sha256": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+          "git_blob_sha1": "bbfec752c9a675946c6dce106def6f35c882dcc2"
+        },
+        {
+          "name": "preprocessor_config.json",
+          "bytes": 316,
+          "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+          "git_blob_sha1": "5a12a1eb250987a4eee0e3e7d7338c4b22724be1"
+        },
+        {
+          "name": "pytorch_model.bin",
+          "bytes": 605247071,
+          "sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+          "git_blob_sha1": null
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 389,
+          "sha256": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+          "git_blob_sha1": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 2224041,
+          "sha256": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+          "git_blob_sha1": "564c0ebd5ce29c4ee4864004aee693deadd3128c"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 592,
+          "sha256": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+          "git_blob_sha1": "4fdaf6842dd5a725b940c92b6b692490ce59d548"
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 862328,
+          "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+          "git_blob_sha1": "182766ce89b439768edadda342519f33802f5364"
+        }
+      ]
+    },
+    {
+      "role": "gad",
+      "repo": "Hannah1102/GAD-PixArt-XL-2-512x512",
+      "revision": "97b64c99ed918e4edd0b15abc8decbd652501103",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 788,
+          "sha256": null,
+          "git_blob_sha1": "d41c1ee80f98091da28f74e301177595b2a15099"
+        },
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "bytes": 2443492488,
+          "sha256": "25a6fcb943f3ef9437d15b5e9b2ae1875207e3ab5a6a3253a9f7129dea62a2a3",
+          "git_blob_sha1": null
+        }
+      ]
+    },
+    {
+      "role": "vae",
+      "repo": "madebyollin/taesdxl",
+      "revision": "b20258aaef75ef61e659c1e0f14f251cf0ad153e",
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 597,
+          "sha256": null,
+          "git_blob_sha1": "accadb8be0fabedda0082b4d83b698f4835a8a80"
+        },
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "bytes": 9793292,
+          "sha256": "ff4824aca94dd6111e0340fa749347fb74101060d9712cb5ef1ca8f1cf17502f",
+          "git_blob_sha1": null
+        }
+      ]
+    }
+  ],
+  "inception": {
+    "relative": "e10/inception_v3_google-0cc3c7bd.pth",
+    "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+    "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+    "max_bytes": 157286400
+  },
+  "source_sha256": {
+    "experiments/E10-pixart-layout-headroom/asset-manifest.json": "533175eeec0dac6006588800338366c02b7a784c11688d52f3f7c9a1d8a5c6e1",
+    "experiments/M2-pixart-gad-setup/cached-model-inventory.json": "327565b38b76817ea7d9f5dcf6155c0065835f64796752ea82e894910352f908"
+  },
+  "huggingface_bytes": 25064555663
+}

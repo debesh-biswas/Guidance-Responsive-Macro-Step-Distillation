@@ -1,0 +1,48 @@
+{
+  "status": "completed",
+  "cache": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache",
+  "files": 33,
+  "bytes": 25173505410,
+  "start_utc": "2026-11-02T17:56:04.825041+00:00",
+  "end_utc": "2026-11-02T18:02:03.446517+00:00",
+  "elapsed_seconds": 358.621476,
+  "cpu_affinity": [
+    0
+  ],
+  "max_download_workers": 1,
+  "model_calls": 0,
+  "plan_sha256": "383322000e43ecefbb303e59b8a30a9434510517ae1ba268652f854a8e728257",
+  "restore_code_sha256": "ced5d252dbbcb87451216318ac480c37a89e186b0fa43ca9fac9212089deb45a",
+  "restore_commit": "dbc3c83",
+  "progress_path": "results/CHORE1-project-relocation/cache-restore-progress.json",
+  "progress_sha256": "6503eb894de20ac4dc399ca62243d6a66891a48eaf3185b929e7e23233bb303b",
+  "metadata_preflight": {
+    "status": "passed",
+    "models": {
+      "teacher": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache/hub/models--PixArt-alpha--PixArt-XL-2-512x512/snapshots/50f702106901db6d0f8b67eb88e814c56ded2692",
+      "gad": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache/hub/models--Hannah1102--GAD-PixArt-XL-2-512x512/snapshots/97b64c99ed918e4edd0b15abc8decbd652501103",
+      "vae": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache/hub/models--madebyollin--taesdxl/snapshots/b20258aaef75ef61e659c1e0f14f251cf0ad153e"
+    },
+    "manifest_sha256": "0aaee373206f36d7f9041cc39e64681d1c4d686fe9d32a3a074718ea9542b200",
+    "model_calls": 0,
+    "weights_loaded": 0,
+    "cpu_affinity": [
+      0
+    ]
+  },
+  "mapped_reference_audit": {
+    "status": "verified",
+    "checked": 10501,
+    "counts": {
+      "verified": 10486,
+      "readable_large_unhashed": 15
+    },
+    "full_report": "results/CHORE1-project-relocation/report.json",
+    "sha256": "94df93ad3306c012d3b9c485ab89eb1fadae05fa947bf1a8a3c77a0bdf918511"
+  },
+  "verification_limits": [
+    "No model initialization, generation, training or GPU calls.",
+    "Six pre-existing large training checkpoints were checked for readability, not fully rehashed or loaded.",
+    "Full desktop suite reruns remain stopped after interruption; four isolated cache-recovery tests passed."
+  ]
+}

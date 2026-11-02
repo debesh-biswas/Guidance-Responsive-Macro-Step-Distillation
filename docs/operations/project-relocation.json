@@ -1,0 +1,52 @@
+{
+  "at": "2026-11-02T16:46:17.213652+00:00",
+  "root": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation",
+  "old_root": "/projectnb/cs505am/students/dbeeby/Guidance-Responsive-Macro-Step-Distillation",
+  "git_commit": "ea23472566167b6f472464b800b8c78b0f99136c",
+  "repairs_planned": 54,
+  "repairs_applied": 54,
+  "repairs_remaining": 0,
+  "references_checked": 10501,
+  "reference_status_counts": {
+    "verified": 10486,
+    "readable_large_unhashed": 15
+  },
+  "model_calls": 0,
+  "checkpoints_loaded": 0,
+  "tensor_hash_limit_bytes": 67108864,
+  "limits": [
+    "All33 restored cache files fully authenticated separately during restore.",
+    "Mapped audit skips fullhashes on large tensor/weight files; six original training checkpoints still lack a fresh fullhash/resume check.",
+    "No GPU/model execution or new full-suite run after desktop crash."
+  ],
+  "status": "verified_with_limits",
+  "remaining_blocker": null,
+  "backup_ledger": "results/CHORE1-project-relocation/backups/repairs.json",
+  "full_report": "results/CHORE1-project-relocation/report.json",
+  "environment_checks": {
+    "standard": {
+      "python": "3.12.11",
+      "torch": "2.9.1+cu128",
+      "activation": "passed",
+      "editable_import_without_PYTHONPATH": "passed"
+    },
+    "pinned_t2i": {
+      "python": "3.12.11",
+      "torch": "2.8.0+cu126",
+      "activation": "passed",
+      "import_with_existing_PYTHONPATH_convention": "passed"
+    },
+    "public_console_help": "passed",
+    "affinity_cores": 2,
+    "torch_interop": 1
+  },
+  "destination_allocation": {
+    "project": "cs599bg",
+    "exists": true,
+    "current_account_in_acl": true,
+    "submissions": 0
+  },
+  "cache_restoration": "docs/operations/cache-restoration-result.json",
+  "integration_state": "Full277-test CPU batch verification passed; local merge follows with identical source.",
+  "final_verification": "docs/operations/final-verification.json"
+}

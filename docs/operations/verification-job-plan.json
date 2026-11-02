@@ -1,0 +1,32 @@
+{
+  "purpose": "Complete final migration verification away from fragile desktop",
+  "project": "cs599bg",
+  "allocated_cores": 2,
+  "worker_cores": 1,
+  "memory_per_core": "8G",
+  "host_memory": "16GiB",
+  "walltime": "1h",
+  "gpus": 0,
+  "expected_runtime_minutes": [
+    5,
+    10
+  ],
+  "max_allocated_cpu_hours": 2,
+  "email": "dbeeby@bu.edu",
+  "email_events": [
+    "begin",
+    "end",
+    "abort"
+  ],
+  "scope": "Default static/synthetic unit suite only; no formal experiment runs or downloads",
+  "scripts": {
+    "scripts/active/verify_project_relocation.py": "8c48109f90ae6dce9b1524943d4b934cedc3bdd835b83bde3501e06389614e5f",
+    "scripts/active/verify_relocation_scc.sh": "7d5e6f5ee7bbac017e3f153b8357fe8904b66b93da487fb9e8ea87bf538cb1a4"
+  },
+  "tiny_fixture_tests": {
+    "count": 4,
+    "seconds": 0.032,
+    "result": "passed"
+  },
+  "review": "Two important accounting issues fixed with regression tests; no remaining Important findings"
+}

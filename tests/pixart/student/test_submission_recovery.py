@@ -13,6 +13,7 @@ class SubmissionRecoveryTests(unittest.TestCase):
     def test_partial_submission_resumes_existing_ids_and_archives_release(self) -> None:
         class Scheduler:
             def __init__(self) -> None:
+                self.project = "cs599bg"
                 self.successes: list[str] = []
                 self.failed = False
 
@@ -69,6 +70,13 @@ class SubmissionRecoveryTests(unittest.TestCase):
                     )
                 partial = json.loads((unit / "queue.json").read_text())
                 self.assertEqual(len(partial["jobs"]), 5)
+                self.assertEqual(partial["scheduler_project"], "cs599bg")
+                self.assertTrue(
+                    all(
+                        rec["scheduler_project"] == "cs599bg"
+                        for rec in partial["jobs"].values()
+                    )
+                )
                 self.assertEqual(
                     json.loads((unit / "attempts/release-1.json").read_text()), release
                 )
