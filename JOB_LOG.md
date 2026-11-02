@@ -8,9 +8,9 @@ status, and report paths after it leaves the scheduler.
 
 | Parent job / local run | Brief description | Registered UTC | CPU limits | Start / end UTC | GPU / runtime |
 |---|---|---|---|---|---|
-|8397728 / A9-desktop|Full verification then saved E11/E12 FID/KID and placement|2026-11-02T23:09:51.153321+00:00|2-core verification, then 4-core analysis; sequential; allocation8 cores|pending / pending|none / pending|
+|8397728 / A9-desktop|Completed:289 tests passed,30 scorecard groups|2026-11-02T23:09:51.153321+00:00|2-core verification, then 4-core analysis; sequential; allocation8 cores|2026-11-02T23:09:58.686748+00:00 / 2026-11-02T23:13:53.250475+00:00|none / 234.563s (local run)|
 
-User explicitly requested desktop execution. Source `232824d8d4ec3bb51e0eb5c917ffe9bb8212a004` frozen in `/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-desktop-232824d`. Sixteen-GiB virtual-address ceiling per process, offline, inter-op1. Expected5–15min; output `results/A9-pixart-placement-quality-scorecard`, per-phase JSONs. This is the existing desktop allocation, not a newly submitted scheduler job; no separate scheduler notification. Queued duplicate8403957 canceled before starting. No models or new images.
+User explicitly requested desktop execution. Source `232824d8d4ec3bb51e0eb5c917ffe9bb8212a004` frozen in `/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-desktop-232824d`. Sixteen-GiB virtual-address ceiling per process, offline, inter-op1. Actual local run234.563s (verification120.008s, analysis89.471s, remainder startup). Exit0; no GPU. All16341 recorded source references authenticated and unchanged; all30 groups complete. Expected5–15min; output `results/A9-pixart-placement-quality-scorecard`, per-phase JSONs. This is the existing desktop allocation, not a newly submitted scheduler job; no separate scheduler notification. Queued duplicate8403957 canceled before starting. No models or new images.
 
 ## A9 saved-output placement and FID/KID scorecard — CPU only
 

@@ -1,0 +1,138 @@
+{
+  "execution_commit": "232824d8d4ec3bb51e0eb5c917ffe9bb8212a004",
+  "registered_spec_commit": "5929e21",
+  "desktop_amendment_commit": "1803420",
+  "source_runtime_manifest": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard/manifest.json",
+  "source_runtime_manifest_sha256": "08702c4e4fec8014038cb9bb000a43611a9a1b2feec7e279efd9878836ce05a1",
+  "source_input_manifest": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard/input-manifest.json",
+  "source_input_manifest_sha256": "ba3bf503fe14c18b40f02b891bdba119f43c1979195154b42cb88dc393f346ab",
+  "source_report": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard/report.json",
+  "source_report_sha256": "153d4f5f2677690f54bb4c05bf395c48f2f3d63a248a874a12ce2da485404599",
+  "authenticated_input_files": 16341,
+  "extractor": {
+    "inception_sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef",
+    "source_sha256": "26be3629a8a6452cda75d5993d839ae0ff59bd67f8980f105c22a399d5b71a13",
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "0.32.0",
+      "numpy": "1.26.4"
+    }
+  },
+  "runtime": {
+    "python": "3.12.11",
+    "versions": {
+      "numpy": "1.26.4",
+      "torch": "2.8.0+cu126"
+    },
+    "torch_threads": 4,
+    "torch_interop_threads": 1,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4",
+      "OMP_THREAD_LIMIT": "4",
+      "BLIS_NUM_THREADS": "4",
+      "VECLIB_MAXIMUM_THREADS": "4"
+    }
+  },
+  "extractors_compatible": true,
+  "feature_errors": {},
+  "run": {
+    "execution_type": "desktop",
+    "resources": {
+      "execution_type": "desktop",
+      "allocated_cores": 8,
+      "worker_cores": 4,
+      "max_worker_cores": 4,
+      "host_memory": null,
+      "gpus": 0
+    },
+    "job_id": "8397728",
+    "project": "cs599bg",
+    "commit": "232824d8d4ec3bb51e0eb5c917ffe9bb8212a004",
+    "tracked_dirty": false,
+    "host": "scc-ge4",
+    "runtime": {
+      "python": "3.12.11",
+      "versions": {
+        "numpy": "1.26.4",
+        "torch": "2.8.0+cu126"
+      },
+      "torch_threads": 4,
+      "torch_interop_threads": 1,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "NUMEXPR_NUM_THREADS": "4",
+        "OMP_THREAD_LIMIT": "4",
+        "BLIS_NUM_THREADS": "4",
+        "VECLIB_MAXIMUM_THREADS": "4"
+      }
+    },
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gpus": 0,
+    "real_model_calls": 0,
+    "status": "completed",
+    "start": "2026-11-02T23:12:23.398950+00:00",
+    "end": "2026-11-02T23:13:52.871266+00:00",
+    "runtime_seconds": 89.4713034100132
+  },
+  "desktop_launcher": {
+    "commit": "232824d8d4ec3bb51e0eb5c917ffe9bb8212a004",
+    "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-desktop-232824d",
+    "parent_job_id": "8397728",
+    "execution_type": "desktop",
+    "verification_cores": 2,
+    "analysis_cores": 4,
+    "virtual_address_limit_gib": 16,
+    "output": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard",
+    "project": "cs599bg",
+    "start": "2026-11-02T23:09:58.686748+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "end": "2026-11-02T23:13:53.250475+00:00",
+    "runtime_seconds": 234.56276971206535
+  },
+  "verification": {
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard/verification/desktop-8397728/report.json",
+    "sha256": "4f70c3a561d611ba6924ed80cd9371cd7df9c885187590c3d485e3900f600f03",
+    "status": "passed",
+    "planned": 289,
+    "completed": 289,
+    "errors": [],
+    "failures": [],
+    "skipped": [],
+    "start": "2026-11-02T23:10:20.267461+00:00",
+    "end": "2026-11-02T23:12:20.275136+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "checks": {
+    "group_pointers_verified": 30,
+    "report_roundtrip_identical": true,
+    "execution_code_hashes_verified": true,
+    "original_inputs_unchanged": true,
+    "small_original_anchors_rechecked": 10,
+    "e12_distance_concordance": "all eighteen groups within preregistered 1e-12 abs/rel tolerance"
+  },
+  "output_sha256": {
+    "report.md": "85f15642ce1b8ff4c783323081ab794f7075aed42be77d0f83252b8a460e7a51",
+    "summary.json": "e252aab792a25214668569e8b0eb356593bba42f94aef1f99b3a9a3b96cafde3"
+  }
+}

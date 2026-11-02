@@ -7,5 +7,12 @@
   "analysis_cores": 4,
   "virtual_address_limit_gib": 16,
   "output": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard",
-  "project": "cs599bg"
+  "project": "cs599bg",
+  "start": "2026-11-02T23:09:58.686748+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "end": "2026-11-02T23:13:53.250475+00:00",
+  "runtime_seconds": 234.56276971206535,
+  "verification_passed": 289,
+  "analysis_groups_completed": 30
 }
