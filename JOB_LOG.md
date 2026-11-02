@@ -8,9 +8,9 @@ status, and report paths after it leaves the scheduler.
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | GPU / runtime |
 |---|---|---|---|---|---|
-|8403957|Queued: full static suite, then saved E11/E12 scorecard|2026-11-02T21:52:36+00:00|2 slots / 1 worker / 16 GiB / 1h / no GPU|pending / pending|none / pending|
+|8403957|Canceled while queued: moving to user-approved desktop execution|2026-11-02T21:52:36+00:00|2 slots / 1 worker / 16 GiB / 1h / no GPU|never started / canceled before allocation|none / 0s|
 
-Expected 10–15 minutes after scheduling. Immutable execution `ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49`; begin/end/abort email to dbeeby@bu.edu. Held request audited for exact source SHA, project cs599bg, no_gpu=TRUE, RAM, slots and mail. Full tests and analysis run sequentially on one core. Atomic per-group resume; no training, sampling, detector inference or downloads. Output `results/A9-pixart-placement-quality-scorecard`; job registration preceded release, and the request is now queued (qw). No background log monitoring.
+Expected 10–15 minutes after scheduling. Immutable execution `ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49`; begin/end/abort email to dbeeby@bu.edu. Held request audited for exact source SHA, project cs599bg, no_gpu=TRUE, RAM, slots and mail. Full tests and analysis run sequentially on one core. Atomic per-group resume; no training, sampling, detector inference or downloads. Output `results/A9-pixart-placement-quality-scorecard`; job registration preceded release, and the request was canceled before starting at the user’s request. No background log monitoring.
 
 ## CHORE1 final migration verification — CPU only
 

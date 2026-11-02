@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 23:00 UTC — A9 desktop execution explicitly authorized
+
+- **Authority / resources:** User reports eight desktop cores and requests the job locally capped at four. Scheduler confirms current parent desktop8397728, eight slots, projectcs599bg, scc-ge4. Physical available host memory ~173GiB; no desktop-specific RAM reservation was exposed, so this is not a reserved-memory claim.
+- **Duplicate prevention:** Canceled8403957 while queued and confirmed absent before any local run; no outputs or allocation used. Other user jobs untouched. Execution-only amendment recorded in A9 spec before new metric computation.
+- **Plan / next:** Add explicit desktop invocation validation and honest parent-allocation provenance; preserve batch defaults. Verify guards with tiny fixtures. Commit/freeze, run full static suite sequentially at two cores, then saved-only scorecard at four cores, inter-op1/BLAS caps. No model calls or new images. Expected5–15min. Publish/verify generated reports and merge only on full success.
+
 ## 2026-11-02 21:57 UTC — A9 released; waiting for CPU scheduling
 
 - **Actual state:** Job 8403957 was released after registration commit 3fae6ae and remains queued (qw) at 2026-11-02T21:57:01.645959+00:00. No execution host/start time, verification report or new analysis metrics yet. Job JSON and JOB_LOG reflect queued state; other user jobs untouched.

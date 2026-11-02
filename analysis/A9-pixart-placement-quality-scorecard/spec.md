@@ -111,3 +111,25 @@ no automatic scheduler resubmission. Local fixtures are tiny/synthetic and
 onecore only. Test threshold boundaries/denominators/monotonicity, Gaussian FID,
 KID/concordance, missing groups, original preservation and no model constructors.
 Merge only after the required supported suite and artifact verification pass.
+
+## Execution amendment — 2026-11-02T23:00:46.439834+00:00
+
+User explicitly authorizes execution on the current eight-core desktop, with
+a four-core maximum, instead of waiting for the CPU batch queue. Job8403957
+was canceled while queued and confirmed absent before desktop work. No results
+or metric selection changed; none computed at this amendment.
+
+Use the genuine parent desktop allocation8397728 on scc-ge4, projectcs599bg,
+NSLOTS8. A separate explicit --desktop mode validates the allocation, clean
+registered commit, affinity and numerical threads. Full static verification
+runs first with a two-core affinity/BLAS cap and PyTorch inter-op1, followed
+sequentially by saved-feature analysis with affinity/BLAS≤4 and inter-op1.
+No overlapping test/analysis workers; helper commands one core. Record desktop
+execution type, actual parent job, limits, runtime versions, start/end and
+per-phase reports. Do not manufacture a new scheduler ID or overwrite batch
+provenance. CPU-only, offline, no models or new image generation.
+
+Expected5–15min; use immutable execution checkout and the same atomic groups
+and input/code/runtime validation. The batch-only defaults remain strict.
+Only invocation guards/provenance change; frozen metrics, all inputs, gates,
+methods, rows and report interpretation remain unchanged.
