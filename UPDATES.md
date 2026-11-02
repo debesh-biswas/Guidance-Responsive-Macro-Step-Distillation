@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-02 18:46 UTC — A9 expanded placement and quality scorecard registered
+
+- **Allocation / branch:** NextA9-pixart-placement-quality-scorecard fromcleantrackedmain6b8ed09 afterCHORE1merge50af7eb and277-test CPUverification8399826. Unrelatedsidechat-md untouched. UserasksFID+KID andIoU≥0.50/0.30/0.20/0.15;scopeclarificationrecommendedbothE11/E12 withno narrower instruction,so registerboth(all10distinct methods includingE12teachercontrols).
+- **Protocol:** analysis/A9-pixart-placement-quality-scorecard/spec.md fixedbeforeimplementation/computation. Exact64devrows×3base seeds,originalmodelseeds/checkpoints,all192images/method. SavedA8/E12actual detectorrecords only,confidence≥.30,all4IoUs/center/maxIoU,mean±std/Wilson/retaineddenominators. FID+KID fromsavedInceptionfeatures againstcommonfixedE12independentteacherreference,withcross-extractor compatibility andoriginalE12roundoff concordance.
+- **Limits / decision:** Post-hoc descriptive scorecard only,originalE11negative/IoU.50 andallqualitygates preserved. Teacher-referenceFID/KID are notreal-imageFID or individualrealism;no newqualitythresholds,winner orconfirmation/integration claim. No model/detector/training/sampling/download/officialtest/confirmation/weight reads.
+- **Budget / next:** Tests-first implementation/readonlyreview,oneCPUjob2slots/16GiB/1h,workeronecore,expected10–15min includingsupportedfullsuite thenanalysissequentially,emailabe. Per-groupatomicresults/validatedreuse. Commit specnow; no realmetrics computedyet. No push/delete.
+
 ## 2026-11-02 18:42 UTC — CHORE1 migration merged and verified; ready for A9
 
 - **Completed unit:** CHORE1-project-relocation locally merged by50af7eb7b256343df2630c594a1e69302d206010. Merged source/scripts/tests/configs/experiments/packaging byte-identical to passingCPUexecution4f7013866da9d0a0006e52f6bc280b4375452456;runtimeverification reportSHA andschedulerexit0 checkedaftermerge. Full277tests passedonCPUjob8399826 withonecoreworker,notonthedesktop. Metadata-onlyhandoff follows,no source changes/retests needed.
