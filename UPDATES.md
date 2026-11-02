@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-02 18:30 UTC — CHORE1 CPU verification8399826 registered before release
+
+- **Actual request:** Approved CPU-only verification8399826,cs599bg,2slots×8G=16GiB,1hceiling,onecoreworker/BLAS/interop1,no_gpuTRUE,emailabe dbeeby@bu.edu. Expected5–10min afterqueue. Immutable execution4f7013866da9d0a0006e52f6bc280b4375452456;live qstat environment/commit/project/resources/mail/clean-tree assertions allpass. JOB_LOG anddocs/operations/verification-job.json record ID/pending timings/output path.
+- **Corrected held attempt:**8399772 had an incorrect expected-commit value; detected whileheld before anyallocation. SCC JSV disallows qalterenvironment changes,so canceledthatheldrequest andconfirmedgone beforeonesuccessor submission usingGit-derivedfullSHA. Priorjobneverran/consumedcompute; bothIDs preserved. No scientific/jobresult invented.
+- **Next:** Commitregistration,releaseonly8399826,inspectstate/per-testJSONwithoutlogs. MergeCHORE1 onlyaftercompleted fullpass andschedulerexit0. All desktopcommands onecore;no desktopfullsuite/GPU/training/models/downloads/deps/deletion/push. Aftermerge startseparateA9 expandedFID/KID+fourIoUthresholdscorecard fromsavedoutputs,keepingoriginalgates.
+
 ## 2026-11-02 18:27 UTC — CHORE1 CPU verification job approved and prepared
 
 - **Authority / scope:** User explicitly saysrun it forproposed separateSCCCPU verification. Prepared active/verify_relocation_scc.sh andverify_project_relocation.py:2slots×8G=16GiB,zeroGPUs,1hceiling,onecoreworker/BLAS/inter-op1,offlinecache,expected5–10min afterqueue,emailabe dbeeby@bu.edu. Plan docs/operations/verification-job-plan.json. No desktopfullsuite orformalexperiment.
