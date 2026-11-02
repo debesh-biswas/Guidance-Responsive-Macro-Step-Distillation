@@ -25,6 +25,16 @@ from guidance_benchmark.core.relocation import (
 def saved_references(root: Path, mappings: list[RootMapping]) -> dict[str, str]:
     """Read small, existing provenance JSONs; never datasets or checkpoint tensors."""
     references: dict[str, str] = {}
+    a8_package = root / "analysis/A8-e11-placement-reassessment"
+    anchor = json.loads((a8_package / "manifest.json").read_text())
+    for name in ("source_inventory", "source_report", "full_runtime_manifest"):
+        references[str(root / anchor[name])] = anchor[name + "_sha256"]
+    references.update(
+        {
+            str(a8_package / name): expected
+            for name, expected in anchor["package_files"].items()
+        }
+    )
     a8 = root / "results/A8-e11-placement-reassessment/final/inventory.json"
     if a8.is_file():
         value = json.loads(a8.read_text())

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-02 18:08 UTC — CHORE1 original model cache restored and verified
+
+- **Completed cache recovery:** User-authorized restoredbc3c83 completed2026-11-02T17:56:04.825041+00:00→2026-11-02T18:02:03.446517+00:00,elapsed358.621s. Generated33files/25173505410bytes at/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache;all fullSHA256 or pinnedGit/LFSobject checks pass,zero modelcalls,onecoreaffinity0/onefileworker,no GPU/dependency/jobs. Original scientific manifests/checkpoints unchanged. Atomicprogress andHFpartialdownloads retained forvalidatedresume.
+- **Actual validation:** Offline M2 metadata/source/environment/cache preflight passes,zero tensors loaded. Newcache mapping removesall29PermissionErrors:10501mappedreferences nowverified-status,10486ordinary hashes match,15largeweight/tensor references readable. Nine ofthoseare restoredmodelweights fullyhashedbyrestore;the6originaltrainingcheckpoints remainnotfreshlyfullhashed/loaded. No hashmismatch ormissingfile. Fourcachehelper tests passed0.123s;fresh review noImportantfindings. No repeatedfullsuite ondesktop.
+- **Files / startup:** docs/operations/cache-restoration-result.json,cache-restoration-plan.json andproject-relocation.md/json;helper core/cache_restore.py;runtimeprogress/preflight/audit underresults/CHORE1-project-relocation. SetHF_HOME=$PWD/hf_cache andHF_HUB_CACHE=$HF_HOME/hub fromnewrepo inexistingterminals;parent shell/profile/credentials were notchanged. Cachelivesinsideignoredrepository forfuturemoves.
+- **Exact integration state:** CHORE1-project-relocation sourceandresults committed;finalauditanchor addition included. Original269tests passedbeforecachehelper,repeatinterrupted;fournewcachetests pass separately. Combinedfinalsuite andmainmerge remainpending saferverification afterdesktopfailure,not claimedcomplete. Keepunrelatedsidechat-md andallbackups;no push,delete,submission,training,generation orconfirmation/test reads.
+
 ## 2026-11-02 17:55 UTC — CHORE1 exact cache re-download authorized and prepared
 
 - **Authority / budget:** User explicitly requests re-download of missing cache. Registered docs/operations/cache-restoration-plan.json:32HFfiles25,064,555,663bytes plus frozenInception≤150MiB(~25GBtotal),onecore/onefileatatime,expected10–40min,zeroGPUhours;~604GBfilesystem space available atcheck. Target ignoredrepo/hf_cache,not inaccessible oldproject. Restore original teacher/detector/CLIP plus legacyGAD/TAESDXL pins;no modelcalls/dependencies/jobs.
