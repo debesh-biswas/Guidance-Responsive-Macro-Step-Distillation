@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-11-02 16:45 UTC — CHORE1 reversible relocation repairs verified before application
+
+- **Implementation:** New core/relocation.py and active/audit_project_relocation.py map exact historical roots, back up generated environment text, repair runtime symlinks atomically and verify saved outputs without tensor/model loading. Original science manifests remain untouched. Large weights/checkpoints receive size/readability checks; normal files including review ZIP receive streaming SHA256.
+- **Scheduler safety:** Future E12 queue submissions require explicit --project; project recorded in queue/job ledgers and mismatched or unbound legacy queue resumptions rejected before scheduler calls. Original submission records and frozen execution code unchanged.
+- **Verification:** Initial missing utility/API and prefix-similarity RED observed; fresh review's3Important issues reproduced as3failing regressions,thenfixed (backup history,ZIPhash,project consistency). Focused11tests pass0.058s; Ruff/default/annotations anddiff checks pass; fresh review no Important findings. Tests synthetic only,sequential2core/interop1,no modelcalls/deps/jobs.
+- **Next:** Commit verified code,apply backed-up local repairs and full saved-reference audit,run bothenvironment/entrypoint checks and full suite,document missing externalcache and unverified GPU/large-weight integrity. Cache location question still pending; no downloads or scientific runs.
+
+## 2026-11-02 16:35 UTC — CHORE1 project relocation audit and repair allocated
+
+- **Branch / scope:** CHORE1-project-relocation from clean tracked main e906330; unrelated sidechat-md untouched. User moved repository from cs505am/students/dbeeby to cs599bg/debesh and requests verification. Destination SCC project exists; no scheduler changes/submissions performed.
+- **Diagnosis:** Both Python executables resolve; two-core guard works. Virtualenv activation/shebang/editable-install paths and14 execution-checkout runtime symlinks name inaccessible old root. Git worktree metadata already names new root. HF_HOME names inaccessible external old cache; no cache found at likely new locations, user location question pending.
+- **Plan:** Reversible backed-up environment/symlink repairs, explicit SCC project selection, root-mapped saved-artifact checks and full local/environment verification. Preserve original scientific reports/images/checkpoints/hashes and frozen execution source. No dependencies/models/training/sampling/protected archives/deletions/push. Plan: docs/superpowers/plans/2026-11-02-project-relocation.md. Report missing assets, large-checkpoint and GPU validation limits precisely.
+- **Environment discrepancy:** Harness still lists old workspace as writable while actual cwd is migrated root; sandbox writes there return read-only. Authorized migration writes therefore use reviewed escalation to the user-selected new repository; no external-directory edits.
+
 ## 2026-10-29 14:33 UTC — A8 merged and verified; manual review ready
 
 - **Completed unit / merge:** A8-e11-placement-reassessment merged locally by 1cc2692016e2e0fea4964f90ed83619aed68c466;merged main full262tests passed116.278s under sequential2core/interop1. Frozen detector execution47c4424 and saved-only gallery builder6da781e retained. This final handoff changes only docs/verification metadata;no source or result change.

@@ -92,6 +92,13 @@ class Scheduler(Protocol):
 
 
 class SGE:
+    def __init__(self, project: str) -> None:
+        if not isinstance(project, str) or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9_-]*", project
+        ):
+            raise ValueError("explicit valid SCC project required")
+        self.project = project
+
     def active_ids(self, identifiers: list[str]) -> set[str]:
         raw = subprocess.check_output(
             ["qstat", "-xml", "-u", getpass.getuser()], text=True
@@ -116,7 +123,7 @@ class SGE:
             "-h",
             "-terse",
             "-P",
-            "cs505am",
+            self.project,
             "-N",
             "grmd-e12-" + job.role,
         ]
@@ -153,10 +160,12 @@ def enqueue(
     ).strip():
         raise ValueError("immutable execution checkout is dirty")
     path = UNIT / "queue.json"
+    project = getattr(scheduler, "project", None)
     old = (
         json.loads(path.read_text())
         if path.exists()
         else dict(
+            scheduler_project=project,
             execution_commit=source_commit,
             execution_repo=str(execution),
             output_root=str(root),
@@ -191,6 +200,7 @@ def enqueue(
                 raise ValueError("prior release archive differs; refusing overwrite")
             _atomic_json(saved, release_archive)
         old = dict(
+            scheduler_project=project,
             execution_commit=source_commit,
             execution_repo=str(execution),
             output_root=str(root),
@@ -202,6 +212,10 @@ def enqueue(
     elif new_attempt:
         raise ValueError(
             "new attempt requires an entirely canceled queue; resume partial submissions without --new-attempt"
+        )
+    if project is not None and old.get("scheduler_project") != project:
+        raise ValueError(
+            "scheduler project differs from existing queue registry; preserve historical queues and use an explicitly approved new registry"
         )
     if (
         old["execution_commit"] != source_commit
@@ -256,6 +270,7 @@ def enqueue(
             submitted_local=started.astimezone(
                 ZoneInfo("America/New_York")
             ).isoformat(),
+            scheduler_project=project,
             execution_commit=source_commit,
             git_dirty=False,
             execution_repo=str(execution),
@@ -321,6 +336,9 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submit", action="store_true")
+    parser.add_argument(
+        "--project", help="Explicit SCC allocation; never inherited from old runs"
+    )
     parser.add_argument("--new-attempt", action="store_true")
     parser.add_argument("--execution-repo", type=Path)
     parser.add_argument("--presentation-repo", type=Path)
@@ -333,6 +351,8 @@ def main() -> None:
                 json.dumps(job.__dict__, sort_keys=True)
             )
         return
+    if not args.project:
+        parser.error("submission requires --project (for example, cs599bg)")
     if any(
         p is None
         for p in (args.execution_repo, args.presentation_repo, args.cache, args.root)
@@ -343,7 +363,7 @@ def main() -> None:
         args.presentation_repo,
         args.cache,
         args.root,
-        SGE(),
+        SGE(args.project),
         new_attempt=args.new_attempt,
     )
     update_log(queue)
@@ -352,6 +372,7 @@ def main() -> None:
             dict(
                 jobs={role: record["job_id"] for role, record in queue["jobs"].items()},
                 registration_hold=True,
+                scheduler_project=args.project,
             ),
             sort_keys=True,
         )

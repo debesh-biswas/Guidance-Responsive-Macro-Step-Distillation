@@ -48,8 +48,72 @@ class QueueTests(unittest.TestCase):
         with patch.object(
             q.subprocess, "run", return_value=SimpleNamespace(stdout="123\n")
         ) as run:
-            q.SGE().submit(job, Path("run.sh"), {"E12_PREDECESSOR": "11"}, ["11", "22"])
+            q.SGE("cs505am").submit(
+                job, Path("run.sh"), {"E12_PREDECESSOR": "11"}, ["11", "22"]
+            )
         args = run.call_args.args[0]
         self.assertEqual(args[args.index("-hold_jid") + 1], "11,22")
         self.assertIn("E12_PREDECESSOR=11", args)
         self.assertNotIn("E12_PREDECESSOR=11:22", args)
+
+    def test_project_is_explicit_validated_and_passed_to_sge(self) -> None:
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        q = importlib.import_module("guidance_benchmark.pixart.student.queue")
+        with patch.object(
+            q.subprocess, "run", return_value=SimpleNamespace(stdout="123\n")
+        ) as run:
+            q.SGE("cs599bg").submit(q.Job("report", "report"), Path("run.sh"), {}, [])
+        args = run.call_args.args[0]
+        self.assertEqual(args[args.index("-P") + 1], "cs599bg")
+        with self.assertRaises(TypeError):
+            q.SGE()
+        for invalid in ("", "bad project", "x;echo", "-option"):
+            with self.assertRaises(ValueError):
+                q.SGE(invalid)
+
+    def test_project_mismatch_rejects_partial_registry_before_scheduler_calls(
+        self,
+    ) -> None:
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        q = importlib.import_module("guidance_benchmark.pixart.student.queue")
+
+        class Scheduler:
+            project = "cs599bg"
+
+            def active_ids(self, identifiers: list[str]) -> set[str]:
+                raise AssertionError("must not inspect scheduler")
+
+            def submit(self, *args: object) -> str:
+                raise AssertionError("must not submit")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            unit = root / "unit"
+            unit.mkdir()
+            original = dict(
+                execution_commit="commit",
+                execution_repo=str(root),
+                output_root=str(root / "out"),
+                jobs={},
+                scheduler_project="cs505am",
+            )
+            path = unit / "queue.json"
+            path.write_text(json.dumps(original))
+
+            def git(args: list[str], **kwargs: object) -> str:
+                return "commit\n" if "rev-parse" in args else ""
+
+            with (
+                patch.object(q, "UNIT", unit),
+                patch.object(q.subprocess, "check_output", side_effect=git),
+            ):
+                with self.assertRaisesRegex(ValueError, "project"):
+                    q.enqueue(root, root, root, root / "out", Scheduler())
+            self.assertEqual(json.loads(path.read_text()), original)
