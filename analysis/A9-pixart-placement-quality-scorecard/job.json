@@ -1,0 +1,31 @@
+{
+  "job_id": "8403957",
+  "commit": "ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49",
+  "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-execution-ac3bdb4",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A9-execution-ac3bdb4",
+    "VERIFY_PROJECT": "cs599bg",
+    "VERIFY_COMMIT": "ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49",
+    "A9_OUTPUT": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A9-pixart-placement-quality-scorecard",
+    "HF_HOME": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache"
+  },
+  "submission_response": "Your job 8403957 (\"grmd-a9-scorecard\") has been submitted",
+  "submitted_utc": "2026-11-02T21:52:36+00:00",
+  "audit_utc": "2026-11-02T21:53:02.000857+00:00",
+  "status": "held_registration",
+  "resources": {
+    "cpu_slots": 2,
+    "worker_cores": 1,
+    "ram_gib": 16,
+    "walltime_seconds": 3600,
+    "gpus": 0
+  },
+  "email": "dbeeby@bu.edu",
+  "expected_minutes_after_queue": [
+    10,
+    15
+  ],
+  "start": null,
+  "end": null,
+  "runtime_seconds": null
+}

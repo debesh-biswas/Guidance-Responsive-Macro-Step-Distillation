@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-02 21:53 UTC — A9 CPU job 8403957 registered before release
+
+- **Branch / execution:** A9-pixart-placement-quality-scorecard; immutable source ac3bdb4b46a9603d4de8b7bd6fa6395f39f52e49, dedicated detached execution checkout recorded in analysis/A9-pixart-placement-quality-scorecard/job.json. Live held request audited against exact Git-derived SHA, clean tracked tree, project cs599bg, 2 slots, 16 GiB, no_gpu=TRUE, 1h and email abe.
+- **Next:** Release only 8403957 after registration commit; expected 10–15 minutes after queue, full static suite then saved-only analysis sequentially, one-core worker. JOB_LOG records actual ID and pending timings. No models, inference, training, new images, protected archives or original-output changes.
+
 ## 2026-11-02 21:52 UTC — A9 saved-output implementation reviewed
 
 - **Branch / registered spec:** A9-pixart-placement-quality-scorecard; spec committed as 5929e21 before implementation or new metric computation. Added isolated pixart/scorecard.py, eleven static-fixture tests and scripts/active/run_a9_scc.sh. Original E11/E12 code, outputs and gates preserved; unrelated sidechat-md untouched.
