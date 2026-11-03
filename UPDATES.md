@@ -1,5 +1,31 @@
 # Project Updates
 
+## 2026-11-03 21:21 UTC — A11 verified and merge ready
+
+- **Branch/code:** A11-e14-response-diagnosis, analysis pipeline2de7299. diagnosis.json/report.md regenerate exactly (--check) from6153 authenticated saved JSON inputs; source manifest hashes unchanged; zero arrays/models loaded. Public verification.json pins code/report/source/log hashes; bulky source manifest and logs in results/A11-e14-response-diagnosis/.
+- **Checks:** Full315/315 suite passes123.035s after worktree pinned-upstream link restored (initial314pass/1setup error preserved in runtime log). Sequential2cores,BLAS/OpenMP2,torchinterop1. Ruffdefault/ANN and Blackpass. No analysis-specific mirror tests added; exact all-input regeneration is the meaningful verification. Mypy unavailable. Read-only review correction implemented; scientific/causal caveats explicit. No original E14/evaluator/threshold/split changes.
+- **Next:** Localmerge,verify analysis/source equality and report hashes onmain,recordmergeref. Recommend registered direction/norm/region diagnostics,then scalar-residual/conditioning/deployment-aware ablations one at a time; no additional experiment or job authorized. Sharedteacher explanation answered; preserveallnegative outcomes and unrelated files.
+
+## 2026-11-03 21:18 UTC — A11 analysis complete; final verification pending
+
+- **Branch:** A11-e14-response-diagnosis. All192paired cases computed and exactly reproduced; authenticated source JSONs unchanged,arrays/model calls0. Generated tables cover all methods/teacher references,all seeds,learning curves,pairedcutoffs/center,category/size failures,cost/state checks. Full bulky input hashes stay in ignored results/A11-e14-response-diagnosis/source-manifest.json; compact diagnosis/report stay versioned.
+- **Findings (generated):** learned lower MSE in135/192; lower MSE yet worse continuous IoU in83. Learned mean continuousIoU0.3467,scalar0.3825. Allcutoffs/center worse; exact-response headroom remains. No evidence that changing cutoff or more teacher training remedies this. Causal hypotheses remain unverified.
+- **Review:** Corrected online epoch training loss versus final-checkpoint devloss wording; no same-checkpoint generalization-gap claim. No other material findings. Clarified unguided-reference FID/KID may also reflect desired layout changes. No model/evaluator/split/threshold modifications.
+- **Verification:** Ruff default/ANN,Black pass; initial fullsuite314pass/1error due missing worktree third_party/GAD link. Existing pinned checkout linked; full sequentialtwo-core suite rerun pending. No deps downloaded.
+- **Next:** Confirm final fullsuite,exact report reproduction,commit evidence and locally merge;recommend bounded correction diagnostics before any new experiment. No training/jobs authorized.
+
+## 2026-11-03 21:10 UTC — A11 JSON-only analysis implementation ready
+
+- **Branch:** A11-e14-response-diagnosis. Deterministic stdlib analyze.py authenticates committed reports and saved generated/scored JSON commit chains; same row/prompt/noise identity; all64×3 cases,all6student methods+shared teacher references. No array/checkpoint/image/model loading. Emits all gates/methods,training curves,paired cutoffs/center,continuousIoU/MSE association,detection failures,class/targetarea,cost/state consistency; renders generated tables and evidence-limited recommendations.
+- **Verification:** Black and ANN passed; initial Ruff E741 corrected; final checks and real saved-data execution next. No model or evaluator code changed. No new experiment implemented or run.
+- **Next:** Commit pipeline,generate/reproduce saved-only report,review findings,full guarded suite and local merge;retain all negative outcomes.
+
+## 2026-11-03 21:08 UTC — A11 saved E14 diagnosis allocated
+
+- **Branch:** A11-e14-response-diagnosis from main4f969cf, isolated .worktrees/A11-development. User requests deep diagnosis and teacher clarification. analysis/A11-e14-response-diagnosis/spec.md bounds saved-only statistics, learning/placement/cost evidence and hypotheses; no new models/jobs/arrays/archives.
+- **Identity:** Both A10 teacher columns are shared frozen PixArt-XL-2-512 references; fresh E12 GAD/TDM differ only on student methods. GAD+box-nudge is a controlled variant,not the paper layout reproduction.
+- **Next:** Commit analysis boundary,implement deterministic JSON-only report generation,verify paired provenance and compute all seeds;then review findings and merge. Original E14 negative outcome remains. sidechat-md untouched.
+
 ## 2026-11-03 20:30 UTC — A10 merged and handoff complete
 
 - **Merge:** 6f3ed8bf38c5d27dff386c2db4895aca6fb02e0e, branch A10-e14-row-comparison. Main executable/test/template tree equals verified8edd069; manifest HTML/builder/template/spec hashes rechecked on main. Full315-test suite passed110.087s before merge; only evidence/handoff docs followed.
