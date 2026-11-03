@@ -8,11 +8,11 @@ status, and report paths after it leaves the scheduler.
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8420896|Replicate 0 (TDM/GAD 9601); pending|2026-11-03T18:33Z|1GPU≥48GB /8slots /4worker /64GiB /1.5h|pending|pending|
-|8420898|Replicate 1 (TDM/GAD 9613); held until r0 verified|same|same|pending|pending|
-|8420899|Replicate 2 (TDM/GAD 9623); held until r0 verified|same|same|pending|pending|
+|8420896|Completed replicate 0 (seed 9601): replicate_completed|2026-11-03T18:33Z|1GPU≥48GB /8slots /4worker /64GiB /1.5h|2026-11-03T18:48:20+00:00 / 2026-11-03T19:07:42+00:00|NVIDIA L40S(scc-513.scc.bu.edu) / 1162s;exit0|
+|8420898|Completed replicate 1 (seed 9613): replicate_completed|same|same|2026-11-03T18:58:17+00:00 / 2026-11-03T19:17:13+00:00|NVIDIA L40S(scc-j09.scc.bu.edu) / 1136s;exit0|
+|8420899|Completed replicate 2 (seed 9623): replicate_completed|same|same|2026-11-03T19:01:16+00:00 / 2026-11-03T19:21:10+00:00|NVIDIA L40S(scc-506.scc.bu.edu) / 1194s;exit0|
 
-Source `536e3cc02b53597a723321c2e0a3a2a708bd5d5f`, frozen checkout `.worktrees/E14-execution-536e3cc`. Outputs `results/E14-student-response-training/replicate-{0,1,2}`. Queues a40/a100/l40s/h200/csgpu, omp8, email abe dbeeby@bu.edu, private `E14_HF_HOME`. User-approved ceiling 4.5 GPU-h, expected ≈2.0 (generated `budget.json`). Held requests audited before release. No automatic retries.
+Source `536e3cc02b53597a723321c2e0a3a2a708bd5d5f`, frozen checkout `.worktrees/E14-execution-536e3cc`. Outputs `results/E14-student-response-training/replicate-{0,1,2}`. Queues a40/a100/l40s/h200/csgpu, omp8, email abe dbeeby@bu.edu, private `E14_HF_HOME`. User-approved ceiling 4.5 GPU-h, expected ≈2.0 (generated `budget.json`); actual 3492s = 0.97 GPU-h. Replicate 0 released first; 1 and 2 released after it passed setup/teacher references and 54 pairs. Held requests audited before release. No automatic retries.
 
 ## E13 approved third pilot attempt — attempt3
 
