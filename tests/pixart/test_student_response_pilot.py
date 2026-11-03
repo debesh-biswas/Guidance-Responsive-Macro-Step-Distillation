@@ -1,0 +1,199 @@
+"""Synthetic E13 interval/recovery checks; no pretrained model constructors."""
+
+from __future__ import annotations
+import tempfile
+import unittest
+from pathlib import Path
+import numpy as np
+import torch
+
+
+class Scheduler:
+    alphas_cumprod = torch.linspace(0.999, 0.01, 1000)
+
+    class Config:
+        prediction_type = "epsilon"
+
+    config = Config()
+
+    def add_noise(
+        self, clean: torch.Tensor, eps: torch.Tensor, times: torch.Tensor
+    ) -> torch.Tensor:
+        a = self.alphas_cumprod.to(clean.device)[times].reshape(-1, 1, 1, 1)
+        return a.sqrt() * clean + (1 - a).sqrt() * eps
+
+
+class Model:
+    def __call__(self, x: torch.Tensor, **kwargs: object) -> tuple[torch.Tensor]:
+        return (torch.cat((x * 0.03, torch.zeros_like(x)), dim=1),)
+
+
+class StudentResponseTests(unittest.TestCase):
+    def test_step_path_matches_pinned_upstream(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import student_path
+        from guidance_benchmark.pixart.layout.backends import reference_sampler
+
+        noise = torch.linspace(-1, 1, 4 * 8 * 8).reshape(1, 4, 8, 8).half()
+
+        def predict(x: torch.Tensor, t: int) -> torch.Tensor:
+            return x * 0.03
+
+        actual = student_path(noise, Scheduler(), predict, (899, 674, 449, 224))
+        expected = reference_sampler()(
+            Model(),
+            Scheduler(),
+            noise,
+            noise,
+            torch.zeros(1),
+            torch.zeros(1),
+            steps=4,
+            total_steps=900,
+        )
+        torch.testing.assert_close(actual, expected, atol=0, rtol=0)
+        s674 = student_path(noise, Scheduler(), predict, (899,))
+        s449 = student_path(s674, Scheduler(), predict, (674,))
+        torch.testing.assert_close(
+            student_path(s449, Scheduler(), predict, (449, 224)), actual, atol=0, rtol=0
+        )
+
+    def test_pair_target_is_teacher_difference_and_first_input_only(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import teacher_pair
+
+        state = torch.ones(1, 4, 8, 8).half()
+
+        def predict(x: torch.Tensor, t: int) -> torch.Tensor:
+            return x * 0.03
+
+        def objective(x: torch.Tensor, t: int) -> torch.Tensor:
+            return x.float().square().mean()
+
+        values, record = teacher_pair(state, Scheduler(), predict, objective)
+        self.assertEqual(values["state"].shape, (4, 8, 8))
+        np.testing.assert_allclose(
+            values["unguided"] + values["response"], values["guided"], atol=1e-6
+        )
+        self.assertEqual(record["backwards"], 5)
+        self.assertEqual(record["first_nudge_time"], 674)
+        self.assertFalse(np.array_equal(values["delta"], values["response"]))
+
+    def test_epoch_recovery_matches_and_rejects_corruption(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import fit, compare_state
+        from guidance_benchmark.pixart.response.storage import Artifacts
+
+        cfg = dict(
+            channels=8,
+            blocks=1,
+            adapter_seed=9703,
+            epochs=2,
+            batch=2,
+            lr=2e-4,
+            weight_decay=0.01,
+            clip=1.0,
+        )
+        pair = dict(
+            state=np.ones((4, 4, 4), np.float32),
+            delta=np.ones((4, 4, 4), np.float32) * 0.01,
+            response=np.ones((4, 4, 4), np.float32) * 0.05,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            a = Artifacts(Path(tmp) / "full", dict(fixture=True))
+            b = Artifacts(Path(tmp) / "resume", dict(fixture=True))
+            full = fit(a, cfg, [pair] * 3, [pair], "cpu")
+            fit(b, cfg, [pair] * 3, [pair], "cpu", until=1)
+            resumed = fit(b, cfg, [pair] * 3, [pair], "cpu")
+            compare_state(full, resumed)
+            with self.assertRaises(ValueError):
+                fit(b, dict(cfg, lr=0.01), [pair] * 3, [pair], "cpu")
+            path = b.path("training/epoch-002", ".pt")
+            path.write_bytes(path.read_bytes() + b"corrupt")
+            with self.assertRaises(ValueError):
+                fit(b, cfg, [pair] * 3, [pair], "cpu")
+
+    def test_new_development_partition_excludes_reserved_prefix(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import partition
+
+        rows = [dict(image_id=i) for i in range(1281)]
+        split = partition(rows)
+        self.assertEqual(
+            [x["image_id"] for x in split["train"]], list(range(512, 1024))
+        )
+        self.assertEqual(
+            [x["image_id"] for x in split["development"]], list(range(1216, 1280))
+        )
+        with self.assertRaises(ValueError):
+            partition(rows[:1279])
+
+    def test_noise_namespace_is_separate_and_reproducible(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import noise_seed
+
+        row = dict(image_id=1, caption_id=2)
+        self.assertEqual(noise_seed("train", 9101, row), noise_seed("train", 9101, row))
+        self.assertNotEqual(
+            noise_seed("train", 9101, row), noise_seed("development", 9101, row)
+        )
+
+    def test_failed_gpu_precondition_has_terminal_metadata(self) -> None:
+        import os
+        import json
+        from unittest.mock import patch
+        from guidance_benchmark.pixart.student_response import run
+
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+
+                def git(args: list[str], **kwargs: object) -> str:
+                    return "fixture" if "rev-parse" in args else ""
+
+                with (
+                    patch("sys.argv", ["pilot", "--expected-commit", "fixture"]),
+                    patch.dict(
+                        os.environ,
+                        dict(
+                            JOB_ID="fixture",
+                            NSLOTS="8",
+                            E13_PILOT_APPROVED="1",
+                            E13_PROJECT="cs599bg",
+                        ),
+                    ),
+                    patch.object(run.subprocess, "check_output", side_effect=git),
+                    patch.object(run.torch.cuda, "is_available", return_value=False),
+                ):
+                    with self.assertRaisesRegex(ValueError, "GPU allocation"):
+                        run.main()
+                value = json.loads(
+                    Path("results/E13-student-response-pilot/run.json").read_text()
+                )
+                self.assertEqual(value["status"], "failed")
+                self.assertIn("end", value)
+            finally:
+                os.chdir(old)
+
+    def test_tiny_cpu_end_to_end(self) -> None:
+        from guidance_benchmark.pixart.student_response.smoke import smoke
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = smoke(Path(tmp))
+            self.assertEqual(result["images"], 5)
+            self.assertTrue(result["recovery"])
+            self.assertEqual(result["epochs"], 2)
+
+    def test_one_allocation_admission_preserves_attempt_history(self) -> None:
+        import json
+        from guidance_benchmark.pixart.student_response.run import admit_allocation
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = admit_allocation(root, "first-job", "source")
+            (root / "run.json").write_text(
+                json.dumps(dict(job_id="first-job", status="resume_ready"))
+            )
+            self.assertEqual(admit_allocation(root, "first-job", "source"), first)
+            self.assertEqual(len(list((root / "attempts").glob("*.json"))), 1)
+            before = (root / "run.json").read_bytes()
+            with self.assertRaises(PermissionError):
+                admit_allocation(root, "another-job", "source")
+            with self.assertRaises(PermissionError):
+                admit_allocation(root, "first-job", "other-source")
+            self.assertEqual((root / "run.json").read_bytes(), before)

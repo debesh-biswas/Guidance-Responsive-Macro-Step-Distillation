@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-03 00:28 UTC — E13 pilot implementation reviewed; full verification next
+
+- **Registered first:** Spec f0f32de before implementation/model calls. New isolated pixart/student_response modules for pure four-step continuation, teacher-difference targets, annotation-only fresh rows, authenticated E12 final checkpoint, per-pair/epoch caches, training/recovery, diagnostic rendering and single-allocation CLI. run_e13_scc.sh requests1GPU/48GiB,8slots/64GiB/1h,worker4cores,emailabe/offline.
+- **Focused verification:** Eight synthetic tests pass1.680s at one core, including exact pinned upstream step equivalence, correct teacher subtraction/first input, scalar input boundaries, checkpoint resume/mismatch/corruption, fresh partition/seed namespace, terminal GPU-precondition metadata, and five-image end-to-end fixture. Default/annotation lint and shell syntax pass. Old E1–E12 execution paths/specs unchanged.
+- **Review:** Important replay/provenance issue fixed with immutable admission before metadata overwrite, rejection of another allocation/source, attempt preservation and original deadline; new regression observed red then green. Separate phase timings/peak aggregation fixed. Re-review no Critical/Important findings. No real model/weight loading, generation or training yet.
+- **Next:** Commit source, run full supported suite sequentially at two cores, run standalone tiny CPU smoke and freeze row manifest, verify all results/source hashes. Then freeze exact execution SHA,submit only one initially held approved pilot,audit request/logID before release. No bulk training or automatic retries; actual CUDA fit/recovery still unverified until the pilot.
+
 ## 2026-11-03 00:11 UTC — E13 student-state adapter pilot registered
 
 - **Allocation / authority:** NextE13-student-response-pilot from clean main0618228 in isolated .worktrees/E13-development. User explicitly approves DOC3's exploratory exception and≤1GPU-hour pilot with “ok.” Decision0004/proposal add prospective pilot-only exception; E11 remains failed,confirmation closed.
