@@ -1,6 +1,6 @@
 {
   "job_id": "8412526",
-  "status": "held_registration",
+  "status": "queued",
   "commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
   "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e",
   "project": "cs599bg",
@@ -44,5 +44,7 @@
   "email": "dbeeby@bu.edu",
   "notifications": "abe",
   "notify": true,
-  "parallel_environment": "omp8"
+  "parallel_environment": "omp8",
+  "hold_released": true,
+  "last_checked_utc": "2026-11-03T06:52:12.603104+00:00"
 }

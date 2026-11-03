@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-03 06:52 UTC — E13 replacement8412526 released
+
+- **State:** Actual8412526 released after audited registration; schedulerstateqw. Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a; outputresults/E13-student-response-pilot/attempt-2. job record/JOB_LOG updated. No additionaljob submitted.
+- **Handoff next:** Inspect qstat for8412526 and saved attempt-2run/progress/report/manifestJSON,not logs. Finish jobaccounting and all pilotfit/recovery checks before proposing bulkbudget. Keep E13 onitsbranch while pending; no merge,thirdallocation,bulk,confirmation/testaccess,push or deletion. User requests root-main UPDATES handoff; add a documentation-only pointer there preserving this unfinished branch.
+
 ## 2026-11-03 06:52 UTC — E13 replacement8412526 audited and logged before release
 
 - **Actual request:**8412526 submitted2026-11-03T06:51:03+00:00,held pending this registration commit. Exact tested executione86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a in/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e. Audit passes cs599bg/1GPU nominal48GB/testedGPUfilter/8slots/64GiB/59min/worker4,expandedcsgpu+publicqueues,emailabe/notify and exactattempt-2 root. All301 tests pass; sourceunchanged.
