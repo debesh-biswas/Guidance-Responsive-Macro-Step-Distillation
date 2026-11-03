@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-03 21:18 UTC — A11 analysis complete; final verification pending
+
+- **Branch:** A11-e14-response-diagnosis. All192paired cases computed and exactly reproduced; authenticated source JSONs unchanged,arrays/model calls0. Generated tables cover all methods/teacher references,all seeds,learning curves,pairedcutoffs/center,category/size failures,cost/state checks. Full bulky input hashes stay in ignored results/A11-e14-response-diagnosis/source-manifest.json; compact diagnosis/report stay versioned.
+- **Findings (generated):** learned lower MSE in135/192; lower MSE yet worse continuous IoU in83. Learned mean continuousIoU0.3467,scalar0.3825. Allcutoffs/center worse; exact-response headroom remains. No evidence that changing cutoff or more teacher training remedies this. Causal hypotheses remain unverified.
+- **Review:** Corrected online epoch training loss versus final-checkpoint devloss wording; no same-checkpoint generalization-gap claim. No other material findings. Clarified unguided-reference FID/KID may also reflect desired layout changes. No model/evaluator/split/threshold modifications.
+- **Verification:** Ruff default/ANN,Black pass; initial fullsuite314pass/1error due missing worktree third_party/GAD link. Existing pinned checkout linked; full sequentialtwo-core suite rerun pending. No deps downloaded.
+- **Next:** Confirm final fullsuite,exact report reproduction,commit evidence and locally merge;recommend bounded correction diagnostics before any new experiment. No training/jobs authorized.
+
 ## 2026-11-03 21:10 UTC — A11 JSON-only analysis implementation ready
 
 - **Branch:** A11-e14-response-diagnosis. Deterministic stdlib analyze.py authenticates committed reports and saved generated/scored JSON commit chains; same row/prompt/noise identity; all64×3 cases,all6student methods+shared teacher references. No array/checkpoint/image/model loading. Emits all gates/methods,training curves,paired cutoffs/center,continuousIoU/MSE association,detection failures,class/targetarea,cost/state consistency; renders generated tables and evidence-limited recommendations.

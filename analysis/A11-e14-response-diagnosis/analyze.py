@@ -170,7 +170,8 @@ def compute(root: Path) -> dict[str, Any]:
                 seeds=seeds,
                 alpha=rep["scalar_alpha"],
                 history=hist,
-                train_dev_final_gap=hist[-1]["dev_mse"] - hist[-1]["train_mse"],
+                final_dev_minus_online_train_mse=hist[-1]["dev_mse"]
+                - hist[-1]["train_mse"],
                 relative_dev_gain_20_to_30=1
                 - hist[-1]["dev_mse"] / hist[19]["dev_mse"],
                 paired=pair,
@@ -274,7 +275,7 @@ def render(d: dict[str, Any]) -> str:
         "",
         "## Which teacher is shown?",
         "",
-        "Both A10 rows share the SAME frozen PixArt-XL-2-512 teacher (revision50f702106901db6d0f8b67eb88e814c56ded2692). Its 20-step unguided and five-nudge outputs are repeated references. The rightmost images differ: independently trained fresh E12 GAD student plus direct nudge versus fresh E12 TDM student plus our response adapter. Both students were initialized from that teacher and trained for2000 attempted updates; only the adapter trains in E14. GAD here is our controlled box-nudge variant, not the published initial-noise layout benchmark.",
+        "Both A10 rows share the SAME frozen PixArt-XL-2-512 teacher (revision50f702106901db6d0f8b67eb88e814c56ded2692). Its 20-step unguided and five-nudge outputs are repeated references. The rightmost images differ: independently trained fresh E12 GAD student plus direct nudge versus fresh E12 TDM student plus our response adapter. Both students were initialized from that teacher and trained for 2,000 attempted updates; only the adapter trains in E14. GAD here is our controlled box-nudge variant, not the published initial-noise layout benchmark.",
         "",
         "## All methods, generated from saved aggregate",
         "",
@@ -299,7 +300,7 @@ def render(d: dict[str, Any]) -> str:
         lines.append("|" + "|".join(cells) + "|")
     lines += [
         "",
-        "Mean±sample std over three replicates. Oracle time excludes required teacher rollouts and is not a deployable cost. FID uses64 generated images per replicate against independent-noise teacher features, not real COCO images; it is descriptive and insufficient to establish realism. Frozen CLIP/KID gates pass; this does not establish acceptable appearance for every image. Lower cutoffs and center were already registered, not selected after inspecting examples.",
+        "Mean±sample std over three replicates. Oracle time excludes required teacher rollouts and is not a deployable cost. FID uses 64 generated images per replicate against independent-noise teacher features, not real COCO images; it is descriptive and insufficient to establish realism. Frozen CLIP/KID gates pass; this does not establish acceptable appearance for every image. The reference is unguided: feature distances can reflect intended layout/content changes as well as defects. The oracle has the strongest student placement yet the highest FID here; this does not identify whether the distance comes from valid control or degraded realism. Human quality ratings remain necessary for that distinction. Lower cutoffs and center were already registered, not selected after inspecting examples.",
         "",
         "## Teacher references",
         "",
@@ -321,13 +322,13 @@ def render(d: dict[str, Any]) -> str:
         "",
         "## Training curves and paired response/placement",
         "",
-        "|Replicate|Scalar α|Train MSE epoch1→30|Dev MSE epoch1→30|Dev MSE gain20→30|Final dev−train|",
+        "|Replicate|Scalar α|Online train MSE epoch1→30|Dev MSE epoch1→30|Dev MSE gain20→30|Final dev−online train|",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for r in d["replicates"]:
         a, b = r["history"][0], r["history"][-1]
         lines.append(
-            f'|{r["index"]+1}|{r["alpha"]:.4f}|{a["train_mse"]:.5f}→{b["train_mse"]:.5f}|{a["dev_mse"]:.5f}→{b["dev_mse"]:.5f}|{100*r["relative_dev_gain_20_to_30"]:.2f}%|{r["train_dev_final_gap"]:.5f}|'
+            f'|{r["index"]+1}|{r["alpha"]:.4f}|{a["train_mse"]:.5f}→{b["train_mse"]:.5f}|{a["dev_mse"]:.5f}→{b["dev_mse"]:.5f}|{100*r["relative_dev_gain_20_to_30"]:.2f}%|{r["final_dev_minus_online_train_mse"]:.5f}|'
         )
     lines += [
         "",
@@ -350,7 +351,7 @@ def render(d: dict[str, Any]) -> str:
             )
     lines += [
         "",
-        "## Detection versus overlap failures (all192 cases)",
+        "## Detection versus overlap failures (all 192 cases)",
         "",
         "|Method|Fail IoU.50|No qualified target detection|Qualified target but IoU too low|Mean continuous IoU|",
         "|---|---:|---:|---:|---:|",
@@ -361,7 +362,26 @@ def render(d: dict[str, Any]) -> str:
         )
     lines += [
         "",
-        "A qualified target is the saved correct detector category with confidence≥.30. A missed detection can reflect generation or detector limitations; it does not prove the object is absent. Full category and predeclared target-size breakdowns, epoch histories, state/nudge checks and runtime component means are in diagnosis.json. They are descriptive, not subgroup selection rules.",
+        "## Target-size and runtime checks",
+        "",
+        "|Target box area|Cases (64 prompts ×3)|Scalar IoU.50 hits|Learned hits|Oracle hits|",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for label, values in d["by_target_area"].items():
+        lines.append(
+            f'|{label}|{values["tdm_scalar"]["count"]}|{values["tdm_scalar"]["iou50"]}|{values["tdm_learned"]["iou50"]}|{values["tdm_transport_oracle"]["iou50"]}|'
+        )
+    v = d["failure_breakdown"]["tdm_learned"]
+    lines += [
+        "",
+        f'Learned method mean time: {1000*v["mean_seconds"]:.2f} ms/image; teacher first nudge {1000*v["nudge_seconds_mean"]:.2f} ms; adapter {1000*v["adapter_seconds_mean"]:.2f} ms. Nudge accounts for {100*v["nudge_seconds_mean"]/v["mean_seconds"]:.1f}% of observed total. This is measured overhead, not a speed claim.',
+        "",
+        f'Live versus cached TDM state max absolute error: {v["state_error_max"]:.7f}; first-nudge max absolute difference: {v["delta_error_max"]:.7f}. The cached pair keeps a float difference while the live path rounds its difference to FP16. This observed discrepancy is not evidence that it causes the placement gap; a new controlled check would be needed.',
+        "",
+    ]
+    lines += [
+        "",
+        "A qualified target is the saved correct detector category with confidence≥.30. A missed detection can reflect generation or detector limitations; it does not prove the object is absent. Full category and target-size breakdowns, epoch histories, state/nudge checks and runtime component means are in diagnosis.json. The bins were declared in A11 before this analysis, not in the E14 run protocol. They are descriptive, not subgroup selection rules.",
         "",
         "## Interpretation grounded in code",
         "",
@@ -369,9 +389,9 @@ def render(d: dict[str, Any]) -> str:
         "",
         "2. Even the oracle endpoint equals guided_teacher449 + (student449−unguided_teacher449). It is not exactly the teacher guided endpoint. This baseline offset is a mechanistic risk, not established as the dominant failure; the strong oracle limits that explanation.",
         "",
-        "3. ResponseNet has115236 parameters, a32-channel convolutional trunk with6 residual blocks, no spatial attention/downsampling, and no explicit prompt, category, box mask or endpoint input. Its14 stride1 3×3 convolutions have a nominal29×29 convolutional receptive field on a64×64 latent; GroupNorm does share global statistics, so this is not a strict29×29 dependency bound. A five-step feedback policy depends on prompt/target and changing future states. Whether [state,first nudge] contains sufficient information is untested. More capacity alone cannot guarantee recovery of missing conditioning.",
+        "3. ResponseNet has 115,236 parameters, a 32-channel convolutional trunk with 6 residual blocks, no spatial attention/downsampling, and no explicit prompt, category, box mask or endpoint input. Its 14 stride-1 3×3 convolutions have a nominal 29×29 convolutional receptive field on a 64×64 latent; GroupNorm does share global statistics, so this is not a strict 29×29 dependency bound. A five-step feedback policy depends on prompt/target and changing future states. Whether [state,first nudge] contains sufficient information is untested. More capacity alone cannot guarantee recovery of missing conditioning.",
         "",
-        "4. The adapter is trained on512 fixed pairs per replicate, one noise per prompt. Extra epochs reuse those pairs. The training curves quantify optimization progress and the train/dev gap, but neither proves that more epochs will improve placement or that the model is overfitting. There is no saved per-epoch placement curve.",
+        "4. The adapter is trained on 512 fixed pairs per replicate, one noise per prompt. Extra epochs reuse those pairs. The training curves quantify optimization progress. Training MSE is the average collected during optimizer updates across each epoch; development MSE is evaluated afterward on the final epoch checkpoint. Their subtraction is not a same-checkpoint generalization gap and does not establish overfitting or underfitting. Neither curve proves that more epochs will improve placement. There is no saved per-epoch placement curve.",
         "",
         "5. The learned branch predicts the full response from a zero-initialized output; scalar is separately fitted. There is no scalar-residual skip connection. A train-fitted scalar plus a zero-initialized residual is a clean small follow-up, but it does not mathematically guarantee placement retention.",
         "",
@@ -394,7 +414,7 @@ def render(d: dict[str, Any]) -> str:
         "- E14 spec/config and committed final-report aggregate/accounting; E12 spec establishes common frozen teacher and fresh independent students. Source JSON hashes accompany this report.",
         "- Code: response/model.py, response/protocol.py, student_response/core.py, backend.py and formal.py. No code bug causing the placement gap has been established. Live state and first-nudge numerical checks are descriptive in diagnosis.json.",
         "- GAD primary paper: https://arxiv.org/html/2606.01651 (§4 sensitivity matching, §5.3 initial-noise layout control); official code https://github.com/Hannah1102/GAD. Our direct teacher-nudge comparison is a different protocol.",
-        "- Only three model replicates and64 development prompts; no confirmation opened. No claim of statistical significance, dataset generality, acceptable human realism, novelty, publication readiness or speed superiority.",
+        "- Only three model replicates and 64 development prompts; no confirmation opened. No claim of statistical significance, dataset generality, acceptable human realism, novelty, publication readiness or speed superiority.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -405,6 +425,22 @@ def main() -> None:
     p.add_argument("--check", action="store_true")
     a = p.parse_args()
     d = compute(a.source.resolve())
+    hashes = d.pop("source_hashes")
+    source_text = json.dumps(hashes, indent=2) + "\n"
+    source_manifest = (
+        a.source.resolve() / "results/A11-e14-response-diagnosis/source-manifest.json"
+    )
+    if a.check:
+        if source_manifest.read_text() != source_text:
+            raise ValueError("source manifest reproduction mismatch")
+    else:
+        source_manifest.parent.mkdir(parents=True, exist_ok=True)
+        source_manifest.write_text(source_text)
+    d["source_manifest"] = str(source_manifest)
+    d["source_manifest_sha256"] = hashlib.sha256(source_text.encode()).hexdigest()
+    d["source_file_count"] = len(hashes)
+    d["analysis_script_sha256"] = digest(Path(__file__))
+    d["analysis_spec_sha256"] = digest(UNIT / "spec.md")
     text = json.dumps(d, indent=2, allow_nan=False) + "\n"
     report = render(d)
     for name, value in [("diagnosis.json", text), ("report.md", report)]:
