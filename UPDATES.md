@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 00:11 UTC — E13 student-state adapter pilot registered
+
+- **Allocation / authority:** NextE13-student-response-pilot from clean main0618228 in isolated .worktrees/E13-development. User explicitly approves DOC3's exploratory exception and≤1GPU-hour pilot with “ok.” Decision0004/proposal add prospective pilot-only exception; E11 remains failed,confirmation closed.
+- **Registered protocol:** experiments/E13-student-response-pilot/spec.md/config.json committed before implementation or model calls. First8 E11 training rows,first4 fresh dev rows1216:1280,teacher-difference target on frozenTDM9601states,adapter9703,two epochs,five diagnostic outputs,real interrupted recovery. No bulk stage/GAD-comparison outcome or FID/KID from n4.
+- **Budget / next:** One SCC≥48GiBGPU/8slots/64GiB/1h,worker4cores,15–45min unmeasured,emailabe. Implement isolated adapters/checkpoints/tests after this commit; tiny CPU smoke/full suite sequential≤2cores,review/freeze,held submission/resource audit/JOB_LOG before release. No dependencies/downloads/old-path edits/protected archives.
+
 ## 2026-11-03 00:04 UTC — DOC3 merged; exploratory training approval pending
 
 - **Completed docs unit:** DOC3-student-response-training-plan locally merged by7d9665107c37ed7c88b741eae08b6b07d16809e8; merged proposal/budget and unchanged executable tree verified against01afefa. No code/model/job changes. All branches/worktrees and sidechat-md preserved; no push.

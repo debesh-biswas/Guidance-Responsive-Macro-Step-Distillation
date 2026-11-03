@@ -1,0 +1,39 @@
+{
+  "unit": "E13",
+  "mode": "pilot_only",
+  "student_seed": 9601,
+  "adapter_seed": 9703,
+  "train_noise_seed": 9101,
+  "development_noise_seed": 9203,
+  "train_rows": 8,
+  "development_rows": 4,
+  "epochs": 2,
+  "channels": 32,
+  "blocks": 6,
+  "batch": 32,
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "eta": 0.06,
+  "window": [
+    674,
+    629,
+    584,
+    539,
+    494
+  ],
+  "endpoint": 449,
+  "soft_stop_seconds": 3000,
+  "walltime_seconds": 3600,
+  "maximum_allocations": 1,
+  "maximum_gpu_hours": 1,
+  "methods": [
+    "unguided",
+    "identity",
+    "scalar",
+    "learned",
+    "transport_oracle"
+  ],
+  "recovery_atol": 0.0001,
+  "recovery_rtol": 0.001
+}
