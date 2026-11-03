@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-03 18:30 UTC — E14 implemented and verified; waiting for resource approval
+
+- **Scope (user-agreed lean version, registered before any run, commit `41a3103`):** 6 methods (tdm_plain, tdm_identity, tdm_scalar, tdm_learned, tdm_transport_oracle, gad_box_nudge) + teacher original/original_guided/reference; 3 replicates; 512 train / 64 fresh dev; 30 epochs, exact final epoch. Deferred: E11 transfer, direct-nudge TDM, plain GAD. No duplicate recovery run (pilot already proved recovery); per-epoch checkpoints with validated resume kept.
+- **Code (commit `f5ed9c981b91e35a5b0d6bc8975e8e767d6fba46`):** `student_response/formal.py` (replicate orchestration, decision rule), `formal_run.py` (SCC `run --replicate i`, CPU `aggregate`), `FormalBackend` in `backend.py` (adds frozen GAD student, live first nudge, every method run live from noise for real cost), `scripts/active/run_e14_scc.sh`, `scripts/active/e14_budget.py`.
+- **Verification:** 8 new CPU-fake tests (end-to-end, interrupted resume equality, single-failure isolation, decision rule, admission/approval, budget, launcher cache override). Full suite **311/311 OK** (104.7s, two-core guard, `.venv`). Read-only CPU dry run: E13 partition yields 512/64 rows (first dev 167902), all six E12 checkpoints (TDM/GAD × 9601/9613/9623) authenticate. Real GPU path still untested until the first job.
+- **Budget (generated, `budget.json`):** ≈40 min per replicate expected (60 with 1.5× safety); ≈2.0 GPU-h total expected; ceiling 3 × 1.5 h = 4.5 GPU-h.
+- **Next:** user approves exact resources → write `approval.json`, commit, frozen checkout, hold-submit 3 jobs, audit, release; record job IDs in JOB_LOG.
+
 ## 2026-11-03 17:25 UTC — E14 allocated and registered before implementation
 
 - **Unit / branch:** E14-student-response-training from main `801b46e`, worktree `.worktrees/E14-development`. User approved full training after the E13 pilot passed.
