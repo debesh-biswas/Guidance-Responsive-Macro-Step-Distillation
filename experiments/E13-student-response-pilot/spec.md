@@ -151,3 +151,14 @@ The replacement uses same rows,seeds,teacher/student,target,epochs and metrics.
 Only approved attempt admission and59-minute resource metadata differ.
 Queues may include csgpu with A40|A100|L40S|H200 filter,48G nominal class,
 64GiB host RAM,8allocatedCPUslots/4worker cores,emailabe.
+
+## Replacement infrastructure failure and job-local cache repair
+
+Replacement8412526 started on L40S,scc-506,passed the corrected GPU check,
+then failed before model loading: login-shell .bashrc unconditionally exports
+HF_HOME/HF_HUB_CACHE to inaccessible oldcs505am cache,overriding qsub values.
+Actual allocation25s; no teacher/student weights loaded or adapter trained.
+Use private E13_HF_HOME in future request,then explicitly export generic cache
+variables after login/module startup and verify/log resolved paths before
+asset access. Do not modify user profiles or other projects. Preserve both
+failed runs/admission ledgers. No third allocation authorized by this repair.

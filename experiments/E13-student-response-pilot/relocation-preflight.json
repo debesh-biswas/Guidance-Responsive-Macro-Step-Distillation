@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "metadata/hash validation only; memory-mapped original checkpoint; no model construction or inference",
+  "checkpoint_step": 2000,
+  "student_pointer_sha256": "7f8350d27f97d9cb5e62741e59071e3002a2d39d5a5bc5b3ae94ddc9c160ecf0",
+  "checkpoint_sha256": "cc9882a5807eaec4eda8b64bdc033ab963a2a018b5625865811a7903fc48b88d",
+  "checkpoint_models": [
+    "unet",
+    "unet_fake"
+  ],
+  "cache_hashes_match_original_e12": true,
+  "cache_preflight_sha256": "578494aea99b50eb3f31af39d030b01f67625661495ab464d3f1d1f296b9776d",
+  "seconds": 32.4158973969752,
+  "cache_preflight_path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/cache-preflight-after-profile-fix.json",
+  "checkpoint_preflight_path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/checkpoint-preflight-after-profile-fix.json",
+  "checkpoint_preflight_sha256": "2e6650cd788f332ee6f34f9586e23b0c7a5490836b1d7bb0e82e9c079b757d25",
+  "expected_job_cache_environment": {
+    "E13_HF_HOME": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache",
+    "HF_HOME": "export from E13_HF_HOME after login",
+    "HF_HUB_CACHE": "$E13_HF_HOME/hub"
+  }
+}

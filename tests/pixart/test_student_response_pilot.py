@@ -356,3 +356,41 @@ class StudentResponseTests(unittest.TestCase):
                 )
             finally:
                 os.chdir(old)
+
+    def test_launcher_overrides_stale_profile_cache_for_this_job_only(self) -> None:
+        import os
+        import sys
+        import json
+        import subprocess
+
+        script = Path("scripts/active/run_e13_scc.sh").resolve()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            binary = root / ".venv-t2i/bin/python"
+            binary.parent.mkdir(parents=True)
+            binary.write_text(
+                f'#!{sys.executable}\nimport os,json\nfrom pathlib import Path\nPath("captured.json").write_text(json.dumps({{k:os.environ.get(k) for k in ("HF_HOME","HF_HUB_CACHE")}}))\n'
+            )
+            binary.chmod(0o755)
+            expected = str(root / "new-cache")
+            env = dict(
+                os.environ,
+                GRMD_REPO=str(root),
+                HF_HOME="/old/profile/cache",
+                HF_HUB_CACHE="/old/profile/cache",
+                E13_HF_HOME=expected,
+                E13_RUN_ROOT=str(root / "attempt-2"),
+                E13_COMMIT="fixture",
+                E13_PROJECT="cs599bg",
+                E13_PILOT_APPROVED="1",
+            )
+            subprocess.run(
+                ["bash", str(script)],
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            value = json.loads((root / "captured.json").read_text())
+            self.assertEqual(value["HF_HOME"], expected)
+            self.assertEqual(value["HF_HUB_CACHE"], expected + "/hub")

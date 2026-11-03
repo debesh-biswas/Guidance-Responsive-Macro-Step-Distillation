@@ -58,6 +58,9 @@ def metadata_environment() -> dict[str, Any]:
         interop_threads=torch.get_num_interop_threads(),
         modules=os.environ.get("LOADEDMODULES", ""),
         cpu_slots=os.environ.get("NSLOTS"),
+        cache_environment={
+            k: os.environ.get(k) for k in ("HF_HOME", "HF_HUB_CACHE", "E13_HF_HOME")
+        },
     )
 
 
@@ -150,6 +153,14 @@ def execute(root: Path, cfg: dict[str, Any], started: float) -> dict[str, Any]:
     boundary()
     rows = prepare_rows(root / "data")
     boundary()
+    expected_cache = os.environ.get("E13_HF_HOME", "")
+    if (
+        not Path(expected_cache).is_absolute()
+        or cache_path().resolve() != Path(expected_cache).resolve()
+    ):
+        raise ValueError(
+            "job-local E13_HF_HOME must match resolved HF_HOME before asset access"
+        )
     checked = preflight(cache_path(), Path("data/coco2017-prompts"))
     state, base = checkpoint(Path("results/E12-pixart-student-baselines"))
     if checked["model_sha256"] != base["prepared"]["fingerprint"]["model_sha256"]:

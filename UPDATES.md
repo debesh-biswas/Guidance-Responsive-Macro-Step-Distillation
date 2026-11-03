@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-03 07:09 UTC — E13 login-cache repair reviewed and offline preflight passed
+
+- **Verification:**13 focusedtests pass1.933s; stale-profile launcher regression fails before fix and passes after. Read-only review clean; lint/shell checks pass. Full offline asset preflight on relocated cache passes,all frozen E12 model hashes identical. Exact finalTDM9601 checkpoint SHA/pointer/step2000 validated via CPU memory-mapped metadata,not model construction/inference; compact relocation-preflight.json authenticates runtime reports.
+- **Fix scope:** E13_HF_HOME is a required job-private variable restored into genericHF_HOME/HF_HUB_CACHE AFTER login/module initialization. Runtime logs/validates resolved cache before access. User .bashrc/other projects untouched. Future qsub must passE13_HF_HOME=newrepo/hf_cache; copying previous genericHF_HOME environment is insufficient.
+- **Current state / next:** Both8406162(20s) and8412526(25s) failed before model loading/training;45GPU-seconds total. No active E13 job,no trainedadapter or generatedpilot images. Commit repair/full302-test verification,then update rootmainUPDATES with exactfailedstate,sourcebranch and next steps. No third allocation approved; never delete either admission ledger or resubmit attempt2. Any further attempt needs explicit budget/admission approval and separateattempt3root.
+
+## 2026-11-03 07:04 UTC — E13 replacement failed cache preflight; job-local repair in progress
+
+- **Actual state:**8412526 started2026-11-03T06:53:12+00:00 onscc-506.scc.bu.eduL40S,ended2026-11-03T06:53:37+00:00,allocated25s,exit1,schedulerfailed0. Passed repaired GPU check,then failed assets.preflight before model loading/training. No E13 job active and no pilot adapter/images. Original20s+replacement25s=45s allocated; both records/ledgers preserved.
+- **Root cause:** User .bashrc lines21–22 unconditionally reset genericHF_HOME/HF_HUB_CACHE to inaccessible oldcs505am path during login,overriding qsubHF_HOME. Confirmed traceback plus profile exports. New cache files exist and full offline preflight passes. No user profile or other-project settings changed.
+- **Repair:** Job-privateE13_HF_HOME now restores generic variables after shell/module startup; runtime validates/logs actual/private paths before assets. Launcher regression reproducedoldpath then passes;13 focusedtests pass and read-only review clean. Preflight/checkpointmetadata validation and final full suite underway. Future requests must passE13_HF_HOME=newrepo/hf_cache,not rely on genericHF_HOME surviving login.
+- **Next / authority:** Finish verification,commit repair,update exact rootmainUPDATES with failed currentstate and precise takeoversteps. No third allocation or bulk run approved; do not auto retry or delete either admission ledger. Separate attempt3/admission and explicit budget approval would be required for further GPU work.
+
 ## 2026-11-03 06:52 UTC — E13 replacement8412526 released
 
 - **State:** Actual8412526 released after audited registration; schedulerstateqw. Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a; outputresults/E13-student-response-pilot/attempt-2. job record/JOB_LOG updated. No additionaljob submitted.

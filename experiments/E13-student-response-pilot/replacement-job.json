@@ -1,6 +1,6 @@
 {
   "job_id": "8412526",
-  "status": "queued",
+  "status": "infrastructure_failed_before_model_loading",
   "commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
   "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e",
   "project": "cs599bg",
@@ -29,10 +29,10 @@
     "h200",
     "csgpu"
   ],
-  "start": null,
-  "end": null,
-  "gpu": null,
-  "runtime_seconds": null,
+  "start": "2026-11-03T06:53:12+00:00",
+  "end": "2026-11-03T06:53:37+00:00",
+  "gpu": "NVIDIA L40S",
+  "runtime_seconds": 25.0,
   "expected_minutes_after_start": [
     15,
     45
@@ -46,5 +46,12 @@
   "notify": true,
   "parallel_environment": "omp8",
   "hold_released": true,
-  "last_checked_utc": "2026-11-03T06:52:12.603104+00:00"
+  "last_checked_utc": "2026-11-03T06:52:12.603104+00:00",
+  "host": "scc-506.scc.bu.edu",
+  "queue": "l40s",
+  "exit_status": 1,
+  "error": {
+    "type": "PermissionError",
+    "message": "[Errno 13] Permission denied: '/projectnb/cs505am/students/dbeeby/hf_cache/hub/models--PixArt-alpha--PixArt-XL-2-512x512/snapshots/50f702106901db6d0f8b67eb88e814c56ded2692/tokenizer/spiece.model'"
+  }
 }
