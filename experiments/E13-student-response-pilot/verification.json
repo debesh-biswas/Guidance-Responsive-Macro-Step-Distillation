@@ -104,5 +104,14 @@
     ]
   },
   "cache_repair_review": "No Critical/Important findings; private cache restored after login; profiles untouched",
-  "third_allocation_authorized": false
+  "third_allocation_authorized": false,
+  "attempt3_verification": {
+    "source_commit": "958bf83b12f56e2837966d6921018f257dea33ef",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/958bf83/full-suite.log",
+    "sha256": "209c3da1b055b712fdab1db3a0a95cff19591e75903c5dcb6c0f3df585c4899f",
+    "tests": 303,
+    "status": "passed",
+    "runner": "taskset -c 0,1 .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests",
+    "note": "run on working tree byte-identical to the commit before it was made"
+  }
 }

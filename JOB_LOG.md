@@ -4,6 +4,14 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E13 approved third pilot attempt — attempt3
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8419482|Third pilot attempt (user "ok do it", 2026-11-03); pending|2026-11-03T16:51:08+00:00|1GPU nominal48GB /8slots /4worker /64GiB /59min|pending|pending|
+
+Source `958bf83b12f56e2837966d6921018f257dea33ef`, frozen checkout `.worktrees/E13-attempt3-958bf83`. Output `results/E13-student-response-pilot/attempt-3`; both prior failed roots preserved. Passes private `E13_HF_HOME`=new project hf_cache. Queues a40/a100/l40s/h200/csgpu, A40/A100/L40S/H200 filter, omp8, email abe dbeeby@bu.edu. Held request audited before release. Budget: prior 45s + 3540s = 3585s ≤ 3600s. Exactly one allocation; no automatic retry; bulk training not approved. Expected 15–45 min after start.
+
 ## E13 approved replacement pilot — attempt2
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |

@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-03T16:51:08.709005+00:00",
+  "source_commit": "958bf83b12f56e2837966d6921018f257dea33ef",
+  "status": "one-approved-submission-call",
+  "hold": true,
+  "command": [
+    "qsub",
+    "-h",
+    "-P",
+    "cs599bg",
+    "-q",
+    "a40,a100,l40s,h200,csgpu",
+    "-v",
+    "GRMD_REPO=/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-attempt3-958bf83,E13_HF_HOME=/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache,E13_COMMIT=958bf83b12f56e2837966d6921018f257dea33ef,E13_PROJECT=cs599bg,E13_PILOT_APPROVED=1,E13_RUN_ROOT=/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/attempt-3",
+    "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-attempt3-958bf83/scripts/active/run_e13_scc.sh"
+  ]
+}
