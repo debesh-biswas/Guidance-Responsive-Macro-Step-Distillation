@@ -4,7 +4,7 @@
 
 - **Jobs:** 8420896 / 8420898 / 8420899 (replicates 0/1/2), all exit 0, all `replicate_completed`, NVIDIA L40S on scc-513 / scc-j09 / scc-506; 1162 / 1136 / 1194 s; total 3492s = 0.97 GPU-h (expected ≈2.0, ceiling 4.5). Source `536e3cc`. Zero pair errors, 512/64 pairs per replicate, 64/64 valid images for every method.
 - **Outcome `negative`; gates:** {"complete": true, "mse_below_scalar": true, "csr_above_scalar": false, "clip_quality": true, "kid_quality": true, "oracle_headroom": true}. The learned adapter predicts the response better than scalar (lower MSE, every replicate) but places objects WORSE at IoU≥0.50 (every replicate). Oracle headroom exists, so the failure is translation of a better latent prediction into placement, not lack of headroom. GAD+box nudge ties scalar at IoU≥.50 and is best non-oracle at looser cutoffs.
-- **Mean ± sample std over 3 replicates (64 dev rows each), generated from `experiments/E14-student-response-training/results/aggregate-report.json`:**
+- **Mean ± sample std over 3 replicates (64 dev rows each), generated from `experiments/E14-student-response-training/final-report/aggregate-report.json`:**
   - `tdm_plain`: MSE 0.096±0.003; IoU≥.50 0.167±0.033, .30 0.516±0.016, .20 0.656±0.031, .15 0.734±0.041; center 0.646±0.039; CLIP 0.313±0.004 (pooled ratio 0.995); KID excess 0.0025±0.0004; FID(teacher ref) 138.6±1.6; s/image 0.132±0.010
   - `tdm_identity`: MSE 0.078±0.002; IoU≥.50 0.219±0.031, .30 0.562±0.016, .20 0.688±0.016, .15 0.792±0.024; center 0.672±0.027; CLIP 0.314±0.004 (pooled ratio 0.997); KID excess 0.0023±0.0006; FID(teacher ref) 139.1±3.6; s/image 0.242±0.018
   - `tdm_scalar`: MSE 0.065±0.001; IoU≥.50 0.323±0.063, .30 0.656±0.000, .20 0.792±0.024, .15 0.833±0.036; center 0.729±0.009; CLIP 0.314±0.004 (pooled ratio 0.996); KID excess 0.0035±0.0010; FID(teacher ref) 149.1±7.4; s/image 0.237±0.010
@@ -13,7 +13,7 @@
   - `gad_box_nudge`: MSE —; IoU≥.50 0.323±0.039, .30 0.714±0.024, .20 0.823±0.045, .15 0.859±0.041; center 0.771±0.055; CLIP 0.316±0.001 (pooled ratio 1.003); KID excess 0.0034±0.0017; FID(teacher ref) 144.3±4.6; s/image 0.237±0.008
 - **Cost note:** oracle's per-image time excludes the teacher rollouts it needs, so it is not a deployable cost. Learned/scalar/identity/GAD-nudge times include the live teacher first nudge.
 - **Scope:** exploratory development evidence only; never a confirmed response pass; E11 remains failed; confirmation/test data untouched; teacher/evaluators/thresholds unchanged.
-- **Records:** `results/accounting.json`, `jobs.json`, JOB_LOG; per-replicate reports under `results/E14-student-response-training/replicate-*/replicate-report.json` (hashes in accounting).
+- **Records:** `experiments/E14-student-response-training/final-report/accounting.json`, `jobs.json`, JOB_LOG; per-replicate reports under `results/E14-student-response-training/replicate-*/replicate-report.json` (hashes in accounting).
 - **Next (needs user decision):** stop here, or register a follow-up asking why lower response MSE does not improve placement (e.g. error concentrated in placement-relevant directions). Deferred baselines (E11 transfer, direct-nudge TDM, plain GAD) remain unrun.
 
 ## 2026-11-03 18:30 UTC — E14 implemented and verified; waiting for resource approval
