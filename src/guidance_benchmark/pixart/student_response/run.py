@@ -61,8 +61,50 @@ def metadata_environment() -> dict[str, Any]:
     )
 
 
-def admit_allocation(root: Path, job_id: str, commit: str) -> dict[str, Any]:
+def execution_policy(root: Path) -> dict[str, Any]:
+    """Only the explicitly approved replacement may use a second attempt root."""
+    base = Path("results/E13-student-response-pilot").resolve()
+    if root.resolve() == base:
+        return dict(attempt=1, walltime_seconds=3600)
+    if root.resolve() != base / "attempt-2":
+        raise ValueError("registered separate pilot output root required")
+    plan = load(UNIT / "replacement-proposal.json")
+    if (
+        plan.get("status") != "approved_replacement_only"
+        or plan.get("additional_allocations_proposed") != 1
+    ):
+        raise PermissionError("explicit bounded replacement approval required")
+    account = load(UNIT / "accounting-8406162.json")
+    original = load(base / "run.json", account["application_record_sha256"])
+    seconds = plan["replacement_walltime_seconds"]
+    if (
+        plan["original_job_id"] != "8406162"
+        or account["job_id"] != "8406162"
+        or original.get("job_id") != "8406162"
+        or original.get("status") != "failed"
+        or account["exit_status"] != 1
+        or plan["original_approved_total_gpu_seconds"] != 3600
+        or seconds != 3540
+        or account["allocated_seconds"] != plan["original_allocated_seconds"]
+        or account["allocated_seconds"] + seconds
+        > plan["original_approved_total_gpu_seconds"]
+        or Path(plan["required_separate_attempt_root"]).resolve() != root.resolve()
+    ):
+        raise ValueError("replacement prerequisite or combined GPU budget mismatch")
+    return dict(
+        attempt=2,
+        walltime_seconds=seconds,
+        replaces_job_id="8406162",
+        prior_allocated_seconds=account["allocated_seconds"],
+    )
+
+
+def admit_allocation(
+    root: Path, job_id: str, commit: str, *, maximum_seconds: int = 3600
+) -> dict[str, Any]:
     """Called under the writer lease; one approved allocation cannot be replayed."""
+    if maximum_seconds not in (3540, 3600):
+        raise ValueError("registered per-attempt wall budget required")
     path = root / "allocation.json"
     if path.exists():
         value = load(path)
@@ -70,7 +112,8 @@ def admit_allocation(root: Path, job_id: str, commit: str) -> dict[str, Any]:
             value.get("job_id") != job_id
             or value.get("commit") != commit
             or value.get("maximum_allocations") != 1
-            or value.get("maximum_gpu_hours") != 1
+            or value.get("maximum_gpu_hours") != maximum_seconds / 3600
+            or value.get("maximum_seconds", 3600) != maximum_seconds
         ):
             raise PermissionError(
                 "one-allocation authorization exhausted or source changed; preserve previous run and seek a new budget"
@@ -81,7 +124,8 @@ def admit_allocation(root: Path, job_id: str, commit: str) -> dict[str, Any]:
             commit=commit,
             admitted_at=now(),
             maximum_allocations=1,
-            maximum_gpu_hours=1,
+            maximum_gpu_hours=maximum_seconds / 3600,
+            maximum_seconds=maximum_seconds,
         )
         _atomic_json(value, path)
     previous = root / "run.json"
@@ -349,8 +393,7 @@ def main() -> None:
     )
     parser.add_argument("--expected-commit", required=True)
     args = parser.parse_args()
-    if args.root.resolve() != Path("results/E13-student-response-pilot").resolve():
-        raise ValueError("registered separate pilot output root required")
+    policy = execution_policy(args.root)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     dirty = subprocess.check_output(
         ["git", "status", "--porcelain", "--untracked-files=no"], text=True
@@ -374,7 +417,12 @@ def main() -> None:
     args.root.mkdir(parents=True, exist_ok=True)
     with (args.root / "writer.lock").open("a") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        allocation = admit_allocation(args.root, os.environ["JOB_ID"], commit)
+        allocation = admit_allocation(
+            args.root,
+            os.environ["JOB_ID"],
+            commit,
+            maximum_seconds=policy["walltime_seconds"],
+        )
         admitted = datetime.fromisoformat(allocation["admitted_at"])
         elapsed = max(0.0, (datetime.now(timezone.utc) - admitted).total_seconds())
         started = time.monotonic() - elapsed
@@ -390,7 +438,8 @@ def main() -> None:
             environment=env,
             gpus=1,
             host_memory_gib_requested=64,
-            walltime_seconds_requested=3600,
+            walltime_seconds_requested=policy["walltime_seconds"],
+            execution_policy=policy,
         )
         _atomic_json(meta, args.root / "run.json")
 
@@ -406,7 +455,11 @@ def main() -> None:
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_memory_bytes"] = torch.cuda.get_device_properties(0).total_memory
             meta["gpu_capacity_check"] = validate_gpu_capacity(meta["gpu_memory_bytes"])
-            cfg = load(UNIT / "config.json")
+            cfg = dict(load(UNIT / "config.json"))
+            if policy["attempt"] == 2:
+                cfg.update(
+                    walltime_seconds=3540, maximum_gpu_hours=3540 / 3600, attempt=2
+                )
             seed = cfg["adapter_seed"]
             random.seed(seed)
             np.random.seed(seed)

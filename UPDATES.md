@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 06:47 UTC — E13 approved replacement admission reviewed
+
+- **Implementation:** Exactattempt-2 root allowed only under approved plan and authenticated original failed-run hash/accounting. Checks3540s replacement plus20s original≤3600s; one-job/commit admission retained perroot and original ledger untouched. Metadata/config reflect actual59min request; launcher requires exactroot. Approval/accounting enter source fingerprint; scientific protocol unchanged.
+- **Verification / review:** Twelve focused tests pass1.829s,including replacement approval/root/budget/tamper/replay guards. Default/annotation lint,formatting and shell checks pass. Read-only final review no Critical/Important findings. GPUunit regression still accepts recordedL40S and rejects smallerclass. No job submitted yet.
+- **Next:** Commit source,full301-test suite sequentially at two cores,freeze exactpassingSHA,validate expanded compatiblequeues and one held replacement,log/auditresources before release. No more permission needed; user explicitly approved. Bulk and any third allocation remain blocked.
+
 ## 2026-11-03 06:43 UTC — E13 replacement explicitly approved and registered
 
 - **Authority:** User yes approves one59-minute replacement,broader compatible queues and preserved first-attempt records. replacement-proposal.json status now approved_replacement_only; spec amended prospectively before replacement implementation/run. Original20s+new3540s≤3600GPU-seconds; no further allocation or bulk training.

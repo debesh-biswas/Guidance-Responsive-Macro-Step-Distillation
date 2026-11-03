@@ -3,7 +3,7 @@
 #$ -cwd
 #$ -o runs
 #$ -j y
-#$ -l h_rt=01:00:00
+#$ -l h_rt=00:59:00
 #$ -l gpus=1
 #$ -l gpu_memory=48G
 #$ -l gpu_type=A40|A100|L40S|H200
@@ -16,6 +16,7 @@ set -euo pipefail
 : "${GRMD_REPO:?immutable absolute checkout required}"
 : "${HF_HOME:?relocated pinned cache required}"
 : "${E13_COMMIT:?registered execution SHA required}"
+: "${E13_RUN_ROOT:?approved separate attempt root required}"
 : "${E13_PROJECT:?actual project required}"
 : "${E13_PILOT_APPROVED:?explicit pilot approval required}"
 cd "$GRMD_REPO"
@@ -24,4 +25,4 @@ export PYTHONPATH="$GRMD_REPO/src" TMPDIR=/tmp
 export HF_HUB_CACHE="$HF_HOME/hub"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 TOKENIZERS_PARALLELISM=false MALLOC_ARENA_MAX=2
-exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.student_response.run -- --expected-commit "$E13_COMMIT"
+exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.student_response.run -- --expected-commit "$E13_COMMIT" --root "$E13_RUN_ROOT"

@@ -117,6 +117,8 @@ def source_hashes() -> dict[str, str]:
         UNIT / "spec.md",
         UNIT / "config.json",
         UNIT / "prompt-manifest.json",
+        UNIT / "replacement-proposal.json",
+        UNIT / "accounting-8406162.json",
         Path("scripts/active/run_e13_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
     ]

@@ -282,3 +282,77 @@ class StudentResponseTests(unittest.TestCase):
                 self.assertEqual(result["status"], "pilot_completed")
             finally:
                 os.chdir(old)
+
+    def test_replacement_admission_preserves_original_and_checks_budget(self) -> None:
+        import os
+        import json
+        import hashlib
+        from unittest.mock import patch
+        from guidance_benchmark.pixart.student_response import run
+
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                base = Path("results/E13-student-response-pilot")
+                base.mkdir(parents=True)
+                original = base / "run.json"
+                original.write_text(json.dumps(dict(job_id="8406162", status="failed")))
+                unit = Path("spec")
+                unit.mkdir()
+                account = dict(
+                    job_id="8406162",
+                    exit_status=1,
+                    allocated_seconds=20,
+                    application_record_sha256=hashlib.sha256(
+                        original.read_bytes()
+                    ).hexdigest(),
+                )
+                proposal = dict(
+                    status="approved_replacement_only",
+                    original_job_id="8406162",
+                    original_allocated_seconds=20,
+                    original_approved_total_gpu_seconds=3600,
+                    additional_allocations_proposed=1,
+                    replacement_walltime_seconds=3540,
+                    required_separate_attempt_root=str(base / "attempt-2"),
+                )
+                (unit / "accounting-8406162.json").write_text(json.dumps(account))
+                plan = unit / "replacement-proposal.json"
+                plan.write_text(json.dumps(proposal))
+                before = original.read_bytes()
+                with patch.object(run, "UNIT", unit):
+                    policy = run.execution_policy(base / "attempt-2")
+                    self.assertEqual(policy["walltime_seconds"], 3540)
+                    target = base / "attempt-2"
+                    target.mkdir()
+                    admitted = run.admit_allocation(
+                        target, "replacement", "source", maximum_seconds=3540
+                    )
+                    self.assertEqual(admitted["maximum_seconds"], 3540)
+                    with self.assertRaises(PermissionError):
+                        run.admit_allocation(
+                            target, "third-job", "source", maximum_seconds=3540
+                        )
+                    with self.assertRaises(ValueError):
+                        run.execution_policy(base / "attempt-3")
+                    self.assertEqual(original.read_bytes(), before)
+                    plan.write_text(
+                        json.dumps(
+                            dict(
+                                proposal,
+                                status="requires_explicit_approval_not_submitted",
+                            )
+                        )
+                    )
+                    with self.assertRaises(PermissionError):
+                        run.execution_policy(target)
+                    plan.write_text(json.dumps(proposal))
+                    original.write_text("{}")
+                    with self.assertRaises(ValueError):
+                        run.execution_policy(target)
+                self.assertEqual(
+                    before, json.dumps(dict(job_id="8406162", status="failed")).encode()
+                )
+            finally:
+                os.chdir(old)
