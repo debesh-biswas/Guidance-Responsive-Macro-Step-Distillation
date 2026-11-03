@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-03 00:04 UTC — DOC3 merged; exploratory training approval pending
+
+- **Completed docs unit:** DOC3-student-response-training-plan locally merged by7d9665107c37ed7c88b741eae08b6b07d16809e8; merged proposal/budget and unchanged executable tree verified against01afefa. No code/model/job changes. All branches/worktrees and sidechat-md preserved; no push.
+- **User-facing decision:** Proposed reuse of fresh TDM with a newly trained student-state response adapter. Exact first-nudge/674→449 flow, fair controls and teacher inference cost documented. Request explicit exploratory exception because decision0003 requires a confirmed response pass that E11 lacks; propose≤1GPU-hour SCC pilot before throughput-gated bulk training. No approved exception, registered new experiment or job ID exists yet. Confirmation/test data remain closed.
+
 ## 2026-11-03 00:03 UTC — DOC3 proposal verified; ready for local merge
 
 - **Acceptance:** Concrete student-response flow, training target versus base-model repair distinction, paired baselines, fresh development proposal, original gates, inference teacher cost, and bounded pilot budget documented. This is a design proposal, not authorization or registration of E13. No training implementation or model execution.
