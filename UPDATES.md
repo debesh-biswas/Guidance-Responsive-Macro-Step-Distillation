@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 21:21 UTC — A11 verified and merge ready
+
+- **Branch/code:** A11-e14-response-diagnosis, analysis pipeline2de7299. diagnosis.json/report.md regenerate exactly (--check) from6153 authenticated saved JSON inputs; source manifest hashes unchanged; zero arrays/models loaded. Public verification.json pins code/report/source/log hashes; bulky source manifest and logs in results/A11-e14-response-diagnosis/.
+- **Checks:** Full315/315 suite passes123.035s after worktree pinned-upstream link restored (initial314pass/1setup error preserved in runtime log). Sequential2cores,BLAS/OpenMP2,torchinterop1. Ruffdefault/ANN and Blackpass. No analysis-specific mirror tests added; exact all-input regeneration is the meaningful verification. Mypy unavailable. Read-only review correction implemented; scientific/causal caveats explicit. No original E14/evaluator/threshold/split changes.
+- **Next:** Localmerge,verify analysis/source equality and report hashes onmain,recordmergeref. Recommend registered direction/norm/region diagnostics,then scalar-residual/conditioning/deployment-aware ablations one at a time; no additional experiment or job authorized. Sharedteacher explanation answered; preserveallnegative outcomes and unrelated files.
+
 ## 2026-11-03 21:18 UTC — A11 analysis complete; final verification pending
 
 - **Branch:** A11-e14-response-diagnosis. All192paired cases computed and exactly reproduced; authenticated source JSONs unchanged,arrays/model calls0. Generated tables cover all methods/teacher references,all seeds,learning curves,pairedcutoffs/center,category/size failures,cost/state checks. Full bulky input hashes stay in ignored results/A11-e14-response-diagnosis/source-manifest.json; compact diagnosis/report stay versioned.

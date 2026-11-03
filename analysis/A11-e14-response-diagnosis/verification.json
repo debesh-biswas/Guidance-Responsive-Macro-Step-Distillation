@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "code_commit": "2de72996af8917e0010c72b55b521e164aa68456",
+  "analysis_code_sha256": "5eb48b3659bafe64836f20cd02af1992bce197af5bab611eb899d6ed47c1ca86",
+  "diagnosis_sha256": "0dd4a6329d2acb4189f5fb462120830e89547dbe3d403d0bf9a6945757e1059e",
+  "report_sha256": "2004ad11f6493b539c1b6cf9117ca8f05dc745e3e2c17b0b1ba830d1706bee63",
+  "source_manifest_sha256": "ed7e0e0e32f1699b54df23a07e7e2b564e6fcc276ecbba1b5dd9c500b40418cb",
+  "source_files": 6153,
+  "exact_reproduction": true,
+  "model_calls": 0,
+  "arrays_loaded": 0,
+  "tests": {
+    "passed": 315,
+    "seconds": 123.035,
+    "cores": 2,
+    "interop_threads": 1,
+    "blas_openmp_threads": 2,
+    "log": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A11-e14-response-diagnosis/verification/full-suite.log",
+    "sha256": "a369caa3093c2033051470dc18033f665e55ea2694b0cbbb9aeecbdaaca4b008"
+  },
+  "lint": "Ruff default+ANN passed",
+  "format": "Black --check passed",
+  "mypy": "unavailable; no dependencies added",
+  "review": "Read-only review; online versus checkpoint loss caveat corrected; no other material findings",
+  "external_reference": "https://arxiv.org/html/2606.01651"
+}
