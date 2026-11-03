@@ -1,0 +1,32 @@
+{
+  "status": "approved_third_attempt_only",
+  "prior_job_ids": [
+    "8406162",
+    "8412526"
+  ],
+  "prior_allocated_seconds": 45.0,
+  "original_approved_total_gpu_seconds": 3600,
+  "additional_allocations_proposed": 1,
+  "attempt_walltime_seconds": 3540,
+  "worst_case_total_gpu_seconds": 3585.0,
+  "gpus": 1,
+  "nominal_gpu_memory_gb": 48,
+  "minimum_visible_memory_gib": 44,
+  "cpu_slots": 8,
+  "worker_cores": 4,
+  "host_memory_gib": 64,
+  "queues": [
+    "a40",
+    "a100",
+    "l40s",
+    "h200",
+    "csgpu"
+  ],
+  "gpu_type": "A40|A100|L40S|H200",
+  "required_separate_attempt_root": "results/E13-student-response-pilot/attempt-3",
+  "required_job_environment": "E13_HF_HOME=/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache",
+  "unchanged": "data, seeds, models, metrics, evaluator gates and pilot success criteria",
+  "bulk_training_authorized": false,
+  "approved_at": "2026-11-03T16:40:00+00:00",
+  "approval": "User 'ok do it' after explicit summary of a third 59-minute pilot attempt"
+}

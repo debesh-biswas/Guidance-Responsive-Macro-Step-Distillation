@@ -69,6 +69,8 @@ def execution_policy(root: Path) -> dict[str, Any]:
     base = Path("results/E13-student-response-pilot").resolve()
     if root.resolve() == base:
         return dict(attempt=1, walltime_seconds=3600)
+    if root.resolve() == base / "attempt-3":
+        return third_attempt_policy(root, base)
     if root.resolve() != base / "attempt-2":
         raise ValueError("registered separate pilot output root required")
     plan = load(UNIT / "replacement-proposal.json")
@@ -99,6 +101,52 @@ def execution_policy(root: Path) -> dict[str, Any]:
         walltime_seconds=seconds,
         replaces_job_id="8406162",
         prior_allocated_seconds=account["allocated_seconds"],
+    )
+
+
+def third_attempt_policy(root: Path, base: Path) -> dict[str, Any]:
+    """Third attempt is admitted only by its own approval and both failed ledgers."""
+    path = UNIT / "attempt3-proposal.json"
+    if not path.exists():
+        raise PermissionError("explicit bounded third-attempt approval required")
+    plan = load(path)
+    if (
+        plan.get("status") != "approved_third_attempt_only"
+        or plan.get("additional_allocations_proposed") != 1
+        or plan.get("bulk_training_authorized") is not False
+    ):
+        raise PermissionError("explicit bounded third-attempt approval required")
+    prior = 0.0
+    ledgers = (
+        ("8406162", base / "run.json"),
+        ("8412526", base / "attempt-2" / "run.json"),
+    )
+    for job, record in ledgers:
+        account = load(UNIT / f"accounting-{job}.json")
+        run_record = load(record, account["application_record_sha256"])
+        if (
+            account["job_id"] != job
+            or account["exit_status"] != 1
+            or run_record.get("job_id") != job
+            or run_record.get("status") != "failed"
+        ):
+            raise ValueError("prior failed attempt ledger mismatch")
+        prior += float(account["allocated_seconds"])
+    seconds = plan["attempt_walltime_seconds"]
+    if (
+        plan["prior_job_ids"] != ["8406162", "8412526"]
+        or prior != plan["prior_allocated_seconds"]
+        or plan["original_approved_total_gpu_seconds"] != 3600
+        or seconds != 3540
+        or prior + seconds > plan["original_approved_total_gpu_seconds"]
+        or Path(plan["required_separate_attempt_root"]).resolve() != root.resolve()
+    ):
+        raise ValueError("third-attempt prerequisite or combined GPU budget mismatch")
+    return dict(
+        attempt=3,
+        walltime_seconds=seconds,
+        replaces_job_id="8412526",
+        prior_allocated_seconds=prior,
     )
 
 
@@ -467,9 +515,11 @@ def main() -> None:
             meta["gpu_memory_bytes"] = torch.cuda.get_device_properties(0).total_memory
             meta["gpu_capacity_check"] = validate_gpu_capacity(meta["gpu_memory_bytes"])
             cfg = dict(load(UNIT / "config.json"))
-            if policy["attempt"] == 2:
+            if policy["attempt"] >= 2:
                 cfg.update(
-                    walltime_seconds=3540, maximum_gpu_hours=3540 / 3600, attempt=2
+                    walltime_seconds=policy["walltime_seconds"],
+                    maximum_gpu_hours=policy["walltime_seconds"] / 3600,
+                    attempt=policy["attempt"],
                 )
             seed = cfg["adapter_seed"]
             random.seed(seed)

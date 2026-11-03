@@ -334,8 +334,10 @@ class StudentResponseTests(unittest.TestCase):
                         run.admit_allocation(
                             target, "third-job", "source", maximum_seconds=3540
                         )
-                    with self.assertRaises(ValueError):
+                    with self.assertRaises(PermissionError):
                         run.execution_policy(base / "attempt-3")
+                    with self.assertRaises(ValueError):
+                        run.execution_policy(base / "attempt-4")
                     self.assertEqual(original.read_bytes(), before)
                     plan.write_text(
                         json.dumps(
@@ -354,6 +356,101 @@ class StudentResponseTests(unittest.TestCase):
                 self.assertEqual(
                     before, json.dumps(dict(job_id="8406162", status="failed")).encode()
                 )
+            finally:
+                os.chdir(old)
+
+    def test_third_attempt_requires_own_approval_and_both_failed_ledgers(
+        self,
+    ) -> None:
+        import os
+        import json
+        import hashlib
+        from unittest.mock import patch
+        from guidance_benchmark.pixart.student_response import run
+
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                base = Path("results/E13-student-response-pilot")
+                (base / "attempt-2").mkdir(parents=True)
+                unit = Path("spec")
+                unit.mkdir()
+                for job, record, seconds in (
+                    ("8406162", base / "run.json", 20.0),
+                    ("8412526", base / "attempt-2" / "run.json", 25.0),
+                ):
+                    record.write_text(json.dumps(dict(job_id=job, status="failed")))
+                    (unit / f"accounting-{job}.json").write_text(
+                        json.dumps(
+                            dict(
+                                job_id=job,
+                                exit_status=1,
+                                allocated_seconds=seconds,
+                                application_record_sha256=hashlib.sha256(
+                                    record.read_bytes()
+                                ).hexdigest(),
+                            )
+                        )
+                    )
+                proposal = dict(
+                    status="approved_third_attempt_only",
+                    additional_allocations_proposed=1,
+                    bulk_training_authorized=False,
+                    prior_job_ids=["8406162", "8412526"],
+                    prior_allocated_seconds=45.0,
+                    original_approved_total_gpu_seconds=3600,
+                    attempt_walltime_seconds=3540,
+                    required_separate_attempt_root=str(base / "attempt-3"),
+                )
+                plan = unit / "attempt3-proposal.json"
+                target = base / "attempt-3"
+                before = {
+                    p: p.read_bytes()
+                    for p in (base / "run.json", base / "attempt-2" / "run.json")
+                }
+                with patch.object(run, "UNIT", unit):
+                    with self.assertRaises(PermissionError):
+                        run.execution_policy(target)
+                    plan.write_text(json.dumps(proposal))
+                    policy = run.execution_policy(target)
+                    self.assertEqual(policy["attempt"], 3)
+                    self.assertEqual(policy["walltime_seconds"], 3540)
+                    self.assertEqual(policy["prior_allocated_seconds"], 45.0)
+                    target.mkdir()
+                    run.admit_allocation(
+                        target, "third", "source", maximum_seconds=3540
+                    )
+                    with self.assertRaises(PermissionError):
+                        run.admit_allocation(
+                            target, "fourth", "source", maximum_seconds=3540
+                        )
+                    for bad in (
+                        dict(status="requires_explicit_approval"),
+                        dict(bulk_training_authorized=True),
+                        dict(additional_allocations_proposed=2),
+                    ):
+                        plan.write_text(json.dumps(dict(proposal, **bad)))
+                        with self.assertRaises(PermissionError):
+                            run.execution_policy(target)
+                    for bad in (
+                        dict(attempt_walltime_seconds=3600),
+                        dict(prior_allocated_seconds=20.0),
+                        dict(required_separate_attempt_root=str(base / "attempt-2")),
+                    ):
+                        plan.write_text(json.dumps(dict(proposal, **bad)))
+                        with self.assertRaises(ValueError):
+                            run.execution_policy(target)
+                    plan.write_text(json.dumps(proposal))
+                    (base / "attempt-2" / "run.json").write_text("{}")
+                    with self.assertRaises(ValueError):
+                        run.execution_policy(target)
+                    (base / "attempt-2" / "run.json").write_bytes(
+                        before[base / "attempt-2" / "run.json"]
+                    )
+                    self.assertEqual(run.execution_policy(target)["attempt"], 3)
+                for p, data in before.items():
+                    self.assertEqual(p.read_bytes(), data)
             finally:
                 os.chdir(old)
 
