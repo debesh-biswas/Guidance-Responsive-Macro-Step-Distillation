@@ -22,7 +22,7 @@
 
 - **CPU/user files:** Helper commands one core. Verification/smoke sequential≤2cores with explicit BLAS/OpenMP limits and inter-op1; current desktop allocation8cores,up to4 for approved analysis only. Never overlap test/smoke processes or train on desktop. Preserve unrelated root `sidechat-md`,runtime symlinks,all branches/checkouts/backups. No push,force rewrite or deletions requested.
 - **Tool filesystem:** The tool sandbox still names the old cs505am writable root. Writes at this relocated repository may require `require_escalated`; the project work is already user-authorized. Keep the real repository here; do not copy work back to the inaccessible old path.
-- **Documentation integration:** DOC4 root-handoff merge `56ecca60bc61a9bca9260b8e31fb9647f9c79a2a` was docs-only. This update corrects its earlier transient queued state; unfinished E13 code stays out of main. Resolve future log-only merge conflicts by preserving/deduplicating all factual job and approval entries.
+- **Documentation integration / verified:** Latest docs-only handoff merged by `37687fa28b1e7e36eb9ef4c2767e325e02cdcb58` (earlier pointer merge `56ecca60bc61a9bca9260b8e31fb9647f9c79a2a`). Root handoff/job-log files match the reviewed DOC4 branch; executable tree remains byte-identical to main base0618228,so no new numerical suite was needed for docs. E13 repair independently passed302 tests. Required referenced worktree/report/accounting paths checked; no active E13 job or third submission. Unfinished E13 code stays out of main. Resolve future log-only merge conflicts by preserving/deduplicating factual job and approval entries.
 
 ## 2026-11-03 06:54 UTC — ACTIVE E13 HANDOFF: replacement8412526 released; start here
 
