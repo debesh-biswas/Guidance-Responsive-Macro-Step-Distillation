@@ -1,0 +1,37 @@
+{
+  "status": "approved_pilot_only",
+  "pilot": {
+    "max_allocations": 1,
+    "gpus": 1,
+    "min_gpu_memory_gib": 48,
+    "cpu_slots": 8,
+    "host_memory_gib": 64,
+    "walltime_hours": 1,
+    "max_gpu_hours": 1,
+    "expected_minutes": [
+      15,
+      45
+    ],
+    "expectation_is_unmeasured": true,
+    "approved_max_gpu_hours": 1
+  },
+  "subsequent_training": {
+    "maximum_gpu_hours_proposed": 6,
+    "release_requires_pilot_fit_resume_throughput_and_new_budget": true,
+    "full_student_retraining": false,
+    "authorized": false
+  },
+  "reference": {
+    "path": "experiments/E11-pixart-window-response/summary.json",
+    "sha256": "bda8dae562bc29853f2efbbd3958f9339b4b524afc81804f37c99910b1b4cc95",
+    "job_id": "8213632",
+    "gpu": "NVIDIA L40S",
+    "wallclock_seconds": 2756,
+    "allocated_gpu_hours": 0.7655555555555555
+  },
+  "limitations": [
+    "E11 used true teacher states, not student states; timing is not a benchmark of the proposed method.",
+    "Pilot includes model loading/checkpoint integrity and may consume its whole hour.",
+    "No formal training submission is authorized by this proposal document."
+  ]
+}

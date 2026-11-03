@@ -27,5 +27,23 @@
   "review": "No Critical/Important findings after allocation replay fix",
   "full_type_checker": "not installed; annotation lint used; no new dependencies",
   "cuda_fit_recovery_throughput": "pending approved pilot",
-  "final_verification": "pending after explicit frozen-row-manifest binding"
+  "final_verification": {
+    "source_commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/91c87c8/report.json",
+    "sha256": "017ee96bb0b30a66c04e1e9344d3f08b33017804c56df7ff2e1dda12334fae44",
+    "status": "passed",
+    "planned": 298,
+    "completed": 298,
+    "start": "2026-11-03T00:36:11.205033+00:00",
+    "end": "2026-11-03T00:37:49.888427+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "final_review": "No Critical/Important findings after final frozen-manifest binding"
 }

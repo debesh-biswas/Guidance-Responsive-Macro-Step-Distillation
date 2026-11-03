@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 00:39 UTC — E13 final298-test verification passed; approved pilot ready
+
+- **Verified source:** 91c87c843b30a1996b1a8b7922ac03cb800c696f passed298/298 static/synthetic tests,zero failures/errors/skips,98.683s,exact initial/final affinity[0,1]. Nine focused pinned-environment tests and tiny five-image CPU smoke pass; exact adapter115236parameters,base610856096 frozen. Final read-only manifest-binding review no Important findings. verification.json authenticates source/result hashes; no source changes after this pass.
+- **Authorization / release:** User-approved decision0004 permits exactly one≤1GPU-hour pilot,not bulk. budget.json copies reviewed DOC3 reference/proposal with pilot approval only. All fresh row hashes frozen before model calls. Real checkpoint/cache loading,CUDA fit,recovery/throughput remain for the pilot,not claimed locally.
+- **Next:** Freeze exact tested SHA in detached execution checkout,validate one SCCrequest cs599bg/1GPU≥48GiB/8slots/64GiB/1h/worker4/emailabe,submitheld,audit exactsource/resources and record actualJOB_LOG before release. No new permission required for this approved pilot; no automatic retries or bulk submissions. Keep E13 unfinished on its branch until results; main still0618228,unrelated sidechat-md untouched.
+
 ## 2026-11-03 00:35 UTC — E13 full suite and tiny smoke pass; fresh rows frozen
 
 - **Verification:** Source5dd90d4 passed297/297 tests,zero errors/failures/skips,104.455s,exact initial/final affinity[0,1]. Standalone one-core CPU smoke passed,two epochs,recovery and all5 synthetic images; exact formal adapter count115236. verification.json authenticates both runtime reports. No real model or checkpoint tensor loaded locally.
