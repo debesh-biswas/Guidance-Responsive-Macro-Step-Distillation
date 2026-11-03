@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-11-03 00:03 UTC — DOC3 proposal verified; ready for local merge
+
+- **Acceptance:** Concrete student-response flow, training target versus base-model repair distinction, paired baselines, fresh development proposal, original gates, inference teacher cost, and bounded pilot budget documented. This is a design proposal, not authorization or registration of E13. No training implementation or model execution.
+- **Checks:** Three local Markdown links valid; generated budget source SHA and2756/3600 GPU-hour arithmetic verified. Diff check passes; source/scripts/tests/configs/experiments/packaging byte-identical to main08a648d and passing289-test A9 source, so no repeated numerical suite for this docs-only unit. CUDA fit/throughput intentionally unverified. sidechat-md untouched.
+- **Next:** Commit/merge DOC3 locally, verify merged files and record merge reference. Ask user to approve explicit exploratory-transfer exception to decision0003 and≤1GPU-hour pilot. No SCC submission, new dependency, metric threshold change or confirmation/test access.
+
+## 2026-11-03 00:02 UTC — DOC3 student-response training proposal prepared
+
+- **Allocation / branch:** DOC3-student-response-training-plan from clean tracked main08a648d; fetched origin, unrelated sidechat-md preserved. User asks to train the missing response-equipped student and clarify the GAD comparison. TDM/GAD baseline students already exist; our teacher-response examples are not student integration.
+- **Scope / decision:** Prepared docs/plans/student-response-training/proposal.md and generated budget-proposal.json. Existing proposal/decision0003 require confirmed response before transfer; E11 is still failed. Concrete recommendation is a separately authorized exploratory student-state adapter on frozen fresh TDM, not another full student distillation. Explicit exception and bounded pilot budget remain for user review; no decision silently overridden.
+- **Protocol proposal:** Student state674 + teacher first box nudge → adapter predicts paired guided-minus-unguided teacher response at449; add it to unguided student449, finish student. Includes scalar/identity/transported oracle/frozen transfer and controlled GAD retained-state baselines, fresh dev selection, original gates and all four IoU cutoffs/FID/KID. Teacher nudge inference cost disclosed; no speedup or full image-edit claim.
+- **Budget:** Generated E11 reference job8213632 wall2756s from committed summary. Proposed one SCC pilot≤1GPU-h,48GiB GPU/64GiB RAM/8cores, expected15–45min unmeasured; subsequent≤6GPU-h adapter stage remains separately throughput-gated. No training, sampling, model loading, archive access, implementation, dependency or job submission performed.
+- **Verification / next:** Check local links, budget source hash/arithmetic and unchanged executable tree against passing289-test A9 source. Commit/merge bounded docs only, then ask explicit exploratory-gate/pilot approval with concrete linked proposal. E-prefix experiment remains unallocated/unregistered; confirmation stays closed.
+
 ## 2026-11-02 23:18 UTC — A9 merged and verified; unit complete
 
 - **Completed unit:** A9-pixart-placement-quality-scorecard merged locally by 92c5ad357f3a0bd05205093c56b8f4405bf7ecfb. Merged source/scripts/tests/configs/experiments byte-identical to fully verified desktop execution232824d8d4ec3bb51e0eb5c917ffe9bb8212a004; report/summary, runtime input manifest and full289-test result hashes verified again after merge. Metadata-only handoff adds no source changes or repeat full suite.
