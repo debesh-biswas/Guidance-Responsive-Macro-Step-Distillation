@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 20:30 UTC — A10 merged and handoff complete
+
+- **Merge:** 6f3ed8bf38c5d27dff386c2db4895aca6fb02e0e, branch A10-e14-row-comparison. Main executable/test/template tree equals verified8edd069; manifest HTML/builder/template/spec hashes rechecked on main. Full315-test suite passed110.087s before merge; only evidence/handoff docs followed.
+- **Artifact:** results/A10-e14-row-comparison/index.html, already open in isolated one-core Firefox. All64prompts×3replicates; saved references only; shared/unrun cells explicit. Compact manifest/README committed under analysis/A10-e14-row-comparison/. Original E14 negative outcome and outputs preserved. No new formal runs/jobs/dependencies/inference or testarchiveaccess.
+- **Next:** User reviews page. No additional experiment authorized. Existing worktrees/branches and unrelated sidechat-md preserved. Mypy unavailable; Ruff default/ANN,Black,full suite and live browser checks passed.
+
 ## 2026-11-03 20:29 UTC — A10 complete and verified; merge ready
 
 - **Branch:** A10-e14-row-comparison; tested/build commit8edd069. HTML results/A10-e14-row-comparison/index.html open in one-core Firefox. All64 devprompts×3replicates,960 distinct saved PNG references; exact prompt/target/noise pairing and all image hashes rechecked. No arrays/models loaded, no original outputs changed. Two rows/five requested columns, honest unrun GAD cells, shared references, response diagram, target toggles, saved placement diagnostics,zoom/navigation. E14 negative rule preserved.
