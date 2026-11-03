@@ -72,3 +72,41 @@ class RowComparisonTests(unittest.TestCase):
         self.assertEqual(DISPLAY["gad_output"], ("student", "gad_box_nudge"))
         self.assertNotIn("gad_scalar", DISPLAY)
         self.assertEqual(DISPLAY["ours_output"], ("student", "tdm_learned"))
+
+    def test_saved_unit_requires_complete_commits_and_method_identity(self) -> None:
+        from guidance_benchmark.pixart.row_comparison import Sources, saved_unit, sha
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / "student/units/29/7"
+            base.mkdir(parents=True)
+            method = "tdm_learned"
+
+            def write(suffix: str, value: object) -> None:
+                (base / (method + suffix)).write_text(json.dumps(value))
+
+            output = root / "out/index.html"
+            write(".generated.commit.json", {".png": "a" * 64})
+            with self.assertRaisesRegex(ValueError, "payload"):
+                saved_unit(Sources(), root, "student", 29, 7, method, output)
+            payloads = (
+                (".png", "fixture"),
+                (".latent.npz", "fixture"),
+                (".generated.json", {"method": "tdm_scalar", "valid": True}),
+                (".features.npz", "fixture"),
+                (".scored.json", {}),
+            )
+            for suffix, value in payloads:
+                write(suffix, value)
+            generated = {
+                suffix: sha(base / (method + suffix))
+                for suffix in (".png", ".latent.npz", ".generated.json")
+            }
+            write(".generated.commit.json", generated)
+            scored = {
+                suffix: sha(base / (method + suffix))
+                for suffix in (".generated.commit.json", ".features.npz", ".scored.json")
+            }
+            write(".scored.commit.json", scored)
+            with self.assertRaisesRegex(ValueError, "method identity"):
+                saved_unit(Sources(), root, "student", 29, 7, method, output)

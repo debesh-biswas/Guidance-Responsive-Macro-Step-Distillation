@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 20:27 UTC — A10 browser verified; review hardening
+
+- **Branch:** A10-e14-row-comparison; implementation91a8e04. Saved-only build succeeds:192 cases,960 PNG references,unchanged authenticated original files,zero model calls/arrays loaded. Firefox screenshot visually checked; live Firefox tests pass next/case/replicate selectors,score/box toggles,zoom,last case loading. Page open in isolated one-core Firefox.
+- **Review:** Read-only reviewer found incomplete saved commit pointers and unchecked saved method identity. Require exact payload sets and method equality; regression fixtures added. Four focused tests pass0.027s. Earlier full suite314/314 passed116.120s; rerun final315-test tree next. Ruff/type-check executables unavailable in project environment; no dependencies added; annotations/manual review retained. No formal runs/jobs or original result changes.
+- **Next:** Commit reviewed code,rebuild from clean commit,rerun full sequentialtwo-core suite,record final manifests and merge. GAD scalar/adapter cells remain explicitly unrun; shared teacher references and explanatory response diagram labeled. Negative E14 outcome preserved.
+
 ## 2026-11-03 20:19 UTC — A10 offline comparison implementation ready
 
 - **Files:** stdlib-only pixart/row_comparison.py and analysis/A10-e14-row-comparison/template.html,three focused tests. Authenticate E14 accounting/report/config/data/store/PNG+JSON commits; require exact prompt,target and pairednoise. Safe embedded JSON/DOM text; no arrays/models loaded. Shared teacher references and unavailable GAD arms explicit; response is diagram and actual final image at right. All192cases browseable,actualtargetoverlay,scoresoptional,zoom,keyboard,offline/no externalassets.

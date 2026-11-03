@@ -101,7 +101,7 @@ def saved_unit(
     }
     for stage in ("generated", "scored"):
         pointer = inputs.json(base / (method + "." + stage + ".commit.json"))
-        if not pointer or not set(pointer) <= allowed[stage]:
+        if set(pointer) != allowed[stage]:
             raise ValueError("unexpected saved unit payload")
         for suffix, expected in pointer.items():
             p = base / (method + suffix)
@@ -110,6 +110,8 @@ def saved_unit(
             inputs.checked(p, expected)
     gen = inputs.json(base / (method + ".generated.json"))
     score = inputs.json(base / (method + ".scored.json"))
+    if gen.get("method") != method:
+        raise ValueError("saved method identity mismatch")
     png = base / (method + ".png")
     if not gen.get("valid", False) or not png.is_file():
         return dict(
