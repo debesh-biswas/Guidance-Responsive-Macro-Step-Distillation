@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-03 22:12 UTC — E15 job8424593 released; queued, precise handoff
+
+- **Branch/unit:** E15-response-mechanism-diagnostic remains active/unmerged until formal diagnostic complete. Frozen execution b959967239a784d23f7ed20828941064d0d807c9, .worktrees/E15-execution-b959967; do not edit or duplicate it. Released8424593 after audited source/resources/mail and pre-release log commit a623f7c; last observed qw.
+- **Job:** projectcs599bg,CPU2slots/2workers,16GiB,h_rt30min,no_gpuTRUE,0GPUhours; expected745s (~13min) afterstart. Mailbegin/end/abort dbeeby@bu.edu. Source/student/teacherweights untouched; no generation/training/decoder/detector. Desktopwork remains≤5cores,alltests/smoke2coressequential.
+- **Records:** JOB_LOG.md and experiments/E15-response-mechanism-diagnostic/job-8424593.json updated; README has exact next-agent checks. Full325/325 passed109.930s,one-case parity and reviewregressions pass,lint/annotations/shell pass.
+- **Next:** At requested completion boundary check8424593 andqacct;read results/E15-response-mechanism-diagnostic/formal/report.json/report.md and attemptmetadata. Require192/192complete,allthree64case replicates,sourceimmutable/replaychecks;report allsignals/failures,actualstart/end/runtime/host/noGPU inJOB_LOG,commit smallsummary/manifests andmergefinishedunit. Ifqueued,wait for usercheck-in/email;no backgroundlogmonitoring. Ifincomplete preserve errors;noautomaticretry/scientificchanges. OriginalE14negative stays. Main remains0245262; all in-flight E15 records on this branch/worktree,not main.
+
 ## 2026-11-03 22:10 UTC — E15 job8424593 held and audit passed
 
 - **Branch:** E15-response-mechanism-diagnostic; frozen execution b959967, .worktrees/E15-execution-b959967. Submitted8424593 at2026-11-03T22:09:46+00:00 under explicit userauthority; exact qstatresource/project/mail/source audit passed. Request CPU2slots/2workers,16GiB,h_rt1800,no_gpuTRUE,projectcs599bg,mailabe/notify. NoGPU.
