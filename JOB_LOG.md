@@ -4,6 +4,16 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E14 formal student-state response adapter training
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8420896|Replicate 0 (TDM/GAD 9601); pending|2026-11-03T18:33Z|1GPU≥48GB /8slots /4worker /64GiB /1.5h|pending|pending|
+|8420898|Replicate 1 (TDM/GAD 9613); held until r0 verified|same|same|pending|pending|
+|8420899|Replicate 2 (TDM/GAD 9623); held until r0 verified|same|same|pending|pending|
+
+Source `536e3cc02b53597a723321c2e0a3a2a708bd5d5f`, frozen checkout `.worktrees/E14-execution-536e3cc`. Outputs `results/E14-student-response-training/replicate-{0,1,2}`. Queues a40/a100/l40s/h200/csgpu, omp8, email abe dbeeby@bu.edu, private `E14_HF_HOME`. User-approved ceiling 4.5 GPU-h, expected ≈2.0 (generated `budget.json`). Held requests audited before release. No automatic retries.
+
 ## E13 approved third pilot attempt — attempt3
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
