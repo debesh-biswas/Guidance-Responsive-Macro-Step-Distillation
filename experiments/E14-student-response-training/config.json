@@ -63,18 +63,18 @@
   "recovery_atol": 0.0001,
   "recovery_rtol": 0.001,
   "student_methods": [
-    "tdm_unguided",
+    "tdm_plain",
     "tdm_identity",
     "tdm_scalar",
     "tdm_learned",
     "tdm_transport_oracle",
     "tdm_e11_transfer",
     "tdm_direct_nudge",
-    "gad_unguided",
+    "gad_plain",
     "gad_direct_nudge"
   ],
   "response_methods": [
-    "tdm_unguided",
+    "tdm_plain",
     "tdm_identity",
     "tdm_scalar",
     "tdm_learned",

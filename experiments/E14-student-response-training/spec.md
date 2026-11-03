@@ -81,14 +81,14 @@ pairs only (E11 `scalar_fit`).
 ## Methods evaluated on the 64 development rows (per replicate)
 
 Student-side (all four-step, starting from identical initial noise):
-1. `tdm_unguided` — plain TDM.
+1. `tdm_plain` — plain TDM.
 2. `tdm_identity` — TDM, add δ674 at 449.
 3. `tdm_scalar` — TDM, add α·δ674 at 449.
 4. `tdm_learned` — TDM, add adapter prediction at 449 (OURS).
 5. `tdm_transport_oracle` — TDM, add exact r* at 449 (diagnostic headroom only).
 6. `tdm_e11_transfer` — TDM, add frozen E11 adapter prediction at 449.
 7. `tdm_direct_nudge` — TDM, apply δ674 at its own s674 before the 674 step.
-8. `gad_unguided` — plain fresh E12 GAD student.
+8. `gad_plain` — plain fresh E12 GAD student.
 9. `gad_direct_nudge` — GAD, teacher box nudge computed at GAD's own s674 and
    applied there. Methods 7–9 are our controlled GAD-student variants, not a
    reproduction of the GAD paper's initial-noise BoxDiff benchmark.
@@ -98,6 +98,9 @@ Teacher references (same rows, paired noise): `original` (unguided full teacher)
 teacher for KID/FID). References, not the transported-response oracle.
 
 Response MSE at 449 is computed for methods 1–6 (versus r*).
+Method names deliberately avoid the suffix `guided`: the reused E12 `collect_units`
+routes any name ending in `guided` as a guided teacher arm. The teacher
+`original_guided` reference is E12's `window-1-0.30` arm (same five times).
 
 ## Metrics
 
@@ -121,7 +124,7 @@ POSITIVE iff ALL hold for `tdm_learned` vs `tdm_scalar`:
 4. clip_quality: pooled learned CLIP / pooled teacher `original` CLIP ≥ 0.95;
 5. kid_quality: mean learned KID excess ≤ 0.006848151475780859.
 Otherwise NEGATIVE (or INCOMPLETE if 1 fails). Oracle headroom
-(`tdm_transport_oracle` placement > `tdm_unguided`) is reported; if absent, a
+(`tdm_transport_oracle` placement > `tdm_plain`) is reported; if absent, a
 negative result is labeled as having no demonstrated headroom. A positive signal
 is never a confirmed response pass; a later confirmation needs a new decision.
 
