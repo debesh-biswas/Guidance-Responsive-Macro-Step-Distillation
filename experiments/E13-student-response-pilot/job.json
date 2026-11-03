@@ -1,6 +1,6 @@
 {
   "job_id": "8406162",
-  "status": "held_registration",
+  "status": "queued",
   "commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
   "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-execution-91c87c8",
   "project": "cs599bg",
@@ -41,5 +41,7 @@
     "a100",
     "l40s",
     "h200"
-  ]
+  ],
+  "hold_released": true,
+  "last_checked_utc": "2026-11-03T00:44:41.057804+00:00"
 }

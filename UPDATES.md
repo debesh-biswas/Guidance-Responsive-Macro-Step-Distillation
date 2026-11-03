@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 00:44 UTC — E13 pilot8406162 released and queued
+
+- **Actual state:** Released after complete audited log commit453c631; qstat confirms queued(qw),8slots,no host/start yet. job.json and JOB_LOG updated. Expected15–45min after start,1h hard limit,1GPU≥48GiB/64GiBRAM/worker4cores,emailabe. No other jobs canceled/submitted; exactly one approved pilot.
+- **Verified / unverified:** Exact frozen execution91c87c843b30a1996b1a8b7922ac03cb800c696f passed298tests; source unchanged. Tiny smoke/recovery and annotation manifests verified; actual real-checkpoint/cache load,CUDAfit,recovery,images and throughput pending,not claimedcomplete. Teacher/basefrozen; only115236adapterparameters train.
+- **Next:** Inspect scheduler and structured E13 run/progress/report JSONs without logs. Complete actual GPU/start/end/runtime/JOB_LOG and assess all pilot checks before proposing measured bulk budget. No automatic retry or bulk training,no confirmation/test access. E13 remains unfinished on E13-student-response-pilot in .worktrees/E13-development; main0618228/user sidechat-md remain untouched. Preserve branches/checkouts and do not merge unfinished work.
+
 ## 2026-11-03 00:43 UTC — E13 pilot 8406162 audited and logged before release
 
 - **Actual request:** Submitted2026-11-03T00:39:51+00:00,still held. Exact tested source91c87c843b30a1996b1a8b7922ac03cb800c696f; job.json records immutable checkout. Live audit passes cs599bg,1GPU≥48GiB,8slots×8G=64GiB,worker4cores,1h,queuesa40/a100/l40s/h200,emailabe/notify,correct cache/approval/SHA and clean tracked execution tree. qsub validation finds suitable queues.
