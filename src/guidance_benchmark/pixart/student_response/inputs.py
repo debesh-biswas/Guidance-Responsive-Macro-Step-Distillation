@@ -60,6 +60,8 @@ def prepare_rows(output: Path) -> dict[str, Any]:
             for name, rows in split.items()
         },
     )
+    if manifest != load(UNIT / "prompt-manifest.json"):
+        raise ValueError("frozen E13 prompt manifest mismatch before model access")
     output.mkdir(parents=True, exist_ok=True)
     for name, blob in blobs.items():
         p = output / (name + ".jsonl")
@@ -114,6 +116,7 @@ def source_hashes() -> dict[str, str]:
         *Path("src/guidance_benchmark/core").glob("*.py"),
         UNIT / "spec.md",
         UNIT / "config.json",
+        UNIT / "prompt-manifest.json",
         Path("scripts/active/run_e13_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
     ]

@@ -6,8 +6,8 @@ Spec: spec.md. Native execution, isolated worktree, no new dependencies.
 - [x] Hash-bound pair/epoch recovery; uninterrupted versus resumed state test.
 - [x] Lazy GPU adapter authenticates final E12 checkpoint and relocated cache;
       validates upstream equivalence and frozen parameters; renders all20images.
-- [ ] Tiny synthetic CPU smoke; lint/types available; full supported suite.
-- [ ] Whole-branch read-only review and fixes; commit execution source.
+- [x] Tiny synthetic CPU smoke; lint/types available; full supported suite.
+- [x] Whole-branch read-only review and fixes; commit execution source.
 - [ ] Freeze/audit one held GPU submission,log before release,reportID/runtime.
 
 Ruling: E13 is pilot-only; real GAD comparison and bulk training are deferred
@@ -18,3 +18,8 @@ Review finding resolved before submission: immutable allocation admission binds
 firstJOB_ID/source and rejects a second allocation; same-allocation attempts
 archived and original soft deadline retained. Separate training/recovery timing
 and setup/collection peak aggregation fixed. Eight focused tests pass.
+
+Frozen row manifest generated from original annotations before model access:
+train512 (E11 order reproduced),fresh dev64 after excluded prefix1216;pilot8/4.
+Explicit runtime equality now binds that committed manifest before model calls.
+Initial297-test suite passed; repeat final suite after this binding change.

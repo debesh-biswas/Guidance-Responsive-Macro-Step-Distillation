@@ -1,0 +1,31 @@
+{
+  "initial_full_verification": {
+    "source_commit": "5dd90d4",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/5dd90d4/report.json",
+    "sha256": "6f6da608c5870525c9403406ac6d20a01e116ae1baccf90a24664361e3395632",
+    "tests": 297,
+    "status": "passed",
+    "start": "2026-11-03T00:28:27.211347+00:00",
+    "end": "2026-11-03T00:30:11.665941+00:00",
+    "affinity": [
+      0,
+      1
+    ]
+  },
+  "cpu_smoke": {
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/cpu-smoke-5dd90d4/report.json",
+    "sha256": "8745006c905ea85913c23242cfbab410ba5df3c8fcc7a8105bcea997fcf42431",
+    "result": {
+      "status": "passed",
+      "synthetic_only": true,
+      "images": 5,
+      "recovery": true,
+      "epochs": 2,
+      "formal_response_parameters": 115236
+    }
+  },
+  "review": "No Critical/Important findings after allocation replay fix",
+  "full_type_checker": "not installed; annotation lint used; no new dependencies",
+  "cuda_fit_recovery_throughput": "pending approved pilot",
+  "final_verification": "pending after explicit frozen-row-manifest binding"
+}

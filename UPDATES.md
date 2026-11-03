@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 00:35 UTC — E13 full suite and tiny smoke pass; fresh rows frozen
+
+- **Verification:** Source5dd90d4 passed297/297 tests,zero errors/failures/skips,104.455s,exact initial/final affinity[0,1]. Standalone one-core CPU smoke passed,two epochs,recovery and all5 synthetic images; exact formal adapter count115236. verification.json authenticates both runtime reports. No real model or checkpoint tensor loaded locally.
+- **Data:** Original annotation hashes match; reconstructed E11 train512 SHA matches; fresh dev64 at1216:1280 frozen in prompt-manifest.json,first8/4 IDs fixed. Explicit runtime manifest equality/source fingerprint now binds these committed row hashes before model access. No sealed files opened. Nine focused tests pass after final binding; full suite repeat next because source guard changed.
+- **Review / next:** Prior final review clean after one-allocation safeguard. No old experiment source changed. Commit final row binding/artifacts,repeat full supported suite sequentially at two cores,then freeze/audit exactSHA and submit one held pilot; record JOB_LOG/actualID before release. Pilot expected15–45min,one-hour hard ceiling; bulk training still not released.
+
 ## 2026-11-03 00:28 UTC — E13 pilot implementation reviewed; full verification next
 
 - **Registered first:** Spec f0f32de before implementation/model calls. New isolated pixart/student_response modules for pure four-step continuation, teacher-difference targets, annotation-only fresh rows, authenticated E12 final checkpoint, per-pair/epoch caches, training/recovery, diagnostic rendering and single-allocation CLI. run_e13_scc.sh requests1GPU/48GiB,8slots/64GiB/1h,worker4cores,emailabe/offline.

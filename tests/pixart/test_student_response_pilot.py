@@ -197,3 +197,16 @@ class StudentResponseTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 admit_allocation(root, "first-job", "other-source")
             self.assertEqual((root / "run.json").read_bytes(), before)
+
+    def test_registered_input_hash_rejects_changed_content(self) -> None:
+        import hashlib
+        from guidance_benchmark.pixart.student_response.inputs import load
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input.json"
+            path.write_text('{"fixed":true}')
+            expected = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertTrue(load(path, expected)["fixed"])
+            path.write_text('{"fixed":false}')
+            with self.assertRaisesRegex(ValueError, "integrity mismatch"):
+                load(path, expected)
