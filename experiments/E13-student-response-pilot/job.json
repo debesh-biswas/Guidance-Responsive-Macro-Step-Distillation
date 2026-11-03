@@ -1,0 +1,32 @@
+{
+  "job_id": "8406162",
+  "status": "held_registration",
+  "commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+  "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-execution-91c87c8",
+  "project": "cs599bg",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-execution-91c87c8",
+    "HF_HOME": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache",
+    "E13_COMMIT": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+    "E13_PROJECT": "cs599bg",
+    "E13_PILOT_APPROVED": "1"
+  },
+  "submission_response": "Your job 8406162 (\"grmd-e13-pilot\") has been submitted",
+  "start": null,
+  "end": null,
+  "gpu": null,
+  "runtime_seconds": null,
+  "resources": {
+    "gpus": 1,
+    "min_gpu_memory_gib": 48,
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "host_memory_gib": 64,
+    "walltime_seconds": 3600
+  },
+  "expected_minutes_after_start": [
+    15,
+    45
+  ],
+  "bulk_training_authorized": false
+}
