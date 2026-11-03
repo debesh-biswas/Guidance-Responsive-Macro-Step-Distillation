@@ -8,7 +8,7 @@ status, and report paths after it leaves the scheduler.
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
-|8412526|Released: corrected GPU guard,8train/4dev,2adapter epochs|2026-11-03T06:51:03+00:00|1GPU nominal≥48GB /8slots /4worker cores /64GiB RAM /59min|pending / pending|pending / pending|
+|8412526|Infrastructure failure: login profile restored inaccessible old cache; no training|2026-11-03T06:51:03+00:00|1GPU nominal48GB /8slots /4worker /64GiB /59min|2026-11-03T06:53:12+00:00 / 2026-11-03T06:53:37+00:00|NVIDIA L40S(scc-506.scc.bu.edu) / 25s;exit1|
 
 Expected15–45min after scheduling; exact tested source `e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a`. Broader public+csgpu queues,compatible A40/A100/L40S/H200 filter,email begin/end/abort dbeeby@bu.edu. Output `results/E13-student-response-pilot/attempt-2`; original8406162run/admission preserved. Exactly one approved replacement;20s+3540s≤3600s totalGPU budget. No automatic retry or bulk training. All301 tests pass; source/resource/root/email audit complete before release. Restart uses atomic pair/epoch checkpoints and same admitted job/source; another allocation requires a new explicit decision. No background log monitoring.
 
