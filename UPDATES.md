@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 17:00 UTC — CURRENT E13 HANDOFF: pilot COMPLETED (job 8419482); no active job
+
+- Pilot `pilot_completed` in 159s on L40S scc-510, exit 0; all engineering gates passed (12 finite pairs, 20 images, zero-correction, frozen weights, recovery equality). Cumulative E13 GPU 204s.
+- Early diagnostic (n=4, one seed): learned response MSE 0.1385 vs scalar 0.0736 / identity 0.1089 / unguided 0.1370 — learned did not help. Not a quality result.
+- Details on E13 branch (`.worktrees/E13-development`, commit after `d60fb01`). Next: measured bulk budget → user approval. No job queued.
+
 ## 2026-11-03 16:58 UTC — CURRENT E13 HANDOFF: attempt 3 released as job 8419482
 
 **Supersedes the 07:10 "no active job" entry below.** User approved one third 59-minute pilot attempt. Bulk training and any further allocation are NOT approved; no automatic retries.
