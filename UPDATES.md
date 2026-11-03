@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-03 21:51 UTC — E15 response diagnostic registered
+
+- **Branch:** E15-response-mechanism-diagnostic from main0245262, .worktrees/E15-development. User approved the four response diagnostics and explicitly permitted necessary job submission without waiting; desktop≤5cores,verification/smoke2sequential.
+- **Spec/plan:** experiments/E15-response-mechanism-diagnostic/spec.md and docs/superpowers/plans/2026-11-03-e15-response-diagnostic.md register all192frozen devcases,normal/zero/fixednormmatchedshuffled-nudge adapter inference; norm/direction/target-box/background errors,baseoffset,savedIoU association; no new images/training/teacher/student/detector/tests or confirmation. E14negative remains.
+- **Budget:** CPU-only SCC2slots/16GiB/30min,0GPUhours; expected runtime to be measured on a tiny one-case replay. No new deps. Atomic case resume and input manifest required.
+- **Discrepancy/authority:** Latest explicit user request “submit jobs if u need to” supersedes AGENTS.md generic user-submission limitation for this bounded unit; no need ask again. Existing SCC allocation/project/resource pattern will be audited before release.
+- **Next:** TDDmetrics/source/resume tests,implement andsmoke,commit manifest/budget,fullchecks/review,submitCPUbatch andupdateJOB_LOG. sidechat-md untouched.
+
 ## 2026-11-03 21:21 UTC — A11 merged and verified
 
 - **Merge:** 9b7be15cb868aed1324bead71839f4ea16eb7273; branch A11-e14-response-diagnosis. Main analysis code matches2de7299 and all report/JSON/code hashes match verification.json; src/tests/scripts unchanged. Full315/315 pass123.035s,exact saved-JSON reproduction,Ruff/ANN/Black passed. No new experiments/inference/jobs/archives/dependencies or frozen-policy changes.
