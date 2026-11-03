@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 07:15 UTC — E13 cache fix verified302/302; no active run
+
+- **Verified source:** 97402a6e8cb16fb09d141fbd4ae598803b95a231 passed302/302 tests,zero failures/errors/skips,122.564s at exact initial/final affinity[0,1]. Thirteen focused pinned tests,offline full cache/hash preflight and memory-mapped final TDM checkpoint metadata pass. Cache hashes equal originalE12; no model construction or inference locally. Read-only review clean; user profiles/other projects unchanged.
+- **Current result:**8406162failedGPUunitguard after20s;8412526passedGPUguard thenfailedoldcacheprofile override after25s. Both failed before model loading/training. Both originalrun SHA checks pass and ledgers intact. No pilot adapter/images, no active E13 job, no third allocation approved. Bulk remains blocked.
+- **Required continuation:** Use latestE13branch,not oldfrozen91c/e86checkouts. Futurejob mustpassE13_HF_HOME=newrepo/hf_cache,which launcher restores after login. A third attempt requires explicit approval,separateattempt3admission/root and remainingbudget registration; currentCLI onlyadmits initial/attempt2 and both consumed. Do not copy/resubmit oldcommand or deleteledgers. RootmainUPDATES/JOB_LOG handoff being refreshed at user's explicitrequest; E13source remains unmerged.
+
 ## 2026-11-03 07:09 UTC — E13 login-cache repair reviewed and offline preflight passed
 
 - **Verification:**13 focusedtests pass1.933s; stale-profile launcher regression fails before fix and passes after. Read-only review clean; lint/shell checks pass. Full offline asset preflight on relocated cache passes,all frozen E12 model hashes identical. Exact finalTDM9601 checkpoint SHA/pointer/step2000 validated via CPU memory-mapped metadata,not model construction/inference; compact relocation-preflight.json authenticates runtime reports.

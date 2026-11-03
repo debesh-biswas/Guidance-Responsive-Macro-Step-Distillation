@@ -26,16 +26,16 @@
   },
   "review": "No Critical/Important findings after allocation replay fix",
   "full_type_checker": "not installed; annotation lint used; no new dependencies",
-  "cuda_fit_recovery_throughput": "Original pilot failed before model loading; repaired GPU execution still pending new allocation approval",
+  "cuda_fit_recovery_throughput": "Still unverified: both GPU attempts failed before model loading/training",
   "final_verification": {
-    "source_commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
-    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/e86a64e/report.json",
-    "sha256": "8618b7132ca3c0bb5096cb7914ee55e6e5742f0b67da63b54467854521700365",
+    "source_commit": "97402a6e8cb16fb09d141fbd4ae598803b95a231",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/97402a6/report.json",
+    "sha256": "e0d2a794183e1959413f49cac9ca74cce9e6a264de65da0cec3ac3ae4d988717",
     "status": "passed",
-    "completed": 301,
-    "planned": 301,
-    "start": "2026-11-03T06:47:45.897481+00:00",
-    "end": "2026-11-03T06:49:38.766607+00:00",
+    "planned": 302,
+    "completed": 302,
+    "start": "2026-11-03T07:09:19.618402+00:00",
+    "end": "2026-11-03T07:11:22.182112+00:00",
     "initial_affinity": [
       0,
       1
@@ -84,5 +84,25 @@
       1
     ]
   },
-  "replacement_review": "No Critical/Important findings; approved separate-root/budget/original-hash admission"
+  "replacement_review": "No Critical/Important findings; approved separate-root/budget/original-hash admission",
+  "replacement_admission_verification": {
+    "source_commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/e86a64e/report.json",
+    "sha256": "8618b7132ca3c0bb5096cb7914ee55e6e5742f0b67da63b54467854521700365",
+    "status": "passed",
+    "completed": 301,
+    "planned": 301,
+    "start": "2026-11-03T06:47:45.897481+00:00",
+    "end": "2026-11-03T06:49:38.766607+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "cache_repair_review": "No Critical/Important findings; private cache restored after login; profiles untouched",
+  "third_allocation_authorized": false
 }
