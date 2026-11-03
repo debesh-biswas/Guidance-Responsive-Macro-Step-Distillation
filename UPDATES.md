@@ -1,5 +1,34 @@
 # Project Updates
 
+## 2026-11-03 20:29 UTC — A10 complete and verified; merge ready
+
+- **Branch:** A10-e14-row-comparison; tested/build commit8edd069. HTML results/A10-e14-row-comparison/index.html open in one-core Firefox. All64 devprompts×3replicates,960 distinct saved PNG references; exact prompt/target/noise pairing and all image hashes rechecked. No arrays/models loaded, no original outputs changed. Two rows/five requested columns, honest unrun GAD cells, shared references, response diagram, target toggles, saved placement diagnostics,zoom/navigation. E14 negative rule preserved.
+- **Verification:** Full offline suite315/315 passes110.087s, sequentialtwo-core e8guard,BLAS/OpenMP2,PyTorchinterop1. Ruff(default+ANN),Black check pass. Browser tests pass navigation/case/replicate,scores,box toggle,zoom,lastcase512pximages; screenshots visually inspected. Read-only review fixes have regression tests. Mypy unavailable. Runtime verification logs/screenshots under results/A10-e14-row-comparison/verification/; committed compact manifest and README map sources/hashes/codecommit. No dependencies, formal training/inference/jobs or testarchives.
+- **Next:** Merge locally per work-unit rules, verify merged executable/template identity and artifact hashes,record merge reference. No follow-up experiment authorized; user can review images. Preserve sidechat-md and existing worktrees/branches.
+
+## 2026-11-03 20:30 UTC — A10 formatting and lint verified
+
+- **Branch:** A10-e14-row-comparison, reviewed provenance fix35e882c. Existing shared environment Ruff binary located and used with --no-cache; default lint and ANN annotations pass. Black reformatted the two new Python files; Black --check passes. This supersedes the earlier unavailable-Ruff note. Mypy remains unavailable; no dependencies added.
+- **Next:** Commit formatting, rebuild from clean commit, run final315-test suite sequentially under two-core guard; then record evidence and merge. Browser checks already pass; final HTML remains saved-only with no source-result changes.
+
+## 2026-11-03 20:27 UTC — A10 browser verified; review hardening
+
+- **Branch:** A10-e14-row-comparison; implementation91a8e04. Saved-only build succeeds:192 cases,960 PNG references,unchanged authenticated original files,zero model calls/arrays loaded. Firefox screenshot visually checked; live Firefox tests pass next/case/replicate selectors,score/box toggles,zoom,last case loading. Page open in isolated one-core Firefox.
+- **Review:** Read-only reviewer found incomplete saved commit pointers and unchecked saved method identity. Require exact payload sets and method equality; regression fixtures added. Four focused tests pass0.027s. Earlier full suite314/314 passed116.120s; rerun final315-test tree next. Ruff/type-check executables unavailable in project environment; no dependencies added; annotations/manual review retained. No formal runs/jobs or original result changes.
+- **Next:** Commit reviewed code,rebuild from clean commit,rerun full sequentialtwo-core suite,record final manifests and merge. GAD scalar/adapter cells remain explicitly unrun; shared teacher references and explanatory response diagram labeled. Negative E14 outcome preserved.
+
+## 2026-11-03 20:19 UTC — A10 offline comparison implementation ready
+
+- **Files:** stdlib-only pixart/row_comparison.py and analysis/A10-e14-row-comparison/template.html,three focused tests. Authenticate E14 accounting/report/config/data/store/PNG+JSON commits; require exact prompt,target and pairednoise. Safe embedded JSON/DOM text; no arrays/models loaded. Shared teacher references and unavailable GAD arms explicit; response is diagram and actual final image at right. All192cases browseable,actualtargetoverlay,scoresoptional,zoom,keyboard,offline/no externalassets.
+- **Verification:** Three provenance/pairing/preservation/HTMLescape fixtures pass0.020s,observed initialmissingmodule and unsafeclosing-script regression beforefix. Sourcecode committed before real saved-output build; UI/source validation and full supported suite follow. No source results or scientific gates changed. Optional layout question had no narrower reply; recommended final-output/diagram default used.
+- **Next:** Build all192cases/read-onlyPNGmetadata,verify originals andbrowserrender;fix any actual issue before final fullsuite/merge. Onecorehelpers/browser,testssequential≤2cores. No training/inference/checkpoints/testarchives/dependencies/jobs/push;sidechat-md untouched.
+
+## 2026-11-03 20:12 UTC — A10 saved E14 HTML row comparison allocated
+
+- **Unit / branch:** A10-e14-row-comparison from clean tracked maina866d54; isolated .worktrees/A10-development. E14 complete/merged,negative under registered rule. User requests one-pageGAD(top)/ours(bottom) comparison with five columns. No model/jobs requested or run.
+- **Layout / evidence:** All64fixed freshdevrows×3replicates,exactprompts/targets/noise; shared teacher references,ours scalar,ours response diagram and final tdm_learned versus gad_box_nudge. GAD scalar/response arms unrun and explicitly unavailable. Final-output layout recommended in pending optional question; use this default after reasonable opportunity to reply. Preserve original PNGs/results and negative outcome.
+- **Acceptance / next:** analysis/A10-e14-row-comparison/spec.md registers saved-only display mapping/provenance/security checks. Implement isolated stdlibbuilder+template,focused fixtures,build/verifyall192cases,browseroffline preview,full sequentialtwo-core suite and localmerge. All helper/browsercommands onecore; no checkpoints,model calls,evaluation,inference,training,archives,newdependencies or SCC submissions. sidechat-md untouched.
+
 ## 2026-11-03 19:40 UTC — E14 merged into main; no active job
 
 - E14-student-response-training merged by `1101b60`. Executable tree (src/tests/scripts) identical to tested commit `f5ed9c9` (311/311 suite); later commits are approval, job records and generated results only. Main matches the branch for src/tests/scripts/experiments.

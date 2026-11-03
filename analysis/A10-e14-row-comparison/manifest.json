@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "source_commit": "8edd069c15319e096c3766c9339a33008a2f0016",
+  "tracked_dirty": false,
+  "html": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A10-e14-row-comparison/index.html",
+  "html_sha256": "e6a01dd09e478206135b43259c664dea52421b15c4f38f5c00c3269ca3e69ad0",
+  "cases": 192,
+  "photos_per_case": 5,
+  "image_references": 960,
+  "photo_slots_with_shared_references": 1344,
+  "code_hashes": {
+    "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/A10-development/src/guidance_benchmark/pixart/row_comparison.py": "009ee3d695aa51d4d8b167bfcdcbd248901d6a6e3f5ab9c72b89f12691350dc0",
+    "analysis/A10-e14-row-comparison/template.html": "29b6c03581992d5a9d6fcd84d4fa46599f5c6a53882d8e94a19915a2c20496d9",
+    "analysis/A10-e14-row-comparison/spec.md": "0230f6f680cabbfec28a21d8510815f9e3964c7194e0d00208ec6ab9e7a01f09"
+  },
+  "original_inputs_unchanged": true,
+  "model_calls": 0,
+  "arrays_loaded": 0,
+  "original_outcome": "negative",
+  "unavailable_arms": [
+    "gad_scalar",
+    "gad_learned_response"
+  ],
+  "shared_references": [
+    "teacher_unguided",
+    "teacher_guided"
+  ],
+  "response_diagram": "explanatory only; actual corrected final student image at right",
+  "full_source_manifest": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A10-e14-row-comparison/manifest.json",
+  "full_source_manifest_sha256": "de4abc594afa870eb18e2e40c8b4100b59b691e59a4b07bfb0c71b4ce066677e",
+  "verification": {
+    "tests": 315,
+    "seconds": 110.087,
+    "status": "passed",
+    "browser": {
+      "status": "passed",
+      "rows": 2,
+      "case_options": 64,
+      "replicate_options": 3,
+      "loaded_photos": 7,
+      "checks": [
+        "next",
+        "case selector",
+        "replicate selector",
+        "scores",
+        "box toggle",
+        "zoom",
+        "last case loads"
+      ],
+      "firefox_pid": 172218
+    },
+    "lint": "Ruff default + ANN passed",
+    "format": "Black --check passed",
+    "mypy": "unavailable; no dependency added",
+    "image_links_verified": 960,
+    "logs": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/A10-e14-row-comparison/verification"
+  }
+}
