@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-03 17:25 UTC — E14 allocated and registered before implementation
+
+- **Unit / branch:** E14-student-response-training from main `801b46e`, worktree `.worktrees/E14-development`. User approved full training after the E13 pilot passed.
+- **Registered:** `experiments/E14-student-response-training/spec.md` + `config.json` (hypothesis, frozen inputs, 512/64 partition from E13 manifest, 3 replicates of seeds, 9 student methods + 3 teacher references, metrics, decision rule, budget). E11 adapter epoch-030 hashes pinned in config.
+- **Budget declared:** 3 jobs × h_rt 1.5h (ceiling 4.5 GPU-h, within DOC3's 6 GPU-h); expected ≈1.3 GPU-h from measured E13/E12 timings. Exact SCC request goes to the user before submission.
+- **Next:** implement `pixart/student_response/formal.py` (replicate runner reusing E13 backend, E11 learning/protocol, E12 collect/report units), tests on CPU fixtures, full suite, review, then frozen checkout + held jobs.
+
 ## 2026-11-03 17:10 UTC — E13 pilot unit merged into main
 
 - **Unit:** E13-student-response-pilot merged locally into main. Outcome: engineering pilot passed every gate (job 8419482); early n=4 diagnostic showed the learned adapter not beating scalar/identity/unguided response MSE. Merged executable tree (src/tests/scripts/configs/experiments) is identical to the branch, whose code commit 958bf83 passed the 303/303 suite; later branch commits are docs/records only, so no repeat suite.
