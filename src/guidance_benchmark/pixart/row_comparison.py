@@ -114,9 +114,10 @@ def saved_unit(
         raise ValueError("saved method identity mismatch")
     png = base / (method + ".png")
     if not gen.get("valid", False) or not png.is_file():
-        return dict(
-            available=False, reason="Saved generation failed", method=method
-        ), gen
+        return (
+            dict(available=False, reason="Saved generation failed", method=method),
+            gen,
+        )
     with png.open("rb") as stream:
         header = stream.read(24)
     if (
@@ -131,19 +132,22 @@ def saved_unit(
         raise ValueError("finite saved IoU required")
     if bool(score["csr"]) != bool(score["placement_iou_050"]):
         raise ValueError("original placement labels disagree")
-    return dict(
-        available=True,
-        method=method,
-        src=os.path.relpath(png.resolve(), output.parent.resolve()),
-        sha256=inputs.files[str(png.resolve())],
-        max_iou=iou,
-        placement_050=score["placement_iou_050"],
-        center=score["placement_center"],
-        valid=score["valid"],
-        confidence=score["target_detection_confidence"],
-        clip=score["clip"],
-        seconds=gen["end_to_end_seconds"],
-    ), gen
+    return (
+        dict(
+            available=True,
+            method=method,
+            src=os.path.relpath(png.resolve(), output.parent.resolve()),
+            sha256=inputs.files[str(png.resolve())],
+            max_iou=iou,
+            placement_050=score["placement_iou_050"],
+            center=score["placement_center"],
+            valid=score["valid"],
+            confidence=score["target_detection_confidence"],
+            clip=score["clip"],
+            seconds=gen["end_to_end_seconds"],
+        ),
+        gen,
+    )
 
 
 def build(source: Path, output: Path) -> dict[str, Any]:

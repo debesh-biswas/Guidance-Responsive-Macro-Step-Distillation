@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-03 20:30 UTC — A10 formatting and lint verified
+
+- **Branch:** A10-e14-row-comparison, reviewed provenance fix35e882c. Existing shared environment Ruff binary located and used with --no-cache; default lint and ANN annotations pass. Black reformatted the two new Python files; Black --check passes. This supersedes the earlier unavailable-Ruff note. Mypy remains unavailable; no dependencies added.
+- **Next:** Commit formatting, rebuild from clean commit, run final315-test suite sequentially under two-core guard; then record evidence and merge. Browser checks already pass; final HTML remains saved-only with no source-result changes.
+
 ## 2026-11-03 20:27 UTC — A10 browser verified; review hardening
 
 - **Branch:** A10-e14-row-comparison; implementation91a8e04. Saved-only build succeeds:192 cases,960 PNG references,unchanged authenticated original files,zero model calls/arrays loaded. Firefox screenshot visually checked; live Firefox tests pass next/case/replicate selectors,score/box toggles,zoom,last case loading. Page open in isolated one-core Firefox.

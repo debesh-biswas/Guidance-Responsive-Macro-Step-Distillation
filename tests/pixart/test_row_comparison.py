@@ -105,7 +105,11 @@ class RowComparisonTests(unittest.TestCase):
             write(".generated.commit.json", generated)
             scored = {
                 suffix: sha(base / (method + suffix))
-                for suffix in (".generated.commit.json", ".features.npz", ".scored.json")
+                for suffix in (
+                    ".generated.commit.json",
+                    ".features.npz",
+                    ".scored.json",
+                )
             }
             write(".scored.commit.json", scored)
             with self.assertRaisesRegex(ValueError, "method identity"):
