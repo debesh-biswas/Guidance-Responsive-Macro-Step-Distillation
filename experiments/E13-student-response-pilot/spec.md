@@ -138,3 +138,16 @@ approval after repair verification. A proposed59-minute replacement plus the
 original20s would stay below the original one-GPU-hour total,but would be a
 second allocation and must use a separately admitted attempt root. Bulk stage
 remains blocked. No replacement has been submitted by this amendment.
+
+## Approved bounded replacement
+
+User explicitly approves one59-minute replacement after the20-second GPU-unit
+failure. Exactly one additional allocation,output root
+results/E13-student-response-pilot/attempt-2. Preserve original run/admission,
+authenticate original accounting/run hash before admitting the replacement,
+keep one-allocation admission inside that new root. Combined requested maximum
+20+3540=3560seconds<3600; no further retry or bulk stage authorized.
+The replacement uses same rows,seeds,teacher/student,target,epochs and metrics.
+Only approved attempt admission and59-minute resource metadata differ.
+Queues may include csgpu with A40|A100|L40S|H200 filter,48G nominal class,
+64GiB host RAM,8allocatedCPUslots/4worker cores,emailabe.

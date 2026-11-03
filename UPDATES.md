@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-03 06:43 UTC — E13 replacement explicitly approved and registered
+
+- **Authority:** User yes approves one59-minute replacement,broader compatible queues and preserved first-attempt records. replacement-proposal.json status now approved_replacement_only; spec amended prospectively before replacement implementation/run. Original20s+new3540s≤3600GPU-seconds; no further allocation or bulk training.
+- **Implementation next:** Add exact approved attempt-2 root admission,authenticate original failed run/accounting,per-attempt3540s budget and actual resource metadata. Preserve existing first-run ledger and all scientific settings. Test guards/recovery paths,full sequential two-core suite,review,freeze then submit one held audited replacement/log before release. No further permission needed for this approved attempt.
+
 ## 2026-11-03 06:40 UTC — E13 GPU-unit repair fully verified; replacement approval pending
 
 - **Verification:** Source1d9b05e299d7240db8e20efe5d73aeeeeaede544 passed300/300 tests,zero errors/failures/skips,125.214s under exact initial/final affinity[0,1]. Eleven focused regressions/default and annotation lint/shell/diff checks pass; read-only review clean. verification.json authenticates latest full report and preserves original298-test evidence. No further source changes.
