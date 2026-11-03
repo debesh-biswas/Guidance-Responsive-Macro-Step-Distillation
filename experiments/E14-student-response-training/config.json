@@ -7,40 +7,23 @@
       "student_seed": 9601,
       "adapter_seed": 9703,
       "train_noise_seed": 9101,
-      "development_noise_seed": 9203,
-      "e11_adapter_seed": 9403
+      "development_noise_seed": 9203
     },
     {
       "index": 1,
       "student_seed": 9613,
       "adapter_seed": 9713,
       "train_noise_seed": 9109,
-      "development_noise_seed": 9209,
-      "e11_adapter_seed": 9413
+      "development_noise_seed": 9209
     },
     {
       "index": 2,
       "student_seed": 9623,
       "adapter_seed": 9719,
       "train_noise_seed": 9127,
-      "development_noise_seed": 9221,
-      "e11_adapter_seed": 9419
+      "development_noise_seed": 9221
     }
   ],
-  "e11_adapters": {
-    "9403": {
-      "path": "results/E11-pixart-window-response-policy-fix/artifacts/training/9403/epoch-030.pt",
-      "sha256": "89966d7ac20b7ca6282ced2a7723dcf85a4414ebf7bc9ed5a61230bf83b62243"
-    },
-    "9413": {
-      "path": "results/E11-pixart-window-response-policy-fix/artifacts/training/9413/epoch-030.pt",
-      "sha256": "1bc68fe345b296270531c2337467e4cc95aba1e6a7be6004d6dade70534a5886"
-    },
-    "9419": {
-      "path": "results/E11-pixart-window-response-policy-fix/artifacts/training/9419/epoch-030.pt",
-      "sha256": "04239bc750e8090b9a1ec7a072521daebe1bbf988a9d46c1e28596026162919f"
-    }
-  },
   "train_rows": 512,
   "development_rows": 64,
   "epochs": 30,
@@ -59,27 +42,20 @@
     494
   ],
   "endpoint": 449,
-  "recovery_resume_epoch": 15,
-  "recovery_atol": 0.0001,
-  "recovery_rtol": 0.001,
   "student_methods": [
     "tdm_plain",
     "tdm_identity",
     "tdm_scalar",
     "tdm_learned",
     "tdm_transport_oracle",
-    "tdm_e11_transfer",
-    "tdm_direct_nudge",
-    "gad_plain",
-    "gad_direct_nudge"
+    "gad_box_nudge"
   ],
   "response_methods": [
     "tdm_plain",
     "tdm_identity",
     "tdm_scalar",
     "tdm_learned",
-    "tdm_transport_oracle",
-    "tdm_e11_transfer"
+    "tdm_transport_oracle"
   ],
   "teacher_methods": [
     "original",

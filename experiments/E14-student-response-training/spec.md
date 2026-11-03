@@ -32,10 +32,6 @@ null or negative result is reported in full.
 - Students: E12 final (2000-iteration) checkpoints, TDM and GAD, seeds
   9601/9613/9623, authenticated through the E12 public manifest exactly as E13.
   All student, teacher, VAE and evaluator weights frozen; only the adapter trains.
-- E11 transfer adapters: `results/E11-pixart-window-response-policy-fix/
-  artifacts/training/{9403,9413,9419}/epoch-030.pt` (E11's registered final
-  epoch 30), paired by index with student seeds 9601/9613/9623. Hashes recorded
-  in config before use; frozen, evaluation-only.
 - Evaluators: E10/E12 frozen detector, label map, CLIP and Inception features,
   E12 `METRIC_PROTOCOL`, E11 frozen calibration (`kid_allowance`
   0.006848151475780859).
@@ -54,7 +50,7 @@ opened. No image archive is read.
 
 Three independent replicates i=0,1,2, each tying together: TDM/GAD student seed
 9601/9613/9623, adapter init seed 9703/9713/9719, training-pair noise base
-9101/9109/9127, development noise base 9203/9209/9221, E11 adapter 9403/9413/9419.
+9101/9109/9127, development noise base 9203/9209/9221.
 
 - Training pairs: noise = SHA256("E14|train|<base>|<image_id>|<caption_id>")
   first 8 bytes mod 2^63 (distinct E14 namespace).
@@ -80,27 +76,26 @@ pairs only (E11 `scalar_fit`).
 
 ## Methods evaluated on the 64 development rows (per replicate)
 
-Student-side (all four-step, starting from identical initial noise):
-1. `tdm_plain` — plain TDM.
+Scope agreed with the user on 2026-11-03 (lean version, before any run). All
+methods start from identical initial noise and run live from noise, so the
+measured time is the real inference cost.
+1. `tdm_plain` — plain TDM (unguided).
 2. `tdm_identity` — TDM, add δ674 at 449.
 3. `tdm_scalar` — TDM, add α·δ674 at 449.
 4. `tdm_learned` — TDM, add adapter prediction at 449 (OURS).
-5. `tdm_transport_oracle` — TDM, add exact r* at 449 (diagnostic headroom only).
-6. `tdm_e11_transfer` — TDM, add frozen E11 adapter prediction at 449.
-7. `tdm_direct_nudge` — TDM, apply δ674 at its own s674 before the 674 step.
-8. `gad_plain` — plain fresh E12 GAD student.
-9. `gad_direct_nudge` — GAD, teacher box nudge computed at GAD's own s674 and
-   applied there. Methods 7–9 are our controlled GAD-student variants, not a
-   reproduction of the GAD paper's initial-noise BoxDiff benchmark.
+5. `tdm_transport_oracle` — TDM, add exact r* at 449 (headroom diagnostic; its
+   r* needs the cached teacher rollouts, so its cost is not a deployable cost).
+6. `gad_box_nudge` — fresh E12 GAD student with the same teacher box nudge
+   computed and applied at GAD's own s674 (our controlled guided-GAD variant,
+   not a reproduction of the GAD paper's initial-noise BoxDiff benchmark).
 
 Teacher references (same rows, paired noise): `original` (unguided full teacher),
-`original_guided` (five-nudge teacher), `reference` (independent-noise unguided
-teacher for KID/FID). References, not the transported-response oracle.
-
-Response MSE at 449 is computed for methods 1–6 (versus r*).
-Method names deliberately avoid the suffix `guided`: the reused E12 `collect_units`
-routes any name ending in `guided` as a guided teacher arm. The teacher
-`original_guided` reference is E12's `window-1-0.30` arm (same five times).
+`original_guided` (five-nudge teacher, E12 `window-1-0.30` arm, same five times),
+`reference` (independent-noise unguided teacher for KID/FID).
+Method names avoid the suffix `guided` because the reused E12 `collect_units`
+routes such names as guided teacher arms.
+Response MSE at 449 is computed for methods 1–5 (versus r*).
+Deferred (not in E14): E11-adapter transfer, direct-nudge TDM, plain GAD.
 
 ## Metrics
 
@@ -111,8 +106,9 @@ object-center placement, CLIP, conditioning CLIP, teacher-reference FID and KID,
 KID excess over teacher `original`, paired CSR transitions vs teacher
 `original`, Wilson 95% intervals, all failures and denominators. Mean ± sample
 std over the three replicates; per-replicate values always shown.
-Latency: synchronized per-image retrieval/teacher-nudge/adapter/student/decode
-seconds; setup and evaluator time separately. No matched-cost superiority claim
+Total inference cost: synchronized per-image end-to-end seconds, split into
+student steps, teacher first nudge, adapter and decode; forward/backward counts;
+setup and evaluator time separately. No matched-cost superiority claim
 from step counts.
 
 ## Decision rule (exploratory development signal only)
@@ -130,22 +126,21 @@ is never a confirmed response pass; a later confirmation needs a new decision.
 
 ## Execution and budget
 
-Three SCC GPU jobs, one per replicate, each self-contained and resumable:
-setup → teacher references → 576 pairs (atomic per pair) → scalar fit → adapter
-training (atomic per epoch, model/optimizer/RNG) with an interrupted-recovery
-equality check (resume from epoch 15, compare all leaves at atol 1e-4/rtol 1e-3)
-→ 9 student methods → scoring → frozen per-replicate report. Aggregation reads
-the three frozen reports on CPU (no models).
+Three SCC GPU jobs, one per replicate, each resumable: setup → teacher
+references → 576 pairs (atomic per pair) → scalar fit → adapter training
+(atomic per-epoch model/optimizer/RNG checkpoints; resume validates config and
+history, as in the pilot) → 6 methods → scoring → frozen per-replicate report.
+The E13 pilot already passed the interrupted-recovery equality check, so E14
+does not repeat a duplicate recovery run. Aggregation reads the three frozen
+reports on CPU (no models).
 
-Measured basis (E13 job 8419482, E12 reports): pair ~1.2 s, model setup ~76 s,
-teacher image 0.89–1.18 s, student image ~0.2 s, evaluation ~0.07 s/image, peak
-GPU 11.6 GB. Expected ≈25 min per replicate (≈1.3 GPU-h total, range 1–2).
-Request per job: 1 GPU nominal ≥48 GB (A40/A100/L40S/H200), 8 slots × 8 GiB,
-4 worker cores, h_rt 1:30:00. Hard ceiling 3 × 1.5 = 4.5 GPU-h, within the DOC3
-6 GPU-h proposal. Soft stop at 80 min leaves resumable artifacts. No automatic
-retries; an OOM/failure stops that replicate and is reported, never silently
-changed. Begin/end/abort email. Resubmitting a stopped replicate needs user
-approval.
+Budget is GENERATED by `scripts/active/e14_budget.py` from the E13 pilot report
+(job 8419482) and the E12 teacher report into `budget.json`. Request per job: 1
+GPU nominal ≥48 GB (A40/A100/L40S/H200), 8 slots × 8 GiB, 4 worker cores, h_rt
+1:30:00; ceiling 3 × 1.5 = 4.5 GPU-h, within DOC3's 6 GPU-h. Soft stop at 80
+min leaves resumable artifacts. No automatic retries; a failed replicate is
+reported, never silently changed. Begin/end/abort email. Submission only after
+the user approves the exact resources.
 
 ## Out of scope
 

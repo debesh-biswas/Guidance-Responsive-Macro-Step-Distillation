@@ -1,0 +1,39 @@
+{
+  "status": "generated_budget_requires_user_approval",
+  "basis": {
+    "per_pair_seconds": 1.2206578592498165,
+    "per_sample_epoch_seconds": 0.08490095481101889,
+    "per_student_image_seconds": 0.2053384281520266,
+    "teacher_seconds_per_row": 2.961692432373335,
+    "evaluation_seconds_per_image": 0.07885184031467707,
+    "pilot_peak_allocated_bytes": 11594202624
+  },
+  "per_replicate_expected_seconds": {
+    "setup": 75.80522325995844,
+    "teacher_references": 189.54831567189345,
+    "pairs": 703.0989269278944,
+    "training": 1304.0786658972502,
+    "methods": 78.84995641037821,
+    "evaluation": 45.41866002125399
+  },
+  "per_replicate_expected_minutes": 39.94666246981048,
+  "per_replicate_with_safety_minutes": 59.919993704715715,
+  "expected_total_gpu_hours": 1.9973331234905238,
+  "request": {
+    "jobs": 3,
+    "gpus_per_job": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "A40|A100|L40S|H200",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "host_memory_gib": 64,
+    "walltime_seconds": 5400
+  },
+  "ceiling_gpu_hours": 4.5,
+  "safety_factor": 1.5,
+  "sources": {
+    "results/E13-student-response-pilot/attempt-3/report.json": "a40d7298c9636cad82dfa8e3da7c056f3b5833b1b44759489daacf9e5e283934",
+    "experiments/E12-pixart-student-baselines/final-report/teacher-report.json": "5c82ffeb7152428c2524a87b4d5c7c2291e58573ed522581b09d2898a75c7e5d",
+    "experiments/E14-student-response-training/config.json": "0b7e19349f6a2e4d98eaa86c86ac8d2296acf3448b1acbe8f031126689785b2c"
+  }
+}
