@@ -6,6 +6,7 @@
 #$ -l h_rt=01:00:00
 #$ -l gpus=1
 #$ -l gpu_memory=48G
+#$ -l gpu_type=A40|A100|L40S|H200
 #$ -l mem_per_core=8G
 #$ -pe omp 8
 #$ -m bea

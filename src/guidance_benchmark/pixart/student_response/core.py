@@ -12,6 +12,26 @@ from guidance_benchmark.pixart.response.storage import Artifacts
 from guidance_benchmark.pixart.response.trajectory import advance, WINDOW
 
 
+def validate_gpu_capacity(total_memory_bytes: int) -> dict[str, Any]:
+    """SCC's48G GPU resource denotes nominal device class, not visible GiB.
+
+    The observed valid L40S reports44.4203GiB after driver/ECC reservations.
+    A44GiB visible floor accepts that class and excludes40GB-class cards;
+    scheduler gpu_memory=48G remains the nominal-class requirement.
+    """
+    floor = 44 * 1024**3
+    if total_memory_bytes < floor:
+        raise ValueError(
+            "48GB nominal GPU class required; visible memory must be at least44GiB after reservations"
+        )
+    return dict(
+        nominal_class_min_gb=48,
+        minimum_visible_gib=44,
+        visible_memory_bytes=total_memory_bytes,
+        visible_memory_gib=total_memory_bytes / 1024**3,
+    )
+
+
 def partition(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     if len(rows) < 1280 or len({r["image_id"] for r in rows}) != len(rows):
         raise ValueError("need1280 distinct ordered eligible rows")

@@ -1,9 +1,8 @@
 {
-  "status": "approved_pilot_only",
+  "status": "approved_allocation_consumed_infrastructure_failure",
   "pilot": {
     "max_allocations": 1,
     "gpus": 1,
-    "min_gpu_memory_gib": 48,
     "cpu_slots": 8,
     "host_memory_gib": 64,
     "walltime_hours": 1,
@@ -13,7 +12,9 @@
       45
     ],
     "expectation_is_unmeasured": true,
-    "approved_max_gpu_hours": 1
+    "approved_max_gpu_hours": 1,
+    "min_gpu_memory_gb_nominal": 48,
+    "actual_allocated_gpu_hours": 0.005555555555555556
   },
   "subsequent_training": {
     "maximum_gpu_hours_proposed": 6,
@@ -33,5 +34,6 @@
     "E11 used true teacher states, not student states; timing is not a benchmark of the proposed method.",
     "Pilot includes model loading/checkpoint integrity and may consume its whole hour.",
     "No formal training submission is authorized by this proposal document."
-  ]
+  ],
+  "replacement_authorized": false
 }

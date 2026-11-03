@@ -1,0 +1,29 @@
+{
+  "status": "requires_explicit_approval_not_submitted",
+  "original_job_id": "8406162",
+  "original_allocated_seconds": 20.0,
+  "original_approved_max_allocations": 1,
+  "original_approved_total_gpu_seconds": 3600,
+  "additional_allocations_proposed": 1,
+  "replacement_walltime_seconds": 3540,
+  "worst_case_total_gpu_seconds": 3560.0,
+  "remaining_original_gpu_seconds": 3580.0,
+  "gpus": 1,
+  "nominal_gpu_memory_gb": 48,
+  "minimum_visible_memory_gib": 44,
+  "cpu_slots": 8,
+  "worker_cores": 4,
+  "host_memory_gib": 64,
+  "queues": [
+    "a40",
+    "a100",
+    "l40s",
+    "h200",
+    "csgpu"
+  ],
+  "gpu_type": "A40|A100|L40S|H200",
+  "queue_validation": "qsub -w v found suitable queues; no job submitted",
+  "required_separate_attempt_root": "results/E13-student-response-pilot/attempt-2",
+  "admission_policy_amendment_required": true,
+  "bulk_training_authorized": false
+}

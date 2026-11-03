@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-03 06:37 UTC — E13 capacity repair reviewed; final full suite next
+
+- **Fix evidence:** Exact L40S memory and main-entry regressions failed against old47GiB guard and pass with nominal48GB/visible44GiB validation. Eleven focused tests pass; default/annotation lint,shell syntax and diff checks pass. Read-only review no Critical/Important findings. No earlier experiment paths or scientific thresholds changed.
+- **Records / request:** Accounting8406162 verified20s on L40S,schedulerfailed0/exit1. Original run/admission retained and hashed,JOB_LOG completed. Broader compatible csgpu request validated without submission; unsupported GPU types excluded. budget.json now marks original allocation consumed; replacement remains explicitly unapproved.
+- **Next:** Commit repair,run full300-test supported suite sequentially at two cores,save hashes and report concise diagnosis. No GPU job,ledger deletion or bulk training. Ask for one59min replacement only after verification because original one-allocation approval is exhausted; keep E13 unfinished on its branch.
+
+## 2026-11-03 06:35 UTC — E13 scheduling audit found pre-training GPU-unit failure
+
+- **Actual outcome:** Job8406162 started2026-11-03T06:20:12+00:00 onscc-513.scc.bu.edu(NVIDIA L40S),ended2026-11-03T06:20:32+00:00,allocated20s,exit1,schedulerfailed0. Submission-to-start20421s includes initial hold. App failed0.189s after metadata start,before execute(),weights/data loading or training. Accounting and original run SHA saved; JOB_LOG/job.json completed. No trained adapter or generated pilot images.
+- **Root cause / fix:** Runtime demanded47GiB(50.47GB),but valid nominal48GB L40S reports47695921152bytes(44.4203GiB). Visible floor corrected to44GiB with unchanged scheduler48G request;40GB-class still excluded and64GiB hostRAM preserved. Both actual-memory/pilot-body regressions observed fail then pass;11 focused tests pass1.855s. No scientific gate/model/split changes.
+- **Scheduling:** Four public queues excluded accessible csgpu compatible hardware. FreeCPU slots did not imply freeGPUs; scheduler reasons disabled,so cannot attribute entire wait to one restriction. Broader csgpu request with tested GPU-type filter validates(qsub -w v),no submission. Unknown Blackwell/rp6k compatibility not assumed.
+- **Boundary / next:** One-allocation approval consumed; original admission/run preserved. replacement-proposal.json proposes one59min attempt in a separate root:20+3540=3560GPU-seconds<1GPU-hour,but second allocation needs explicit approval/admission amendment. Finish full repair verification/review,commit,then ask. No new job or bulk training. Operational accounting parser initially tripped on padded qacct fields; whitespace normalized and values verified.
+
 ## 2026-11-03 00:44 UTC — E13 pilot8406162 released and queued
 
 - **Actual state:** Released after complete audited log commit453c631; qstat confirms queued(qw),8slots,no host/start yet. job.json and JOB_LOG updated. Expected15–45min after start,1h hard limit,1GPU≥48GiB/64GiBRAM/worker4cores,emailabe. No other jobs canceled/submitted; exactly one approved pilot.

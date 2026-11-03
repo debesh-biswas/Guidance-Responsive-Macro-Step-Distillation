@@ -1,6 +1,6 @@
 {
   "job_id": "8406162",
-  "status": "queued",
+  "status": "infrastructure_failed_before_training",
   "commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
   "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-execution-91c87c8",
   "project": "cs599bg",
@@ -12,17 +12,17 @@
     "E13_PILOT_APPROVED": "1"
   },
   "submission_response": "Your job 8406162 (\"grmd-e13-pilot\") has been submitted",
-  "start": null,
-  "end": null,
-  "gpu": null,
-  "runtime_seconds": null,
+  "start": "2026-11-03T06:20:12+00:00",
+  "end": "2026-11-03T06:20:32+00:00",
+  "gpu": "NVIDIA L40S",
+  "runtime_seconds": 20.0,
   "resources": {
     "gpus": 1,
-    "min_gpu_memory_gib": 48,
     "cpu_slots": 8,
     "worker_cores": 4,
     "host_memory_gib": 64,
-    "walltime_seconds": 3600
+    "walltime_seconds": 3600,
+    "min_gpu_memory_gb_nominal": 48
   },
   "expected_minutes_after_start": [
     15,
@@ -43,5 +43,14 @@
     "h200"
   ],
   "hold_released": true,
-  "last_checked_utc": "2026-11-03T00:44:41.057804+00:00"
+  "last_checked_utc": "2026-11-03T00:44:41.057804+00:00",
+  "application_runtime_seconds": 0.1888381289318204,
+  "exit_status": 1,
+  "host": "scc-513.scc.bu.edu",
+  "queue": "l40s",
+  "error": {
+    "type": "ValueError",
+    "message": "registered>=48GB-class GPU required"
+  },
+  "resource_unit_correction": "Original metadata mislabeled scheduler nominal48G GPU class as48GiB; actual request unchanged."
 }

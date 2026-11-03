@@ -1,0 +1,22 @@
+{
+  "job_id": "8406162",
+  "project": "cs599bg",
+  "queue": "l40s",
+  "host": "scc-513.scc.bu.edu",
+  "start": "2026-11-03T06:20:12+00:00",
+  "end": "2026-11-03T06:20:32+00:00",
+  "scheduler_failed": 0,
+  "exit_status": 1,
+  "allocated_seconds": 20.0,
+  "cpu_seconds": 1.758,
+  "max_virtual_memory": "8.083G",
+  "gpu": "NVIDIA L40S",
+  "visible_gpu_memory_bytes": 47695921152,
+  "source_commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+  "application_runtime_seconds": 0.1888381289318204,
+  "application_error": {
+    "type": "ValueError",
+    "message": "registered>=48GB-class GPU required"
+  },
+  "application_record_sha256": "f9810a322161fe6cc34c47974b60a346a24d4108970b4e3cc9cee743cd2ef4d9"
+}

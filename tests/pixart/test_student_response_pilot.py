@@ -210,3 +210,75 @@ class StudentResponseTests(unittest.TestCase):
             path.write_text('{"fixed":false}')
             with self.assertRaisesRegex(ValueError, "integrity mismatch"):
                 load(path, expected)
+
+    def test_nominal_48gb_l40s_is_not_rejected_as_47gib(self) -> None:
+        from guidance_benchmark.pixart.student_response.core import (
+            validate_gpu_capacity,
+        )
+
+        recorded_l40s_bytes = 47695921152
+        result = validate_gpu_capacity(recorded_l40s_bytes)
+        self.assertEqual(result["nominal_class_min_gb"], 48)
+        self.assertAlmostEqual(result["visible_memory_gib"], 44.4202880859375)
+        for small in (0, 24 * 1024**3, 40 * 1024**3):
+            with self.assertRaises(ValueError):
+                validate_gpu_capacity(small)
+        self.assertGreater(
+            validate_gpu_capacity(80 * 1024**3)["visible_memory_gib"], 44
+        )
+
+    def test_actual_l40s_capacity_reaches_pilot_body(self) -> None:
+        import os
+        import json
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from guidance_benchmark.pixart.student_response import run
+
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+
+                def git(args: list[str], **kwargs: object) -> str:
+                    return "fixture" if "rev-parse" in args else ""
+
+                cfg = dict(adapter_seed=9703)
+                with (
+                    patch("sys.argv", ["pilot", "--expected-commit", "fixture"]),
+                    patch.dict(
+                        os.environ,
+                        dict(
+                            JOB_ID="fixture",
+                            NSLOTS="8",
+                            E13_PILOT_APPROVED="1",
+                            E13_PROJECT="cs599bg",
+                        ),
+                    ),
+                    patch.object(run.subprocess, "check_output", side_effect=git),
+                    patch.object(run.torch.cuda, "is_available", return_value=True),
+                    patch.object(
+                        run.torch.cuda, "get_device_name", return_value="NVIDIA L40S"
+                    ),
+                    patch.object(
+                        run.torch.cuda,
+                        "get_device_properties",
+                        return_value=SimpleNamespace(total_memory=47695921152),
+                    ),
+                    patch.object(run.torch.cuda, "manual_seed_all"),
+                    patch.object(run.torch, "manual_seed"),
+                    patch.object(run.np.random, "seed"),
+                    patch.object(run.random, "seed"),
+                    patch.object(run.torch, "use_deterministic_algorithms"),
+                    patch.object(run, "load", return_value=cfg),
+                    patch.object(
+                        run, "execute", return_value=dict(status="pilot_completed")
+                    ) as execute,
+                ):
+                    run.main()
+                    execute.assert_called_once()
+                result = json.loads(
+                    Path("results/E13-student-response-pilot/run.json").read_text()
+                )
+                self.assertEqual(result["status"], "pilot_completed")
+            finally:
+                os.chdir(old)

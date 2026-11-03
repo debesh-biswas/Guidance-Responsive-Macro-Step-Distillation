@@ -115,3 +115,26 @@ Commit/freeze exact execution SHA; submit held,verify live project/resources,
 notify/email/path/SHA then recordJOB_LOG before release. No repeated approval
 needed for this pilot. Bulk training remains blocked pending pilot report and
 registered measured budget. Official tests/confirmation stay closed.
+
+## Pre-training infrastructure diagnosis and unit correction
+
+Job8406162 reached a nominal48GB L40S on scc-513 and exited before execute(),
+weight/data loading or training: runtime guard incorrectly demanded47GiB
+(50.47GB),while PyTorch reports47,695,921,152bytes=44.4203GiB. The scheduler
+resource gpu_memory=48G correctly denotes the nominal GPU class. Correct the
+runtime visible-capacity floor to44GiB,which accepts this recorded L40S and
+still rejects40GB-class cards; preserve the48G scheduler requirement. Earlier
+“48GiB GPU” prose is a unit-label error,not a new hardware requirement. Host RAM
+remains64GiB. This does not relax scientific gates or alter inputs/models.
+
+A compatible gpu_type filter A40|A100|L40S|H200 permits future queue requests
+to include accessible csgpu without silently accepting untested Blackwell GPUs.
+The original four-queue restriction excluded accessible compatible CS-pool
+hardware; current CPU-slot availability alone did not imply a free GPU.
+
+Original allocation consumed20s,exited1. No automatic second allocation is
+authorized: preserve allocation.json/run.json and request explicit replacement
+approval after repair verification. A proposed59-minute replacement plus the
+original20s would stay below the original one-GPU-hour total,but would be a
+second allocation and must use a separately admitted attempt root. Bulk stage
+remains blocked. No replacement has been submitted by this amendment.

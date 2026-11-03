@@ -26,6 +26,7 @@ from guidance_benchmark.pixart.response.model import ResponseNet, parameter_coun
 from guidance_benchmark.pixart.response.protocol import inputs, scalar_fit
 from guidance_benchmark.pixart.response.storage import Artifacts
 from guidance_benchmark.pixart.student_response.core import (
+    validate_gpu_capacity,
     fit,
     compare_state,
     noise_seed,
@@ -404,8 +405,7 @@ def main() -> None:
                 raise ValueError("real pilot requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_memory_bytes"] = torch.cuda.get_device_properties(0).total_memory
-            if meta["gpu_memory_bytes"] < 47 * 1024**3:
-                raise ValueError("registered>=48GB-class GPU required")
+            meta["gpu_capacity_check"] = validate_gpu_capacity(meta["gpu_memory_bytes"])
             cfg = load(UNIT / "config.json")
             seed = cfg["adapter_seed"]
             random.seed(seed)
