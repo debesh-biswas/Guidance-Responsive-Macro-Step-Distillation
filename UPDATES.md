@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-03 22:00 UTC — E15 diagnostic implemented; input manifest registered
+
+- **Branch:** E15-response-mechanism-diagnostic. New response_diagnostic.py, response_diagnostic_run.py, response_diagnostic_report.py; no legacy model/training paths modified. Source SHA/pointer/row/noise/config validation,normalCPUparity,three fixed input conditions,region/geometry metrics,allseed summaries,atomic JSON+NPZ cases,signal-safe25minstop and fingerprint-bound resume. Only115236-param adapters loaded.
+- **Registered inputs:** experiments/E15-response-mechanism-diagnostic/input-manifest.json pins all192cached devpairs,epoch30adapters and saved learned/scalar metadata. All source hashes reverified without loading archives in preflight. No train/test/confirmation data.
+- **Checks:** Eight focused tests pass0.558s including real synthetic ResponseNet end-to-end/resume/sourceimmutability. Observed initial missingmodule failures and an undefined-metric aggregation failure,then fixed with regression coverage. Ruffdefault/ANN,Blackpass; bash-n CPUlauncherpasses. No deps.
+- **Compute/next:** scripts/active/run_e15_scc.sh CPU2slots/16GiB/30min/no_gpuTRUE/mailbea; scheduler resource names verified,existing non-E15jobs untouched. Commit then tiny real one-case replay for CPU throughput/parity;derive budget,fullsuite/review,submit the explicitly user-authorized bounded CPUjob without anotherapproval. Desktoptests/smoke remain2coressequential.
+
 ## 2026-11-03 21:51 UTC — E15 response diagnostic registered
 
 - **Branch:** E15-response-mechanism-diagnostic from main0245262, .worktrees/E15-development. User approved the four response diagnostics and explicitly permitted necessary job submission without waiting; desktop≤5cores,verification/smoke2sequential.
