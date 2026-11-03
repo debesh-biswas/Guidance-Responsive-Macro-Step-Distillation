@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 20:19 UTC — A10 offline comparison implementation ready
+
+- **Files:** stdlib-only pixart/row_comparison.py and analysis/A10-e14-row-comparison/template.html,three focused tests. Authenticate E14 accounting/report/config/data/store/PNG+JSON commits; require exact prompt,target and pairednoise. Safe embedded JSON/DOM text; no arrays/models loaded. Shared teacher references and unavailable GAD arms explicit; response is diagram and actual final image at right. All192cases browseable,actualtargetoverlay,scoresoptional,zoom,keyboard,offline/no externalassets.
+- **Verification:** Three provenance/pairing/preservation/HTMLescape fixtures pass0.020s,observed initialmissingmodule and unsafeclosing-script regression beforefix. Sourcecode committed before real saved-output build; UI/source validation and full supported suite follow. No source results or scientific gates changed. Optional layout question had no narrower reply; recommended final-output/diagram default used.
+- **Next:** Build all192cases/read-onlyPNGmetadata,verify originals andbrowserrender;fix any actual issue before final fullsuite/merge. Onecorehelpers/browser,testssequential≤2cores. No training/inference/checkpoints/testarchives/dependencies/jobs/push;sidechat-md untouched.
+
 ## 2026-11-03 20:12 UTC — A10 saved E14 HTML row comparison allocated
 
 - **Unit / branch:** A10-e14-row-comparison from clean tracked maina866d54; isolated .worktrees/A10-development. E14 complete/merged,negative under registered rule. User requests one-pageGAD(top)/ours(bottom) comparison with five columns. No model/jobs requested or run.
