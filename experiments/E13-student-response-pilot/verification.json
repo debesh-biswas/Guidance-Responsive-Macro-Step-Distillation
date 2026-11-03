@@ -26,8 +26,27 @@
   },
   "review": "No Critical/Important findings after allocation replay fix",
   "full_type_checker": "not installed; annotation lint used; no new dependencies",
-  "cuda_fit_recovery_throughput": "pending approved pilot",
+  "cuda_fit_recovery_throughput": "Original pilot failed before model loading; repaired GPU execution still pending new allocation approval",
   "final_verification": {
+    "source_commit": "1d9b05e299d7240db8e20efe5d73aeeeeaede544",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/1d9b05e/report.json",
+    "sha256": "4ce1c6e064bb0622e8723492d1aff56dea1d503f345ae66fda054aea78c883a1",
+    "status": "passed",
+    "planned": 300,
+    "completed": 300,
+    "start": "2026-11-03T06:37:07.977215+00:00",
+    "end": "2026-11-03T06:39:13.190870+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "final_review": "No Critical/Important findings after final frozen-manifest binding",
+  "original_execution_verification": {
     "source_commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
     "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/91c87c8/report.json",
     "sha256": "017ee96bb0b30a66c04e1e9344d3f08b33017804c56df7ff2e1dda12334fae44",
@@ -45,5 +64,6 @@
       1
     ]
   },
-  "final_review": "No Critical/Important findings after final frozen-manifest binding"
+  "repair_review": "No Critical/Important findings; exact L40S regression and main-entry regression pass,40GB-class rejected",
+  "replacement_submitted": false
 }

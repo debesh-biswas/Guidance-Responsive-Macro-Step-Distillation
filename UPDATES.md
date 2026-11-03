@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 06:40 UTC — E13 GPU-unit repair fully verified; replacement approval pending
+
+- **Verification:** Source1d9b05e299d7240db8e20efe5d73aeeeeaede544 passed300/300 tests,zero errors/failures/skips,125.214s under exact initial/final affinity[0,1]. Eleven focused regressions/default and annotation lint/shell/diff checks pass; read-only review clean. verification.json authenticates latest full report and preserves original298-test evidence. No further source changes.
+- **Actual job:** Original8406162 used20s on L40S,scc-513 and failed the invalid47GiB guard before model/data loading or training. Original run SHA rechecked unchanged,admission ledger preserved,JOB_LOG/accounting completed. No active grmd-e13 job in scheduler; no replacement submitted.
+- **Next / authority:** Ask approval for one59min replacement allocation with expanded compatible csgpu eligibility. Total worst-case20+3540=3560GPU-seconds stays below original1GPU-hour; second allocation still requires explicit override of original one-allocation limit and a new admitted attempt root. Bulk training,confirmation,test access and automatic retry remain blocked. Keep unfinished E13 on its branch; main0618228 and sidechat-md untouched. No push or deletion.
+
 ## 2026-11-03 06:37 UTC — E13 capacity repair reviewed; final full suite next
 
 - **Fix evidence:** Exact L40S memory and main-entry regressions failed against old47GiB guard and pass with nominal48GB/visible44GiB validation. Eleven focused tests pass; default/annotation lint,shell syntax and diff checks pass. Read-only review no Critical/Important findings. No earlier experiment paths or scientific thresholds changed.
