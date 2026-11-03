@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-03 16:58 UTC — CURRENT E13 HANDOFF: attempt 3 released as job 8419482
+
+**Supersedes the 07:10 "no active job" entry below.** User approved one third 59-minute pilot attempt. Bulk training and any further allocation are NOT approved; no automatic retries.
+
+- **Work unit / branch:** DOC5-e13-attempt3-handoff (docs-only pointer). E13 code stays unmerged on `E13-student-response-pilot` in `.worktrees/E13-development` (handoff commit `d60fb01`). Executed source `958bf83b12f56e2837966d6921018f257dea33ef` is frozen in `.worktrees/E13-attempt3-958bf83`; never modify it while the job is pending/running.
+- **Live job:** **8419482**, observed `qw` after release. 1 GPU nominal ≥48GB (A40/A100/L40S/H200), queues a40/a100/l40s/h200/csgpu, omp8 × 8G = 64GiB, 4 worker cores, h_rt 3540s, mail abe dbeeby@bu.edu, private `E13_HF_HOME` set. Output `results/E13-student-response-pilot/attempt-3`. Budget prior 45s + 3540s = 3585s ≤ 1 GPU-hour.
+- **Verification:** full suite 303/303 OK (two-core guard, `.venv`); see E13 branch `UPDATES.md` / `verification.json`.
+- **Relocation fixes:** `~/.bashrc` HF cache variables now point at the new project `hf_cache` (backup `~/.bashrc.bak-before-cs599bg-relocation-20261103`); `.venv` editable metadata repointed. Remaining `cs505am` mentions are historical run records or the completed, provenance-hashed `scripts/active/run_a8_scc.sh`, kept on purpose.
+- **Next:** follow step list in the E13 branch `UPDATES.md` top entry: check `qstat`/`qacct -j 8419482`, read attempt-3 JSONs, record actuals, verify pilot success criteria, then propose measured bulk budget and ask the user.
+
 ## 2026-11-03 07:10 UTC — CURRENT E13 HANDOFF: both pilots stopped before training; no active job
 
 **This entry supersedes the queued/released descriptions below. Training has not started. No E13 job is queued or running, and no third allocation is approved.**

@@ -4,6 +4,10 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E13 approved third pilot attempt — attempt3 (pointer)
+
+|8419482|E13 third pilot attempt; pending; source 958bf83; output results/E13-student-response-pilot/attempt-3; 1GPU≥48GB/8slots/64GiB/59min; full record on E13 branch JOB_LOG|
+
 ## E13 approved replacement pilot — attempt2
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
