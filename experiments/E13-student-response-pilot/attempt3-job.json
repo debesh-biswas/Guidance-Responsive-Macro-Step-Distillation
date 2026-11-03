@@ -1,6 +1,6 @@
 {
   "job_id": "8419482",
-  "status": "released_pending",
+  "status": "pilot_completed",
   "attempt": 3,
   "replaces_job_id": "8412526",
   "commit": "958bf83b12f56e2837966d6921018f257dea33ef",
@@ -45,5 +45,12 @@
   ],
   "bulk_training_authorized": false,
   "automatic_retries": false,
-  "hold_released": true
+  "hold_released": true,
+  "start": "2026-11-03T16:51:41+00:00",
+  "end": "2026-11-03T16:54:20+00:00",
+  "host": "scc-510.scc.bu.edu",
+  "queue": "l40s",
+  "gpu": "NVIDIA L40S",
+  "runtime_seconds": 159.0,
+  "exit_status": 0
 }

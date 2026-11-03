@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-03 17:00 UTC — E13 pilot attempt 3 COMPLETED (job 8419482); bulk training awaits approval
+
+- **Run:** 8419482, L40S scc-510, scheduler 16:51:41–16:54:20 UTC (159s, exit 0, failed 0); application 137.5s, status , commit 958bf83. Peak GPU memory 11.6GB. Cumulative E13 GPU time 20+25+159 = 204s of the 3600s pilot budget.
+- **Gates (all pass):** 12 pairs (8 train/4 dev), all numeric fields finite; 20/20 diagnostic images on disk; 12/12 zero-correction checks passed; frozen 610,856,096-parameter base verified unchanged; interrupted-recovery equality passed over all model/optimizer/RNG leaves (atol 1e-4, rtol 1e-3); manifest report hash matches. Records: , , JOB_LOG; report  sha256 .
+- **Diagnostic numbers (n=4 dev, one seed; NOT a quality claim):** response MSE unguided 0.1370, identity 0.1089, scalar 0.0736, learned 0.1385, transport_oracle 0. The learned adapter did not beat even unguided on dev; dev MSE rose 0.1374→0.1385 from epoch 1→2 while train MSE barely moved (0.0955→0.0946). Expected at 8 training pairs × 2 epochs, but it is a negative early signal to report, not hide.
+- **Measured phase times:** model setup 75.8s, pair collection 14.6s for 12 pairs (~1.2s/pair with shared cached prefixes), training+recovery 1.4s, render 4.1s. Timing excludes end-to-end inference.
+- **Next:** derive the bulk budget from these measurements and ask the user before any full training. No FID/KID from n=4; confirmation/test archives stay closed. E13 branch remains unmerged until the user decides how to close or extend the pilot unit.
+
 ## 2026-11-03 16:55 UTC — E13 attempt 3 released as job 8419482; relocation leftovers fixed
 
 - **Authority:** User approved a third 59-minute pilot attempt ("ok do it") after the stopped-state summary. One allocation only; bulk training still NOT approved; no automatic retries.

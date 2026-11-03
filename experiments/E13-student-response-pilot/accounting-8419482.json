@@ -1,0 +1,17 @@
+{
+  "job_id": "8419482",
+  "project": "cs599bg",
+  "queue": "l40s",
+  "host": "scc-510.scc.bu.edu",
+  "start": "2026-11-03T16:51:41+00:00",
+  "end": "2026-11-03T16:54:20+00:00",
+  "scheduler_failed": 0,
+  "exit_status": 0,
+  "allocated_seconds": 159.0,
+  "gpu": "NVIDIA L40S",
+  "application_status": "pilot_completed",
+  "application_runtime_seconds": 137.47,
+  "application_record_sha256": "663358a28ba4c359be2d4a5a0d4280be5e7224e05d34ea5a96fe4c2a7df4d68c",
+  "report_sha256": "a40d7298c9636cad82dfa8e3da7c056f3b5833b1b44759489daacf9e5e283934",
+  "cumulative_e13_gpu_seconds": 204.0
+}
