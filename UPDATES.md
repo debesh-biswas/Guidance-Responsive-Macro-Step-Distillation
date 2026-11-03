@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 21:21 UTC — A11 merged and verified
+
+- **Merge:** 9b7be15cb868aed1324bead71839f4ea16eb7273; branch A11-e14-response-diagnosis. Main analysis code matches2de7299 and all report/JSON/code hashes match verification.json; src/tests/scripts unchanged. Full315/315 pass123.035s,exact saved-JSON reproduction,Ruff/ANN/Black passed. No new experiments/inference/jobs/archives/dependencies or frozen-policy changes.
+- **Deliverable:** analysis/A11-e14-response-diagnosis/report.md and diagnosis.json; public verification.json points at bulky source manifest/runtime verification logs. Shared frozen PixArt teacher identity clarified; current GAD+nudge is a controlled variant. Learned latentMSE improves but all placement criteria worsen versus scalar; hypotheses and recommended diagnostic/ablation sequence documented without claiming a cause. E14 remains negative.
+- **Next:** User reviews recommendations; register and budget any chosen correction diagnostic/new experiment separately before execution. No follow-up run approved. Preserve existing worktrees/branches and unrelated sidechat-md.
+
 ## 2026-11-03 21:21 UTC — A11 verified and merge ready
 
 - **Branch/code:** A11-e14-response-diagnosis, analysis pipeline2de7299. diagnosis.json/report.md regenerate exactly (--check) from6153 authenticated saved JSON inputs; source manifest hashes unchanged; zero arrays/models loaded. Public verification.json pins code/report/source/log hashes; bulky source manifest and logs in results/A11-e14-response-diagnosis/.
