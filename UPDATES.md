@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 19:40 UTC — E14 merged into main; no active job
+
+- E14-student-response-training merged by `1101b60`. Executable tree (src/tests/scripts) identical to tested commit `f5ed9c9` (311/311 suite); later commits are approval, job records and generated results only. Main matches the branch for src/tests/scripts/experiments.
+- Outcome NEGATIVE: learned adapter lowers response MSE vs scalar in all 3 replicates but places objects worse at IoU≥0.50 in all 3. Details in the 19:30 entry and `experiments/E14-student-response-training/final-report/`.
+- No job queued. Next step is the user's call: stop, or register a follow-up on why better response MSE does not translate to placement.
+
 ## 2026-11-03 19:30 UTC — E14 COMPLETED: outcome NEGATIVE (registered rule)
 
 - **Jobs:** 8420896 / 8420898 / 8420899 (replicates 0/1/2), all exit 0, all `replicate_completed`, NVIDIA L40S on scc-513 / scc-j09 / scc-506; 1162 / 1136 / 1194 s; total 3492s = 0.97 GPU-h (expected ≈2.0, ceiling 4.5). Source `536e3cc`. Zero pair errors, 512/64 pairs per replicate, 64/64 valid images for every method.
