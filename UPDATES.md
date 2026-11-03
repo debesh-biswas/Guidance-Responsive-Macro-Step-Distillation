@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 00:43 UTC — E13 pilot 8406162 audited and logged before release
+
+- **Actual request:** Submitted2026-11-03T00:39:51+00:00,still held. Exact tested source91c87c843b30a1996b1a8b7922ac03cb800c696f; job.json records immutable checkout. Live audit passes cs599bg,1GPU≥48GiB,8slots×8G=64GiB,worker4cores,1h,queuesa40/a100/l40s/h200,emailabe/notify,correct cache/approval/SHA and clean tracked execution tree. qsub validation finds suitable queues.
+- **Audit correction:** First assertion expected pool label omp; SCC rewrites this8-slot request to omp8. Corrected parser checks pool and exact8 slots; resources unchanged. Registration snapshot9e0b7aa persisted job.json before complete audit/log due orchestration continuing after the failed assertion; release was stopped and XML confirms job remains held. This entry/JOB_LOG now complete before actual release; no allocation/model work occurred.
+- **Next:** Commit verified log,release only8406162,expected15–45min after scheduling. Inspect scheduler/structured results only. Exactly one approved allocation,not bulk training or confirmation; preserve unfinished E13 branch/main/user files.
+
 ## 2026-11-03 00:39 UTC — E13 final298-test verification passed; approved pilot ready
 
 - **Verified source:** 91c87c843b30a1996b1a8b7922ac03cb800c696f passed298/298 static/synthetic tests,zero failures/errors/skips,98.683s,exact initial/final affinity[0,1]. Nine focused pinned-environment tests and tiny five-image CPU smoke pass; exact adapter115236parameters,base610856096 frozen. Final read-only manifest-binding review no Important findings. verification.json authenticates source/result hashes; no source changes after this pass.

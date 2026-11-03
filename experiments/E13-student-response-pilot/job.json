@@ -28,5 +28,18 @@
     15,
     45
   ],
-  "bulk_training_authorized": false
+  "bulk_training_authorized": false,
+  "submitted_utc": "2026-11-03T00:39:51+00:00",
+  "audit_utc": "2026-11-03T00:43:28.844466+00:00",
+  "request_audit_passed": true,
+  "email": "dbeeby@bu.edu",
+  "notification_options": "abe",
+  "notify": true,
+  "parallel_environment": "omp8",
+  "queues": [
+    "a40",
+    "a100",
+    "l40s",
+    "h200"
+  ]
 }

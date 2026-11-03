@@ -4,6 +4,14 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E13 frozen-student response adapter pilot
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8406162|Held for registration:8train/4dev,2adapter epochs,recovery,20diagnostic outputs|2026-11-03T00:39:51+00:00|1GPU≥48GiB /8CPU slots /4worker cores /64GiB RAM /1h|pending / pending|pending / pending|
+
+Expected15–45min after scheduling,unmeasured. One approved allocation only,≤1GPU-hour; no automatic retry or bulk training. Frozen execution `91c87c843b30a1996b1a8b7922ac03cb800c696f` at `/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-execution-91c87c8`. Live held request passed exact source/project/resources/queues/mail/notify audit before release; SCC pool is omp8. Email begin/end/abort dbeeby@bu.edu. Atomic per-pair/per-epoch checkpoints and immutable allocation admission; restart needs identical hashes and remaining-budget review. Only115236-parameter adapter updates;610856096-parameter TDM and teacher frozen. Four image cases are diagnostic,not a final GAD comparison or quality claim. Output `results/E13-student-response-pilot`; no background log monitoring.
+
 ## A9 local desktop execution — parent allocation 8397728
 
 | Parent job / local run | Brief description | Registered UTC | CPU limits | Start / end UTC | GPU / runtime |
