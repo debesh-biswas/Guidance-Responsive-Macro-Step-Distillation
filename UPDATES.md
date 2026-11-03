@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 21:08 UTC — A11 saved E14 diagnosis allocated
+
+- **Branch:** A11-e14-response-diagnosis from main4f969cf, isolated .worktrees/A11-development. User requests deep diagnosis and teacher clarification. analysis/A11-e14-response-diagnosis/spec.md bounds saved-only statistics, learning/placement/cost evidence and hypotheses; no new models/jobs/arrays/archives.
+- **Identity:** Both A10 teacher columns are shared frozen PixArt-XL-2-512 references; fresh E12 GAD/TDM differ only on student methods. GAD+box-nudge is a controlled variant,not the paper layout reproduction.
+- **Next:** Commit analysis boundary,implement deterministic JSON-only report generation,verify paired provenance and compute all seeds;then review findings and merge. Original E14 negative outcome remains. sidechat-md untouched.
+
 ## 2026-11-03 20:30 UTC — A10 merged and handoff complete
 
 - **Merge:** 6f3ed8bf38c5d27dff386c2db4895aca6fb02e0e, branch A10-e14-row-comparison. Main executable/test/template tree equals verified8edd069; manifest HTML/builder/template/spec hashes rechecked on main. Full315-test suite passed110.087s before merge; only evidence/handoff docs followed.
