@@ -59,6 +59,10 @@ def summarize(records: list[dict[str, Any]], requested: int) -> dict[str, Any]:
             metric: correlate([r["methods"]["normal"][metric] for r in rs], iou_changes)
             for metric in ("norm_ratio", "cosine", "box_mse", "mse")
         }
+        associations["mse_gain"] = correlate(
+            [r["methods"]["scalar"]["mse"] - r["methods"]["normal"]["mse"] for r in rs],
+            iou_changes,
+        )
         reps.append(
             dict(
                 index=i,
@@ -209,8 +213,8 @@ def render(report: dict[str, Any]) -> str:
         "",
         "## Per-replicate checks and associations",
         "",
-        "|Replicate|Cases|Max replay MSE discrepancy|Correlation(norm ratio,IoU change)|Correlation(cosine,IoU change)|",
-        "|---|---:|---:|---:|---:|",
+        "|Replicate|Cases|Max replay MSE discrepancy|Correlation(norm ratio,IoU change)|Correlation(cosine,IoU change)|Correlation(MSE gain,IoU change)|",
+        "|---|---:|---:|---:|---:|---:|",
     ]
     for r in report["replicates"]:
         lines.append(

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-03 22:04 UTC — E15 review fixes verified; CPU replay parity established
+
+- **Branch:** E15-response-mechanism-diagnostic. Real one-case smoke on337337b completed0.727s (case0.180s),CPU2cores/interop1,noGPU; replayMSE discrepancy4.85e-9,original source hashes unchanged. Full formal192-case inference remains unrun.
+- **Review/TDD:** Added paired scalar-minus-learned MSE-gain correlation; corrupted committed output now yields a preserved-artifact failure record while later cases continue. Both regression tests observed failing then fixed. Ten focused tests pass0.493s. Formal admission regenerates authenticated preflight manifest and requires exact equality; config/library/thread fingerprint binds resume.
+- **Resources:** Registered2CPUslots/16GiB/noGPU/30min/mailbea,expected~4–5min with safety from one-case throughput. scripts/active/e15_budget.py generates exact budget and rejects estimate over ceiling. No dependencies/model/gates changed.
+- **Next:** Commit reviewed code; final tiny replay smoke,generatebudget,full guarded suite;freezecheckout,heldsubmit/audit/release under explicituserauthority,recordJOB_LOG. No extraapproval needed,desktop≤5cores,tests/smoke2sequential.
+
 ## 2026-11-03 22:00 UTC — E15 diagnostic implemented; input manifest registered
 
 - **Branch:** E15-response-mechanism-diagnostic. New response_diagnostic.py, response_diagnostic_run.py, response_diagnostic_report.py; no legacy model/training paths modified. Source SHA/pointer/row/noise/config validation,normalCPUparity,three fixed input conditions,region/geometry metrics,allseed summaries,atomic JSON+NPZ cases,signal-safe25minstop and fingerprint-bound resume. Only115236-param adapters loaded.

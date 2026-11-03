@@ -230,3 +230,47 @@ class ResponseDiagnosticTests(unittest.TestCase):
         self.assertEqual(
             summary["signals"]["direction_deficit_vs_scalar"], "unavailable/undefined"
         )
+
+    def test_corrupt_resumed_case_is_reported_without_overwrite_or_blocking(
+        self,
+    ) -> None:
+        from guidance_benchmark.pixart.response_diagnostic_run import (
+            CaseStore,
+            run_cases,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = CaseStore(root, {"input_sha": "a"})
+            store.write("0/7", {"status": "complete"}, {"normal": np.ones((4, 2, 2))})
+            broken = root / "0/7.npz"
+            broken.write_bytes(b"corrupt original")
+
+            def compute(item: dict) -> tuple:
+                return {"value": 8}, {"normal": np.ones((4, 2, 2))}
+
+            result = run_cases(
+                [dict(key="0/7", id=7), dict(key="0/8", id=8)], store, compute
+            )
+            self.assertEqual([r["status"] for r in result], ["failed", "complete"])
+            self.assertEqual(broken.read_bytes(), b"corrupt original")
+            self.assertTrue((root / "0/7.resume-error.json").is_file())
+
+    def test_report_correlates_paired_mse_gain_not_just_raw_mse(self) -> None:
+        from guidance_benchmark.pixart.response_diagnostic import evaluate_case
+        from guidance_benchmark.pixart.response_diagnostic_report import summarize
+
+        z = np.ones((4, 2, 2), np.float32)
+        records = []
+        pair = dict(state=z, delta=z, response=2 * z, student449=z, unguided=z)
+        for alpha, iou in ((1.0, 0.1), (0.0, 0.4)):
+            metrics, _ = evaluate_case(
+                pair, -z, alpha, [0, 0, 256, 256], lambda s, d: 2 * d, 0.0
+            )
+            saved = dict(tdm_learned={"iou": iou}, tdm_scalar={"iou": 0.0})
+            records.append(dict(metrics, status="complete", replicate=0, saved=saved))
+        summary = summarize(records, 2)
+        self.assertAlmostEqual(
+            summary["replicates"][0]["associations"]["mse_gain"], 1.0
+        )
+        self.assertIsNone(summary["replicates"][0]["associations"]["mse"])

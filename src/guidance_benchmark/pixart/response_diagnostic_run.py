@@ -91,6 +91,8 @@ class CaseStore:
         if not ptr.exists():
             return None
         record = json.loads(ptr.read_text())
+        if not isinstance(record, dict):
+            raise ValueError("case pointer must be an object")
         if record.get("fingerprint") != self.fp or set(record.get("files", {})) != {
             ".json",
             ".npz",
@@ -125,7 +127,21 @@ def run_cases(
     for item in items:
         if stop():
             raise InterruptedError("safe stop between committed cases")
-        saved = store.read(item["key"])
+        try:
+            saved = store.read(item["key"])
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            failed = dict(
+                status="failed",
+                key=item["key"],
+                replicate=item.get("replicate"),
+                error_type=type(exc).__name__,
+                error="committed output integrity: " + str(exc),
+                recoverable=False,
+            )
+            _atomic_json(failed, store.path(item["key"], ".resume-error.json"))
+            records.append(failed)
+            LOG.error(json.dumps(dict(event="case_integrity", **failed)))
+            continue
         if saved is None:
             try:
                 value, arrays = compute(item)
@@ -512,9 +528,14 @@ def main() -> None:
         signal.signal(sig, lambda *_: stopped.__setitem__(0, True))
     deadline = time.monotonic() + 25 * 60
     try:
+        manifest = json.loads(a.manifest.read_text())
+        if a.action == "run" and preflight(a.source.resolve()) != manifest:
+            raise ValueError(
+                "registered manifest differs from authenticated E14 sources"
+            )
         result = execute(
             a.source.resolve(),
-            json.loads(a.manifest.read_text()),
+            manifest,
             a.output,
             a.action == "smoke",
             lambda: stopped[0] or time.monotonic() > deadline,
