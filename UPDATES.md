@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-11-03 17:10 UTC — E13 pilot unit merged into main
+
+- **Unit:** E13-student-response-pilot merged locally into main. Outcome: engineering pilot passed every gate (job 8419482); early n=4 diagnostic showed the learned adapter not beating scalar/identity/unguided response MSE. Merged executable tree (src/tests/scripts/configs/experiments) is identical to the branch, whose code commit 958bf83 passed the 303/303 suite; later branch commits are docs/records only, so no repeat suite.
+- **Log merge:** UPDATES.md/JOB_LOG.md conflicts resolved by union of all sections, deduplicated by exact text and ordered newest-first; main's one-line JOB_LOG attempt-3 pointer dropped as superseded by the full entry. No factual entry removed.
+- **Next:** user approved full training. Allocate E14 (formal student-state response adapter), write and commit `experiments/E14-…/spec.md` with hypothesis, protocol, metrics, decision rule and measured budget BEFORE implementation/run; then implement, test, and confirm the exact SCC request with the user before submission.
+
+## 2026-11-03 17:00 UTC — E13 pilot attempt 3 COMPLETED (job 8419482); bulk training awaits approval
+
+- **Run:** 8419482, L40S scc-510, scheduler 16:51:41–16:54:20 UTC (159s, exit 0, failed 0); application 137.5s, status `pilot_completed`, commit 958bf83. Peak GPU memory 11.6GB. Cumulative E13 GPU time 20+25+159 = 204s of the 3600s pilot budget.
+- **Gates (all pass):** 12 pairs (8 train/4 dev), all numeric fields finite; 20/20 diagnostic images on disk; 12/12 zero-correction checks passed; frozen 610,856,096-parameter base verified unchanged; interrupted-recovery equality passed over all model/optimizer/RNG leaves (atol 1e-4, rtol 1e-3); manifest report hash matches. Records: `accounting-8419482.json`, `attempt3-job.json`, JOB_LOG; report `results/E13-student-response-pilot/attempt-3/report.json` sha256 `a40d7298c9636cad82dfa8e3da7c056f3b5833b1b44759489daacf9e5e283934`.
+- **Diagnostic numbers (n=4 dev, one seed; NOT a quality claim):** response MSE unguided 0.1370, identity 0.1089, scalar 0.0736, learned 0.1385, transport_oracle 0. The learned adapter did not beat even unguided on dev; dev MSE rose 0.1374→0.1385 from epoch 1→2 while train MSE barely moved (0.0955→0.0946). Expected at 8 training pairs × 2 epochs, but it is a negative early signal to report, not hide.
+- **Measured phase times:** model setup 75.8s, pair collection 14.6s for 12 pairs (~1.2s/pair with shared cached prefixes), training+recovery 1.4s, render 4.1s. Timing excludes end-to-end inference.
+- **Next:** derive the bulk budget from these measurements and ask the user before any full training. No FID/KID from n=4; confirmation/test archives stay closed. E13 branch remains unmerged until the user decides how to close or extend the pilot unit.
+
 ## 2026-11-03 17:00 UTC — CURRENT E13 HANDOFF: pilot COMPLETED (job 8419482); no active job
 
 - Pilot `pilot_completed` in 159s on L40S scc-510, exit 0; all engineering gates passed (12 finite pairs, 20 images, zero-correction, frozen weights, recovery equality). Cumulative E13 GPU 204s.
@@ -15,6 +29,22 @@
 - **Verification:** full suite 303/303 OK (two-core guard, `.venv`); see E13 branch `UPDATES.md` / `verification.json`.
 - **Relocation fixes:** `~/.bashrc` HF cache variables now point at the new project `hf_cache` (backup `~/.bashrc.bak-before-cs599bg-relocation-20261103`); `.venv` editable metadata repointed. Remaining `cs505am` mentions are historical run records or the completed, provenance-hashed `scripts/active/run_a8_scc.sh`, kept on purpose.
 - **Next:** follow step list in the E13 branch `UPDATES.md` top entry: check `qstat`/`qacct -j 8419482`, read attempt-3 JSONs, record actuals, verify pilot success criteria, then propose measured bulk budget and ask the user.
+
+## 2026-11-03 16:55 UTC — E13 attempt 3 released as job 8419482; relocation leftovers fixed
+
+- **Authority:** User approved a third 59-minute pilot attempt ("ok do it") after the stopped-state summary. One allocation only; bulk training still NOT approved; no automatic retries.
+- **Change (commit `958bf83b12f56e2837966d6921018f257dea33ef`):** `run.py` adds `third_attempt_policy` for root `results/E13-student-response-pilot/attempt-3`. It requires `experiments/E13-student-response-pilot/attempt3-proposal.json` with status `approved_third_attempt_only`, one allocation, `bulk_training_authorized=false`, and both failed ledgers (8406162, 8412526) hash-matching their `run.json` with `failed` status. Prior 45s + 3540s ≤ 3600s. Attempt ≥2 config now takes walltime from policy. Missing proposal → PermissionError; attempt-4 → ValueError. Data, seeds, models, metrics and gates unchanged.
+- **Verification:** New test `test_third_attempt_requires_own_approval_and_both_failed_ledgers` plus updated replacement test. Full suite **303/303 OK** in 141.4s via `e8_cpu_guard.py --cores 2 --tests` under `taskset -c 0,1` with `.venv` (log `results/E13-student-response-pilot/verification/958bf83/full-suite.log`, sha256 `209c3da1…899f`). Note: `.venv-t2i` lacks matplotlib, so the full suite must use `.venv`; the pilot launcher uses `.venv-t2i` as before. Dry admission from the frozen checkout returned attempt 3 / 3540s / prior 45s. ruff/pytest not installed; no lint run.
+- **Job:** 8419482 held, `qstat -j` audited (project cs599bg, gpus=1, gpu_memory=48G, gpu_type A40|A100|L40S|H200, h_rt=3540, mem_per_core=8G × omp8, queues a40,a100,l40s,h200,csgpu, mail abe, notify, E13_HF_HOME set), then released; observed `qw`. Records: `attempt3-job.json`, `attempt3-submission-intent.json`, JOB_LOG.
+- **Relocation fixes (user request):** `~/.bashrc` lines 21–23 now point HF_HOME/HF_HUB_CACHE/TRANSFORMERS_CACHE at the new project `hf_cache` (hub at `hf_cache/hub`); backup `~/.bashrc.bak-before-cs599bg-relocation-20261103`; login shell verified. `.venv` editable `direct_url.json` metadata repointed (import path `.pth` was already correct). No other dotfile, worktree gitdir or live script points to cs505am except `scripts/active/run_a8_scc.sh` (`-P cs505am`), deliberately left because A8 is complete and `reassessment.py` hashes that script for provenance. Historical job/run records keep their original paths by design.
+- **Known gap:** attempt-2's policy check still passes in isolation; replay is blocked by its existing allocation.json bound to 8412526 (pre-existing design).
+- **Next:** Check `qstat -j 8419482` / `qacct -j 8419482`; read `results/E13-student-response-pilot/attempt-3/{run,progress,report,manifest}.json`. Record actual start/end/host/GPU/runtime/exit. Success needs `pilot_completed`, 12 finite pairs, 20 diagnostic images, unchanged frozen weights, zero-correction/upstream consistency and interrupted-recovery equality. Then measured bulk budget proposal → ask user. On failure: preserve, diagnose, no resubmission without new approval.
+
+## 2026-11-03 07:15 UTC — E13 cache fix verified302/302; no active run
+
+- **Verified source:** 97402a6e8cb16fb09d141fbd4ae598803b95a231 passed302/302 tests,zero failures/errors/skips,122.564s at exact initial/final affinity[0,1]. Thirteen focused pinned tests,offline full cache/hash preflight and memory-mapped final TDM checkpoint metadata pass. Cache hashes equal originalE12; no model construction or inference locally. Read-only review clean; user profiles/other projects unchanged.
+- **Current result:**8406162failedGPUunitguard after20s;8412526passedGPUguard thenfailedoldcacheprofile override after25s. Both failed before model loading/training. Both originalrun SHA checks pass and ledgers intact. No pilot adapter/images, no active E13 job, no third allocation approved. Bulk remains blocked.
+- **Required continuation:** Use latestE13branch,not oldfrozen91c/e86checkouts. Futurejob mustpassE13_HF_HOME=newrepo/hf_cache,which launcher restores after login. A third attempt requires explicit approval,separateattempt3admission/root and remainingbudget registration; currentCLI onlyadmits initial/attempt2 and both consumed. Do not copy/resubmit oldcommand or deleteledgers. RootmainUPDATES/JOB_LOG handoff being refreshed at user's explicitrequest; E13source remains unmerged.
 
 ## 2026-11-03 07:10 UTC — CURRENT E13 HANDOFF: both pilots stopped before training; no active job
 
@@ -40,6 +70,19 @@
 - **Tool filesystem:** The tool sandbox still names the old cs505am writable root. Writes at this relocated repository may require `require_escalated`; the project work is already user-authorized. Keep the real repository here; do not copy work back to the inaccessible old path.
 - **Documentation integration / verified:** Latest docs-only handoff merged by `37687fa28b1e7e36eb9ef4c2767e325e02cdcb58` (earlier pointer merge `56ecca60bc61a9bca9260b8e31fb9647f9c79a2a`). Root handoff/job-log files match the reviewed DOC4 branch; executable tree remains byte-identical to main base0618228,so no new numerical suite was needed for docs. E13 repair independently passed302 tests. Required referenced worktree/report/accounting paths checked; no active E13 job or third submission. Unfinished E13 code stays out of main. Resolve future log-only merge conflicts by preserving/deduplicating factual job and approval entries.
 
+## 2026-11-03 07:09 UTC — E13 login-cache repair reviewed and offline preflight passed
+
+- **Verification:**13 focusedtests pass1.933s; stale-profile launcher regression fails before fix and passes after. Read-only review clean; lint/shell checks pass. Full offline asset preflight on relocated cache passes,all frozen E12 model hashes identical. Exact finalTDM9601 checkpoint SHA/pointer/step2000 validated via CPU memory-mapped metadata,not model construction/inference; compact relocation-preflight.json authenticates runtime reports.
+- **Fix scope:** E13_HF_HOME is a required job-private variable restored into genericHF_HOME/HF_HUB_CACHE AFTER login/module initialization. Runtime logs/validates resolved cache before access. User .bashrc/other projects untouched. Future qsub must passE13_HF_HOME=newrepo/hf_cache; copying previous genericHF_HOME environment is insufficient.
+- **Current state / next:** Both8406162(20s) and8412526(25s) failed before model loading/training;45GPU-seconds total. No active E13 job,no trainedadapter or generatedpilot images. Commit repair/full302-test verification,then update rootmainUPDATES with exactfailedstate,sourcebranch and next steps. No third allocation approved; never delete either admission ledger or resubmit attempt2. Any further attempt needs explicit budget/admission approval and separateattempt3root.
+
+## 2026-11-03 07:04 UTC — E13 replacement failed cache preflight; job-local repair in progress
+
+- **Actual state:**8412526 started2026-11-03T06:53:12+00:00 onscc-506.scc.bu.eduL40S,ended2026-11-03T06:53:37+00:00,allocated25s,exit1,schedulerfailed0. Passed repaired GPU check,then failed assets.preflight before model loading/training. No E13 job active and no pilot adapter/images. Original20s+replacement25s=45s allocated; both records/ledgers preserved.
+- **Root cause:** User .bashrc lines21–22 unconditionally reset genericHF_HOME/HF_HUB_CACHE to inaccessible oldcs505am path during login,overriding qsubHF_HOME. Confirmed traceback plus profile exports. New cache files exist and full offline preflight passes. No user profile or other-project settings changed.
+- **Repair:** Job-privateE13_HF_HOME now restores generic variables after shell/module startup; runtime validates/logs actual/private paths before assets. Launcher regression reproducedoldpath then passes;13 focusedtests pass and read-only review clean. Preflight/checkpointmetadata validation and final full suite underway. Future requests must passE13_HF_HOME=newrepo/hf_cache,not rely on genericHF_HOME surviving login.
+- **Next / authority:** Finish verification,commit repair,update exact rootmainUPDATES with failed currentstate and precise takeoversteps. No third allocation or bulk run approved; do not auto retry or delete either admission ledger. Separate attempt3/admission and explicit budget approval would be required for further GPU work.
+
 ## 2026-11-03 06:54 UTC — ACTIVE E13 HANDOFF: replacement8412526 released; start here
 
 - **Current task / authority:** User approved exploratory frozen-student response-adapter pilot and,after its infrastructure failure,ONE59-minute replacement. Do not ask again to run the already-released replacement. Bulk training and any third allocation are NOT approved. This top entry supersedes older “approval pending” proposal entries below.
@@ -60,6 +103,89 @@
 
 - **Desktop limits:** Current desktop has8allocatedcores,user explicitly permits up to4 for analysis; all helper commands one-core. Verification/smoke stays sequential≤2cores,explicit BLAS/OpenMP limits and PyTorchinterop1; no overlapping test/smoke processes. GPU pilot worker4 is already affinity-capped. No training on desktop.
 - **Root-handoff work unit:** DOC4-e13-active-handoff frommain06182281b18bd5da70ec3149f74026e07bd31ccf,documentation-only pointer requested explicitly by user while E13 remains unfinished. This is a narrow exception to serial work-unit ordering so the exact requested root file is useful to another agent; NO unfinished E13 code or scientific result is merged by this docs update.
+
+## 2026-11-03 06:52 UTC — E13 replacement8412526 released
+
+- **State:** Actual8412526 released after audited registration; schedulerstateqw. Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a; outputresults/E13-student-response-pilot/attempt-2. job record/JOB_LOG updated. No additionaljob submitted.
+- **Handoff next:** Inspect qstat for8412526 and saved attempt-2run/progress/report/manifestJSON,not logs. Finish jobaccounting and all pilotfit/recovery checks before proposing bulkbudget. Keep E13 onitsbranch while pending; no merge,thirdallocation,bulk,confirmation/testaccess,push or deletion. User requests root-main UPDATES handoff; add a documentation-only pointer there preserving this unfinished branch.
+
+## 2026-11-03 06:52 UTC — E13 replacement8412526 audited and logged before release
+
+- **Actual request:**8412526 submitted2026-11-03T06:51:03+00:00,held pending this registration commit. Exact tested executione86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a in/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e. Audit passes cs599bg/1GPU nominal48GB/testedGPUfilter/8slots/64GiB/59min/worker4,expandedcsgpu+publicqueues,emailabe/notify and exactattempt-2 root. All301 tests pass; sourceunchanged.
+- **Next:** Release only8412526 aftercommit; no more submission or approval needed. Then check scheduler/structured results,complete actualstart/end/GPU/runtime. Pilot only,no bulk,no thirdallocation,no confirmation/test access. Originalfailed8406162records preserved.
+
+## 2026-11-03 06:50 UTC — E13 replacement301-test verification passed; ready to submit
+
+- **Verified execution:** Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a passed301/301 tests,zero failures/errors/skips,112.869s,exact initial/final affinity[0,1]. Twelve focused pinned tests pass; lint/annotation/format/shell checks and read-only review clean. No source changes after full pass.
+- **Ready / authority:** Approved one59min replacement,exactattempt-2 root,original failed run preserved/authenticated,combined20+3540<3600GPU-seconds. Broader cs599bg-accessiblecsgpu plus publicqueues with compatibleGPUfilter,1GPU nominal48GB/8slots/64GiB/worker4/emailabe. No bulk or further retry.
+- **Next:** Freeze passingSHA,one held submission,audit and commit actualjob/log before release. No further confirmation needed for the already-approved replacement. Record queued/running state and expected15–45min after scheduling.
+
+## 2026-11-03 06:47 UTC — E13 approved replacement admission reviewed
+
+- **Implementation:** Exactattempt-2 root allowed only under approved plan and authenticated original failed-run hash/accounting. Checks3540s replacement plus20s original≤3600s; one-job/commit admission retained perroot and original ledger untouched. Metadata/config reflect actual59min request; launcher requires exactroot. Approval/accounting enter source fingerprint; scientific protocol unchanged.
+- **Verification / review:** Twelve focused tests pass1.829s,including replacement approval/root/budget/tamper/replay guards. Default/annotation lint,formatting and shell checks pass. Read-only final review no Critical/Important findings. GPUunit regression still accepts recordedL40S and rejects smallerclass. No job submitted yet.
+- **Next:** Commit source,full301-test suite sequentially at two cores,freeze exactpassingSHA,validate expanded compatiblequeues and one held replacement,log/auditresources before release. No more permission needed; user explicitly approved. Bulk and any third allocation remain blocked.
+
+## 2026-11-03 06:43 UTC — E13 replacement explicitly approved and registered
+
+- **Authority:** User yes approves one59-minute replacement,broader compatible queues and preserved first-attempt records. replacement-proposal.json status now approved_replacement_only; spec amended prospectively before replacement implementation/run. Original20s+new3540s≤3600GPU-seconds; no further allocation or bulk training.
+- **Implementation next:** Add exact approved attempt-2 root admission,authenticate original failed run/accounting,per-attempt3540s budget and actual resource metadata. Preserve existing first-run ledger and all scientific settings. Test guards/recovery paths,full sequential two-core suite,review,freeze then submit one held audited replacement/log before release. No further permission needed for this approved attempt.
+
+## 2026-11-03 06:40 UTC — E13 GPU-unit repair fully verified; replacement approval pending
+
+- **Verification:** Source1d9b05e299d7240db8e20efe5d73aeeeeaede544 passed300/300 tests,zero errors/failures/skips,125.214s under exact initial/final affinity[0,1]. Eleven focused regressions/default and annotation lint/shell/diff checks pass; read-only review clean. verification.json authenticates latest full report and preserves original298-test evidence. No further source changes.
+- **Actual job:** Original8406162 used20s on L40S,scc-513 and failed the invalid47GiB guard before model/data loading or training. Original run SHA rechecked unchanged,admission ledger preserved,JOB_LOG/accounting completed. No active grmd-e13 job in scheduler; no replacement submitted.
+- **Next / authority:** Ask approval for one59min replacement allocation with expanded compatible csgpu eligibility. Total worst-case20+3540=3560GPU-seconds stays below original1GPU-hour; second allocation still requires explicit override of original one-allocation limit and a new admitted attempt root. Bulk training,confirmation,test access and automatic retry remain blocked. Keep unfinished E13 on its branch; main0618228 and sidechat-md untouched. No push or deletion.
+
+## 2026-11-03 06:37 UTC — E13 capacity repair reviewed; final full suite next
+
+- **Fix evidence:** Exact L40S memory and main-entry regressions failed against old47GiB guard and pass with nominal48GB/visible44GiB validation. Eleven focused tests pass; default/annotation lint,shell syntax and diff checks pass. Read-only review no Critical/Important findings. No earlier experiment paths or scientific thresholds changed.
+- **Records / request:** Accounting8406162 verified20s on L40S,schedulerfailed0/exit1. Original run/admission retained and hashed,JOB_LOG completed. Broader compatible csgpu request validated without submission; unsupported GPU types excluded. budget.json now marks original allocation consumed; replacement remains explicitly unapproved.
+- **Next:** Commit repair,run full300-test supported suite sequentially at two cores,save hashes and report concise diagnosis. No GPU job,ledger deletion or bulk training. Ask for one59min replacement only after verification because original one-allocation approval is exhausted; keep E13 unfinished on its branch.
+
+## 2026-11-03 06:35 UTC — E13 scheduling audit found pre-training GPU-unit failure
+
+- **Actual outcome:** Job8406162 started2026-11-03T06:20:12+00:00 onscc-513.scc.bu.edu(NVIDIA L40S),ended2026-11-03T06:20:32+00:00,allocated20s,exit1,schedulerfailed0. Submission-to-start20421s includes initial hold. App failed0.189s after metadata start,before execute(),weights/data loading or training. Accounting and original run SHA saved; JOB_LOG/job.json completed. No trained adapter or generated pilot images.
+- **Root cause / fix:** Runtime demanded47GiB(50.47GB),but valid nominal48GB L40S reports47695921152bytes(44.4203GiB). Visible floor corrected to44GiB with unchanged scheduler48G request;40GB-class still excluded and64GiB hostRAM preserved. Both actual-memory/pilot-body regressions observed fail then pass;11 focused tests pass1.855s. No scientific gate/model/split changes.
+- **Scheduling:** Four public queues excluded accessible csgpu compatible hardware. FreeCPU slots did not imply freeGPUs; scheduler reasons disabled,so cannot attribute entire wait to one restriction. Broader csgpu request with tested GPU-type filter validates(qsub -w v),no submission. Unknown Blackwell/rp6k compatibility not assumed.
+- **Boundary / next:** One-allocation approval consumed; original admission/run preserved. replacement-proposal.json proposes one59min attempt in a separate root:20+3540=3560GPU-seconds<1GPU-hour,but second allocation needs explicit approval/admission amendment. Finish full repair verification/review,commit,then ask. No new job or bulk training. Operational accounting parser initially tripped on padded qacct fields; whitespace normalized and values verified.
+
+## 2026-11-03 00:44 UTC — E13 pilot8406162 released and queued
+
+- **Actual state:** Released after complete audited log commit453c631; qstat confirms queued(qw),8slots,no host/start yet. job.json and JOB_LOG updated. Expected15–45min after start,1h hard limit,1GPU≥48GiB/64GiBRAM/worker4cores,emailabe. No other jobs canceled/submitted; exactly one approved pilot.
+- **Verified / unverified:** Exact frozen execution91c87c843b30a1996b1a8b7922ac03cb800c696f passed298tests; source unchanged. Tiny smoke/recovery and annotation manifests verified; actual real-checkpoint/cache load,CUDAfit,recovery,images and throughput pending,not claimedcomplete. Teacher/basefrozen; only115236adapterparameters train.
+- **Next:** Inspect scheduler and structured E13 run/progress/report JSONs without logs. Complete actual GPU/start/end/runtime/JOB_LOG and assess all pilot checks before proposing measured bulk budget. No automatic retry or bulk training,no confirmation/test access. E13 remains unfinished on E13-student-response-pilot in .worktrees/E13-development; main0618228/user sidechat-md remain untouched. Preserve branches/checkouts and do not merge unfinished work.
+
+## 2026-11-03 00:43 UTC — E13 pilot 8406162 audited and logged before release
+
+- **Actual request:** Submitted2026-11-03T00:39:51+00:00,still held. Exact tested source91c87c843b30a1996b1a8b7922ac03cb800c696f; job.json records immutable checkout. Live audit passes cs599bg,1GPU≥48GiB,8slots×8G=64GiB,worker4cores,1h,queuesa40/a100/l40s/h200,emailabe/notify,correct cache/approval/SHA and clean tracked execution tree. qsub validation finds suitable queues.
+- **Audit correction:** First assertion expected pool label omp; SCC rewrites this8-slot request to omp8. Corrected parser checks pool and exact8 slots; resources unchanged. Registration snapshot9e0b7aa persisted job.json before complete audit/log due orchestration continuing after the failed assertion; release was stopped and XML confirms job remains held. This entry/JOB_LOG now complete before actual release; no allocation/model work occurred.
+- **Next:** Commit verified log,release only8406162,expected15–45min after scheduling. Inspect scheduler/structured results only. Exactly one approved allocation,not bulk training or confirmation; preserve unfinished E13 branch/main/user files.
+
+## 2026-11-03 00:39 UTC — E13 final298-test verification passed; approved pilot ready
+
+- **Verified source:** 91c87c843b30a1996b1a8b7922ac03cb800c696f passed298/298 static/synthetic tests,zero failures/errors/skips,98.683s,exact initial/final affinity[0,1]. Nine focused pinned-environment tests and tiny five-image CPU smoke pass; exact adapter115236parameters,base610856096 frozen. Final read-only manifest-binding review no Important findings. verification.json authenticates source/result hashes; no source changes after this pass.
+- **Authorization / release:** User-approved decision0004 permits exactly one≤1GPU-hour pilot,not bulk. budget.json copies reviewed DOC3 reference/proposal with pilot approval only. All fresh row hashes frozen before model calls. Real checkpoint/cache loading,CUDA fit,recovery/throughput remain for the pilot,not claimed locally.
+- **Next:** Freeze exact tested SHA in detached execution checkout,validate one SCCrequest cs599bg/1GPU≥48GiB/8slots/64GiB/1h/worker4/emailabe,submitheld,audit exactsource/resources and record actualJOB_LOG before release. No new permission required for this approved pilot; no automatic retries or bulk submissions. Keep E13 unfinished on its branch until results; main still0618228,unrelated sidechat-md untouched.
+
+## 2026-11-03 00:35 UTC — E13 full suite and tiny smoke pass; fresh rows frozen
+
+- **Verification:** Source5dd90d4 passed297/297 tests,zero errors/failures/skips,104.455s,exact initial/final affinity[0,1]. Standalone one-core CPU smoke passed,two epochs,recovery and all5 synthetic images; exact formal adapter count115236. verification.json authenticates both runtime reports. No real model or checkpoint tensor loaded locally.
+- **Data:** Original annotation hashes match; reconstructed E11 train512 SHA matches; fresh dev64 at1216:1280 frozen in prompt-manifest.json,first8/4 IDs fixed. Explicit runtime manifest equality/source fingerprint now binds these committed row hashes before model access. No sealed files opened. Nine focused tests pass after final binding; full suite repeat next because source guard changed.
+- **Review / next:** Prior final review clean after one-allocation safeguard. No old experiment source changed. Commit final row binding/artifacts,repeat full supported suite sequentially at two cores,then freeze/audit exactSHA and submit one held pilot; record JOB_LOG/actualID before release. Pilot expected15–45min,one-hour hard ceiling; bulk training still not released.
+
+## 2026-11-03 00:28 UTC — E13 pilot implementation reviewed; full verification next
+
+- **Registered first:** Spec f0f32de before implementation/model calls. New isolated pixart/student_response modules for pure four-step continuation, teacher-difference targets, annotation-only fresh rows, authenticated E12 final checkpoint, per-pair/epoch caches, training/recovery, diagnostic rendering and single-allocation CLI. run_e13_scc.sh requests1GPU/48GiB,8slots/64GiB/1h,worker4cores,emailabe/offline.
+- **Focused verification:** Eight synthetic tests pass1.680s at one core, including exact pinned upstream step equivalence, correct teacher subtraction/first input, scalar input boundaries, checkpoint resume/mismatch/corruption, fresh partition/seed namespace, terminal GPU-precondition metadata, and five-image end-to-end fixture. Default/annotation lint and shell syntax pass. Old E1–E12 execution paths/specs unchanged.
+- **Review:** Important replay/provenance issue fixed with immutable admission before metadata overwrite, rejection of another allocation/source, attempt preservation and original deadline; new regression observed red then green. Separate phase timings/peak aggregation fixed. Re-review no Critical/Important findings. No real model/weight loading, generation or training yet.
+- **Next:** Commit source, run full supported suite sequentially at two cores, run standalone tiny CPU smoke and freeze row manifest, verify all results/source hashes. Then freeze exact execution SHA,submit only one initially held approved pilot,audit request/logID before release. No bulk training or automatic retries; actual CUDA fit/recovery still unverified until the pilot.
+
+## 2026-11-03 00:11 UTC — E13 student-state adapter pilot registered
+
+- **Allocation / authority:** NextE13-student-response-pilot from clean main0618228 in isolated .worktrees/E13-development. User explicitly approves DOC3's exploratory exception and≤1GPU-hour pilot with “ok.” Decision0004/proposal add prospective pilot-only exception; E11 remains failed,confirmation closed.
+- **Registered protocol:** experiments/E13-student-response-pilot/spec.md/config.json committed before implementation or model calls. First8 E11 training rows,first4 fresh dev rows1216:1280,teacher-difference target on frozenTDM9601states,adapter9703,two epochs,five diagnostic outputs,real interrupted recovery. No bulk stage/GAD-comparison outcome or FID/KID from n4.
+- **Budget / next:** One SCC≥48GiBGPU/8slots/64GiB/1h,worker4cores,15–45min unmeasured,emailabe. Implement isolated adapters/checkpoints/tests after this commit; tiny CPU smoke/full suite sequential≤2cores,review/freeze,held submission/resource audit/JOB_LOG before release. No dependencies/downloads/old-path edits/protected archives.
 
 ## 2026-11-03 00:04 UTC — DOC3 merged; exploratory training approval pending
 
@@ -361,12 +487,6 @@
 - **Registration:** New E12-only detector-output recorder; exact saved confidence>=0.30 boxes/scores/labels,target label. Separate relaxed IoU and center rates plus continuous max IoU; original csr still frozen0.50. All failures retained,Wilson intervals,per-seed/sample mean-std. No retroactive E10/E11 outcome change.
 - **Distribution scope:** Reuse frozen torchvision Inception features and existing independent-noise teacher reference. FP64 low-rank Frechet distance labeled fid_teacher_reference,raw KID plus calibrated excess. Descriptive teacher-relative quality,not standard real-image FID or individual-image realism proof; no new reference dataset/model/dependency. Original quality gates/training/splits unchanged.
 - **Next:** Tests-first implementation and full sequential2core verification/fresh review; then new clean immutable checkout,held19-slot replacement,live resource/dependency audit,metadata commit and release. No models or new jobs run yet; old attempt remains canceled.
-
-## 2026-10-23 — E12 scheduling verification provenance clarified
-
-- **Branch / commit:** E12-pixart-student-baselines after707f023. An additional digest check against original pre-presentation verification failed on historical E11 viewer artifacts,which earlier presentation commits intentionally updated. This was a comparison-baseline mismatch,not a new executable change.
-- **Verification:** Every file in that earlier frozen manifest now byte-compared with scheduling preregistration863f631; all match. scheduling-verification.json records checked count and pre-existing presentation differences. Default lint/format,shell syntax and diff checks pass;231-test suite and CPU smoke evidence unchanged. No jobs submitted; requested metric clarification still pending.
-- **Next:** Settle metric amendment,then register/test it before replacement submission. No protected data,model runs,push or unrelated edits.
 
 ## 2026-10-23 05:19 UTC — E12 scheduling repair verified; metric clarification pending
 
@@ -748,6 +868,126 @@
 - **Verification:** Final source snapshot unchanged through sequential two-core guard suite: **138 passed in 101.065s**, including nine M2 tests and all129 existing tests. Ruff lint/format, explicit annotation presence (ANN001/201/202), compileall, three shell syntax checks and diff check pass. Full optional ANN401 flags the intentionally dynamic upstream adapter signatures; no full mypy/pyright installed or claimed. `verification.json` records commands/hashes/versions; synthetic CPU two-model optimizer/RNG recovery and checkpoint interruption/integrity/mismatch, deterministic split/leak/idempotency, fallback order, grid rendering, schedules and instrumentation covered. All core/disk/legacy source/tests/job scripts byte-identical to main238afd2.
 - **Limits / exact next step:** GPU memory, iteration latency, CUDA FP16 resume, actual OOM fallbacks, node-driver compatibility and real image pipeline remain unverified. CUDA module user-selected/TBD; no module invented. Estimate20–45min after job starts, about0.33–0.75 GPU-h including unmeasured overhead, not a measurement; request one>=48GB GPU/eight cores/12h, begin/end/abort email dbeeby@bu.edu. Task Part4 explicitly says STOP before user submits. Commit/push this branch, present exact command from M2 README, obtain user job ID/log, then update JOB_LOG/actuals and finish/merge M2 before E10. No job ID or result fabricated.
 
+## 2026-10-15 11:38 EDT — E9 submitted; register then release
+
+- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; spec `b9d6789`, tested implementation `36c3227`. User explicitly authorized fifty more epochs, both families100→150.
+- **Job / resources:** SCC accepted held `8131672` at11:38:33EDT. qstat confirms1GPU>=16GB,8cores/32GB/43200s, emailabe to configured address. JOB_LOG records submit time, checkpoint/report paths, estimate and pending actual GPU/start/end/runtime. No duplicate training job was present.
+- **Verification / limits:** Parent-only guarded preflight passes all artifact/source hashes and confirms optimizer/global39100, next101, one CUDA RNG state for both.124-test/tiny-smoke/lint evidence applies to unchanged execution code; only registration docs change. No formal training while held; real confirmation/test access remains unauthorized. Estimated2–4h after scheduling from saved E8 timings; outcome and CUDA continuation pending.
+- **Next:** Commit/push registration, verify clean tree, release8131672 and check initial scheduler state once; no continuous logs/monitoring. Keep branch/source stable while running. At user's next check-in record progress or actual completion/GPU/runtime, and report all outcomes without changing gates.
+
+## 2026-10-15 02:27 EDT — E8 submitted held; approved twelve-hour budget
+
+- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; tested implementation `6db2ae1`, preregistration `ddafee1`.
+- **Authorization / job:** User explicitly approved submission and emphasized restartability, then requested the available twelve-hour window. SCC accepted held job `8118391` at 02:23:41 EDT; no training started during registration.
+- **Resource correction:** Original four-hour cap was a planning choice, not SCC's maximum. Official BU docs list default12h/sharedGPU48h; live `academic-gpu` queue has `h_rt=48:00:00` and includes `cs505am`. Update E8 script, pre-run compute spec, README and recorded walltime metadata to12h. An initial partial qalter replaced resource fields; restored the complete list while held. Final qstat verifies `hqw`, oneGPU>=16GB/eightcores/32GBRAM/43200s and email `abe`. No science/config/evaluator/gate changes.
+- **Files / verification:** JOB_LOG and UPDATES, `scripts/run_e8_scc.sh`, E8 spec/README, metadata-only walltime constant in `capacity_experiment.py`. Existing119-test record and all protected pre-E8 paths verified; restart tests already cover both families' optimizer/EMA/dropout/global/loader/noise RNG and mismatch/corruption rejection. Resource-only follow-up passes Ruff check/format, compile, shell syntax and diff checks; no additional training/sampling smoke repeated. Earlier generated smoke evidence retains its source hashes/historical four-hour note rather than being rewritten.
+- **Persistence / limits:** Atomic bounded epoch checkpoints and completed-unit caches; same-script resubmission validates inputs/config/source/spec and resumes. Queue `rerun=FALSE`: this is application-level restartability, not automatic scheduler relaunch. At most unfinished epoch/unit repeats. CUDA batch128 footprint and runtime remain unmeasured; future check-in uses actual progress. Real confirmation/test access remains unauthorized; default stops before confirmation.
+- **Next:** Commit/push registration/resource adjustment, release held8118391 from a clean worktree, verify initial queue state and stop monitoring. Record actual GPU/timing/results only at user-requested check-ins; leave E8 branch open.
+
+## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
+- **Summary:** Job `8101277` completed with registered outcome `development_no_eligible_duration_guidance`. Both teachers completed 100 epochs and every exact EMA snapshot/unguided seed evaluation. Quality improves with duration, but all six snapshots fail the unchanged quality floor; every guidance grid prospectively skipped and no eligible selection. Generated all-family/all-epoch metrics and seed variance in `experiments/E7-mnist-longer-training/summary.md`; full paired changes in the JSON report.
+- **Files:** Generated summary and SHA-256 artifact manifest, `JOB_LOG.md` actual start/end/GPU/runtime, research-plan negative result and next diagnosis. Frozen execution code/spec/config unchanged; bulky outputs and all checkpoint/recovery files remain ignored with recorded hashes.
+- **Provenance / completeness:** Clean executed `2d54202`; Tesla V100-SXM2-16GB on `scc-203.scc.bu.edu`, start/end 15:41:30/16:07:50 EDT, 1,580 seconds (26m20s), `failed=0`, `exit_status=0`. Verified source hashes, both 100-epoch histories, six snapshot hashes, all 18 arm-seed JSON/NPZ hashes and frozen classifier/threshold references. Selections are null; no confirmation artifacts exist. Formal run never opened confirmation; official/disk tests untouched.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-complete-mpl .venv/bin/python -m unittest discover -s tests` — 105 passed (78.825s). Compile/shell/diff checks passed; scheduler accounting matches saved clean context. Remote main `99fee6d`, experiment `2d54202` verified. Recording results used only existing text/JSON/hash reads; no new model calls or formal jobs.
+- **Decision / limits:** Duration helps these measured proxies but does not clear the registered handoff. Do not extrapolate improvement into guaranteed success or treat generation-seed variance as training replication. Preserve E6/E7 negative results and quality thresholds. Diagnose saved rejection components/images and training histories before registering an architecture/objective/sampler repair; no response training or automatic new submission.
+- **Commit / merge:** Result record `67f4e71`, merge `7a7d6fe`. Main is clean and identical to the full-suite-tested experiment tree; diff checks passed. This branch follow-up records the verified merge reference and fast-forwards main.
+- **Next step:** Diagnose existing saved outputs/histories under a separately registered bounded work unit before selecting a further teacher repair. Await user's direction; no new job submitted.
+
+## 2026-10-14 15:38 EDT — E7 submitted; registration before release
+
+- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
+- **Summary:** SCC accepted held job `8101277` (`grmd-e7`) from clean pushed implementation `3f53cd4`, under the user's approval for the longer teacher study. Preregistered spec `40e392f`; E6/A5 evidence and gates unchanged.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, estimated 20--60min after scheduling. Epoch recovery and begin/end/abort email to the configured address.
+- **Verification:** Full 105-test suite passed; final five E7 tests, compile/shell syntax/diff checks passed. Scheduler confirms project/cwd, GPU/memory/eight slots/14400-second ceiling and `mail_options=abe`. Submission timestamp verified in America/New_York. Tree clean at submission; no formal metrics yet.
+- **Next step:** Commit/push registration, release hold and verify initial queue state. Keep branch open while running and await user-requested check-in; then record actual GPU/runtime and all generated outcomes before merging. No automatic response experiment.
+
+## 2026-10-14 11:46 EDT — A5 completed and merged
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary:** Job `8089809` completed successfully with registered outcome `real_proxy_lower_bound_meets_gate`. Generated `analysis/A5-mnist-quality-proxy-audit/summary.md` records real membership/bounds and every saved arm's component rates/variance. The real-data baseline supports the quality floor; generated-image rejection remains substantial under both confidence and pixel-membership proxies.
+- **Files:** Generated summary and artifact manifest, `JOB_LOG.md` actuals, research-plan next teacher-quality study. Frozen spec and execution code unchanged; report and figure remain ignored with SHA-256 references in manifest.
+- **Provenance / completeness:** Clean executed `1a25e12`, 5,000 real development images and all 78 saved E6 units. NVIDIA Tesla V100-PCIE-16GB on `scc-q26.scc.bu.edu`; start/end 11:35:57/11:36:36 EDT, 39 seconds, `failed=0`, `exit_status=0`. No learned-model calls, sampling, training, confirmation/test reads or threshold changes.
+- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-a5-complete-mpl .venv/bin/python -m unittest discover -s tests` — 100 passed. Compile/shell syntax/diff checks passed. Accounting agrees with saved clean context. Remote main `624bf5c`, branch `1a25e12` verified.
+- **Decision / limits:** Follow the preregistered positive-real-baseline interpretation: register a teacher-quality study with frozen classifiers/proxies and development-only selection before more response learning. Real joint quality is a conservative bound, not a measured confidence conjunction or a perceptual validity guarantee. E6 remains failed.
+- **Commit / merge:** Results `849f178`, merge `2f3d560`; clean merged tree/diff verification and identical tested execution tree. This branch follow-up records the merge reference and fast-forwards main. Presentation branch remains separate.
+- **Next step:** Specify the bounded teacher-quality study (training duration and/or sampler accuracy) before any new training or generation. No new job submitted during this check.
+
+## 2026-10-14 11:30 EDT — A5 submitted; registration before release
+
+- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
+- **Summary:** SCC accepted held job `8089809` (`grmd-a5`) from clean pushed implementation `acf7319`, following the user's `next` request. E6 negative results are merged; no new training or sampling submitted.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/four cores/16 GB host RAM, 15min cap, expected 1--3min. Per-batch recovery and configured begin/end/abort email.
+- **Verification / limits:** Full 100-test suite and final four audit tests passed; compile/shell/diff checks passed. Scheduler confirms project/cwd, GPU/memory/four slots/900-second cap and `mail_options=abe`. Clean source before held submission. No actual A5 evidence yet; preserve E6's negative result.
+- **Next step:** Commit/push registration, release/verify initial queue state, and await the user's requested check-in. Leave A5 branch open until complete generated audit evidence is recorded and merged.
+
+## 2026-10-13 17:44 EDT — E6 submitted; metadata registration
+
+- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
+- **Summary:** Submitted held job `8070857` (`grmd-e6`) via SCC login node from clean, pushed implementation `084de5a`, under the user's `ok do all` authorization. A4 is completed/merged; no other formal run submitted in this turn.
+- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`. One >=16 GB GPU, eight CPU cores, 32 GB host memory, 4h ceiling, provisional 20--90min runtime; configured begin/end/abort email and epoch/unit recovery.
+- **Verification:** Full suite 96 passed; compile/shell syntax/diff checks passed. Only the two official MNIST training resources downloaded; source checksums verified, separate fixed partition archives prepared. Scheduler verifies project/cwd, GPU/memory/8 slots/14400-second ceiling and `mail_options=abe`. Source clean before submission; held while job ID metadata is committed.
+- **Limits / next:** No formal E6 metrics yet. Commit/push registration, release hold, verify initial queue state, then await requested check-in. Leave branch open until complete results are recorded and reviewed against the frozen calibration gates; no automatic response run.
+
+## 2026-10-13 16:01 EDT — Completed and merged
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Job `7999572` completed Oct 9 with `failed=0`, `exit_status=0`. All three preregistered conditions pass. Selection was lambda 1.0, epoch 20. Full generated metrics and seed variance are committed in `experiments/E5-window-response/summary.md`, including the weak absolute learned validity and large oracle gap.
+- **Files:** Generated summary and small artifact manifest under `experiments/E5-window-response/`; `JOB_LOG.md` completion actuals; `docs/RESEARCH_PLAN.md` E5 result and next recommendation. Frozen specification and execution code are unchanged.
+- **Provenance / completeness:** Clean executed commit `8afa394`; all four weights have 20-epoch histories, training cache count 10,000 and development count 200. Confirmation seeds 83/89/97 and fresh target seed 9909 match registration. Start/end Oct 9 18:47:01/18:50:44 EDT, 223 seconds, `scc-201.scc.bu.edu`, one Tesla V100-SXM2-16GB. Original 2--9h estimate was substantially too high; measured completion is verified by accounting and the full report, not inferred from partial progress.
+- **Verification:** Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-completion-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Compile, shell syntax and diff checks passed. Accounting confirms successful exit; saved report confirms clean provenance and registered conditions. Report/model SHA-256 values recorded in artifact manifest. Remote main remains `f6885a5`; E5 remote matches local pre-results `8afa394`.
+- **Decision / limits:** E5's formal relative gate passes and permits separate approximate-state registration. Learned validity remains far below the full-window oracle, while scalar validity is also low. Recommend first diagnosing existing invalid outputs under a new analysis specification; do not quietly add an absolute-quality condition to the completed gate. No speedup or practical-quality claim, no confirmation tuning, no new job submitted.
+- **Commit / merge:** Results commit `5d761f3`; merged into main as `94aef80`. Merge verification: clean worktree and diff check; identical execution tree to the branch with 76 passing tests. This branch follow-up records the merge reference and is fast-forwarded into main. Presentation branch remains separate.
+- **Next step:** Register a bounded analysis of E5's saved invalid outputs and oracle gap with no new model calls. Use that evidence before deciding whether to repair validity or proceed with the frozen model to approximate states.
+
+## 2026-10-09 18:45 EDT — Submitted held; release pending
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Job `7999572` (`grmd-e5`) accepted via `scc1` from clean implementation `73ec505`. The earlier overnight turn was interrupted after implementation commit, before pushing/submitting; no E5 job ran overnight. The user's status check resumes the previously authorized submission, and queue inspection confirmed no existing E5 job.
+- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and verified implementation unchanged. Spec `55a614d`; implementation `73ec505`; branch pushed.
+- **Budget / recovery:** One >=16 GB GPU, eight CPU cores, 32 GB host memory, twelve-hour limit; expected 2--9h after scheduling. Per-batch generation and per-epoch training checkpoints; begin/end/abort email to configured address.
+- **Verification:** Clean worktree before submission; prior full suite 76 passed, compile/shell syntax/diff checks passed. Scheduler confirms cwd, `cs505am`, one GPU >=16 GB, 8 slots, 4 GB per core, 43200-second ceiling, and `mail_options=abe`. Submission held until metadata is committed. No training/evaluation performed during this status check.
+- **Known limits:** No formal E5 results yet. Earlier estimate did not account for the interrupted submission; actual walltime begins when scheduled.
+- **Next step:** Commit/push metadata, release job `7999572`, verify initial scheduler state, then wait for the user's next requested check-in. Keep experiment branch open until results are complete.
+
+## 2026-10-09 01:05 EDT — Implemented and verified; submission next
+
+- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
+- **Summary:** Implemented the preregistered window-policy response experiment, atomic batch pair caches, per-epoch training recovery, development-only selection and fresh confirmation. Learner input is only state/first impulse at 0.16; future gradients enter targets only. No formal job submitted yet.
+- **Files:** New `src/guidance_benchmark/window_response.py`, `scripts/run_e5_scc.sh`, `tests/test_window_response.py`. `response.py` accepts an injected pair provider, immutable recovery provenance and epoch callback; default E2 mechanics/checkpoint configuration remain unchanged. Spec committed before implementation as `55a614d`.
+- **Recovery / provenance:** Cache each pair-generation batch; validate target/ID, source/spec/input/configuration hashes and artifact checksums. Record library versions and each attempt's Git state; permit documentation-only commit changes when execution hashes are identical. Freeze selected checkpoint/training report hashes before confirmation generation. Cache raw confirmation outputs and per-sample evaluator records by seed. Script uses clean-tree enforcement, deterministic cuDNN settings, configured begin/end/abort email and a twelve-hour ceiling.
+- **Verification:** Narrow E5 suite: 10 tests passed. Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Includes bitwise E4 endpoint/first-impulse equivalence, first-gradient-only input, global-noise ordering across cached batches, interruption/resumption, input/corruption rejection, raw unclamped MSE, denominator counts, population std and inclusive validity gate, actual tiny training/no-eligible stop, complete confirmation plumbing and frozen selection, source changes, partition/checkpoint rejection, and exact provider-based epoch recovery. Compile, shell syntax and `git diff --check` passed. No formatter/linter/type-checker is configured in this repository.
+- **Known limits:** Formal GPU training has not run; 2--9h estimate is provisional. A passing relative gate does not establish absolute useful learned control or inference speedup. Confirmation and raw training artifacts remain ignored.
+- **Next step:** Push clean branch, submit one held E5 job under the user's overnight authorization, register scheduler/job metadata, release, and leave runtime/results for the user's next requested check-in.
+
+## 2026-10-09 00:04 EDT — Completed and merged
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** Job `7975143` completed successfully (`failed=0`, `exit_status=0`) with registered outcome `hidden_intervention_viable`. The smallest passing hidden guidance window is `long` at total strength 1600. The slide and full-guidance arms pass; single and short fail the CSR threshold. All selections, confirmation metrics and seed variance are in the generated `experiments/E4-teacher-control-headroom/summary.md`; no response model was trained by E4.
+- **Files:** Generated summary and artifact manifest in `experiments/E4-teacher-control-headroom/`; completion status only in the frozen spec; `JOB_LOG.md` actuals; `docs/RESEARCH_PLAN.md` completed stage and next gate. Bulky artifacts remain ignored.
+- **Run provenance:** Clean executed commit `cad1197`, development seeds 103/107/109, confirmation seeds 71/73/79, fresh target seed 8808. Scheduler start/end Oct 8 23:34:03/23:35:40 EDT, 97 seconds, host `scc-506.scc.bu.edu`, one NVIDIA L40S. Experiment-command runtime 67.151399 seconds. Artifact hashes and source paths are recorded in the manifest.
+- **Verification:** `.venv/bin/python -m unittest discover -s tests` — all 66 tests passed. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check` passed. Generated summary read directly from the saved report; report confirms clean tree, job ID and hardware. Remote main matches local `1452a3f`. No new formal run or job was submitted during this check.
+- **Decision / limits:** Follow E4's preregistered positive path: prefer the passing guidance window over the translation-specific slide. E1/E2 remain failed; approximate-state work remains blocked. E4 confirmation cannot be used for later tuning.
+- **Commit / merge:** Results commit `447d52d`; merged into main as `f799c7b`. Merge verification: clean main worktree, `git diff --check` passed; the merge has the identical tree to the branch on which all 66 tests passed. Presentation branch remains separate. This branch follow-up records the merge reference and is fast-forwarded into main.
+- **Next step:** Register a separate oracle-state response experiment for the long guidance window with fresh confirmation and the original response MSE/CSR/relative-validity gate. Do not start that run as part of this status check.
+
+## 2026-10-08 23:30 EDT — Submitted held; release pending
+
+- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
+- **Summary:** User authorized formal submission. Job `7975143` (`grmd-e4`) was accepted via SCC login node `scc1` at 23:30:06 EDT, from clean implementation commit `beb5934`, held until this metadata is committed.
+- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and implementation are unchanged.
+- **Resources:** Project `cs505am`, one GPU >=16 GB, four CPU cores, 32 GB host memory, one-hour ceiling. Estimated runtime 3--15 minutes after scheduling. Begin/end/abort email to `dbeeby@bu.edu` verified in scheduler metadata.
+- **Verification:** Clean worktree before submission; scheduler verified working directory, resources, script, project, and email. `git diff --check` passed. Existing implementation verification records 66 passing tests; no code changed for submission.
+- **Known issues:** Local scheduler lookup failed because the interactive node's directory service is unavailable; login-node submission succeeded. No experiment results yet.
+- **Next step:** Commit and push metadata, release job `7975143`, then wait for the user's next check-in. Record actual host/GPU, runtime, exit status, and generated results after completion.
+
+## 2026-10-23 — E12 scheduling verification provenance clarified
+
+- **Branch / commit:** E12-pixart-student-baselines after707f023. An additional digest check against original pre-presentation verification failed on historical E11 viewer artifacts,which earlier presentation commits intentionally updated. This was a comparison-baseline mismatch,not a new executable change.
+- **Verification:** Every file in that earlier frozen manifest now byte-compared with scheduling preregistration863f631; all match. scheduling-verification.json records checked count and pre-existing presentation differences. Default lint/format,shell syntax and diff checks pass;231-test suite and CPU smoke evidence unchanged. No jobs submitted; requested metric clarification still pending.
+- **Next:** Settle metric amendment,then register/test it before replacement submission. No protected data,model runs,push or unrelated edits.
+
 ## 2026-10-17 — M2 allocated: pinned PixArt/GAD setup, no submitted job
 
 - **Work unit / branch:** Allocate `M2-pixart-gad-setup` from clean fast-forwarded main `238afd2`; all DOC2 notes read before M2. User supplies cache preference under their cs505am storage; choose and create `/projectnb/cs505am/students/dbeeby/hf_cache` (explicit sandbox permission) and pass it via HF_HOME.
@@ -872,13 +1112,6 @@
 - **Files / verification:** JOB_LOG actuals, generated E9 summary/result-manifest, README/research plan completed state. Saved report/selection/source hashes, both150-epoch histories, four snapshot hashes and all66 JSON/NPZ output pairs checked using file-only reads; no model/evaluator/archive decoding. Existing124-test evidence applies to unchanged execution code. No new source/dependency/gate/split changes or new run.
 - **Next:** Commit/push completed result record; leave E9 branch for review. No automatic follow-on, confirmation or threshold relaxation. Discuss a separately preregistered RF guidance diagnosis/repair before further training.
 
-## 2026-10-15 11:38 EDT — E9 submitted; register then release
-
-- **Work unit / branch:** E9 / `E9-mnist-150-epochs`; spec `b9d6789`, tested implementation `36c3227`. User explicitly authorized fifty more epochs, both families100→150.
-- **Job / resources:** SCC accepted held `8131672` at11:38:33EDT. qstat confirms1GPU>=16GB,8cores/32GB/43200s, emailabe to configured address. JOB_LOG records submit time, checkpoint/report paths, estimate and pending actual GPU/start/end/runtime. No duplicate training job was present.
-- **Verification / limits:** Parent-only guarded preflight passes all artifact/source hashes and confirms optimizer/global39100, next101, one CUDA RNG state for both.124-test/tiny-smoke/lint evidence applies to unchanged execution code; only registration docs change. No formal training while held; real confirmation/test access remains unauthorized. Estimated2–4h after scheduling from saved E8 timings; outcome and CUDA continuation pending.
-- **Next:** Commit/push registration, verify clean tree, release8131672 and check initial scheduler state once; no continuous logs/monitoring. Keep branch/source stable while running. At user's next check-in record progress or actual completion/GPU/runtime, and report all outcomes without changing gates.
-
 ## 2026-10-15 — E9 verified and ready for approved submission
 
 - **Work unit / branch:** E9 / `E9-mnist-150-epochs`; preregistration `b9d6789`, E8 merged `2542589`/handoff `d0ed4fe`.
@@ -909,16 +1142,6 @@
 - **Verification / limits:** Scheduler and clean run context agree; source hashes and caches match. Existing119-test verification applies to execution code; later change only walltime metadata/request. Documentation-only result collection needs no model/test rerun. No evaluation procedure or frozen threshold/split changes. Real confirmation/test archives remain unopened.
 - **Next:** Commit/push complete negative result record on E8 for review. No automatic follow-on run, gate relaxation or new experiment. A separate preregistered diagnosis would be needed before another repair; await user's instruction. Keep branch unmerged during this results review.
 
-
-## 2026-10-15 02:27 EDT — E8 submitted held; approved twelve-hour budget
-
-- **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; tested implementation `6db2ae1`, preregistration `ddafee1`.
-- **Authorization / job:** User explicitly approved submission and emphasized restartability, then requested the available twelve-hour window. SCC accepted held job `8118391` at 02:23:41 EDT; no training started during registration.
-- **Resource correction:** Original four-hour cap was a planning choice, not SCC's maximum. Official BU docs list default12h/sharedGPU48h; live `academic-gpu` queue has `h_rt=48:00:00` and includes `cs505am`. Update E8 script, pre-run compute spec, README and recorded walltime metadata to12h. An initial partial qalter replaced resource fields; restored the complete list while held. Final qstat verifies `hqw`, oneGPU>=16GB/eightcores/32GBRAM/43200s and email `abe`. No science/config/evaluator/gate changes.
-- **Files / verification:** JOB_LOG and UPDATES, `scripts/run_e8_scc.sh`, E8 spec/README, metadata-only walltime constant in `capacity_experiment.py`. Existing119-test record and all protected pre-E8 paths verified; restart tests already cover both families' optimizer/EMA/dropout/global/loader/noise RNG and mismatch/corruption rejection. Resource-only follow-up passes Ruff check/format, compile, shell syntax and diff checks; no additional training/sampling smoke repeated. Earlier generated smoke evidence retains its source hashes/historical four-hour note rather than being rewritten.
-- **Persistence / limits:** Atomic bounded epoch checkpoints and completed-unit caches; same-script resubmission validates inputs/config/source/spec and resumes. Queue `rerun=FALSE`: this is application-level restartability, not automatic scheduler relaunch. At most unfinished epoch/unit repeats. CUDA batch128 footprint and runtime remain unmeasured; future check-in uses actual progress. Real confirmation/test access remains unauthorized; default stops before confirmation.
-- **Next:** Commit/push registration/resource adjustment, release held8118391 from a clean worktree, verify initial queue state and stop monitoring. Record actual GPU/timing/results only at user-requested check-ins; leave E8 branch open.
-
 ## 2026-10-15 — E8 prepared and verified; STOP before formal training
 
 - **Work unit / branch:** E8 / `E8-mnist-capacity-teacher`; preregistration `ddafee1`, A6 merged (`e7401b3`, main handoff `29b4070`). User CPU clarification applied; no formal/full training or SCC submission.
@@ -927,7 +1150,6 @@
 - **Verification:** Final sequential TWO-CORE guarded full suite **119 tests passed (80.120s)**; guard tests verify every BLAS/OpenMP pool, Linux affinity and PyTorch inter-op1. Exact interrupted CPU resume for both families covers optimizer/warmup/EMA/dropout RNG, corruption/config/input rejection, zero-guidance/sampler equations, immutable selection/cache and approval isolation. Tiny synthetic end-to-end smoke and cached replay pass; default-size tiny CPU throughput measured only after tests exited. Ruff lint/format and annotation lint, compile/shell/diff checks pass. Full static type checker unavailable; no dependency added. Results/commands/source hashes in `verification.json` and `smoke.json`.
 - **Compute:** Latest bounded CPU extrapolation yields **9.84–49.18 conditional GPU-hours** through worst-case development for both families, assuming explicitly UNMEASURED 10–50x CPU throughput plus25% overhead. Confirmation excluded and separately estimated. Tiny-batch scaling, GPU throughput, batch128 VRAM, numerical CUDA recovery and scientific quality improvement remain unverified. Four-hour job ceiling may require separately approved validated resumes; estimate is not an upper bound.
 - **Next / stopping point:** Commit/push this separate E8 branch and stop, leaving main with merged A6. Submit command is documented but NOT executed. Ask before any SCC/full job, real confirmation, dependency/protected input/evaluator/threshold/split change or file deletion. Future checks remain sequential at two cores; approved jobs capped at eight.
-
 
 ## 2026-10-15 — E8 CPU budget correction after user-reported crash
 
@@ -960,25 +1182,6 @@
 - **Decisions / limits:** Diagnose associations without claiming capacity/sampler/training causality. Only saved prediction labels exist for generated classes. E8 architecture parameter-count text is awaiting clarification while independent A6 work proceeds.
 - **Verification / next:** Clean main/remote and existing tests inspected; no analysis executed yet. Implement/test, commit clean code, run file-only diagnosis, record results and merge A6 before starting E8. Stop before all formal/full jobs and protected changes.
 
-## 2026-10-14 17:09 EDT — E7 completed and merged; negative duration-study result
-
-- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
-- **Summary:** Job `8101277` completed with registered outcome `development_no_eligible_duration_guidance`. Both teachers completed 100 epochs and every exact EMA snapshot/unguided seed evaluation. Quality improves with duration, but all six snapshots fail the unchanged quality floor; every guidance grid prospectively skipped and no eligible selection. Generated all-family/all-epoch metrics and seed variance in `experiments/E7-mnist-longer-training/summary.md`; full paired changes in the JSON report.
-- **Files:** Generated summary and SHA-256 artifact manifest, `JOB_LOG.md` actual start/end/GPU/runtime, research-plan negative result and next diagnosis. Frozen execution code/spec/config unchanged; bulky outputs and all checkpoint/recovery files remain ignored with recorded hashes.
-- **Provenance / completeness:** Clean executed `2d54202`; Tesla V100-SXM2-16GB on `scc-203.scc.bu.edu`, start/end 15:41:30/16:07:50 EDT, 1,580 seconds (26m20s), `failed=0`, `exit_status=0`. Verified source hashes, both 100-epoch histories, six snapshot hashes, all 18 arm-seed JSON/NPZ hashes and frozen classifier/threshold references. Selections are null; no confirmation artifacts exist. Formal run never opened confirmation; official/disk tests untouched.
-- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-e7-complete-mpl .venv/bin/python -m unittest discover -s tests` — 105 passed (78.825s). Compile/shell/diff checks passed; scheduler accounting matches saved clean context. Remote main `99fee6d`, experiment `2d54202` verified. Recording results used only existing text/JSON/hash reads; no new model calls or formal jobs.
-- **Decision / limits:** Duration helps these measured proxies but does not clear the registered handoff. Do not extrapolate improvement into guaranteed success or treat generation-seed variance as training replication. Preserve E6/E7 negative results and quality thresholds. Diagnose saved rejection components/images and training histories before registering an architecture/objective/sampler repair; no response training or automatic new submission.
-- **Commit / merge:** Result record `67f4e71`, merge `7a7d6fe`. Main is clean and identical to the full-suite-tested experiment tree; diff checks passed. This branch follow-up records the verified merge reference and fast-forwards main.
-- **Next step:** Diagnose existing saved outputs/histories under a separately registered bounded work unit before selecting a further teacher repair. Await user's direction; no new job submitted.
-
-## 2026-10-14 15:38 EDT — E7 submitted; registration before release
-
-- **Work unit / branch:** E7 / `E7-mnist-longer-training`.
-- **Summary:** SCC accepted held job `8101277` (`grmd-e7`) from clean pushed implementation `3f53cd4`, under the user's approval for the longer teacher study. Preregistered spec `40e392f`; E6/A5 evidence and gates unchanged.
-- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/eight cores/32 GB RAM, 4h ceiling, estimated 20--60min after scheduling. Epoch recovery and begin/end/abort email to the configured address.
-- **Verification:** Full 105-test suite passed; final five E7 tests, compile/shell syntax/diff checks passed. Scheduler confirms project/cwd, GPU/memory/eight slots/14400-second ceiling and `mail_options=abe`. Submission timestamp verified in America/New_York. Tree clean at submission; no formal metrics yet.
-- **Next step:** Commit/push registration, release hold and verify initial queue state. Keep branch open while running and await user-requested check-in; then record actual GPU/runtime and all generated outcomes before merging. No automatic response experiment.
-
 ## 2026-10-14 — E7 implemented and verified; ready for SCC
 
 - **Work unit / branch:** E7 / `E7-mnist-longer-training`; preregistration `40e392f`, current remote main verified `99fee6d`.
@@ -995,25 +1198,6 @@
 - **Decision:** Fresh epoch-20 controls share the same training prefix/device. Epochs 50/100 are repair candidates; require quality improvement and unchanged control-quality gates. No architecture/threshold tuning or automatic response run. Generation-seed variance is distinct from training replication.
 - **Budget / verification:** One GPU/eight cores/32 GB RAM, 4h cap, expected 20--60min; user approval authorizes the study. Epoch/unit recovery and email required. Specification only; no job yet.
 - **Next step:** Implement exact milestone training/evaluation, test, commit clean source and submit/register/release E7.
-
-## 2026-10-14 11:46 EDT — A5 completed and merged
-
-- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
-- **Summary:** Job `8089809` completed successfully with registered outcome `real_proxy_lower_bound_meets_gate`. Generated `analysis/A5-mnist-quality-proxy-audit/summary.md` records real membership/bounds and every saved arm's component rates/variance. The real-data baseline supports the quality floor; generated-image rejection remains substantial under both confidence and pixel-membership proxies.
-- **Files:** Generated summary and artifact manifest, `JOB_LOG.md` actuals, research-plan next teacher-quality study. Frozen spec and execution code unchanged; report and figure remain ignored with SHA-256 references in manifest.
-- **Provenance / completeness:** Clean executed `1a25e12`, 5,000 real development images and all 78 saved E6 units. NVIDIA Tesla V100-PCIE-16GB on `scc-q26.scc.bu.edu`; start/end 11:35:57/11:36:36 EDT, 39 seconds, `failed=0`, `exit_status=0`. No learned-model calls, sampling, training, confirmation/test reads or threshold changes.
-- **Verification:** Full supported suite `OMP_NUM_THREADS=2 MPLCONFIGDIR=/tmp/grmd-a5-complete-mpl .venv/bin/python -m unittest discover -s tests` — 100 passed. Compile/shell syntax/diff checks passed. Accounting agrees with saved clean context. Remote main `624bf5c`, branch `1a25e12` verified.
-- **Decision / limits:** Follow the preregistered positive-real-baseline interpretation: register a teacher-quality study with frozen classifiers/proxies and development-only selection before more response learning. Real joint quality is a conservative bound, not a measured confidence conjunction or a perceptual validity guarantee. E6 remains failed.
-- **Commit / merge:** Results `849f178`, merge `2f3d560`; clean merged tree/diff verification and identical tested execution tree. This branch follow-up records the merge reference and fast-forwards main. Presentation branch remains separate.
-- **Next step:** Specify the bounded teacher-quality study (training duration and/or sampler accuracy) before any new training or generation. No new job submitted during this check.
-
-## 2026-10-14 11:30 EDT — A5 submitted; registration before release
-
-- **Work unit / branch:** A5 / `A5-mnist-quality-proxy-audit`.
-- **Summary:** SCC accepted held job `8089809` (`grmd-a5`) from clean pushed implementation `acf7319`, following the user's `next` request. E6 negative results are merged; no new training or sampling submitted.
-- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`; one >=16 GB GPU/four cores/16 GB host RAM, 15min cap, expected 1--3min. Per-batch recovery and configured begin/end/abort email.
-- **Verification / limits:** Full 100-test suite and final four audit tests passed; compile/shell/diff checks passed. Scheduler confirms project/cwd, GPU/memory/four slots/900-second cap and `mail_options=abe`. Clean source before held submission. No actual A5 evidence yet; preserve E6's negative result.
-- **Next step:** Commit/push registration, release/verify initial queue state, and await the user's requested check-in. Leave A5 branch open until complete generated audit evidence is recorded and merged.
 
 ## 2026-10-14 — A5 implemented and verified; ready for SCC
 
@@ -1041,14 +1225,6 @@
 - **Decision / limits:** Do not train a MNIST response yet or interpret proxy rejection as proven illegibility. Next bounded work unit audits real development-image pixel-manifold acceptance and decomposes confidence/manifold rejection from existing generated arrays, without model calls or retraining. Preserve E6's negative gate.
 - **Commit / merge:** Results `8d61e62`, merge `97f6682`. Clean merged tree/diff checks and full 96-test verification passed; follow-up records the merge reference and fast-forwards main. Presentation branch remains separate.
 - **Next step:** Register A5 quality-proxy audit and submit its short SCC numerical-analysis job under the user's `next` request.
-
-## 2026-10-13 17:44 EDT — E6 submitted; metadata registration
-
-- **Work unit / branch:** E6 / `E6-mnist-teacher-calibration`.
-- **Summary:** Submitted held job `8070857` (`grmd-e6`) via SCC login node from clean, pushed implementation `084de5a`, under the user's `ok do all` authorization. A4 is completed/merged; no other formal run submitted in this turn.
-- **Files / resources:** `JOB_LOG.md`, `UPDATES.md`. One >=16 GB GPU, eight CPU cores, 32 GB host memory, 4h ceiling, provisional 20--90min runtime; configured begin/end/abort email and epoch/unit recovery.
-- **Verification:** Full suite 96 passed; compile/shell syntax/diff checks passed. Only the two official MNIST training resources downloaded; source checksums verified, separate fixed partition archives prepared. Scheduler verifies project/cwd, GPU/memory/8 slots/14400-second ceiling and `mail_options=abe`. Source clean before submission; held while job ID metadata is committed.
-- **Limits / next:** No formal E6 metrics yet. Commit/push registration, release hold, verify initial queue state, then await requested check-in. Leave branch open until complete results are recorded and reviewed against the frozen calibration gates; no automatic response run.
 
 ## 2026-10-13 — E6 implemented and verified; ready for SCC
 
@@ -1085,37 +1261,6 @@
 - **Decision / verification:** No model run, target archive access, tuning or SCC submission. E5's gate is frozen. Specification-only diff check; no analysis yet.
 - **Next step:** Implement deterministic saved-record analysis and tests, generate/commit results and merge; then register MNIST calibration as E6.
 
-## 2026-10-13 16:01 EDT — Completed and merged
-
-- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
-- **Summary:** Job `7999572` completed Oct 9 with `failed=0`, `exit_status=0`. All three preregistered conditions pass. Selection was lambda 1.0, epoch 20. Full generated metrics and seed variance are committed in `experiments/E5-window-response/summary.md`, including the weak absolute learned validity and large oracle gap.
-- **Files:** Generated summary and small artifact manifest under `experiments/E5-window-response/`; `JOB_LOG.md` completion actuals; `docs/RESEARCH_PLAN.md` E5 result and next recommendation. Frozen specification and execution code are unchanged.
-- **Provenance / completeness:** Clean executed commit `8afa394`; all four weights have 20-epoch histories, training cache count 10,000 and development count 200. Confirmation seeds 83/89/97 and fresh target seed 9909 match registration. Start/end Oct 9 18:47:01/18:50:44 EDT, 223 seconds, `scc-201.scc.bu.edu`, one Tesla V100-SXM2-16GB. Original 2--9h estimate was substantially too high; measured completion is verified by accounting and the full report, not inferred from partial progress.
-- **Verification:** Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-completion-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Compile, shell syntax and diff checks passed. Accounting confirms successful exit; saved report confirms clean provenance and registered conditions. Report/model SHA-256 values recorded in artifact manifest. Remote main remains `f6885a5`; E5 remote matches local pre-results `8afa394`.
-- **Decision / limits:** E5's formal relative gate passes and permits separate approximate-state registration. Learned validity remains far below the full-window oracle, while scalar validity is also low. Recommend first diagnosing existing invalid outputs under a new analysis specification; do not quietly add an absolute-quality condition to the completed gate. No speedup or practical-quality claim, no confirmation tuning, no new job submitted.
-- **Commit / merge:** Results commit `5d761f3`; merged into main as `94aef80`. Merge verification: clean worktree and diff check; identical execution tree to the branch with 76 passing tests. This branch follow-up records the merge reference and is fast-forwarded into main. Presentation branch remains separate.
-- **Next step:** Register a bounded analysis of E5's saved invalid outputs and oracle gap with no new model calls. Use that evidence before deciding whether to repair validity or proceed with the frozen model to approximate states.
-
-## 2026-10-09 18:45 EDT — Submitted held; release pending
-
-- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
-- **Summary:** Job `7999572` (`grmd-e5`) accepted via `scc1` from clean implementation `73ec505`. The earlier overnight turn was interrupted after implementation commit, before pushing/submitting; no E5 job ran overnight. The user's status check resumes the previously authorized submission, and queue inspection confirmed no existing E5 job.
-- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and verified implementation unchanged. Spec `55a614d`; implementation `73ec505`; branch pushed.
-- **Budget / recovery:** One >=16 GB GPU, eight CPU cores, 32 GB host memory, twelve-hour limit; expected 2--9h after scheduling. Per-batch generation and per-epoch training checkpoints; begin/end/abort email to configured address.
-- **Verification:** Clean worktree before submission; prior full suite 76 passed, compile/shell syntax/diff checks passed. Scheduler confirms cwd, `cs505am`, one GPU >=16 GB, 8 slots, 4 GB per core, 43200-second ceiling, and `mail_options=abe`. Submission held until metadata is committed. No training/evaluation performed during this status check.
-- **Known limits:** No formal E5 results yet. Earlier estimate did not account for the interrupted submission; actual walltime begins when scheduled.
-- **Next step:** Commit/push metadata, release job `7999572`, verify initial scheduler state, then wait for the user's next requested check-in. Keep experiment branch open until results are complete.
-
-## 2026-10-09 01:05 EDT — Implemented and verified; submission next
-
-- **Work unit / branch:** E5 hidden-window oracle-state response / `E5-window-response`.
-- **Summary:** Implemented the preregistered window-policy response experiment, atomic batch pair caches, per-epoch training recovery, development-only selection and fresh confirmation. Learner input is only state/first impulse at 0.16; future gradients enter targets only. No formal job submitted yet.
-- **Files:** New `src/guidance_benchmark/window_response.py`, `scripts/run_e5_scc.sh`, `tests/test_window_response.py`. `response.py` accepts an injected pair provider, immutable recovery provenance and epoch callback; default E2 mechanics/checkpoint configuration remain unchanged. Spec committed before implementation as `55a614d`.
-- **Recovery / provenance:** Cache each pair-generation batch; validate target/ID, source/spec/input/configuration hashes and artifact checksums. Record library versions and each attempt's Git state; permit documentation-only commit changes when execution hashes are identical. Freeze selected checkpoint/training report hashes before confirmation generation. Cache raw confirmation outputs and per-sample evaluator records by seed. Script uses clean-tree enforcement, deterministic cuDNN settings, configured begin/end/abort email and a twelve-hour ceiling.
-- **Verification:** Narrow E5 suite: 10 tests passed. Full supported suite: `MPLCONFIGDIR=/tmp/grmd-e5-matplotlib .venv/bin/python -m unittest discover -s tests` — 76 tests passed. Includes bitwise E4 endpoint/first-impulse equivalence, first-gradient-only input, global-noise ordering across cached batches, interruption/resumption, input/corruption rejection, raw unclamped MSE, denominator counts, population std and inclusive validity gate, actual tiny training/no-eligible stop, complete confirmation plumbing and frozen selection, source changes, partition/checkpoint rejection, and exact provider-based epoch recovery. Compile, shell syntax and `git diff --check` passed. No formatter/linter/type-checker is configured in this repository.
-- **Known limits:** Formal GPU training has not run; 2--9h estimate is provisional. A passing relative gate does not establish absolute useful learned control or inference speedup. Confirmation and raw training artifacts remain ignored.
-- **Next step:** Push clean branch, submit one held E5 job under the user's overnight authorization, register scheduler/job metadata, release, and leave runtime/results for the user's next requested check-in.
-
 ## 2026-10-09 — Registered; implementation pending
 
 - **Work unit / branch:** Allocate E5, next unused experiment number / `E5-window-response` from clean current main `f6885a5`.
@@ -1125,27 +1270,6 @@
 - **Budget:** One >=16 GB GPU, eight cores, 32 GB RAM, 12h ceiling; provisional 2--9h runtime. Per-epoch and per-batch recovery plus begin/end/abort email required. User's overnight request supplies long-run authorization; no automatic follow-on run.
 - **Verification:** Specification only; clean main confirmed against remote, no job submitted.
 - **Next step:** Implement and test the frozen E5 protocol, commit clean source, submit held, record job ID, then release after job metadata is committed.
-
-## 2026-10-09 00:04 EDT — Completed and merged
-
-- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
-- **Summary:** Job `7975143` completed successfully (`failed=0`, `exit_status=0`) with registered outcome `hidden_intervention_viable`. The smallest passing hidden guidance window is `long` at total strength 1600. The slide and full-guidance arms pass; single and short fail the CSR threshold. All selections, confirmation metrics and seed variance are in the generated `experiments/E4-teacher-control-headroom/summary.md`; no response model was trained by E4.
-- **Files:** Generated summary and artifact manifest in `experiments/E4-teacher-control-headroom/`; completion status only in the frozen spec; `JOB_LOG.md` actuals; `docs/RESEARCH_PLAN.md` completed stage and next gate. Bulky artifacts remain ignored.
-- **Run provenance:** Clean executed commit `cad1197`, development seeds 103/107/109, confirmation seeds 71/73/79, fresh target seed 8808. Scheduler start/end Oct 8 23:34:03/23:35:40 EDT, 97 seconds, host `scc-506.scc.bu.edu`, one NVIDIA L40S. Experiment-command runtime 67.151399 seconds. Artifact hashes and source paths are recorded in the manifest.
-- **Verification:** `.venv/bin/python -m unittest discover -s tests` — all 66 tests passed. `.venv/bin/python -m compileall -q src tests`, `bash -n scripts/run_e4_scc.sh`, and `git diff --check` passed. Generated summary read directly from the saved report; report confirms clean tree, job ID and hardware. Remote main matches local `1452a3f`. No new formal run or job was submitted during this check.
-- **Decision / limits:** Follow E4's preregistered positive path: prefer the passing guidance window over the translation-specific slide. E1/E2 remain failed; approximate-state work remains blocked. E4 confirmation cannot be used for later tuning.
-- **Commit / merge:** Results commit `447d52d`; merged into main as `f799c7b`. Merge verification: clean main worktree, `git diff --check` passed; the merge has the identical tree to the branch on which all 66 tests passed. Presentation branch remains separate. This branch follow-up records the merge reference and is fast-forwarded into main.
-- **Next step:** Register a separate oracle-state response experiment for the long guidance window with fresh confirmation and the original response MSE/CSR/relative-validity gate. Do not start that run as part of this status check.
-
-## 2026-10-08 23:30 EDT — Submitted held; release pending
-
-- **Work unit / branch:** E4 teacher control headroom / `E4-teacher-control-headroom`.
-- **Summary:** User authorized formal submission. Job `7975143` (`grmd-e4`) was accepted via SCC login node `scc1` at 23:30:06 EDT, from clean implementation commit `beb5934`, held until this metadata is committed.
-- **Files:** `JOB_LOG.md`, `UPDATES.md`; registered protocol and implementation are unchanged.
-- **Resources:** Project `cs505am`, one GPU >=16 GB, four CPU cores, 32 GB host memory, one-hour ceiling. Estimated runtime 3--15 minutes after scheduling. Begin/end/abort email to `dbeeby@bu.edu` verified in scheduler metadata.
-- **Verification:** Clean worktree before submission; scheduler verified working directory, resources, script, project, and email. `git diff --check` passed. Existing implementation verification records 66 passing tests; no code changed for submission.
-- **Known issues:** Local scheduler lookup failed because the interactive node's directory service is unavailable; login-node submission succeeded. No experiment results yet.
-- **Next step:** Commit and push metadata, release job `7975143`, then wait for the user's next check-in. Record actual host/GPU, runtime, exit status, and generated results after completion.
 
 ## 2026-10-08 — In progress (implemented and verified; awaiting SCC submission)
 

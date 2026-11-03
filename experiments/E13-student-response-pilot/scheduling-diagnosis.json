@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-03T06:35:44.604870+00:00",
+  "job_id": "8406162",
+  "submission_to_start_seconds": 20421.0,
+  "queued_request": {
+    "project": "cs599bg",
+    "queues": [
+      "a40",
+      "a100",
+      "l40s",
+      "h200"
+    ],
+    "hardwall_seconds": 3600,
+    "cpu_slots": 8,
+    "ram_gib": 64,
+    "gpu_nominal_gb": 48,
+    "holds_released": true
+  },
+  "outcome": {
+    "job_id": "8406162",
+    "project": "cs599bg",
+    "queue": "l40s",
+    "host": "scc-513.scc.bu.edu",
+    "start": "2026-11-03T06:20:12+00:00",
+    "end": "2026-11-03T06:20:32+00:00",
+    "scheduler_failed": 0,
+    "exit_status": 1,
+    "allocated_seconds": 20.0,
+    "cpu_seconds": 1.758,
+    "max_virtual_memory": "8.083G",
+    "gpu": "NVIDIA L40S",
+    "visible_gpu_memory_bytes": 47695921152,
+    "source_commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+    "application_runtime_seconds": 0.1888381289318204,
+    "application_error": {
+      "type": "ValueError",
+      "message": "registered>=48GB-class GPU required"
+    },
+    "application_record_sha256": "f9810a322161fe6cc34c47974b60a346a24d4108970b4e3cc9cee743cd2ef4d9"
+  },
+  "root_causes": {
+    "runtime": "Incorrect47GiB check rejected valid48GB nominal L40S reporting44.4203GiB; failed before execute/model loading/training.",
+    "scheduling": "Hard queue list excluded project-accessible csgpu A40/L40S resources. Sampled free CPU slots did not mean free GPUs. Historical scheduler reasons disabled; no claim this alone explains entire wait."
+  },
+  "repair": {
+    "gpu_guard": "44GiB visible floor plus unchanged48G scheduler class; recorded L40S and pilot-body regressions pass;40GB-class excluded",
+    "queue": "Future request may include csgpu with compatible gpu_type filter; dry validation passes; no replacement submitted",
+    "unchanged": [
+      "64GiB hostRAM",
+      "oneGPU",
+      "frozen teacher/student",
+      "scientific gates/seeds/data"
+    ]
+  },
+  "approval_boundary": "One approved allocation consumed; no automatic retry; new attempt requires explicit approval and preserves original admission/run."
+}

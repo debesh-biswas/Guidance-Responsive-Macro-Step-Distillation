@@ -1,0 +1,117 @@
+{
+  "initial_full_verification": {
+    "source_commit": "5dd90d4",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/5dd90d4/report.json",
+    "sha256": "6f6da608c5870525c9403406ac6d20a01e116ae1baccf90a24664361e3395632",
+    "tests": 297,
+    "status": "passed",
+    "start": "2026-11-03T00:28:27.211347+00:00",
+    "end": "2026-11-03T00:30:11.665941+00:00",
+    "affinity": [
+      0,
+      1
+    ]
+  },
+  "cpu_smoke": {
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/cpu-smoke-5dd90d4/report.json",
+    "sha256": "8745006c905ea85913c23242cfbab410ba5df3c8fcc7a8105bcea997fcf42431",
+    "result": {
+      "status": "passed",
+      "synthetic_only": true,
+      "images": 5,
+      "recovery": true,
+      "epochs": 2,
+      "formal_response_parameters": 115236
+    }
+  },
+  "review": "No Critical/Important findings after allocation replay fix",
+  "full_type_checker": "not installed; annotation lint used; no new dependencies",
+  "cuda_fit_recovery_throughput": "Still unverified: both GPU attempts failed before model loading/training",
+  "final_verification": {
+    "source_commit": "97402a6e8cb16fb09d141fbd4ae598803b95a231",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/97402a6/report.json",
+    "sha256": "e0d2a794183e1959413f49cac9ca74cce9e6a264de65da0cec3ac3ae4d988717",
+    "status": "passed",
+    "planned": 302,
+    "completed": 302,
+    "start": "2026-11-03T07:09:19.618402+00:00",
+    "end": "2026-11-03T07:11:22.182112+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "final_review": "No Critical/Important findings after final frozen-manifest binding",
+  "original_execution_verification": {
+    "source_commit": "91c87c843b30a1996b1a8b7922ac03cb800c696f",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/91c87c8/report.json",
+    "sha256": "017ee96bb0b30a66c04e1e9344d3f08b33017804c56df7ff2e1dda12334fae44",
+    "status": "passed",
+    "planned": 298,
+    "completed": 298,
+    "start": "2026-11-03T00:36:11.205033+00:00",
+    "end": "2026-11-03T00:37:49.888427+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "repair_review": "No Critical/Important findings; exact L40S regression and main-entry regression pass,40GB-class rejected",
+  "replacement_submitted": false,
+  "capacity_repair_verification": {
+    "source_commit": "1d9b05e299d7240db8e20efe5d73aeeeeaede544",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/1d9b05e/report.json",
+    "sha256": "4ce1c6e064bb0622e8723492d1aff56dea1d503f345ae66fda054aea78c883a1",
+    "status": "passed",
+    "planned": 300,
+    "completed": 300,
+    "start": "2026-11-03T06:37:07.977215+00:00",
+    "end": "2026-11-03T06:39:13.190870+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "replacement_review": "No Critical/Important findings; approved separate-root/budget/original-hash admission",
+  "replacement_admission_verification": {
+    "source_commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/e86a64e/report.json",
+    "sha256": "8618b7132ca3c0bb5096cb7914ee55e6e5742f0b67da63b54467854521700365",
+    "status": "passed",
+    "completed": 301,
+    "planned": 301,
+    "start": "2026-11-03T06:47:45.897481+00:00",
+    "end": "2026-11-03T06:49:38.766607+00:00",
+    "initial_affinity": [
+      0,
+      1
+    ],
+    "final_affinity": [
+      0,
+      1
+    ]
+  },
+  "cache_repair_review": "No Critical/Important findings; private cache restored after login; profiles untouched",
+  "third_allocation_authorized": false,
+  "attempt3_verification": {
+    "source_commit": "958bf83b12f56e2837966d6921018f257dea33ef",
+    "path": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/verification/958bf83/full-suite.log",
+    "sha256": "209c3da1b055b712fdab1db3a0a95cff19591e75903c5dcb6c0f3df585c4899f",
+    "tests": 303,
+    "status": "passed",
+    "runner": "taskset -c 0,1 .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests",
+    "note": "run on working tree byte-identical to the commit before it was made"
+  }
+}

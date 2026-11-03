@@ -141,3 +141,11 @@ plain/sensitivity-matched student baselines and teacher prompt controls after
 E11's negative development outcome. This changes only when independent
 baselines can be prepared; approximation and ours-equipped student transfer
 still require a separately confirmed response pass. No E11 gate is weakened.
+
+## Bounded exploratory student-state pilot (decision0004)
+
+[Decision0004](decisions/0004-exploratory-student-response-pilot.md) authorizes a
+separate one-GPU-hour engineering pilot despite unresolved E11 response gates.
+It may train a new compact adapter on frozen fresh-student states. This changes
+only that pilot's stage order; it does not mark E11 passed,open confirmation,
+authorize bulk training or establish the contingent project hypotheses.

@@ -1,0 +1,17 @@
+{
+  "job_id": "8412526",
+  "project": "cs599bg",
+  "queue": "l40s",
+  "host": "scc-506.scc.bu.edu",
+  "start": "2026-11-03T06:53:12+00:00",
+  "end": "2026-11-03T06:53:37+00:00",
+  "scheduler_failed": 0,
+  "exit_status": 1,
+  "allocated_seconds": 25.0,
+  "gpu": "NVIDIA L40S",
+  "application_error": {
+    "type": "PermissionError",
+    "message": "[Errno 13] Permission denied: '/projectnb/cs505am/students/dbeeby/hf_cache/hub/models--PixArt-alpha--PixArt-XL-2-512x512/snapshots/50f702106901db6d0f8b67eb88e814c56ded2692/tokenizer/spiece.model'"
+  },
+  "application_record_sha256": "bc7393aa3f63d95fb7ba112ee35c097bd24b4a195374e1182ddf22b0b62a9a60"
+}
