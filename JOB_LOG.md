@@ -6,7 +6,7 @@ status, and report paths after it leaves the scheduler.
 
 ## E13 approved third pilot attempt — attempt3 (pointer)
 
-|8419482|E13 third pilot attempt; pending; source 958bf83; output results/E13-student-response-pilot/attempt-3; 1GPU≥48GB/8slots/64GiB/59min; full record on E13 branch JOB_LOG|
+|8419482|E13 third pilot attempt; COMPLETED 16:51:41–16:54:20 UTC, 159s, L40S scc-510, exit0; source 958bf83; output results/E13-student-response-pilot/attempt-3; 1GPU≥48GB/8slots/64GiB/59min; full record on E13 branch JOB_LOG|
 
 ## E13 approved replacement pilot — attempt2
 
