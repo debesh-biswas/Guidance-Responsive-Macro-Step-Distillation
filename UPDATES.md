@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 20:12 UTC — A10 saved E14 HTML row comparison allocated
+
+- **Unit / branch:** A10-e14-row-comparison from clean tracked maina866d54; isolated .worktrees/A10-development. E14 complete/merged,negative under registered rule. User requests one-pageGAD(top)/ours(bottom) comparison with five columns. No model/jobs requested or run.
+- **Layout / evidence:** All64fixed freshdevrows×3replicates,exactprompts/targets/noise; shared teacher references,ours scalar,ours response diagram and final tdm_learned versus gad_box_nudge. GAD scalar/response arms unrun and explicitly unavailable. Final-output layout recommended in pending optional question; use this default after reasonable opportunity to reply. Preserve original PNGs/results and negative outcome.
+- **Acceptance / next:** analysis/A10-e14-row-comparison/spec.md registers saved-only display mapping/provenance/security checks. Implement isolated stdlibbuilder+template,focused fixtures,build/verifyall192cases,browseroffline preview,full sequentialtwo-core suite and localmerge. All helper/browsercommands onecore; no checkpoints,model calls,evaluation,inference,training,archives,newdependencies or SCC submissions. sidechat-md untouched.
+
 ## 2026-11-03 19:40 UTC — E14 merged into main; no active job
 
 - E14-student-response-training merged by `1101b60`. Executable tree (src/tests/scripts) identical to tested commit `f5ed9c9` (311/311 suite); later commits are approval, job records and generated results only. Main matches the branch for src/tests/scripts/experiments.
