@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 20:29 UTC — A10 complete and verified; merge ready
+
+- **Branch:** A10-e14-row-comparison; tested/build commit8edd069. HTML results/A10-e14-row-comparison/index.html open in one-core Firefox. All64 devprompts×3replicates,960 distinct saved PNG references; exact prompt/target/noise pairing and all image hashes rechecked. No arrays/models loaded, no original outputs changed. Two rows/five requested columns, honest unrun GAD cells, shared references, response diagram, target toggles, saved placement diagnostics,zoom/navigation. E14 negative rule preserved.
+- **Verification:** Full offline suite315/315 passes110.087s, sequentialtwo-core e8guard,BLAS/OpenMP2,PyTorchinterop1. Ruff(default+ANN),Black check pass. Browser tests pass navigation/case/replicate,scores,box toggle,zoom,lastcase512pximages; screenshots visually inspected. Read-only review fixes have regression tests. Mypy unavailable. Runtime verification logs/screenshots under results/A10-e14-row-comparison/verification/; committed compact manifest and README map sources/hashes/codecommit. No dependencies, formal training/inference/jobs or testarchives.
+- **Next:** Merge locally per work-unit rules, verify merged executable/template identity and artifact hashes,record merge reference. No follow-up experiment authorized; user can review images. Preserve sidechat-md and existing worktrees/branches.
+
 ## 2026-11-03 20:30 UTC — A10 formatting and lint verified
 
 - **Branch:** A10-e14-row-comparison, reviewed provenance fix35e882c. Existing shared environment Ruff binary located and used with --no-cache; default lint and ANN annotations pass. Black reformatted the two new Python files; Black --check passes. This supersedes the earlier unavailable-Ruff note. Mypy remains unavailable; no dependencies added.
