@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-03 06:52 UTC — E13 replacement8412526 audited and logged before release
+
+- **Actual request:**8412526 submitted2026-11-03T06:51:03+00:00,held pending this registration commit. Exact tested executione86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a in/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e. Audit passes cs599bg/1GPU nominal48GB/testedGPUfilter/8slots/64GiB/59min/worker4,expandedcsgpu+publicqueues,emailabe/notify and exactattempt-2 root. All301 tests pass; sourceunchanged.
+- **Next:** Release only8412526 aftercommit; no more submission or approval needed. Then check scheduler/structured results,complete actualstart/end/GPU/runtime. Pilot only,no bulk,no thirdallocation,no confirmation/test access. Originalfailed8406162records preserved.
+
 ## 2026-11-03 06:50 UTC — E13 replacement301-test verification passed; ready to submit
 
 - **Verified execution:** Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a passed301/301 tests,zero failures/errors/skips,112.869s,exact initial/final affinity[0,1]. Twelve focused pinned tests pass; lint/annotation/format/shell checks and read-only review clean. No source changes after full pass.

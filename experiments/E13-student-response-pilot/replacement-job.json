@@ -1,0 +1,48 @@
+{
+  "job_id": "8412526",
+  "status": "held_registration",
+  "commit": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
+  "checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e",
+  "project": "cs599bg",
+  "environment": {
+    "GRMD_REPO": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E13-replacement-e86a64e",
+    "HF_HOME": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/hf_cache",
+    "E13_COMMIT": "e86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a",
+    "E13_PROJECT": "cs599bg",
+    "E13_PILOT_APPROVED": "1",
+    "E13_RUN_ROOT": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E13-student-response-pilot/attempt-2"
+  },
+  "submission_response": "Your job 8412526 (\"grmd-e13-pilot\") has been submitted",
+  "replaces_job_id": "8406162",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "host_memory_gib": 64,
+    "walltime_seconds": 3540
+  },
+  "queues": [
+    "a40",
+    "a100",
+    "l40s",
+    "h200",
+    "csgpu"
+  ],
+  "start": null,
+  "end": null,
+  "gpu": null,
+  "runtime_seconds": null,
+  "expected_minutes_after_start": [
+    15,
+    45
+  ],
+  "bulk_training_authorized": false,
+  "submitted_utc": "2026-11-03T06:51:03+00:00",
+  "request_audit_passed": true,
+  "audit_utc": "2026-11-03T06:52:12.012531+00:00",
+  "email": "dbeeby@bu.edu",
+  "notifications": "abe",
+  "notify": true,
+  "parallel_environment": "omp8"
+}
