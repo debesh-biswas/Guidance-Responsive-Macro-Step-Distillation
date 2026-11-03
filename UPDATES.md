@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 06:50 UTC — E13 replacement301-test verification passed; ready to submit
+
+- **Verified execution:** Sourcee86a64e7e7c7fcd6c7685fad76fa5e8232c6d71a passed301/301 tests,zero failures/errors/skips,112.869s,exact initial/final affinity[0,1]. Twelve focused pinned tests pass; lint/annotation/format/shell checks and read-only review clean. No source changes after full pass.
+- **Ready / authority:** Approved one59min replacement,exactattempt-2 root,original failed run preserved/authenticated,combined20+3540<3600GPU-seconds. Broader cs599bg-accessiblecsgpu plus publicqueues with compatibleGPUfilter,1GPU nominal48GB/8slots/64GiB/worker4/emailabe. No bulk or further retry.
+- **Next:** Freeze passingSHA,one held submission,audit and commit actualjob/log before release. No further confirmation needed for the already-approved replacement. Record queued/running state and expected15–45min after scheduling.
+
 ## 2026-11-03 06:47 UTC — E13 approved replacement admission reviewed
 
 - **Implementation:** Exactattempt-2 root allowed only under approved plan and authenticated original failed-run hash/accounting. Checks3540s replacement plus20s original≤3600s; one-job/commit admission retained perroot and original ledger untouched. Metadata/config reflect actual59min request; launcher requires exactroot. Approval/accounting enter source fingerprint; scientific protocol unchanged.
