@@ -1,0 +1,26 @@
+{
+  "unit": "E15",
+  "job_id": "8424593",
+  "status": "held_audit_passed",
+  "submitted_utc": "2026-11-03T22:09:46+00:00",
+  "audited_utc": "2026-11-03T22:10:52.215920+00:00",
+  "resources": {
+    "no_gpu": "TRUE",
+    "h_rt": "1800",
+    "mem_per_core": "8G"
+  },
+  "slots": 2,
+  "worker_cores": 2,
+  "total_memory_gib": 16,
+  "gpu": null,
+  "project": "cs599bg",
+  "mail": "dbeeby@bu.edu",
+  "mail_events": "abe",
+  "notify": true,
+  "execution_checkout": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/.worktrees/E15-execution-b959967",
+  "execution_commit": "b959967239a784d23f7ed20828941064d0d807c9",
+  "output": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E15-response-mechanism-diagnostic/formal",
+  "expected_wallclock_seconds": 745,
+  "training": false,
+  "image_generation": false
+}

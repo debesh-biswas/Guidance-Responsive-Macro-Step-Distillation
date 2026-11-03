@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 22:10 UTC — E15 job8424593 held and audit passed
+
+- **Branch:** E15-response-mechanism-diagnostic; frozen execution b959967, .worktrees/E15-execution-b959967. Submitted8424593 at2026-11-03T22:09:46+00:00 under explicit userauthority; exact qstatresource/project/mail/source audit passed. Request CPU2slots/2workers,16GiB,h_rt1800,no_gpuTRUE,projectcs599bg,mailabe/notify. NoGPU.
+- **Records:** JOB_LOG.md, experiments/E15-response-mechanism-diagnostic/job-8424593.json and ignored submissionintent/auditrecord. Expected745s (~13min after start),30minceiling. Clean source/tested-file hashes verified. No model/training/evaluation gates changed.
+- **Next:** Commit this record,release8424593,checkbounded schedulerstate. On completion collect all192cases/report/failures andqacctactuals,updateJOB_LOG/UPDATES;mergeonlycompletedverifiedunit. Ifqueued leave exacthandoff onbranch;do notmonitorlogs or launch extra scientific changes. Desktopremains≤5cores,verification2sequential.
+
 ## 2026-11-03 22:08 UTC — E15 verified; user-authorized CPU submission ready
 
 - **Branch:** E15-response-mechanism-diagnostic. Full325/325 passes109.930s,two-core affinity/BLAS/OpenMP2,torchinterop1;10focusedtests pass0.493s. Ruffdefault/ANN,Black,bash-n pass. Budgetbuilder lambda lint finding corrected to typed function. Read-only review findings both fixed with observed red/green regressions. Legacy src paths unchanged. Public verification.json pins exact tested source/log/smoke/input hashes.
