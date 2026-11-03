@@ -1,5 +1,36 @@
 # Project Updates
 
+## 2026-11-03 19:30 UTC — E14 COMPLETED: outcome NEGATIVE (registered rule)
+
+- **Jobs:** 8420896 / 8420898 / 8420899 (replicates 0/1/2), all exit 0, all `replicate_completed`, NVIDIA L40S on scc-513 / scc-j09 / scc-506; 1162 / 1136 / 1194 s; total 3492s = 0.97 GPU-h (expected ≈2.0, ceiling 4.5). Source `536e3cc`. Zero pair errors, 512/64 pairs per replicate, 64/64 valid images for every method.
+- **Outcome `negative`; gates:** {"complete": true, "mse_below_scalar": true, "csr_above_scalar": false, "clip_quality": true, "kid_quality": true, "oracle_headroom": true}. The learned adapter predicts the response better than scalar (lower MSE, every replicate) but places objects WORSE at IoU≥0.50 (every replicate). Oracle headroom exists, so the failure is translation of a better latent prediction into placement, not lack of headroom. GAD+box nudge ties scalar at IoU≥.50 and is best non-oracle at looser cutoffs.
+- **Mean ± sample std over 3 replicates (64 dev rows each), generated from `experiments/E14-student-response-training/final-report/aggregate-report.json`:**
+  - `tdm_plain`: MSE 0.096±0.003; IoU≥.50 0.167±0.033, .30 0.516±0.016, .20 0.656±0.031, .15 0.734±0.041; center 0.646±0.039; CLIP 0.313±0.004 (pooled ratio 0.995); KID excess 0.0025±0.0004; FID(teacher ref) 138.6±1.6; s/image 0.132±0.010
+  - `tdm_identity`: MSE 0.078±0.002; IoU≥.50 0.219±0.031, .30 0.562±0.016, .20 0.688±0.016, .15 0.792±0.024; center 0.672±0.027; CLIP 0.314±0.004 (pooled ratio 0.997); KID excess 0.0023±0.0006; FID(teacher ref) 139.1±3.6; s/image 0.242±0.018
+  - `tdm_scalar`: MSE 0.065±0.001; IoU≥.50 0.323±0.063, .30 0.656±0.000, .20 0.792±0.024, .15 0.833±0.036; center 0.729±0.009; CLIP 0.314±0.004 (pooled ratio 0.996); KID excess 0.0035±0.0010; FID(teacher ref) 149.1±7.4; s/image 0.237±0.010
+  - `tdm_learned`: MSE 0.060±0.001; IoU≥.50 0.266±0.047, .30 0.589±0.018, .20 0.745±0.018, .15 0.792±0.009; center 0.688±0.000; CLIP 0.315±0.004 (pooled ratio 1.002); KID excess 0.0029±0.0005; FID(teacher ref) 142.2±6.1; s/image 0.238±0.008
+  - `tdm_transport_oracle`: MSE 0.000±0.000; IoU≥.50 0.646±0.018, .30 0.859±0.016, .20 0.896±0.024, .15 0.917±0.018; center 0.854±0.050; CLIP 0.313±0.004 (pooled ratio 0.995); KID excess 0.0050±0.0007; FID(teacher ref) 161.4±8.4; s/image 0.237±0.010
+  - `gad_box_nudge`: MSE —; IoU≥.50 0.323±0.039, .30 0.714±0.024, .20 0.823±0.045, .15 0.859±0.041; center 0.771±0.055; CLIP 0.316±0.001 (pooled ratio 1.003); KID excess 0.0034±0.0017; FID(teacher ref) 144.3±4.6; s/image 0.237±0.008
+- **Cost note:** oracle's per-image time excludes the teacher rollouts it needs, so it is not a deployable cost. Learned/scalar/identity/GAD-nudge times include the live teacher first nudge.
+- **Scope:** exploratory development evidence only; never a confirmed response pass; E11 remains failed; confirmation/test data untouched; teacher/evaluators/thresholds unchanged.
+- **Records:** `experiments/E14-student-response-training/final-report/accounting.json`, `jobs.json`, JOB_LOG; per-replicate reports under `results/E14-student-response-training/replicate-*/replicate-report.json` (hashes in accounting).
+- **Next (needs user decision):** stop here, or register a follow-up asking why lower response MSE does not improve placement (e.g. error concentrated in placement-relevant directions). Deferred baselines (E11 transfer, direct-nudge TDM, plain GAD) remain unrun.
+
+## 2026-11-03 18:30 UTC — E14 implemented and verified; waiting for resource approval
+
+- **Scope (user-agreed lean version, registered before any run, commit `41a3103`):** 6 methods (tdm_plain, tdm_identity, tdm_scalar, tdm_learned, tdm_transport_oracle, gad_box_nudge) + teacher original/original_guided/reference; 3 replicates; 512 train / 64 fresh dev; 30 epochs, exact final epoch. Deferred: E11 transfer, direct-nudge TDM, plain GAD. No duplicate recovery run (pilot already proved recovery); per-epoch checkpoints with validated resume kept.
+- **Code (commit `f5ed9c981b91e35a5b0d6bc8975e8e767d6fba46`):** `student_response/formal.py` (replicate orchestration, decision rule), `formal_run.py` (SCC `run --replicate i`, CPU `aggregate`), `FormalBackend` in `backend.py` (adds frozen GAD student, live first nudge, every method run live from noise for real cost), `scripts/active/run_e14_scc.sh`, `scripts/active/e14_budget.py`.
+- **Verification:** 8 new CPU-fake tests (end-to-end, interrupted resume equality, single-failure isolation, decision rule, admission/approval, budget, launcher cache override). Full suite **311/311 OK** (104.7s, two-core guard, `.venv`). Read-only CPU dry run: E13 partition yields 512/64 rows (first dev 167902), all six E12 checkpoints (TDM/GAD × 9601/9613/9623) authenticate. Real GPU path still untested until the first job.
+- **Budget (generated, `budget.json`):** ≈40 min per replicate expected (60 with 1.5× safety); ≈2.0 GPU-h total expected; ceiling 3 × 1.5 h = 4.5 GPU-h.
+- **Next:** user approves exact resources → write `approval.json`, commit, frozen checkout, hold-submit 3 jobs, audit, release; record job IDs in JOB_LOG.
+
+## 2026-11-03 17:25 UTC — E14 allocated and registered before implementation
+
+- **Unit / branch:** E14-student-response-training from main `801b46e`, worktree `.worktrees/E14-development`. User approved full training after the E13 pilot passed.
+- **Registered:** `experiments/E14-student-response-training/spec.md` + `config.json` (hypothesis, frozen inputs, 512/64 partition from E13 manifest, 3 replicates of seeds, 9 student methods + 3 teacher references, metrics, decision rule, budget). E11 adapter epoch-030 hashes pinned in config.
+- **Budget declared:** 3 jobs × h_rt 1.5h (ceiling 4.5 GPU-h, within DOC3's 6 GPU-h); expected ≈1.3 GPU-h from measured E13/E12 timings. Exact SCC request goes to the user before submission.
+- **Next:** implement `pixart/student_response/formal.py` (replicate runner reusing E13 backend, E11 learning/protocol, E12 collect/report units), tests on CPU fixtures, full suite, review, then frozen checkout + held jobs.
+
 ## 2026-11-03 17:10 UTC — E13 pilot unit merged into main
 
 - **Unit:** E13-student-response-pilot merged locally into main. Outcome: engineering pilot passed every gate (job 8419482); early n=4 diagnostic showed the learned adapter not beating scalar/identity/unguided response MSE. Merged executable tree (src/tests/scripts/configs/experiments) is identical to the branch, whose code commit 958bf83 passed the 303/303 suite; later branch commits are docs/records only, so no repeat suite.
