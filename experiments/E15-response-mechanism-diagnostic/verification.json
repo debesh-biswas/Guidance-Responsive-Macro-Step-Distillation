@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "tests": 325,
+  "seconds": 109.93,
+  "cores": 2,
+  "interop_threads": 1,
+  "lint": "Ruff default and ANN passed",
+  "format": "Black checked",
+  "shell": "bash -n passed",
+  "mypy": "not installed; no dependency added",
+  "tested_file_hashes": {
+    "src/guidance_benchmark/pixart/response_diagnostic.py": "349a43c0bb39b5efd47789857960d4eb3e93a11d6d38a0eb1c109586360b824b",
+    "src/guidance_benchmark/pixart/response_diagnostic_run.py": "06ba6fd0b407b095cf23a8219251bbb9ffeaf9c0e2a6e64602470aec399395fe",
+    "src/guidance_benchmark/pixart/response_diagnostic_report.py": "f2d3bebc15cc306198a7db94ef30126b39f59ef8ed90d4e0c2dc0af685aa2bff",
+    "tests/pixart/test_response_diagnostic.py": "6b5ec5bba21904ede9dde754cf7a5e60a8cfd814f7b024341364644a58374f2c",
+    "scripts/active/run_e15_scc.sh": "9f22a397bce465e226232d12f6bed8c38fe3051b7530c5a4d69f75dee8c660e9",
+    "scripts/active/e15_budget.py": "1f7517b035598212f2cd17dfdd66439c571d135be4864a89c0401175cbc5ce6e"
+  },
+  "full_test_log": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E15-response-mechanism-diagnostic/verification/full-suite.log",
+  "full_test_sha256": "0fceaf5d5bbe7a65dab0bb960a64cec55529f63b0b2ee3af9a4713c231759dd6",
+  "input_manifest_sha256": "02a0cf092bc1d0b01777b3a2498ed67cd1481b6198f0b311bff51e7761532285",
+  "source_file_count": 1939,
+  "smoke_report": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E15-response-mechanism-diagnostic/smoke-final/report.json",
+  "smoke_sha256": "2f2cf392406894a15e66b28424ac7fe9834035e285d9160b77baa5c1ca437389",
+  "smoke_case_seconds": 0.8101496170020255,
+  "smoke_replay_abs_mse_error": 4.850421078672618e-09,
+  "smoke_source_commit": "2da267eb9e5bebbcacafbf5bb23c0353de7d6b49",
+  "frozen_source_unchanged": true,
+  "review": "Both important findings fixed with observed red/green regression tests; no other important findings",
+  "formal_run": "pending user-authorized CPU SCC submission",
+  "expected_wallclock_seconds": 745,
+  "gpu_hours": 0
+}

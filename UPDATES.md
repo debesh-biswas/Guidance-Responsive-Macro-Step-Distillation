@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-03 22:08 UTC — E15 verified; user-authorized CPU submission ready
+
+- **Branch:** E15-response-mechanism-diagnostic. Full325/325 passes109.930s,two-core affinity/BLAS/OpenMP2,torchinterop1;10focusedtests pass0.493s. Ruffdefault/ANN,Black,bash-n pass. Budgetbuilder lambda lint finding corrected to typed function. Read-only review findings both fixed with observed red/green regressions. Legacy src paths unchanged. Public verification.json pins exact tested source/log/smoke/input hashes.
+- **Smoke/budget:** Final clean2da267e one-case replay passes; MSEerror4.85e-09,case0.810s,sourcehashesunchanged. Generated expected745s (~13min),CPU2slots/16GiB,noGPU,30minceiling.0GPUhours. Later smoke slower than first; conservative final measurement retained,not selected forspeed.
+- **Authority/next:** User explicitly permits needed jobs without waiting. Commit registration/budget/results-verification,createimmutablecheckout,hold-submitoneCPUjobprojectcs599bg,no_gpuTRUE,mailbea;auditsource/resources,writeJOB_LOG thenrelease. No retraining,new images,evaluator/test/confirmation changes. Full192-case diagnostic not yet run. sidechat-md untouched.
+
 ## 2026-11-03 22:04 UTC — E15 review fixes verified; CPU replay parity established
 
 - **Branch:** E15-response-mechanism-diagnostic. Real one-case smoke on337337b completed0.727s (case0.180s),CPU2cores/interop1,noGPU; replayMSE discrepancy4.85e-9,original source hashes unchanged. Full formal192-case inference remains unrun.

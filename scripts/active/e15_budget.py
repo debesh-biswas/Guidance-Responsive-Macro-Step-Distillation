@@ -38,7 +38,10 @@ def main() -> None:
     expected = math.ceil(4 * (192 * case["seconds"] + overhead) + 120)
     if expected > 1800:
         raise ValueError("measured safety estimate exceeds registered30min ceiling")
-    sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def sha(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
     budget = dict(
         unit="E15",
         status="registered_user_authorized",
