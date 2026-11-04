@@ -1,0 +1,62 @@
+{
+  "unit": "E16",
+  "replicates": [
+    {
+      "index": 0,
+      "student_seed": 9601,
+      "adapter_seed": 9803,
+      "probe_seed": 9901
+    },
+    {
+      "index": 1,
+      "student_seed": 9613,
+      "adapter_seed": 9811,
+      "probe_seed": 9907
+    },
+    {
+      "index": 2,
+      "student_seed": 9623,
+      "adapter_seed": 9829,
+      "probe_seed": 9923
+    }
+  ],
+  "channels": 32,
+  "blocks": 6,
+  "train_rows": 512,
+  "development_rows": 64,
+  "warm_epochs": 30,
+  "warm_batch": 32,
+  "fine_epochs": 1,
+  "fine_accumulation": 8,
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "probe_time": 224,
+  "calibration_rows": 8,
+  "gradient_norm_floor": 1e-12,
+  "weight_ratio_min": 1e-08,
+  "weight_ratio_max": 100000000.0,
+  "scaler_initial_scale": 128.0,
+  "methods": [
+    "tdm_scalar",
+    "tdm_residual_mse",
+    "tdm_residual_joint"
+  ],
+  "iou_cutoffs": [
+    0.5,
+    0.3,
+    0.2,
+    0.15
+  ],
+  "clip_ratio_minimum": 0.95,
+  "kid_allowance": 0.006848151475780859,
+  "walltime_seconds": 2700,
+  "soft_stop_seconds": 2160,
+  "maximum_gpu_hours": 2.25,
+  "worker_cores": 2,
+  "slots": 8,
+  "memory_gib": 64,
+  "finishing_reserve_seconds": 60,
+  "verification_minimum_tests": 339,
+  "gpu_type": "L40S"
+}

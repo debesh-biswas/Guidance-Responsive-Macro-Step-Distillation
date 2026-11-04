@@ -1,0 +1,43 @@
+{
+  "verified_utc": "2026-11-04T16:41:45.254118+00:00",
+  "execution_commit": "f26eaa1e505816387fb69cf61b607f4ca74a830a",
+  "qa_tests": 339,
+  "qa_log_sha256": "be43f8e24d4cc059aea2fd2ec99827ef73b1973811f67e776edf139b58485875",
+  "replicates": 3,
+  "requested_images": 576,
+  "recorded_failures": 0,
+  "updates_per_arm_per_replicate": 64,
+  "report_hashes_valid": true,
+  "aggregate_mean_std_reproduced": true,
+  "source_code_matches_tested_execution": true,
+  "gpu_accounting": "pending; read-only query bounded/stopped",
+  "jobs": [
+    {
+      "job_id": "8431901",
+      "status": "replicate_completed",
+      "application_start_utc": "2026-11-04T16:08:45.509752+00:00",
+      "application_end_utc": "2026-11-04T16:16:39.398411+00:00",
+      "application_seconds": 473.8887052909704,
+      "host": "scc-503",
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "job_id": "8431903",
+      "status": "replicate_completed",
+      "application_start_utc": "2026-11-04T16:20:45.829118+00:00",
+      "application_end_utc": "2026-11-04T16:28:36.854430+00:00",
+      "application_seconds": 471.0253621790325,
+      "host": "scc-512",
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "job_id": "8431904",
+      "status": "replicate_completed",
+      "application_start_utc": "2026-11-04T16:29:44.171621+00:00",
+      "application_end_utc": "2026-11-04T16:37:01.079375+00:00",
+      "application_seconds": 436.90779860597104,
+      "host": "scc-502",
+      "gpu": "NVIDIA L40S"
+    }
+  ]
+}
