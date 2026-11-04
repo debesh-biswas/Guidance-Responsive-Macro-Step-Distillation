@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04 — E18 replicate 0 completed; replicates 1–2 submitted (8434526, 8434527)
+
+- **Replicate 0 (8434431):** replicate_completed, NVIDIA L40S scc-503, 514 s app runtime (setup 133 s), peak 5.9 GB. All 7 methods complete 64/64.
+- **Replicate 0 IoU≥0.50 (one seed, not a decision):** plain 0.203, scalar 0.391, GAD+nudge 0.328, oracle 0.656, local push 0.406, exact costate 0.281, learned costate 0.219. KID excess: local push 0.031, exact 0.010, learned 0.040 (allowance 0.0068); scalar 0.0029. Learned-vs-exact direction cosine on dev 0.09; adapter dev MSE rose 0.994→1.064 while train fell 0.997→0.835 (no generalisation of the costate direction).
+- **Jobs:** 8434526 (replicate 1) and 8434527 (replicate 2) submitted from the same frozen checkout/commit per the approved release plan; both qw.
+- **Next:** on completion, aggregate with `python -m guidance_benchmark.pixart.student_costate.run aggregate` (CPU) and report against the registered rule.
+
 ## 2026-11-04 — E18 replicate 0 pilot submitted (job 8434431)
 
 - **Branch:** ReAttempt; execution commit 0308f26 in frozen checkout `.worktrees/E18-execution-0308f26` (clean tracked tree; runtime dirs symlinked to the main checkout as in earlier execution worktrees).
