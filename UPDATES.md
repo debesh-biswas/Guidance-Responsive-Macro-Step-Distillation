@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-04 — E19 replicate 0 pilot submitted (job 8435670)
+
+- Execution commit 35a630e in `.worktrees/E19-execution-35a630e` (clean). qstat audit: project cs599bg, gpus=1, gpu_memory=48G, h_rt=10800, mem_per_core=8G × omp 8, mail abe. Output `results/E19-layout-aware-response-adapter/replicate-0/`.
+- Not actively monitored at the user's request; the user reports job end. Then check `run.json`, `fit.json` and the report; submit replicates 1–2 only if replicate 0 completed cleanly.
+
 ## 2026-11-04 — E19 layout-aware response adapter implemented; approved
 
 - **Unit/branch:** E19-layout-aware-response-adapter on `ReAttempt`; spec/config registered first in 65cb3e4.
