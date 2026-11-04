@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-04 — E18 learned costate push implemented on branch ReAttempt; awaiting resource approval
+
+- **Unit/branch:** E18-learned-costate-push on branch `ReAttempt` (name requested by the user; departs from the `E<n>-description` convention). E17 is allocated on its own unmerged branch, so this is E18. Spec/config registered first in 34592d9.
+- **Why:** E14–E16 asked the adapter to predict a five-nudge teacher response while it sees only the first nudge, so MSE training returned a shrunken mean (E15). E18 keeps the E14 adapter, inputs and optimiser and changes only the target to the costate push: the box-energy gradient at the student's own 449 landing state, pulled back through one differentiable TDM step to s674, applied at 674 with the teacher size rule and fixed η=0.30 (5×0.06).
+- **Files:** `src/guidance_benchmark/pixart/student_costate/{core,backend,run}.py`, `scripts/active/run_e18_scc.sh`, `tests/pixart/test_student_costate.py`, `experiments/E18-learned-costate-push/{spec.md,config.json}`. No earlier unit's code changed.
+- **Frozen inputs:** E14 replicate pair caches, teacher stores, scalar α and data rows are read only and hash-checked (checked on CPU for all three replicates: 512/64 pairs, matching seeds and teacher pairing). Teacher, students, detector, CLIP, thresholds unchanged; confirmation/test closed.
+- **Methods:** tdm_plain, tdm_scalar, gad_box_nudge, tdm_transport_oracle, tdm_local_push (ablation), tdm_costate (exact), tdm_costate_learned (primary). Decision: paired prompt-bootstrap lower 95% bound of learned−scalar IoU≥0.50 > 0, learned ≥ GAD, CLIP ratio ≥ 0.95, KID excess ≤ 0.006848.
+- **Verification:** 8/8 new E18 CPU-fake tests pass (2 cores). Full offline suite (2 cores, `.venv`): 347 tests, 345 passed; 2 failed only from setup — the launcher test read the walltime while it was being raised to 2 h mid-run, and an E13 test needed `third_party/GAD`, which the new worktree lacked (symlinked to the main checkout like earlier execution worktrees). Both modules rerun: 22/22 OK. No lint tool installed.
+- **Approval:** user approved 2 h walltime and submission ("keep 2 hours. then submiut"); recorded in `experiments/E18-learned-costate-push/approval.json`.
+- **Next:** submit replicate 0 as pilot (1 GPU, 8 slots, 2 h; user raised walltime from 1 h), replicates 1–2 only after it completes cleanly. Expected ~15 min per replicate, ceiling 6 GPU-hours.
+
 ## 2026-11-04T17:35:01.774480+00:00 — E16 closed for integration before E17 mechanism study
 
 - **Unit:** E16-outcome-trained-residual; completed report c85d236, execution f26eaa1. Authenticated339-test QA log and unchanged scientific src/tests/scripts/configs rechecked; all three frozen-model runs complete, generated aggregate and negative/seed caveats retained.

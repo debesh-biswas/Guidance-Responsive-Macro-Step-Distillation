@@ -31,7 +31,7 @@
   "kid_allowance": 0.006848151475780859,
   "bootstrap_resamples": 10000,
   "bootstrap_seed": 18,
-  "walltime_seconds": 3600,
-  "soft_stop_seconds": 3000,
-  "maximum_gpu_hours_total": 3.0
+  "walltime_seconds": 7200,
+  "soft_stop_seconds": 6600,
+  "maximum_gpu_hours_total": 6.0
 }

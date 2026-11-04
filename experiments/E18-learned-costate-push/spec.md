@@ -54,7 +54,7 @@ Secondary (reported, not gating): `tdm_costate` vs `tdm_scalar`; `tdm_costate` v
 
 ## Resources
 
-One GPU job per replicate (1× 48 GB-class GPU, 8 slots, 1 h walltime), email on begin/end/abort. Replicate 0 runs first and acts as the pilot; replicates 1–2 are submitted only after it completes cleanly. Expected ~15 min per replicate, ceiling 3 GPU-hours total. Exact resources are submitted only after explicit user approval.
+One GPU job per replicate (1× 48 GB-class GPU, 8 slots, 2 h walltime; raised from 1 h by the user before any run), email on begin/end/abort. Replicate 0 runs first and acts as the pilot; replicates 1–2 are submitted only after it completes cleanly. Expected ~15 min per replicate, ceiling 6 GPU-hours total (3 × 2 h). Exact resources are submitted only after explicit user approval.
 
 ## Integrity
 
