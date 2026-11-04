@@ -4,6 +4,15 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E17 frozen response geometry and loss conflict — audited, awaiting release
+
+|Job|Brief description|Submitted UTC|Resources|Start/end UTC|Actual GPU/runtime|
+|---|---|---|---|---|---|
+|8433252|Full offline QA,354tests required before GPU|2026-11-04T17:59:38+00:00|2CPU/16GiB/30min/noGPU|pending/pending|pending|
+|8433253|All192dev propagation and96train-snapshot conflict cases; depends8433252|2026-11-04T17:59:50+00:00|1L40S48GB/8reserved slots/2workers/64GiB/45min|pending/pending|pending|
+
+Frozen execution147b486, .worktrees/E17-execution-147b486; projectcs599bg, private relocated E17_HF_HOME, mailbegin/end/abort dbeeby@bu.edu. Held qstat resource/env/dependency audit passed. ExpectedGPU15–35min afterstart, replaced by pilot projection before bulk; hard ceiling45min=0.75GPUh, plusCPUQA andunknownqueuewait. No training/decoding/newimages/evaluatorchanges; original E16 outputs preserved. Atomic per-case checkpoints preserve partials; this one-allocation spec does not implement automatic cross-job resume/retry. Outputresults/E17-student-response-geometry/. Fillactualstart/end/GPU/runtime aftercompletion; do notmonitorlogsinbackground.
+
 ## E16 outcome-trained scalar residual — all four jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |

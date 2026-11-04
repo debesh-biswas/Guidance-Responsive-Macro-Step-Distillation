@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-04T18:00:40.615948+00:00 — E17 held submissions audited
+
+- **Branch/execution:** E17-student-response-geometry, code147b486a3e0c25f33aca7acd94a6d79e3b84f253, immutable .worktrees/E17-execution-147b486. Registration64d642f and reviewed15-test implementation committed before submission.
+- **Jobs:** CPUQA8433252 (2slots16GiB30min,noGPU) → diagnosticGPU8433253 (oneL40S48GB,omp8×8GiB64GiB,2workercores45min). qstat projectcs599bg/cache/source/commit/paths/mailabe+notify/dependency audit passed. All held before release. Runtime audit/jobs.json saved under results/E17-student-response-geometry/submission/,JOB_LOG updated.
+- **Gates/next:** Release audited holds; code requires same-commit354-test pass before models, then measured≤2100s admission before bulk. GPU memory/precision reliability pending actual pilot. Expected15–35min afterGPUstart plusqueue/QA. No teacher/student/adapter training,decode,evaluatorinference,confirmation/test or retries. On next requested status read savedverification/run/report only; collectall288caseoutcomes,sourcechecksandaccounting,thenupdatehandoff. Do not start conditioning/target training until mechanism findings and separate registered unit.
+
 ## 2026-11-04T17:58:39.092399+00:00 — E17 implementation and reviewed regression checks pass
 
 - **Branch/registration:** E17-student-response-geometry, preregistered64d642f. New response_geometry.py/response_geometry_run.py,15 analytic/boundary tests and CPU/GPU launchers; E1–E16 scientific source paths unchanged. Input manifest pins2445 existing files (613339bytes); real JSON/hash-only preflight completed, no model construction/inference locally.
