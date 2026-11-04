@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04T16:01:58.919067+00:00 — E16 submitted held and audited; ready for release
+
+- **Branch/code:** E16-outcome-trained-residual; frozen execution f26eaa1e505816387fb69cf61b607f4ca74a830a, .worktrees/E16-execution-f26eaa1. Main/unrelated files untouched.
+- **Jobs:** CPU verification8431894 → GPU replica0 8431901 → GPU replicas1/2 8431903/8431904. qstat audit passed projectcs599bg, exact checkout/cache/source/commit, mailabe+notify. CPU2slots16GiB30min,noGPU; GPU1L40S48GB,omp8×8GiB=64GiB,2actual CPUworkers,45min each. TotalGPUceiling2.25h. No desktop training.
+- **Gates:** Authenticated same-commit full-suite pass before models; later replicas need engineering-complete0 regardless of scientific outcome. GPU parity/gradients/memory and measured runtime remain pending train-only pilot; preserve failures/checkpoints, no automatic retry/tuning. Existing frozen teacher/student/evaluators/data preserved.
+- **Handoff:** JOB_LOG.md records IDs/times/resources; runtime held audit/results at results/E16-outcome-trained-residual/submission/. Release audited jobs next, confirm scheduler once. At completion collect full-suite result, all replica reports and qacct actual start/end/GPU/runtime; aggregate every outcome, update logs before merge. Leave experiment branch active until complete. Desktop helpers pinned sequential1–2cores. Audit helper initially hit system Python3.6 subprocess text incompatibility before writing; rerun uses universal_newlines, no dependency change.
+
 ## 2026-11-04 15:58 UTC — E16 implementation verified locally; preparing authorized batch submission
 
 - **Branch:** E16-outcome-trained-residual; registration 7e4d2ad. New isolated outcome_response package, authenticated input-manifest, matched scalar/residual-MSE/residual-joint orchestration, atomic checkpoints, generated reports and CPU/GPU launchers implemented. Earlier experiment paths unchanged. Residual has 115236 trainable parameters; teacher/student/evaluators frozen.
