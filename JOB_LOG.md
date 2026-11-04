@@ -4,6 +4,12 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E18 learned costate push (branch ReAttempt) — replicate 0 pilot queued
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8434431|Replicate 0 (seed 9601) pilot: costate targets, adapter, 7 methods; commit 0308f26, checkout .worktrees/E18-execution-0308f26|2026-11-04T19:52:02Z|1 GPU ≥48GB (A40/A100/L40S/H200) /8 slots /4 workers /64GiB /2h; mail abe|pending|pending|
+
 ## E16 outcome-trained scalar residual — all four jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |

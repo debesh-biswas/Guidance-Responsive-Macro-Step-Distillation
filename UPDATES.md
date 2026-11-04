@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-04 — E18 replicate 0 pilot submitted (job 8434431)
+
+- **Branch:** ReAttempt; execution commit 0308f26 in frozen checkout `.worktrees/E18-execution-0308f26` (clean tracked tree; runtime dirs symlinked to the main checkout as in earlier execution worktrees).
+- **Job:** 8434431 `grmd-e18`, project cs599bg, qstat audit: gpus=1, gpu_memory=48G, gpu_type A40|A100|L40S|H200, h_rt=7200, mem_per_core=8G × omp 8, mail abe to dbeeby@bu.edu, notify TRUE. State qw at submission. Output `results/E18-learned-costate-push/replicate-0/`, scheduler log `runs/` in the execution checkout.
+- **Next:** when 8434431 ends, check `run.json`/report and runtime. Submit replicates 1 and 2 from the same checkout only if replicate 0 completed cleanly; otherwise preserve outputs and diagnose before any new allocation. No automatic retries.
+
 ## 2026-11-04 — E18 learned costate push implemented on branch ReAttempt; awaiting resource approval
 
 - **Unit/branch:** E18-learned-costate-push on branch `ReAttempt` (name requested by the user; departs from the `E<n>-description` convention). E17 is allocated on its own unmerged branch, so this is E18. Spec/config registered first in 34592d9.
