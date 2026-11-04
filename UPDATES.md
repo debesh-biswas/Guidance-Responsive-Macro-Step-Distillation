@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-04 — E18 complete: NEGATIVE
+
+- **Jobs:** 8434431/8434526/8434527 all replicate_completed on L40S; app runtimes 514/463/423 s (≈0.39 GPU-h of 6 approved). Aggregate `results/E18-learned-costate-push/report.json`, committed copy `experiments/E18-learned-costate-push/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean±std, 3 seeds × 64 rows):** plain 0.167±0.033, scalar 0.323±0.063, GAD+nudge 0.323±0.039, oracle 0.646±0.018, local push 0.375±0.031, exact costate 0.281±0.016, learned costate 0.198±0.018.
+- **Quality:** KID excess (allowance 0.0068) scalar 0.003, GAD 0.003, local 0.035, exact 0.017, learned 0.053; CLIP ratio learned 0.903 (<0.95), local 0.910, exact 0.958. FID vs teacher ref: scalar 149, learned 271.
+- **Gates:** complete ✓; learned>scalar ✗ (diff −0.125, 95% CI [−0.214, −0.042]); ≥GAD ✗; CLIP ✗; KID ✗. Secondary: exact−scalar −0.042 [−0.104, 0.016]; exact−local −0.094 [−0.177, −0.010]. Learned↔exact direction cosine on dev 0.079±0.017 (adapter did not learn the target; dev MSE rose while train fell).
+- **Reading:** the one-step pulled-back box-energy gradient is not a better push direction than the teacher's own local nudge, and the 512-row adapter cannot predict it. η=0.30 (5×) breaks quality for all push methods. E14 baselines reproduced exactly (same scalar/GAD/oracle numbers).
+- **Next:** user decision. Branch ReAttempt not yet merged into main.
+
 ## 2026-11-04 — E18 replicate 0 completed; replicates 1–2 submitted (8434526, 8434527)
 
 - **Replicate 0 (8434431):** replicate_completed, NVIDIA L40S scc-503, 514 s app runtime (setup 133 s), peak 5.9 GB. All 7 methods complete 64/64.
