@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04T17:37:42.265490+00:00 — E17 frozen response mechanism study registered
+
+- **Branch/base:** E17-student-response-geometry in .worktrees/E17-development, from main20a9099 (E16 local merge verified source-identical to339-test execution). User's dirty mainAGENTS.md/untracked skills/graph/sidechat untouched; isolated worktree clean at creation. No branch stacking or scientific source changes to E1–E16.
+- **Spec/plan:** experiments/E17-student-response-geometry/spec.md/config.json and docs/superpowers/plans/2026-11-04-e17-response-geometry.md registered before code/inference. Measures all192 existing devcase finite-directional propagation plus96 train snapshot gradient conflicts. Full/target-region clean-latent metrics are proxies; no exact RGB geometry claim. No training, decoding, detector calls,confirmation/test access.
+- **Authority/budget:** User “do it” approves proposed mechanism study; earlier necessary-submission authorization persists. One45min L40S48GBGPUjob maximum0.75GPUh,64GiBRAM,2workers; CPUQA2cores16GiB30min first. Pilot admission≤2100s before bulk,atomicpercase resume,no retries. Expected15–35min afterGPUstart subject to measuredpilot; emailbea enabled.
+- **Next:** TDD diagnostic core/fixtures, read-only frozen orchestration, focused/staticchecks/fullCPUbatchQA then auditedGPUsubmission. Full model/GPU metrics unverified. Ruling: inline execution/preapproved bounded study takes precedence over skill requests for another plan confirmation; no user authorization is being inferred for later architecture/training changes.
+
 ## 2026-11-04T17:35:01.774480+00:00 — E16 closed for integration before E17 mechanism study
 
 - **Unit:** E16-outcome-trained-residual; completed report c85d236, execution f26eaa1. Authenticated339-test QA log and unchanged scientific src/tests/scripts/configs rechecked; all three frozen-model runs complete, generated aggregate and negative/seed caveats retained.
