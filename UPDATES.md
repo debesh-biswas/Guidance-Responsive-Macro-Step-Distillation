@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-04T17:35:01.774480+00:00 — E16 closed for integration before E17 mechanism study
+
+- **Unit:** E16-outcome-trained-residual; completed report c85d236, execution f26eaa1. Authenticated339-test QA log and unchanged scientific src/tests/scripts/configs rechecked; all three frozen-model runs complete, generated aggregate and negative/seed caveats retained.
+- **Integration:** Local main merge is required by AGENTS work-unit ordering before E17; preserve user-owned dirty AGENTS.md and untracked skills/graph/sidechat. No source overlap with those edits. No files/worktrees deleted or pushed. Scheduler GPU accounting remains a disclosed bookkeeping limitation; application start/end/runtime/GPU and complete result hashes are recorded and scientific acceptance checked.
+- **Authority/next:** User approved the theoretical mechanism study with “do it”; proceed with a new preregistered E17 under persistent necessary-job submission authority. First study diagnoses frozen-student propagation and loss-gradient conflict; no new training or evaluator changes. E16 remains exploratory; no confirmation/test access or scientific promotion.
+
 ## 2026-11-04T16:41:45.254118+00:00 — E16 all jobs completed; exploratory result saved and verified
 
 - **Branch/source:** E16-outcome-trained-residual, executed f26eaa1; no scientific code/config changed since339/339 full-suite pass. CPU8431894 completed229s wall/224.115s app,exit0/failed0. GPU8431901/8431903/8431904 all report replicate_completed on L40S; app durations473.889/471.025/436.908s. No E16 jobs remain in qstat; unrelated harness/desktop jobs untouched.
