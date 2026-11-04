@@ -149,3 +149,7 @@ separate one-GPU-hour engineering pilot despite unresolved E11 response gates.
 It may train a new compact adapter on frozen fresh-student states. This changes
 only that pilot's stage order; it does not mark E11 passed,open confirmation,
 authorize bulk training or establish the contingent project hypotheses.
+
+## Exploratory outcome-trained residual extension (decision0005)
+
+The user-approved [decision0005](decisions/0005-outcome-trained-residual.md) permits E16 to train a scalar-anchored compact adapter through frozen student continuations with a teacher-attention placement proxy and reference consistency. It changes the exploratory loss,not teacher/student/evaluator weights or prior gates. E11/E14 remain negative;confirmation and test sets stay closed. Compare against matched MSE-only residual and scalar controls before claiming improvement.

@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04 07:12 UTC — E16 outcome-trained residual registered
+
+- **Branch:** E16-outcome-trained-residual from maina0a458d, .worktrees/E16-development. User approved proposed scalar+residual with final-placement supervision;prior explicit authority for needed submissions persists,desktop≤5CPU.
+- **Spec/config/decision:** experiments/E16-outcome-trained-residual/spec.md/config.json,decision0005,proposalextension and implementationplan registered beforecode/runs. Same frozen teacher/TDM/E14cached512train+64dev×3. New zero-output residual115236params;warm30epochs then identical-start MSE-only vs joint one-epoch branches. Joint loss includes differentiable final-student latent consistency plus frozen teacher attention boxproxy;train-only8-row gradnorm weights,independent frozen detector/quality evaluation. No architecture/strength/split/evaluatorchanges.
+- **Budget:** ≤3GPUjobs×45min=2.25GPUh,includingrep0 train-only engineeringpilot;2workerCPU/job,8slots64GiB,1GPU≥48GB,mailbea. Otherreplicas depend on engineering-complete0,not scientific outcome. Measuredpilotbudgetmustfit beforebulk;no newapprovalpause under userauthority. No teacher/student retraining or confirmation/test access. E14negativepreserved.
+- **Next:** TDDcore and differentiablegradients/branch/resume,freezeGPUbackendandreport,CPUtinyverification/fullsuite/review,thenauditedsubmission. RealGPUgradients/memory remainunverified untilpilot. sidechat-md untouched.
+
 ## 2026-11-04 06:43 UTC — E15 merged; diagnostic complete and no follow-up submitted
 
 - **Merge:** 3d2820378f9f7332fca7d9584326481028f2a787; E15-response-mechanism-diagnostic. Main src/tests/scripts match executed/tested b959967; report and all tested source hashes verified aftermerge.325/325suite previouslypassed; only generated result/metadata/docs followed. JOB_LOG now has job8424593actualstart/end,90swall/44.23sapp,2CPU,noGPU,exit0/failed0. All192cases verified andsummary reproduces exactly.
