@@ -30,4 +30,4 @@ Zero vectors/thin boxes produce defined/null metrics correctly; cyclic shuffle n
 
 - [x] Generate frozen input manifest and budget; commit before formal run. scripts/active/run_e15_scc.sh CPU2slots/16GiB/30min,mailbea,offline. Full supported suite and one read-only branch review; fix material findings with regression coverage.
 - [x] Create immutable execution checkout; user authorized job submission. Submit held CPU job,audit scheduler project/resources/commit/mail,noGPU,write JOB_LOG before release,release only validated request. No new approval pause.
-- [ ] At completion boundary collect metrics/errors/runtime,report all seeds/update job log. If incomplete preserve errors and exact next step; no automatic scientific modifications. Merge only verified completed unit; otherwise leave branch documented.
+- [x] At completion boundary collect metrics/errors/runtime,report all seeds/update job log. If incomplete preserve errors and exact next step; no automatic scientific modifications. Merge only verified completed unit; otherwise leave branch documented.

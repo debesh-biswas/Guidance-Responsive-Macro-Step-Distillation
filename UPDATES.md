@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-04 06:43 UTC — E15 merged; diagnostic complete and no follow-up submitted
+
+- **Merge:** 3d2820378f9f7332fca7d9584326481028f2a787; E15-response-mechanism-diagnostic. Main src/tests/scripts match executed/tested b959967; report and all tested source hashes verified aftermerge.325/325suite previouslypassed; only generated result/metadata/docs followed. JOB_LOG now has job8424593actualstart/end,90swall/44.23sapp,2CPU,noGPU,exit0/failed0. All192cases verified andsummary reproduces exactly.
+- **Evidence:** experiments/E15-response-mechanism-diagnostic/final-report/summary.md,report.json,accounting.json,verification.json; original rawoutputs andarrays preserved. Usesnudge;learnedimproves direction/global/targetboxMSE versus scalar,while E14placement stillworse. Below-oracle correction strength alone cannot explain scalar advantage (scalar magnitude evenlower). No causal remedy established. E14 staysnegative.
+- **Next:** User reviews findings. Any frozen-student continuation or generation follow-up needs a new registered scope; none submitted. No E15job remainsqueued/running. Preserveexistingworktrees/branches and unrelatedsidechat-md.
+
 ## 2026-11-04 06:42 UTC — E15 completed and independently verified
 
 - **Unit/branch:** E15-response-mechanism-diagnostic; job8424593 exit0/failed0,queuep-int,hostscc-pi4.scc.bu.edu,2CPUcores/noGPU. Start2026-11-03T22:12:42+00:00,end2026-11-03T22:14:12+00:00;wall90s,application44.23s,CPU86.248s. JOB_LOG/jobmetadata updated with actuals. Frozen executionb959967 unchanged.
