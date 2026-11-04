@@ -1,0 +1,59 @@
+{
+  "execution_commit": "f26eaa1e505816387fb69cf61b607f4ca74a830a",
+  "generated_utc": "2026-11-04T16:41:45.254118+00:00",
+  "sources": [
+    {
+      "path": "results/E16-outcome-trained-residual/verification/f26eaa1e505816387fb69cf61b607f4ca74a830a/verification.json",
+      "sha256": "9e1d933be75e3b0f36f413db288fee27fc261bf94b3e648a339a072980fd213e"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/aggregate/report.json",
+      "sha256": "40f7ee3088e9d28d20cf386e946e11da845926f43b236c4d3a052e8da3f402d3"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/aggregate/report.md",
+      "sha256": "8c64b9749c169f0d0010893b5759e5626231fa3c8b7105a17ce54e9f7165b4a9"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-0/replicate-report.json",
+      "sha256": "5fb9ca97002e326070b6f0fe8ea67d9a1294ac855994435546c5fc9ca2f367ce"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-0/run.json",
+      "sha256": "821b6cfb227712be7ea74429722490c6565b2983262308acfa704d157d72eef2"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-0/replicate-report.sha256.json",
+      "sha256": "fe3b17de9a74443f1e4e43f17faa3b5c5266dde77ee07b0d7a59df77608e010d"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-1/replicate-report.json",
+      "sha256": "2cca21c38aa90d75d886a5fea8b08620c0d83fc56c4f0fb4e3af7dfd804a47bc"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-1/run.json",
+      "sha256": "5a28807f74fe075ba6ad79d6b8e9c03e7d78db13c8c60fcc7f9c6129a77e17f2"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-1/replicate-report.sha256.json",
+      "sha256": "6083a595bc6707164abf577836cc76fb2cad7b955375514498ede17359fd78c7"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-2/replicate-report.json",
+      "sha256": "7b08de42ced15499004553e564ac878517f135e13ecffe34f0c809c14b0b7457"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-2/run.json",
+      "sha256": "21146e15004e70da530f4263ea4b8c6fd995b7a9cc2f11656fccbcc1b4e96d23"
+    },
+    {
+      "path": "results/E16-outcome-trained-residual/replicate-2/replicate-report.sha256.json",
+      "sha256": "a60c8b5f9c85066285baf37abe62f081c637d1275aadfcdbe5719fcdf7ff1327"
+    }
+  ],
+  "outputs": {
+    "verification.json": "1c6562e86098e70f9ed18fedda6921b7b15f6c203a1b47377ae3880ffccb5742",
+    "report.json": "40f7ee3088e9d28d20cf386e946e11da845926f43b236c4d3a052e8da3f402d3",
+    "report.md": "9d56749f3d897ca2f88547576342b79535b7623ce7d99c0aecdc3bfcf2aac9ad"
+  }
+}

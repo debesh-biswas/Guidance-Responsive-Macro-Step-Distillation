@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-04T16:41:45.254118+00:00 — E16 all jobs completed; exploratory result saved and verified
+
+- **Branch/source:** E16-outcome-trained-residual, executed f26eaa1; no scientific code/config changed since339/339 full-suite pass. CPU8431894 completed229s wall/224.115s app,exit0/failed0. GPU8431901/8431903/8431904 all report replicate_completed on L40S; app durations473.889/471.025/436.908s. No E16 jobs remain in qstat; unrelated harness/desktop jobs untouched.
+- **Deliverables:** experiments/E16-outcome-trained-residual/final-report/report.md,report.json,verification.json,manifest.json generated from authenticated saved reports. Original outputs preserved. JOB_LOG records actual app start/end/GPU/runtime. Full GPU qacct lookup was slow and stopped, so allocation wall/exit accounting remains explicitly pending; no background lookup/monitor remains.
+- **Verification:** All3 report SHA pointers, same execution commit,QA log SHA, frozen/input checks,576/576 finite method outputs/zero recorded failures,64/64 updates in both arms/replicate checked. Aggregate CSR means/sample std independently reproduce; all preregistered aggregate gates pass. No models/new images/training or jobs launched while collecting.
+- **Interpretation:** Outcome positive_exploratory_signal, not confirmation/statistical-significance or uniform-seed superiority. Joint loses to both controls inreplicate0, wins in1/2; small aggregate improvement. Generated tables contain all IoU cutoffs/center/FID/KID/MSE and quality gates; E11/E14 negative results remain. No follow-up or full integration silently initiated.
+- **Next:** User reviews small exploratory result and saved image examples. Complete GPU qacct accounting when responsive; leave E16 branch pending final closure/merge. Main has user-owned AGENTS.md edits and untracked skills/graph/sidechat, all preserved. Do not stash/discard them or duplicate training. Local collection commands sequential1–2cores.
+
 ## 2026-11-04T16:02:48.763757+00:00 — E16 released; waiting for CPU verification
 
 - **Jobs/state:** qrls succeeded for8431894/8431901/8431903/8431904. One qstat confirmation: verification8431894 qw; GPU0 8431901 and GPU1/2 8431903/8431904 hqw because dependencies remain. No E16 training running at this check. Unrelated harness/desktop jobs untouched.
