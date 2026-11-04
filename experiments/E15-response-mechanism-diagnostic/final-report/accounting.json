@@ -1,0 +1,17 @@
+{
+  "job_id": "8424593",
+  "queue": "p-int",
+  "host": "scc-pi4.scc.bu.edu",
+  "start_utc": "2026-11-03T22:12:42+00:00",
+  "end_utc": "2026-11-03T22:14:12+00:00",
+  "wallclock_seconds": 90,
+  "application_seconds": 44.23460454901215,
+  "cpu_seconds": 86.248,
+  "slots": 2,
+  "worker_cores": 2,
+  "gpu": null,
+  "gpu_hours": 0,
+  "exit_status": 0,
+  "scheduler_failed": 0,
+  "qacct_sha256": "6d12a8490eea98128f0efdffc34ff9eb0f723326f9372c286fe878b6c7910c43"
+}

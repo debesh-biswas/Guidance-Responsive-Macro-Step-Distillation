@@ -1,7 +1,7 @@
 {
   "unit": "E15",
   "job_id": "8424593",
-  "status": "released_queued",
+  "status": "completed_verified",
   "submitted_utc": "2026-11-03T22:09:46+00:00",
   "audited_utc": "2026-11-03T22:10:52.215920+00:00",
   "resources": {
@@ -24,5 +24,18 @@
   "training": false,
   "image_generation": false,
   "released_utc": "2026-11-03T22:12:12.174286+00:00",
-  "last_observed_scheduler_state": "qw"
+  "last_observed_scheduler_state": "qw",
+  "queue": "p-int",
+  "host": "scc-pi4.scc.bu.edu",
+  "start_utc": "2026-11-03T22:12:42+00:00",
+  "end_utc": "2026-11-03T22:14:12+00:00",
+  "wallclock_seconds": 90,
+  "application_seconds": 44.23460454901215,
+  "cpu_seconds": 86.248,
+  "gpu_hours": 0,
+  "exit_status": 0,
+  "scheduler_failed": 0,
+  "qacct_sha256": "6d12a8490eea98128f0efdffc34ff9eb0f723326f9372c286fe878b6c7910c43",
+  "completed_cases": 192,
+  "report": "experiments/E15-response-mechanism-diagnostic/final-report/summary.md"
 }

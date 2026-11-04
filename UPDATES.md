@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-04 06:42 UTC — E15 completed and independently verified
+
+- **Unit/branch:** E15-response-mechanism-diagnostic; job8424593 exit0/failed0,queuep-int,hostscc-pi4.scc.bu.edu,2CPUcores/noGPU. Start2026-11-03T22:12:42+00:00,end2026-11-03T22:14:12+00:00;wall90s,application44.23s,CPU86.248s. JOB_LOG/jobmetadata updated with actuals. Frozen executionb959967 unchanged.
+- **Verification:** 192/192complete,three64-case replicates,no failures;all1939input hashes and576case-output hashes verified;all replaychecks pass,maxMSEdifference1e-08;summary regenerated exactly using existing committed summarizer. Tested source hashes still match325/325 suite and reviewed code;no code changed after that verification. Final report/summary/accounting/verification under experiments/E15-response-mechanism-diagnostic/final-report/. Bulky arrays/rawoutputs unchanged/ignored.
+- **Findings:** Nudge helps in allthree;normalnormratio0.63497 versus scalar0.59307;normalcosine0.59273 vs scalar0.56872;normal targetboxMSE0.11955 vs scalar0.13147. Thus below-oracle magnitude is real but cannot alone explain scalar outperforming learned in placement. Ignoringnudge,worseglobaldirection or larger targetboxMSE not supported as simple explanations. Causal student-continuation/error-geometry explanation remains unverified.
+- **Formatting limitation:** Raw runtime Markdown omitted MSE-gain tablecells although JSON contains all registered correlations; corrected complete final table generated from verified JSON,rawreportpreserved. No model rerun or scientific change.
+- **Next:** Commit completed records,mergeverifiedE15 locally,verify source/report hashes andrecordmerge. No next experiment authorized/submitted; propose a bounded frozen-student continuation study separately ifrequested. PreserveE14negative,evaluators/splits/test/confirmation;no training/newimages done here.
+
 ## 2026-11-03 22:12 UTC — E15 job8424593 released; queued, precise handoff
 
 - **Branch/unit:** E15-response-mechanism-diagnostic remains active/unmerged until formal diagnostic complete. Frozen execution b959967239a784d23f7ed20828941064d0d807c9, .worktrees/E15-execution-b959967; do not edit or duplicate it. Released8424593 after audited source/resources/mail and pre-release log commit a623f7c; last observed qw.
