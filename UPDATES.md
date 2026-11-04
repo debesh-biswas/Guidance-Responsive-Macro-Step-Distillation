@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04T19:31:29.974431+00:00 — E17 report finalized before authorized branch cleanup
+
+- **State:** Both E17jobs finished;354 original full-suite tests passed,288/288 authenticated case records complete,outcomeinconclusive. New final-report/report.json/report.md and verification/manifest generated from saved records only; no models/archives/newGPUjobs. GPU NVIDIA L40S, application411.182s; actualstart/end copiedtoJOB_LOG next.
+- **Repair:** Cleanup audit found requested-case count overwritten by boolean FDgroup loop variable. Regression observed False!=9; renamedlocalvariable,15/15 focusedtests pass0.323s,Ruff andBlackcheckpass. Repaired aggregate exactly matches original except requested=288. Original run/cases/rootreports preserved (important for concurrentReAttempt); corrected runtime under repaired-report/ and committed final-report. Fullpostfixsuite pendingCPUverification beforemerge.
+- **User request:** Mergefinishedbranches/prunemergedbranches;explicitlyignoreReAttempt. Preserveitsbranch/worktree and user-ownedmainAGENTS.md/untrackedskills/graph/research_notes/sidechat. Earlierpresentationexception remains; keepA2/W3. Remote refs refreshed successfully; only remove remotebranches alreadyreachablefromremote main,do notpublishunrequestedmainhistory.
+- **Next:** Committhisnarrowrepair/results,runfullCPUQA2cores,noGPU;afterpassmergeE17andperformadministrativecleanup. DetachcleanmergeddevelopmentworktreesatunchangedHEADbeforedeletingtheirbranchrefs;retainallfiles,runtimeoutputsandhistoricalexecutioncheckouts. Noforcehistoryrewrite or deletingunmergedwork.
+
 ## 2026-11-04T18:01:59.379116+00:00 — E17 released; exact takeover state
 
 - **Jobs:** qrls succeeded for8433252 CPUverification and8433253 GPUdiagnostic. One qstat confirmation:8433252 qw,8433253 hqw on predecessor8433252; no diagnostic models running at this check. All unrelated harness/desktop jobs untouched.

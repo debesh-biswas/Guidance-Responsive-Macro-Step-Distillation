@@ -205,11 +205,11 @@ def summarize(records: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, A
             ]:
                 methods[method][key] = _stats([r.get(key) for r in values])
             methods[method]["fd_probe_groups"] = {}
-            for label, expected in [("reliable", True), ("unreliable", False)]:
+            for label, is_reliable in [("reliable", True), ("unreliable", False)]:
                 group = [
                     r
                     for r in rows
-                    if bool(r["methods"][method]["fd_reliable"]) == expected
+                    if bool(r["methods"][method]["fd_reliable"]) == is_reliable
                 ]
                 methods[method]["fd_probe_groups"][label] = dict(
                     count=len(group),

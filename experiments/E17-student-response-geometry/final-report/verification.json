@@ -1,0 +1,86 @@
+{
+  "verified_utc": "2026-11-04T19:31:29.974431+00:00",
+  "execution_commit": "147b486a3e0c25f33aca7acd94a6d79e3b84f253",
+  "original_qa_tests": 354,
+  "diagnostic_cases": 288,
+  "complete": true,
+  "outcome": "inconclusive",
+  "original_reports_preserved": true,
+  "only_summary_change": "requested False becomes integer288; other JSON content identical",
+  "original_qa_log_sha256": "5a0e64a3576b81c1a7e2d1ab845f6812b02357169df3550ad7e4d278ca81fcf7",
+  "gpu": "NVIDIA L40S",
+  "application_start": "2026-11-04T18:09:06.895175+00:00",
+  "application_end": "2026-11-04T18:15:58.077323+00:00",
+  "application_seconds": 411.18219700800546,
+  "run": {
+    "status": "completed",
+    "start": "2026-11-04T18:09:06.895175+00:00",
+    "job_id": "8433253",
+    "commit": "147b486a3e0c25f33aca7acd94a6d79e3b84f253",
+    "host": "scc-505",
+    "gpu": "NVIDIA L40S",
+    "config": {
+      "unit": "E17",
+      "replicates": [
+        0,
+        1,
+        2
+      ],
+      "development_rows": 64,
+      "training_conflict_rows": 16,
+      "methods": [
+        "tdm_scalar",
+        "tdm_residual_mse",
+        "tdm_residual_joint"
+      ],
+      "fd_steps": [
+        0.125,
+        0.0625
+      ],
+      "fd_reliable_ratio": 0.25,
+      "metric_floor": 1e-12,
+      "gradient_scale": 128.0,
+      "geometry_seed_rule": "positive target-region gain/IoU Spearman minus input-MSE gain/IoU Spearman in at least two replicates",
+      "gradient_conflict_fraction": 0.25,
+      "soft_stop_seconds": 2160,
+      "admission_seconds": 2100,
+      "hard_wall_seconds": 2700,
+      "safety_multiplier": 1.5,
+      "finish_reserve_seconds": 120,
+      "minimum_tests": 354,
+      "gpu_type": "L40S",
+      "worker_cores": 2,
+      "reserved_slots": 8,
+      "project": "cs599bg",
+      "max_gpu_jobs": 1,
+      "max_gpu_hours": 0.75
+    },
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "affinity": [
+      0,
+      1
+    ],
+    "modules": "gcc/12.2.0:eigen/3.4.0",
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "torchvision": "0.23.0+cu126",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "0.32.0",
+      "numpy": "1.26.4"
+    },
+    "admission": {
+      "projected_seconds": 1325.0635018952598,
+      "geometry_cases": 192,
+      "conflict_cases": 96,
+      "geometry_case_seconds": 2.049466640499304,
+      "conflict_case_seconds": 1.0021174990033614,
+      "projected_setup_seconds": 470.5121895749762
+    },
+    "end": "2026-11-04T18:15:58.077323+00:00",
+    "runtime_seconds": 411.18219700800546,
+    "peak_memory_bytes": 11628233216
+  },
+  "post_fix_full_suite": "pending"
+}

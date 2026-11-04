@@ -161,6 +161,7 @@ class GeometryTests(unittest.TestCase):
         )
         report = summarize(records, cfg)
         self.assertTrue(report["complete"])
+        self.assertEqual(report["requested"], 9)
         self.assertAlmostEqual(
             report["replicates"][0]["methods"]["tdm_scalar"]["saved_clip"]["mean"], 0.3
         )

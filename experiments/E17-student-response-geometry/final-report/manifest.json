@@ -1,0 +1,11 @@
+{
+  "execution_commit": "147b486a3e0c25f33aca7acd94a6d79e3b84f253",
+  "runtime_original": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E17-student-response-geometry/report.json",
+  "runtime_repaired": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E17-student-response-geometry/repaired-report/report.json",
+  "outputs": {
+    "verification.json": "dcb7bc7afbc1e87f6cd1111dffe6134d3b2f6e314d7e4ae6b32bff48e000a32e",
+    "report.json": "fd63c6869f60ab81b6d8d0f1e1672bf0b8da69ef8bd2955c895bffc98bba62bd",
+    "report.md": "8af844f0300c70c742d6c128e5822db5100610b20dd5f341abd67f55bc761a0c"
+  },
+  "note": "All cases authenticated by the existing read-only aggregator; source run/cases and root reports preserved for concurrent ReAttempt work."
+}
