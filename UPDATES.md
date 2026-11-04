@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-04T16:02:48.763757+00:00 — E16 released; waiting for CPU verification
+
+- **Jobs/state:** qrls succeeded for8431894/8431901/8431903/8431904. One qstat confirmation: verification8431894 qw; GPU0 8431901 and GPU1/2 8431903/8431904 hqw because dependencies remain. No E16 training running at this check. Unrelated harness/desktop jobs untouched.
+- **Branch:** E16-outcome-trained-residual; runtime code remains f26eaa1 in immutable execution checkout; submission records236eeba. JOB_LOG updated. No background log monitoring; queued jobs trigger email begin/end/abort.
+- **Next:** On next requested status check inspect verification.json and scheduler. If QA fails, preserve report and fix before any replacement allocation; GPU code exits before models without authenticated pass. If QA and engineering pilot pass, remaining jobs proceed automatically. Collect all reports/accounting at completion; no merge until experiment complete.
+
 ## 2026-11-04T16:01:58.919067+00:00 — E16 submitted held and audited; ready for release
 
 - **Branch/code:** E16-outcome-trained-residual; frozen execution f26eaa1e505816387fb69cf61b607f4ca74a830a, .worktrees/E16-execution-f26eaa1. Main/unrelated files untouched.

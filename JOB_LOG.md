@@ -4,7 +4,7 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
-## E16 outcome-trained scalar residual — submitted and audited
+## E16 outcome-trained scalar residual — released; verification queued
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ status, and report paths after it leaves the scheduler.
 |8431903|Replicate1; depends engineering-complete8431901|2026-11-04T16:00:23Z|same GPU resources|pending / pending|pending|
 |8431904|Replicate2; depends engineering-complete8431901|2026-11-04T16:00:26Z|same GPU resources|pending / pending|pending|
 
-Frozen execution `f26eaa1e505816387fb69cf61b607f4ca74a830a`, checkout `.worktrees/E16-execution-f26eaa1`. Project cs599bg; email begin/end/abort dbeeby@bu.edu. Held resource/environment/dependency audit passed before release. CPU verification normally a few minutes (30min ceiling). GPU allocations45min each; first train-only pilot measures actual estimate before bulk and enforces admission. Total GPU ceiling2.25hours, execution chain up to90min plus CPU verification and unknown queue delays. Atomic epoch/optimizer checkpoints with fingerprint validation; no automatic retries. Outputs results/E16-outcome-trained-residual/, audit under submission/. Actual start/end/GPU/runtime pending; fill after completion. No background log monitoring.
+Frozen execution `f26eaa1e505816387fb69cf61b607f4ca74a830a`, checkout `.worktrees/E16-execution-f26eaa1`. Project cs599bg; email begin/end/abort dbeeby@bu.edu. Held resource/environment/dependency audit passed; all user holds released. Scheduler confirmed8431894 queued and8431901/8431903/8431904 waiting on dependencies. CPU verification normally a few minutes (30min ceiling). GPU allocations45min each; first train-only pilot measures actual estimate before bulk and enforces admission. Total GPU ceiling2.25hours, execution chain up to90min plus CPU verification and unknown queue delays. Atomic epoch/optimizer checkpoints with fingerprint validation; no automatic retries. Outputs results/E16-outcome-trained-residual/, audit under submission/. Actual start/end/GPU/runtime pending; fill after completion. No background log monitoring.
 
 ## E15 frozen response mechanism diagnostic — CPU only
 
