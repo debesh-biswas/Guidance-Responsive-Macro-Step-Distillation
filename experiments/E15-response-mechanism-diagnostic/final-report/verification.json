@@ -1,0 +1,23 @@
+{
+  "status": "verified_complete",
+  "cases": 192,
+  "replicates": [
+    64,
+    64,
+    64
+  ],
+  "source_files_verified": 1939,
+  "output_files_verified": 576,
+  "all_replay_checks_passed": true,
+  "max_replay_mse_difference": 1.0019647972425716e-08,
+  "summary_reproduced_exactly": true,
+  "original_inputs_unchanged": true,
+  "input_manifest_sha256": "02a0cf092bc1d0b01777b3a2498ed67cd1481b6198f0b311bff51e7761532285",
+  "runtime_report_sha256": "49e947ea91cff07a063bb9f7acca1443b834f0a1140fdb020a97a89cc1e2908b",
+  "committed_report_sha256": "49e947ea91cff07a063bb9f7acca1443b834f0a1140fdb020a97a89cc1e2908b",
+  "case_hash_manifest": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E15-response-mechanism-diagnostic/formal/output-hashes.json",
+  "case_hash_manifest_sha256": "ebf0c3b5c99ed84a6163bf9157106d3d7c2f5339a07e9b0c9306d6fed929ad98",
+  "raw_runtime_markdown": "/projectnb/cs599bg/debesh/Guidance-Responsive-Macro-Step-Distillation/results/E15-response-mechanism-diagnostic/formal/report.md",
+  "raw_markdown_note": "Raw display omits the MSE-gain cells; JSON contains them. Correct complete table is generated in final summary; original runtime report preserved.",
+  "new_model_inference_during_verification": false
+}

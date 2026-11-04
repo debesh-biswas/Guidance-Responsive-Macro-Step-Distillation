@@ -1,0 +1,2231 @@
+{
+  "status": "complete",
+  "completed": 192,
+  "requested": 192,
+  "failures": [],
+  "replicates": [
+    {
+      "index": 0,
+      "completed": 64,
+      "methods": {
+        "normal": {
+          "mse": {
+            "mean": 0.0598888396045769,
+            "std": 0.016173308693555457,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 24.940768313197697,
+            "std": 5.694025490604562,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.6377025196818048,
+            "std": 0.10177609344894728,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5894378985711407,
+            "std": 0.13013003113031912,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.38021944991135126,
+            "std": 0.11938328734149593,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.803986350937083,
+            "std": 0.10093191121453014,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.1221357645639166,
+            "std": 0.06544331598923776,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.7882672001381905,
+            "std": 0.19184948548658312,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.05112925921382424,
+            "std": 0.01923707320428357,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.6226452591475405,
+            "std": 0.21174949733242407,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "zero_delta": {
+          "mse": {
+            "mean": 0.0985780869206355,
+            "std": 0.032720647849727495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 8.487378397120242,
+            "std": 1.194372662890209,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.22169811807917927,
+            "std": 0.04293415936926715,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.055418967849402916,
+            "std": 0.11824806767377075,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.0110658313674148,
+            "std": 0.02586775514717797,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.0139219377110549,
+            "std": 0.028422872517978467,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.17030026084087244,
+            "std": 0.09710601314956432,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0592523232741893,
+            "std": 0.060680042073930456,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0939924485133875,
+            "std": 0.04903828837853635,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.015057414549515,
+            "std": 0.07523153247187965,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse": {
+            "mean": 0.12225170064748807,
+            "std": 0.02880241099835882,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 24.261180801836492,
+            "std": 5.305475143870591,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.6405554086226397,
+            "std": 0.19126730994077798,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.08611151522535054,
+            "std": 0.13457888511088373,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.053385839299744206,
+            "std": 0.08983827601319638,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.149917352556503,
+            "std": 0.13234378247326642,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.21628384407388304,
+            "std": 0.1262409226003961,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.3556481166450154,
+            "std": 0.24315440083473294,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.11295808012364097,
+            "std": 0.04260721240298506,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.3638771371490557,
+            "std": 0.5049915213944429,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "identity": {
+          "mse": {
+            "mean": 0.07935822919396776,
+            "std": 0.02929420737474508,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 7.577542530171611,
+            "std": 0.049698316052885695,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.19918951029223597,
+            "std": 0.03457925088779914,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5686105410871477,
+            "std": 0.1224641365522651,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.11099299924360827,
+            "std": 0.02238903087548219,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.9046112025091003,
+            "std": 0.023553005963155876,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.12855091023054777,
+            "std": 0.07057645689548986,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8124274123954643,
+            "std": 0.09572709089320865,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.07720366182474193,
+            "std": 0.042299045208028234,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.8266339133477401,
+            "std": 0.04862782964393432,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "scalar": {
+          "mse": {
+            "mean": 0.06527552472213488,
+            "std": 0.01986042974227544,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 22.3210797787077,
+            "std": 0.14639575777961417,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.5867502468924749,
+            "std": 0.1018597012551657,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5686105410379628,
+            "std": 0.12246413654111941,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.32695079980246905,
+            "std": 0.0659511104419327,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.8324864738700678,
+            "std": 0.08759970475448174,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.13187507163503373,
+            "std": 0.08211726137066873,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8442377777320815,
+            "std": 0.330979559930827,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.05828972571437933,
+            "std": 0.026646398406417235,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.6658025261122943,
+            "std": 0.15517823386840374,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "oracle": {
+          "mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 1.0,
+            "std": 7.881553354868109e-17,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 1.0,
+            "std": 1.3398093108480825e-16,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "unguided": {
+          "mse": {
+            "mean": 0.09691999040277155,
+            "std": 0.035419879477342986,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.22699226139412,
+            "std": 7.0682981680739285,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": null,
+            "std": null,
+            "defined": 0,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.1617839165792136,
+            "std": 0.09372641947275603,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.09435675827585101,
+            "std": 0.053185495103327915,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "ablations": {
+        "zero_delta": {
+          "mse_penalty": {
+            "mean": 0.038689247316058585,
+            "std": 0.024118777549257328,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 0.9694048474022551,
+            "std": 0.0555281870937986,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse_penalty": {
+            "mean": 0.062362861042911166,
+            "std": 0.022966087435243133,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 1.3142913929985596,
+            "std": 0.26167166090924876,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "associations": {
+        "norm_ratio": 0.02285260948212286,
+        "cosine": 0.1800189801372936,
+        "box_mse": -0.01073250938943091,
+        "mse": 0.1462422252615602,
+        "mse_gain": 0.11377300147479415
+      },
+      "replay_max_abs_difference": 8.549058301554613e-09,
+      "base_offset": {
+        "norm": {
+          "mean": 20.32855544486958,
+          "std": 4.080514540986574,
+          "defined": 64,
+          "requested": 64
+        },
+        "rms": {
+          "mean": 0.1588168394130436,
+          "std": 0.03187901985145761,
+          "defined": 64,
+          "requested": 64
+        },
+        "norm_ratio": {
+          "mean": 0.5313568222011802,
+          "std": 0.12798600519089492,
+          "defined": 64,
+          "requested": 64
+        },
+        "cosine_to_response": {
+          "mean": 0.08023073068904363,
+          "std": 0.0724122769920532,
+          "defined": 64,
+          "requested": 64
+        }
+      },
+      "shuffle_degenerate": 0
+    },
+    {
+      "index": 1,
+      "completed": 64,
+      "methods": {
+        "normal": {
+          "mse": {
+            "mean": 0.058334951035995244,
+            "std": 0.011729662864426426,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 24.430624824764358,
+            "std": 5.515022560036247,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.6337438766621005,
+            "std": 0.10746316363533794,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5888931470248568,
+            "std": 0.10676765674070779,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.37639031633756387,
+            "std": 0.10503863541712852,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.8080329554998802,
+            "std": 0.08612313202709139,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.11644263739827802,
+            "std": 0.05651979144281059,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8107602529255169,
+            "std": 0.18171425131577204,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.05006902625129837,
+            "std": 0.015712101307829764,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.613190387361222,
+            "std": 0.1794827807876751,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "zero_delta": {
+          "mse": {
+            "mean": 0.09242636159068983,
+            "std": 0.025601809482067122,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 7.440771371730833,
+            "std": 0.6211700570548983,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.19720116573172902,
+            "std": 0.03366576072013965,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.09821847443402672,
+            "std": 0.10059934739451161,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.018600788892649767,
+            "std": 0.018747411657709295,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.0011975664566046,
+            "std": 0.02030445676162785,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.15915275711752724,
+            "std": 0.08305912684458755,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0628882499555168,
+            "std": 0.04355042927457878,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.08886028335385394,
+            "std": 0.04162784182188083,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.9795499008613556,
+            "std": 0.05184801462088237,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse": {
+            "mean": 0.11593159317892006,
+            "std": 0.02800458782352894,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 23.976073838963607,
+            "std": 5.215238300908876,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.633661495638846,
+            "std": 0.15880025769680406,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.10175238775283507,
+            "std": 0.15102713995348377,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.0636116363908816,
+            "std": 0.0999723514898391,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.133020063792286,
+            "std": 0.12504790755189196,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.20059108573721043,
+            "std": 0.09716276231449184,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.401217153100138,
+            "std": 0.3556809245671754,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.10696315067220835,
+            "std": 0.038394823352911486,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.285365418480747,
+            "std": 0.3876680209780365,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "identity": {
+          "mse": {
+            "mean": 0.07594413410107922,
+            "std": 0.022517262040224164,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 7.623112904168651,
+            "std": 0.05056461781019868,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.20229064681727973,
+            "std": 0.031060327990511637,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5583813345861429,
+            "std": 0.11397804079744042,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.11078925374946984,
+            "std": 0.01894982506065562,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.9054602642680512,
+            "std": 0.021006495689932708,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.11986570078700459,
+            "std": 0.06082463333722691,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8138977066238638,
+            "std": 0.08044172131079719,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.07470773507307238,
+            "std": 0.03532929827564394,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.8243493648101612,
+            "std": 0.05075657160124589,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "scalar": {
+          "mse": {
+            "mean": 0.06346722404619554,
+            "std": 0.014765906443088903,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 22.24806551228636,
+            "std": 0.14757290729108505,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.5903855314083868,
+            "std": 0.09064961004208308,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5583813346393599,
+            "std": 0.11397804072712002,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.32333858972416485,
+            "std": 0.05530509052579125,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.8385464201777492,
+            "std": 0.08315525740775379,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.1301589338155003,
+            "std": 0.08027759308609392,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8722664414994926,
+            "std": 0.2814283907859651,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.05660596013840525,
+            "std": 0.02220041580101178,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.6583085096857226,
+            "std": 0.14004914663870127,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "oracle": {
+          "mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 1.0,
+            "std": 6.956494170363509e-17,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 1.0,
+            "std": 1.4365939134466983e-16,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "unguided": {
+          "mse": {
+            "mean": 0.09279958216156327,
+            "std": 0.027903434504831865,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 38.55840892546161,
+            "std": 5.849104038571124,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": null,
+            "std": null,
+            "defined": 0,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.15038923818292083,
+            "std": 0.07993558044346045,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.09162487728403826,
+            "std": 0.04493887666002091,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "ablations": {
+        "zero_delta": {
+          "mse_penalty": {
+            "mean": 0.034091410554694584,
+            "std": 0.0198199845946454,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 0.9597294525590219,
+            "std": 0.03986171165216967,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse_penalty": {
+            "mean": 0.057596642142924814,
+            "std": 0.023668974258526404,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 1.2969082313088816,
+            "std": 0.2915131019258389,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "associations": {
+        "norm_ratio": 0.021785647841461718,
+        "cosine": 0.2620772625735515,
+        "box_mse": -0.20002576061454655,
+        "mse": -0.06693559822500822,
+        "mse_gain": 0.08756049505963404
+      },
+      "replay_max_abs_difference": 8.017615446553883e-09,
+      "base_offset": {
+        "norm": {
+          "mean": 20.310207589670572,
+          "std": 4.238446206450145,
+          "defined": 64,
+          "requested": 64
+        },
+        "rms": {
+          "mean": 0.15867349679430134,
+          "std": 0.033112860987891755,
+          "defined": 64,
+          "requested": 64
+        },
+        "norm_ratio": {
+          "mean": 0.5360763569800013,
+          "std": 0.12703702110201462,
+          "defined": 64,
+          "requested": 64
+        },
+        "cosine_to_response": {
+          "mean": 0.08262386223652421,
+          "std": 0.08564204352772115,
+          "defined": 64,
+          "requested": 64
+        }
+      },
+      "shuffle_degenerate": 0
+    },
+    {
+      "index": 2,
+      "completed": 64,
+      "methods": {
+        "normal": {
+          "mse": {
+            "mean": 0.060435411397074826,
+            "std": 0.014528131337075947,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 24.971197854371223,
+            "std": 5.157358209759931,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.6334664047955731,
+            "std": 0.09456559605609603,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5998487746239212,
+            "std": 0.10360146581384543,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.38241369841281775,
+            "std": 0.09970268178847291,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.799220346757744,
+            "std": 0.08127273013379256,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.12008294203018988,
+            "std": 0.05337326599664027,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.7504759001594072,
+            "std": 0.16066453429555877,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0515469909159812,
+            "std": 0.01913439813002172,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.6083778915043063,
+            "std": 0.17823915025999382,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "zero_delta": {
+          "mse": {
+            "mean": 0.09796495519586643,
+            "std": 0.029117961884416614,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 8.23639483034657,
+            "std": 0.6758432682151985,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.21354644611026574,
+            "std": 0.03686664224890884,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.0931295424728407,
+            "std": 0.1329615301335728,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.018688494207883894,
+            "std": 0.02663083923746936,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.004365999668467,
+            "std": 0.028719951244551997,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.17538360741709103,
+            "std": 0.07611201472819415,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0661275074115797,
+            "std": 0.062293692940561536,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.09098969618180751,
+            "std": 0.04290005773270631,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.987779382189353,
+            "std": 0.09087959050913862,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse": {
+            "mean": 0.12560000510891228,
+            "std": 0.030180743961333144,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 24.437693821142012,
+            "std": 4.883163442715446,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.640762004465362,
+            "std": 0.19474295561051927,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.08034698575354422,
+            "std": 0.12858706066414216,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.051443371059392534,
+            "std": 0.09181429982424656,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.152831599690448,
+            "std": 0.12749404156990474,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.21679984196110486,
+            "std": 0.09560044074250068,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.336798461205654,
+            "std": 0.21484342513924332,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.11633072287648731,
+            "std": 0.045993622787460796,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.387116821666162,
+            "std": 0.5308904470111092,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "identity": {
+          "mse": {
+            "mean": 0.07986580643946709,
+            "std": 0.02625347201654837,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 7.649310000772754,
+            "std": 0.05103632885609794,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.19880853385550457,
+            "std": 0.03376356351887219,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.579156745693249,
+            "std": 0.10207760762064194,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.11323164204285108,
+            "std": 0.019010018359584397,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.9021129483281958,
+            "std": 0.019542541459461518,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.12971296534424462,
+            "std": 0.053860918147409786,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8009660552894504,
+            "std": 0.08165530957223557,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.07645220680886324,
+            "std": 0.03721184179657389,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.8201478685409077,
+            "std": 0.04693543283801961,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "scalar": {
+          "mse": {
+            "mean": 0.06495933117362461,
+            "std": 0.017265267782611244,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 23.164781513543815,
+            "std": 0.15455582443765695,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.6020616564500693,
+            "std": 0.10224785917937143,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 0.5791567457370707,
+            "std": 0.10207760758200132,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.34290494807306593,
+            "std": 0.05756897315979106,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.8249667779064491,
+            "std": 0.08056579962189933,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.1323617091308209,
+            "std": 0.06999182388061537,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.8022831581371042,
+            "std": 0.2143814130540399,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0569421084690416,
+            "std": 0.023203028207648337,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.6473172335115044,
+            "std": 0.14865542171350055,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "oracle": {
+          "mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": 1.0,
+            "std": 7.192007762040944e-17,
+            "defined": 64,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 1.0,
+            "std": 1.295260195396016e-16,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "unguided": {
+          "mse": {
+            "mean": 0.09803044783002053,
+            "std": 0.031743689295832656,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "target_norm": {
+            "mean": 39.5506008421846,
+            "std": 6.5226992382664495,
+            "defined": 64,
+            "requested": 64
+          },
+          "norm_ratio": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "cosine": {
+            "mean": null,
+            "std": null,
+            "defined": 0,
+            "requested": 64
+          },
+          "projection_gain": {
+            "mean": 0.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "relative_residual": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_mse": {
+            "mean": 0.1650188298883312,
+            "std": 0.07233759756750155,
+            "defined": 64,
+            "requested": 64
+          },
+          "box_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_mse": {
+            "mean": 0.0939515130920484,
+            "std": 0.0470185949610893,
+            "defined": 64,
+            "requested": 64
+          },
+          "background_relative_mse": {
+            "mean": 1.0,
+            "std": 0.0,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "ablations": {
+        "zero_delta": {
+          "mse_penalty": {
+            "mean": 0.037529543798791594,
+            "std": 0.019952659983706784,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 0.9714722883445697,
+            "std": 0.05301755563288428,
+            "defined": 64,
+            "requested": 64
+          }
+        },
+        "shuffled_delta": {
+          "mse_penalty": {
+            "mean": 0.06516459371183746,
+            "std": 0.02258235374519849,
+            "defined": 64,
+            "requested": 64
+          },
+          "output_change_ratio": {
+            "mean": 1.3269052661193406,
+            "std": 0.26370567483689417,
+            "defined": 64,
+            "requested": 64
+          }
+        }
+      },
+      "associations": {
+        "norm_ratio": 0.0397761980338462,
+        "cosine": 0.11834766778216389,
+        "box_mse": 0.020480680116448734,
+        "mse": 0.18415422705276807,
+        "mse_gain": -0.02695585382922015
+      },
+      "replay_max_abs_difference": 1.0019647972425716e-08,
+      "base_offset": {
+        "norm": {
+          "mean": 21.842156528674515,
+          "std": 4.892940506692186,
+          "defined": 64,
+          "requested": 64
+        },
+        "rms": {
+          "mean": 0.17064184788026965,
+          "std": 0.038226097708532705,
+          "defined": 64,
+          "requested": 64
+        },
+        "norm_ratio": {
+          "mean": 0.5625346392274971,
+          "std": 0.13872245504728237,
+          "defined": 64,
+          "requested": 64
+        },
+        "cosine_to_response": {
+          "mean": 0.07201520957487721,
+          "std": 0.08179807984615116,
+          "defined": 64,
+          "requested": 64
+        }
+      },
+      "shuffle_degenerate": 0
+    }
+  ],
+  "aggregate": {
+    "normal": {
+      "mse": {
+        "mean": 0.059553067345882324,
+        "std": 0.0010897434053015807,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 24.78086366411109,
+        "std": 0.3036970903453286,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.6349709337131595,
+        "std": 0.0023696875505546094,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 0.5927266067399729,
+        "std": 0.006173989398043432,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.37967448822057764,
+        "std": 0.0030484455611722145,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 0.8037465510649024,
+        "std": 0.004411195551606975,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.11955378133079483,
+        "std": 0.00288321565537009,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 0.7831677844077048,
+        "std": 0.030463975901077515,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.0509150921270346,
+        "std": 0.0007619025812469275,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 0.6147378460043563,
+        "std": 0.007258472019368811,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "zero_delta": {
+      "mse": {
+        "mean": 0.09632313456906391,
+        "std": 0.003388600354382236,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 8.054848199732549,
+        "std": 0.5464118874201908,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.210815243307058,
+        "std": 0.012474765334165586,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 0.08225566158542344,
+        "std": 0.023380128424307634,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.016118371489316153,
+        "std": 0.0043758478399216864,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 1.0064951679453755,
+        "std": 0.00662400363215593,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.16827887512516357,
+        "std": 0.00830208561269193,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 1.0627560268804286,
+        "std": 0.003439498718846326,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.09128080934968298,
+        "std": 0.002578437504297013,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 0.9941288992000745,
+        "std": 0.018585832151958883,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "shuffled_delta": {
+      "mse": {
+        "mean": 0.1212610996451068,
+        "std": 0.004909736761929611,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 24.22498282064737,
+        "std": 0.23292911447095602,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.6383263029089492,
+        "std": 0.004041162037207073,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 0.08940362957724328,
+        "std": 0.011075934333827768,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.05614694891667278,
+        "std": 0.006537160318662936,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 1.1452563386797456,
+        "std": 0.010696636220351347,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.2112249239240661,
+        "std": 0.009212787276013533,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 1.3645545769836025,
+        "std": 0.0331200202773373,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.11208398455744555,
+        "std": 0.004744563683282881,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 1.3454531257653215,
+        "std": 0.05331904124373573,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "identity": {
+      "mse": {
+        "mean": 0.0783893899115047,
+        "std": 0.0021328069881852403,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 7.616655145037672,
+        "std": 0.036316930609108455,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.20009623032167342,
+        "std": 0.0019099433443110166,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 0.5687162071221799,
+        "std": 0.010388108617575035,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.11167129834530973,
+        "std": 0.001355131874556195,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 0.9040614717017824,
+        "std": 0.0017400528643372504,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.126043192120599,
+        "std": 0.005381323480733405,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 0.8090970581029262,
+        "std": 0.007079925588880124,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.07612120123555918,
+        "std": 0.0012804632382828072,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 0.8237103822329364,
+        "std": 0.0032898964055965226,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "scalar": {
+      "mse": {
+        "mean": 0.06456735998065168,
+        "std": 0.0009657737290593184,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 22.577975601512623,
+        "std": 0.509498434316858,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.5930658115836437,
+        "std": 0.00799985887522425,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 0.5687162071381311,
+        "std": 0.010388108613374445,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.33106477919989996,
+        "std": 0.010411734467477892,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 0.831999890651422,
+        "std": 0.00680288493770257,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.13146523819378497,
+        "std": 0.0011571634973592878,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 0.8395957924562261,
+        "std": 0.03522181153803752,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.05727926477394206,
+        "std": 0.0008910793506525819,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 0.6571427564365071,
+        "std": 0.009297620454328458,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "oracle": {
+      "mse": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "unguided": {
+      "mse": {
+        "mean": 0.09591667346478512,
+        "std": 0.0027559884921565013,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "target_norm": {
+        "mean": 39.11200067634678,
+        "std": 0.5059925872741461,
+        "defined": 3,
+        "requested": 3
+      },
+      "norm_ratio": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "cosine": {
+        "mean": null,
+        "std": null,
+        "defined": 0,
+        "requested": 3
+      },
+      "projection_gain": {
+        "mean": 0.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "relative_residual": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_mse": {
+        "mean": 0.15906399488348855,
+        "std": 0.007684706818734847,
+        "defined": 3,
+        "requested": 3
+      },
+      "box_relative_mse": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_mse": {
+        "mean": 0.09331104955064588,
+        "std": 0.0014742586609059942,
+        "defined": 3,
+        "requested": 3
+      },
+      "background_relative_mse": {
+        "mean": 1.0,
+        "std": 0.0,
+        "defined": 3,
+        "requested": 3
+      }
+    }
+  },
+  "ablations": {
+    "zero_delta": {
+      "mse_penalty": {
+        "mean": 0.03677006722318159,
+        "std": 0.002391156461361903,
+        "defined": 3,
+        "requested": 3
+      },
+      "output_change_ratio": {
+        "mean": 0.9668688627686155,
+        "std": 0.006268728867811034,
+        "defined": 3,
+        "requested": 3
+      }
+    },
+    "shuffled_delta": {
+      "mse_penalty": {
+        "mean": 0.06170803229922448,
+        "std": 0.003826234866029599,
+        "defined": 3,
+        "requested": 3
+      },
+      "output_change_ratio": {
+        "mean": 1.3127016301422605,
+        "std": 0.015061574745338664,
+        "defined": 3,
+        "requested": 3
+      }
+    }
+  },
+  "signals": {
+    "under_magnitude": "supported_all_three",
+    "direction_deficit_vs_scalar": "not_supported_all_three",
+    "target_box_error_deficit_vs_scalar": "not_supported_all_three",
+    "nudge_benefit": "supported_all_three"
+  },
+  "case_statistics_not_independent_replicates": true,
+  "placement_or_quality_claim": false,
+  "unit": "E15",
+  "mode": "formal",
+  "started_utc": "2026-11-03T22:13:22.449860+00:00",
+  "ended_utc": "2026-11-03T22:14:06.684424+00:00",
+  "seconds": 44.23460454901215,
+  "fingerprint": {
+    "unit": "E15",
+    "input_manifest_sha256": "2df172c616cb3bfe538ddce499092407093849d7b35a6b0f040fd159dbb038a9",
+    "mode": "formal",
+    "versions": {
+      "torch": "2.9.1+cu128",
+      "numpy": "2.2.6",
+      "threads": 2,
+      "interop": 1
+    },
+    "code_sha256": "06ba6fd0b407b095cf23a8219251bbb9ffeaf9c0e2a6e64602470aec399395fe",
+    "metrics_sha256": "349a43c0bb39b5efd47789857960d4eb3e93a11d6d38a0eb1c109586360b824b",
+    "report_sha256": "f2d3bebc15cc306198a7db94ef30126b39f59ef8ed90d4e0c2dc0af685aa2bff"
+  },
+  "seeds": [
+    {
+      "index": 0,
+      "student_seed": 9601,
+      "adapter_seed": 9703,
+      "train_noise_seed": 9101,
+      "development_noise_seed": 9203
+    },
+    {
+      "index": 1,
+      "student_seed": 9613,
+      "adapter_seed": 9713,
+      "train_noise_seed": 9109,
+      "development_noise_seed": 9209
+    },
+    {
+      "index": 2,
+      "student_seed": 9623,
+      "adapter_seed": 9719,
+      "train_noise_seed": 9127,
+      "development_noise_seed": 9221
+    }
+  ],
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.2.6",
+    "torch": "2.9.1+cu128"
+  },
+  "hardware": {
+    "host": "scc-pi4",
+    "machine": "x86_64",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "gpu": null
+  },
+  "job_id": "8424593",
+  "git_commit": "b959967239a784d23f7ed20828941064d0d807c9",
+  "tracked_dirty": false,
+  "original_inputs_unchanged": true,
+  "model": "frozen E14 ResponseNet32x6",
+  "model_parameter_count": 115236,
+  "training": false,
+  "image_generation": false
+}

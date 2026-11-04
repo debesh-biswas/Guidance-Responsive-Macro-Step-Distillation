@@ -4,6 +4,14 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E15 frozen response mechanism diagnostic — CPU only
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8424593|Completed:192/192 normal/zero/shuffled nudge cases verified|2026-11-03T22:09:46+00:00|2CPUslots /2workers /16GiB /30min /noGPU|2026-11-03T22:12:42+00:00 / 2026-11-03T22:14:12+00:00|none / 90s wall;44.23s app;exit0|
+
+User authorized needed submissions without another approval. Expected **about13min after start**, including4× throughput safety and120s startup; ceiling30min (0GPU-h,1CPU-core-h). Frozen code b959967239a784d23f7ed20828941064d0d807c9, .worktrees/E15-execution-b959967; source E14 outputs preserved; only115236-parameter response adapters load. No teacher/student generation,decoder/detector,training or new images. CPU-only projectcs599bg/no_gpuTRUE,mailbegin/end/abort dbeeby@bu.edu. Atomic per-case resume validates code/input/library/thread fingerprints; no automatic retry. Full325tests pass,one-case CPU parity passes. Output results/E15-response-mechanism-diagnostic/formal/report.md and report.json. Completed on scc-pi4.scc.bu.edu,queue p-int,exit0/failed0;all192cases and source/output hashes verified. Actual90s versus conservative745s estimate. Final summary experiments/E15-response-mechanism-diagnostic/final-report/summary.md. No background log monitoring.
+
 ## E14 formal student-state response adapter training
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |

@@ -1,5 +1,54 @@
 # Project Updates
 
+## 2026-11-04 06:42 UTC — E15 completed and independently verified
+
+- **Unit/branch:** E15-response-mechanism-diagnostic; job8424593 exit0/failed0,queuep-int,hostscc-pi4.scc.bu.edu,2CPUcores/noGPU. Start2026-11-03T22:12:42+00:00,end2026-11-03T22:14:12+00:00;wall90s,application44.23s,CPU86.248s. JOB_LOG/jobmetadata updated with actuals. Frozen executionb959967 unchanged.
+- **Verification:** 192/192complete,three64-case replicates,no failures;all1939input hashes and576case-output hashes verified;all replaychecks pass,maxMSEdifference1e-08;summary regenerated exactly using existing committed summarizer. Tested source hashes still match325/325 suite and reviewed code;no code changed after that verification. Final report/summary/accounting/verification under experiments/E15-response-mechanism-diagnostic/final-report/. Bulky arrays/rawoutputs unchanged/ignored.
+- **Findings:** Nudge helps in allthree;normalnormratio0.63497 versus scalar0.59307;normalcosine0.59273 vs scalar0.56872;normal targetboxMSE0.11955 vs scalar0.13147. Thus below-oracle magnitude is real but cannot alone explain scalar outperforming learned in placement. Ignoringnudge,worseglobaldirection or larger targetboxMSE not supported as simple explanations. Causal student-continuation/error-geometry explanation remains unverified.
+- **Formatting limitation:** Raw runtime Markdown omitted MSE-gain tablecells although JSON contains all registered correlations; corrected complete final table generated from verified JSON,rawreportpreserved. No model rerun or scientific change.
+- **Next:** Commit completed records,mergeverifiedE15 locally,verify source/report hashes andrecordmerge. No next experiment authorized/submitted; propose a bounded frozen-student continuation study separately ifrequested. PreserveE14negative,evaluators/splits/test/confirmation;no training/newimages done here.
+
+## 2026-11-03 22:12 UTC — E15 job8424593 released; queued, precise handoff
+
+- **Branch/unit:** E15-response-mechanism-diagnostic remains active/unmerged until formal diagnostic complete. Frozen execution b959967239a784d23f7ed20828941064d0d807c9, .worktrees/E15-execution-b959967; do not edit or duplicate it. Released8424593 after audited source/resources/mail and pre-release log commit a623f7c; last observed qw.
+- **Job:** projectcs599bg,CPU2slots/2workers,16GiB,h_rt30min,no_gpuTRUE,0GPUhours; expected745s (~13min) afterstart. Mailbegin/end/abort dbeeby@bu.edu. Source/student/teacherweights untouched; no generation/training/decoder/detector. Desktopwork remains≤5cores,alltests/smoke2coressequential.
+- **Records:** JOB_LOG.md and experiments/E15-response-mechanism-diagnostic/job-8424593.json updated; README has exact next-agent checks. Full325/325 passed109.930s,one-case parity and reviewregressions pass,lint/annotations/shell pass.
+- **Next:** At requested completion boundary check8424593 andqacct;read results/E15-response-mechanism-diagnostic/formal/report.json/report.md and attemptmetadata. Require192/192complete,allthree64case replicates,sourceimmutable/replaychecks;report allsignals/failures,actualstart/end/runtime/host/noGPU inJOB_LOG,commit smallsummary/manifests andmergefinishedunit. Ifqueued,wait for usercheck-in/email;no backgroundlogmonitoring. Ifincomplete preserve errors;noautomaticretry/scientificchanges. OriginalE14negative stays. Main remains0245262; all in-flight E15 records on this branch/worktree,not main.
+
+## 2026-11-03 22:10 UTC — E15 job8424593 held and audit passed
+
+- **Branch:** E15-response-mechanism-diagnostic; frozen execution b959967, .worktrees/E15-execution-b959967. Submitted8424593 at2026-11-03T22:09:46+00:00 under explicit userauthority; exact qstatresource/project/mail/source audit passed. Request CPU2slots/2workers,16GiB,h_rt1800,no_gpuTRUE,projectcs599bg,mailabe/notify. NoGPU.
+- **Records:** JOB_LOG.md, experiments/E15-response-mechanism-diagnostic/job-8424593.json and ignored submissionintent/auditrecord. Expected745s (~13min after start),30minceiling. Clean source/tested-file hashes verified. No model/training/evaluation gates changed.
+- **Next:** Commit this record,release8424593,checkbounded schedulerstate. On completion collect all192cases/report/failures andqacctactuals,updateJOB_LOG/UPDATES;mergeonlycompletedverifiedunit. Ifqueued leave exacthandoff onbranch;do notmonitorlogs or launch extra scientific changes. Desktopremains≤5cores,verification2sequential.
+
+## 2026-11-03 22:08 UTC — E15 verified; user-authorized CPU submission ready
+
+- **Branch:** E15-response-mechanism-diagnostic. Full325/325 passes109.930s,two-core affinity/BLAS/OpenMP2,torchinterop1;10focusedtests pass0.493s. Ruffdefault/ANN,Black,bash-n pass. Budgetbuilder lambda lint finding corrected to typed function. Read-only review findings both fixed with observed red/green regressions. Legacy src paths unchanged. Public verification.json pins exact tested source/log/smoke/input hashes.
+- **Smoke/budget:** Final clean2da267e one-case replay passes; MSEerror4.85e-09,case0.810s,sourcehashesunchanged. Generated expected745s (~13min),CPU2slots/16GiB,noGPU,30minceiling.0GPUhours. Later smoke slower than first; conservative final measurement retained,not selected forspeed.
+- **Authority/next:** User explicitly permits needed jobs without waiting. Commit registration/budget/results-verification,createimmutablecheckout,hold-submitoneCPUjobprojectcs599bg,no_gpuTRUE,mailbea;auditsource/resources,writeJOB_LOG thenrelease. No retraining,new images,evaluator/test/confirmation changes. Full192-case diagnostic not yet run. sidechat-md untouched.
+
+## 2026-11-03 22:04 UTC — E15 review fixes verified; CPU replay parity established
+
+- **Branch:** E15-response-mechanism-diagnostic. Real one-case smoke on337337b completed0.727s (case0.180s),CPU2cores/interop1,noGPU; replayMSE discrepancy4.85e-9,original source hashes unchanged. Full formal192-case inference remains unrun.
+- **Review/TDD:** Added paired scalar-minus-learned MSE-gain correlation; corrupted committed output now yields a preserved-artifact failure record while later cases continue. Both regression tests observed failing then fixed. Ten focused tests pass0.493s. Formal admission regenerates authenticated preflight manifest and requires exact equality; config/library/thread fingerprint binds resume.
+- **Resources:** Registered2CPUslots/16GiB/noGPU/30min/mailbea,expected~4–5min with safety from one-case throughput. scripts/active/e15_budget.py generates exact budget and rejects estimate over ceiling. No dependencies/model/gates changed.
+- **Next:** Commit reviewed code; final tiny replay smoke,generatebudget,full guarded suite;freezecheckout,heldsubmit/audit/release under explicituserauthority,recordJOB_LOG. No extraapproval needed,desktop≤5cores,tests/smoke2sequential.
+
+## 2026-11-03 22:00 UTC — E15 diagnostic implemented; input manifest registered
+
+- **Branch:** E15-response-mechanism-diagnostic. New response_diagnostic.py, response_diagnostic_run.py, response_diagnostic_report.py; no legacy model/training paths modified. Source SHA/pointer/row/noise/config validation,normalCPUparity,three fixed input conditions,region/geometry metrics,allseed summaries,atomic JSON+NPZ cases,signal-safe25minstop and fingerprint-bound resume. Only115236-param adapters loaded.
+- **Registered inputs:** experiments/E15-response-mechanism-diagnostic/input-manifest.json pins all192cached devpairs,epoch30adapters and saved learned/scalar metadata. All source hashes reverified without loading archives in preflight. No train/test/confirmation data.
+- **Checks:** Eight focused tests pass0.558s including real synthetic ResponseNet end-to-end/resume/sourceimmutability. Observed initial missingmodule failures and an undefined-metric aggregation failure,then fixed with regression coverage. Ruffdefault/ANN,Blackpass; bash-n CPUlauncherpasses. No deps.
+- **Compute/next:** scripts/active/run_e15_scc.sh CPU2slots/16GiB/30min/no_gpuTRUE/mailbea; scheduler resource names verified,existing non-E15jobs untouched. Commit then tiny real one-case replay for CPU throughput/parity;derive budget,fullsuite/review,submit the explicitly user-authorized bounded CPUjob without anotherapproval. Desktoptests/smoke remain2coressequential.
+
+## 2026-11-03 21:51 UTC — E15 response diagnostic registered
+
+- **Branch:** E15-response-mechanism-diagnostic from main0245262, .worktrees/E15-development. User approved the four response diagnostics and explicitly permitted necessary job submission without waiting; desktop≤5cores,verification/smoke2sequential.
+- **Spec/plan:** experiments/E15-response-mechanism-diagnostic/spec.md and docs/superpowers/plans/2026-11-03-e15-response-diagnostic.md register all192frozen devcases,normal/zero/fixednormmatchedshuffled-nudge adapter inference; norm/direction/target-box/background errors,baseoffset,savedIoU association; no new images/training/teacher/student/detector/tests or confirmation. E14negative remains.
+- **Budget:** CPU-only SCC2slots/16GiB/30min,0GPUhours; expected runtime to be measured on a tiny one-case replay. No new deps. Atomic case resume and input manifest required.
+- **Discrepancy/authority:** Latest explicit user request “submit jobs if u need to” supersedes AGENTS.md generic user-submission limitation for this bounded unit; no need ask again. Existing SCC allocation/project/resource pattern will be audited before release.
+- **Next:** TDDmetrics/source/resume tests,implement andsmoke,commit manifest/budget,fullchecks/review,submitCPUbatch andupdateJOB_LOG. sidechat-md untouched.
+
 ## 2026-11-03 21:21 UTC — A11 merged and verified
 
 - **Merge:** 9b7be15cb868aed1324bead71839f4ea16eb7273; branch A11-e14-response-diagnosis. Main analysis code matches2de7299 and all report/JSON/code hashes match verification.json; src/tests/scripts unchanged. Full315/315 pass123.035s,exact saved-JSON reproduction,Ruff/ANN/Black passed. No new experiments/inference/jobs/archives/dependencies or frozen-policy changes.
