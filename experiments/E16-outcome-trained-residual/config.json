@@ -55,5 +55,8 @@
   "maximum_gpu_hours": 2.25,
   "worker_cores": 2,
   "slots": 8,
-  "memory_gib": 64
+  "memory_gib": 64,
+  "finishing_reserve_seconds": 60,
+  "verification_minimum_tests": 339,
+  "gpu_type": "L40S"
 }
