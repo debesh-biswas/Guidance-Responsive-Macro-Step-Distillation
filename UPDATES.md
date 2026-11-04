@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-04T18:01:59.379116+00:00 — E17 released; exact takeover state
+
+- **Jobs:** qrls succeeded for8433252 CPUverification and8433253 GPUdiagnostic. One qstat confirmation:8433252 qw,8433253 hqw on predecessor8433252; no diagnostic models running at this check. All unrelated harness/desktop jobs untouched.
+- **Source:** Frozen execution147b486a3e0c25f33aca7acd94a6d79e3b84f253; developmentbranch E17-student-response-geometry,submissionlogbf2ac12. Source/manifest/config remainunchanged; main20a9099 containscompletedE16 and user edits preserved. Local graph refreshed,guide points to activeE17.
+- **Pending verification:** Full354-test QA must pass and logfileSHA match before GPUmodel loading. RealGPUFP16/VRAM/timeprojection pendingpilot. Desktop15focusedtests+tinyfixture,lint/annotations/Black/shell/sourcepreflightpass. No backgroundlogmonitor; not claiming fullQA or actualGPUresults yet.
+- **Next requested status:** Read results/E17-student-response-geometry/verification/147b486a3e0c25f33aca7acd94a6d79e3b84f253/verification.json and run.json/report.json. If completed, authenticateall288cases,sourceSHA,reportedmetrics and collectboundedaccounting; commitcompactgeneratedsummary and updateJOB_LOG. Preserveinconclusive/negative/failedoutcomes. No replacementjob,training,conditioningarchitecture or integration until separately registered after findings. Ifpilotfails, preserveerror/partialsand diagnose; oneallocationbudget prohibits silentretry.
+
 ## 2026-11-04T18:00:40.615948+00:00 — E17 held submissions audited
 
 - **Branch/execution:** E17-student-response-geometry, code147b486a3e0c25f33aca7acd94a6d79e3b84f253, immutable .worktrees/E17-execution-147b486. Registration64d642f and reviewed15-test implementation committed before submission.
