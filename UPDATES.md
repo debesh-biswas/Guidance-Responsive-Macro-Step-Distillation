@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-04T17:58:39.092399+00:00 — E17 implementation and reviewed regression checks pass
+
+- **Branch/registration:** E17-student-response-geometry, preregistered64d642f. New response_geometry.py/response_geometry_run.py,15 analytic/boundary tests and CPU/GPU launchers; E1–E16 scientific source paths unchanged. Input manifest pins2445 existing files (613339bytes); real JSON/hash-only preflight completed, no model construction/inference locally.
+- **Checks:** 15/15 focused tests pass0.135s, including tiny complete geometry/conflict/aggregation pipeline, fractional cells, nonlinear residual, corruption/orphan preservation, fatal GPU classification, source row/hash/per-image seed identity, nested checkpoint seed lookup, budget and QA gates. Black1worker, Ruff E/F/annotations and shell syntax passed; full354-test suite pending CPUbatch. Static type checker unavailable; annotation checks performed. Desktop commands affinity1–2cores,BLAS/OpenMP≤2,interop1,sequential tests/smoke.
+- **Final review:** Fresh read-only review found two Important issues (corrupt/uncommitted recovery and omitted summary fields); tests observed failing then fixed. All registered per-replicate/snapshot means/std/undefined counts and separate unreliable probes now saved. Source preflight caught actual per-image E11 seed namespace, fixed with a literal seeded fixture. Ruling: fatal CUBLAS/device assertion handling upgraded to material because spec requires aborting fatalGPU failures; regression and explicit classifier implemented. No deferred minor findings or declined behaviors beyond allocation boundary.
+- **Allocation ruling:** Under maxONE45min GPUallocation, checkpoints recover only within the same job/source fingerprint. Cross-allocation automatic resume is explicitly not implemented/authorized; future replacement requires separate budget/protocol decision. Original payloads and partials are preserved. This avoids silently exceeding0.75GPUh.
+- **Next:** Commit exact source/manifest, freeze checkout; submit held2core CPUQA then dependent1L40S48GB/64GiB/2workerGPUdiagnostic, audit/log/release under existing authority. GPU memory, FP16 finite-directional reliability and actual admission remain unverified until pilot. No new training or confirmation/test access; future redesign requires findings and new spec.
+
 ## 2026-11-04T17:37:42.265490+00:00 — E17 frozen response mechanism study registered
 
 - **Branch/base:** E17-student-response-geometry in .worktrees/E17-development, from main20a9099 (E16 local merge verified source-identical to339-test execution). User's dirty mainAGENTS.md/untracked skills/graph/sidechat untouched; isolated worktree clean at creation. No branch stacking or scientific source changes to E1–E16.

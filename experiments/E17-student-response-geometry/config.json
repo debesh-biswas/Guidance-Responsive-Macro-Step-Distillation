@@ -26,7 +26,7 @@
   "hard_wall_seconds": 2700,
   "safety_multiplier": 1.5,
   "finish_reserve_seconds": 120,
-  "minimum_tests": 345,
+  "minimum_tests": 354,
   "gpu_type": "L40S",
   "worker_cores": 2,
   "reserved_slots": 8,

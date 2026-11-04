@@ -13,14 +13,14 @@ All192dev/96train-snapshot cases, no decoded images/archives/evaluator changes. 
 
 ## Task1: diagnostic mechanics
 
-- [ ] Write failing analytic linear/nonlinear propagation, mask, gradient conflict, Spearman and completeness tests in tests/pixart/test_response_geometry.py.
-- [ ] Implement response_geometry.py, deterministic records and generated report; validate against independent fixture values.
-- [ ] Run focused2core CPUtests and tiny same-interface fake-backend workflow.
+- [x] Write failing analytic linear/nonlinear propagation, mask, gradient conflict, Spearman and completeness tests in tests/pixart/test_response_geometry.py.
+- [x] Implement response_geometry.py, deterministic records and generated report; validate against independent fixture values.
+- [x] Run focused2core CPUtests and tiny same-interface fake-backend workflow.
 
 ## Task2: frozen orchestration
 
-- [ ] Implement source manifest/checkpoint/score authentication, geometry and train-only conflict loops using existing frozen OutcomeBackend; checkpoint each case and preserve failures.
-- [ ] Add admitted pilot, CPUQA gate and scripts/active/run_e17_{scc,verify_scc}.sh; no pretrained desktop work.
+- [x] Implement source manifest/checkpoint/score authentication, geometry and train-only conflict loops using existing frozen OutcomeBackend; checkpoint each case and preserve failures.
+- [x] Add admitted pilot, CPUQA gate and scripts/active/run_e17_{scc,verify_scc}.sh; no pretrained desktop work.
 - [ ] Run Black1worker,Ruff/ANN,bash syntax; wholebranch review and regression fixes. Commit manifest/code/handoff.
 
 ## Task3: authorized execution
