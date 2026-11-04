@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-04 — E19 layout-aware response adapter implemented; approved
+
+- **Unit/branch:** E19-layout-aware-response-adapter on `ReAttempt`; spec/config registered first in 65cb3e4.
+- **Why:** E14/E18 learning-setup flaws: no box/prompt input, 512 pairs, renormalised MSE direction (E18), and ResponseNet's ≈29-pixel receptive field. Target returns to E14's r* (oracle 65%).
+- **Design:**
+  - inputs s674, δ674, box mask and teacher object-token attention at 674 (10×64×64);
+  - LayoutUNet with widths 64/128/256/256 and 12,396,036 parameters (spec gives widths, not a count; my chat estimate of ~5M was wrong). Strided-conv down, conv+PixelShuffle up, so it is deterministic;
+  - 512 train rows × 8 noise seeds = 4,096 pairs per replicate. Every 10th train row is validation for epoch selection; dev untouched;
+  - AdamW 3e-4, cosine schedule, 60 epochs, keeping only `latest`/`best` checkpoints;
+  - ablation without box/attention.
+- **Files:** `src/guidance_benchmark/pixart/response_unet/{model,core,backend,run}.py`, `scripts/active/run_e19_scc.sh`, `tests/pixart/test_response_unet.py`.
+- **Verification:** 11/11 E19 CPU-fake tests pass (2 cores). Full offline suite 358/358 OK (2 cores, `.venv`, 196 s). No local GPU, so GPU determinism of training is first exercised by the replicate 0 pilot; pairs are cached, so a fix would not recollect.
+- **Approval:** user approved 3 jobs × (1 GPU, 8 slots, 3 h), pilot first, no active monitoring ("Yes. Also dont actively monitor. I will tell when job ends."). `approval.json` recorded.
+- **Next:** commit after the suite passes, submit replicate 0, wait for the user to report job end, then check and submit replicates 1–2.
+
 ## 2026-11-04 — E18 complete: NEGATIVE
 
 - **Jobs:** 8434431/8434526/8434527 all replicate_completed on L40S; app runtimes 514/463/423 s (≈0.39 GPU-h of 6 approved). Aggregate `results/E18-learned-costate-push/report.json`, committed copy `experiments/E18-learned-costate-push/final-report/aggregate-report.json`.
