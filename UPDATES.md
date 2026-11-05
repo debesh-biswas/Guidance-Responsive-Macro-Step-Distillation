@@ -1,5 +1,25 @@
 # Project Updates
 
+## 2026-11-05 — E19 complete: POSITIVE exploratory signal (registered rule passed)
+
+- **Jobs:** seed 1 rerun 8446617 (L40S, 4812 s) and extension 8446618 (L40S, 439 s) both completed. All 3 primaries and all 3 extensions are now complete. `aggregate` and `grid` were run on CPU; copies are in `experiments/E19-layout-aware-response-adapter/final-report/{aggregate-report,grid-report}.json`.
+- **Outcome:** `positive_exploratory_signal`; every gate is true (complete, above_scalar, at_least_gad, clip_quality, kid_quality).
+  - tdm_unet − tdm_scalar IoU≥0.50: +0.094, paired prompt-bootstrap 95% CI [+0.042, +0.151]. Hits are 80 vs 62 of 192.
+  - tdm_unet − gad_box_nudge: +0.094 [+0.042, +0.146].
+  - tdm_unet − no-layout ablation: +0.104 [+0.057, +0.151].
+- **IoU≥0.50, mean±std over 3 seeds:**
+  - teacher: unguided 18.8±4.7, guided 66.1±2.4;
+  - TDM: plain 16.7±3.3, scaled nudge 32.3±6.3, 1× nudge 36.5±3.3, U-Net 41.7±2.4, oracle 64.6±1.8;
+  - GAD: plain 17.2±1.6, nudge 32.3±3.9, TDM-α scalar 30.7±0.9, TDM-trained U-Net 35.9±7.2, oracle 66.1±3.3.
+- **Quality and timing:** KID excess ×10⁻³: U-Net 3.2±0.8, scalar 3.5±1.0 (allowance 6.85). CLIP 0.315 vs 0.314. Time 0.27 s vs guided teacher 1.20 s.
+- **Caveats:**
+  - At IoU≥0.3 and center, the U-Net is level with or below the simple baselines (67.7 vs 65.6 scalar and 71.4 GAD nudge), so the gain is in tight placement.
+  - Addendum contrasts are not gates. gad_unet − gad_box_nudge is +0.036 [−0.016, +0.094], an interval that includes zero.
+  - Selected epochs 10/8/10, which indicates overfitting and that more data is needed.
+  - The 64 development prompts were reused across E14–E19; confirmation on fresh prompts is still pending.
+- **Presentation:** deck updated to the 3-seed numbers.
+- **Next:** merge ReAttempt after review; confirmation on unused prompts; a GAD-trained adapter; more data.
+
 ## 2026-11-05 — E19 seed 1 failed on GPU mismatch; seeds 0 and 2 plus their extensions complete
 
 - **Seed 1 primary (8438993):** ran on an A40 for 7243 s and collected all 4,160 pairs. It then failed the registered dev check against E14's seed-1 cache, which was produced on an L40S (ConsistencyError E19_dev_state_vs_E14). This is the same FP16 cross-architecture issue as extension 8439556. The primary jobs were never pinned to the source GPU type, which was an oversight when the extension fix was made. Its extension 8440547 then failed fast because no frozen primary report existed.
