@@ -32,6 +32,12 @@ GROUPS = {
     "D_teacher_misses": "even the guided teacher misses",
 }
 TILE, PAD, HEAD = 256, 6, 34
+SIMPLE = [
+    ("Slow model", "teacher", "original"),
+    ("Slow model + guidance", "teacher", "original_guided"),
+    ("Fast model", "main", "tdm_plain"),
+    ("Fast model + our fix", "main", "tdm_unet"),
+]
 
 
 def font(size: int) -> ImageFont.ImageFont:
@@ -102,6 +108,28 @@ def header(columns: list) -> Image.Image:
     return out
 
 
+def simple_sheet(rows: list[dict], rep: int, start: int) -> Image.Image:
+    """Picking/presentation sheet: column titles once, a row number, the prompt, 4 images, green box only."""
+    size, gap, left, top = 300, 12, 60, 70
+    title = font(24)
+    w = left + len(SIMPLE) * (size + gap)
+    h = top + len(rows) * (size + 46)
+    out = Image.new("RGB", (w, h), "white")
+    d = ImageDraw.Draw(out)
+    for i, (label, _, _) in enumerate(SIMPLE):
+        x = left + i * (size + gap)
+        d.text((x + size // 2, 30), label, fill="black", font=title, anchor="mm")
+    for r, row in enumerate(rows):
+        y = top + r * (size + 46)
+        d.text((left // 2, y + 18 + size // 2), str(start + r), fill="black", font=font(30), anchor="mm")
+        d.text((left, y + 2), row["prompt"], fill=(70, 70, 70), font=font(17))
+        for i, (_, store, method) in enumerate(SIMPLE):
+            im = Image.open(unit(store, rep, row["image_id"], method).with_suffix(".png")).convert("RGB")
+            ImageDraw.Draw(im).rectangle(row["box_xyxy_512"], outline=(0, 220, 60), width=8)
+            out.paste(im.resize((size, size), Image.LANCZOS), (left + i * (size + gap), y + 26))
+    return out
+
+
 def ok(rep: int, row: dict, store: str, method: str) -> bool:
     s = json.loads(unit(store, rep, row["image_id"], method).with_suffix(".scored.json").read_text())
     return bool(s.get("valid")) and float(s.get("max_target_iou", 0.0)) >= 0.5
@@ -136,6 +164,16 @@ def main() -> None:
                 sheet.paste(p, (0, y))
                 y += p.height
             sheet.save(out / f"sheet-{g}-{n // args.per_sheet + 1}.png")
+    simple = out / "simple"
+    simple.mkdir(exist_ok=True)
+    numbered = {}
+    order = groups["A_ours_fixes_it"] + groups["B_all_ok"] + groups["C_ours_misses"]
+    for n in range(0, len(order), 5):
+        simple_sheet(order[n:n + 5], rep, n + 1).save(simple / f"options-{n // 5 + 1:02d}.png")
+    for k, row in enumerate(order, 1):
+        numbered[k] = dict(image_id=row["image_id"], prompt=row["prompt"], group=next(g for g, m in groups.items() if row in m))
+        simple_sheet([row], rep, k).save(simple / f"single-{k:02d}.png")
+    (simple / "numbers.json").write_text(json.dumps(numbered, indent=2))
     (out / "index.json").write_text(json.dumps(dict(replicate=rep, columns=[c[0] for c in columns], groups=index), indent=2))
     print(json.dumps({g: len(v["image_ids"]) for g, v in index.items()}), "columns:", [c[0] for c in columns])
 
