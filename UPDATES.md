@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-05 — E17 merge verification passed; closed for merge
+
+- **QA:** 8434292 released and passed: 354/354 full offline tests at ba27203, 201.9 s on 2 CPU cores, no GPU. The report-count repair is therefore verified. The E17 scientific outcome stays **inconclusive** (288/288 cases complete).
+- **Integration:** this branch is merged into main by the user-approved branch cleanup; main is then pushed to origin at the user's request. Original cases and reports are unchanged.
+
+## 2026-11-04T19:33:06.235478+00:00 — branch cleanup gated on E17 report-fix verification
+
+- **User scope:** Delete merged branches, integrate completed unmerged work; ReAttempt explicitly excluded, presentation branches retained under earlier exception. Origin refs fetched;30localbranches alreadyreachablefrommain,15remotebranches alreadyreachablefromorigin/main. Original worktreefiles/runtime data will remain; checked-outmergedrefs can be detachedatunchangedHEAD. Noforcepush/historyrewrite/mainpublication.
+- **E17:** Report countfix/result commitba27203; original288cases/sharedreports unchanged, correctedoutputunderrepaired-report and final-report. CPU-only verification8434292 submitted held,resource/env/mailauditpassed;2slots16GiB30min,0GPU,expected3–5min afterstart. Frozen .worktrees/E17-merge-verify-ba27203; original354tests passedbeforefix,15narrowtests passafterfix. JOB_LOG hascompletedoriginaljobactualapplicationtimes andnewQAID.
+- **Next:** ReleaseCPUQA;pruneonlyprovenmergedlocal/remote refs withSHAinventoryretained,neverReAttempt/presentations/unmergedE17. AfterfullQApassmergeE17,preserveuseredits,thenfinishcleanuprecordonboundedCHOREbranch. IfQAisqueued,do notmergeuntestedrepair. Do notread/modifyReAttemptfiles orlaunchmoremodeljobs.
+
 ## 2026-11-04T19:31:29.974431+00:00 — E17 report finalized before authorized branch cleanup
 
 - **State:** Both E17jobs finished;354 original full-suite tests passed,288/288 authenticated case records complete,outcomeinconclusive. New final-report/report.json/report.md and verification/manifest generated from saved records only; no models/archives/newGPUjobs. GPU NVIDIA L40S, application411.182s; actualstart/end copiedtoJOB_LOG next.
