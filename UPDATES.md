@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-05 — DOC8 record E19 merge reference
+
+- **Unit/branch:** DOC8-e19-merge-reference (docs only).
+- **Merge:** `E19-layout-aware-response-adapter` merged into main as 9dd181f (`merge: E19-layout-aware-response-adapter positive layout-aware response adapter with E18 negative costate push`), no conflicts. Main had not moved since branch point 20a9099.
+- **Verification on main after merge:** E19, E18 and E14 test modules OK (2 cores). Full suite was 361/361 on the branch head immediately before the merge.
+- **State:** E17 remains on its own unmerged branch. User-owned dirty AGENTS.md and untracked root files (.codex/, graphify-out/, research_notes/, sidechat-md, the midterm .pptx) are untouched.
+- **Next:** GAD-trained response adapter as a new E-unit (spec first); confirmation on fresh prompts.
+
 ## 2026-11-05 — E18/E19 branch renamed and closed for merge
 
 - **Branch:** `ReAttempt` (user-named) renamed to `E19-layout-aware-response-adapter` to follow the `<PREFIX><number>-<description>` convention. It holds E18 (learned costate push, negative) and E19 (layout-aware response adapter, positive exploratory signal, plus the matched TDM/GAD grid addendum), and a presentation helper `scripts/presentation/midterm_strips.py`.
