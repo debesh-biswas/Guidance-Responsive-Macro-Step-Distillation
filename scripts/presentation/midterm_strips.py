@@ -33,10 +33,10 @@ GROUPS = {
 }
 TILE, PAD, HEAD = 256, 6, 34
 SIMPLE = [
-    ("Slow model", "teacher", "original"),
-    ("Slow model + guidance", "teacher", "original_guided"),
-    ("Fast model", "main", "tdm_plain"),
-    ("Fast model + our fix", "main", "tdm_unet"),
+    ("Teacher", "teacher", "original"),
+    ("Teacher + box guidance", "teacher", "original_guided"),
+    ("Student", "main", "tdm_plain"),
+    ("Student + response network", "main", "tdm_unet"),
 ]
 
 
@@ -111,7 +111,7 @@ def header(columns: list) -> Image.Image:
 def simple_sheet(rows: list[dict], rep: int, start: int) -> Image.Image:
     """Picking/presentation sheet: column titles once, a row number, the prompt, 4 images, green box only."""
     size, gap, left, top = 300, 12, 60, 70
-    title = font(24)
+    title = font(21)
     w = left + len(SIMPLE) * (size + gap)
     h = top + len(rows) * (size + 46)
     out = Image.new("RGB", (w, h), "white")
