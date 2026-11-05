@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-05 — STUDY1 smoke 8457205 failed at LoRA loading; fixed
+
+- **Smoke job 8457205** (L40S scc-502): failed while loading. diffusers' `StableDiffusionGLIGENPipeline` has no `load_lora_weights`. Loading also sat outside the job's error handling, so `run-8457205.json` still reads `running` (kept as is). No images were generated.
+- **Fix:**
+  - The LCM-LoRA is now attached directly to the GLIGEN UNet (`StableDiffusionPipeline.lora_state_dict` + `load_lora_into_unet`) and switched with `unet.enable_adapters()`/`disable_adapters()`.
+  - Loading is now inside the error handling.
+  - Verified on CPU: 556 LoRA tensors attach to 278 UNet layers, and toggling changes the output.
+- **Dependency:** `peft==0.17.1` installed into `.venv-t2i` with `--no-deps`, because diffusers requires it for LoRA loading. `pip freeze` before and after differs only by this line.
+- **Next:** resubmit the smoke job.
+
 ## 2026-11-05 — STUDY1 box-conditioned distilled pairs registered
 
 - **Unit/branch:** STUDY1-box-conditioned-distilled-pairs. The `STUDY` prefix is new, added at the user's request because this is a study, not an experiment of the main method, which is on hold.

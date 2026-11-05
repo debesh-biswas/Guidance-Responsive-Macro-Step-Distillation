@@ -60,18 +60,20 @@ def save(run_dir: Path, row: dict[str, Any], image: np.ndarray, score: dict[str,
 
 def load_pipeline(device: str) -> tuple[Any, dict[str, Any]]:
     import torch
-    from diffusers import LCMScheduler, StableDiffusionGLIGENPipeline
+    from diffusers import LCMScheduler, StableDiffusionGLIGENPipeline, StableDiffusionPipeline
 
     pipe = StableDiffusionGLIGENPipeline.from_pretrained(
         GLIGEN[0], revision=GLIGEN[1], variant="fp16", torch_dtype=torch.float16, safety_checker=None, requires_safety_checker=False
     ).to(device)
     pipe.set_progress_bar_config(disable=True)
     default = pipe.scheduler
-    pipe.load_lora_weights(LCM_LORA[0], revision=LCM_LORA[1], adapter_name="lcm")
+    # The GLIGEN pipeline has no LoRA loader, so the LCM-LoRA is attached to its UNet directly (needs peft).
+    lora, alphas = StableDiffusionPipeline.lora_state_dict(LCM_LORA[0], revision=LCM_LORA[1], weight_name="pytorch_lora_weights.safetensors")
+    StableDiffusionPipeline.load_lora_into_unet(lora, alphas, pipe.unet, adapter_name="lcm")
     lora_layers = sum(1 for _, m in pipe.unet.named_modules() if hasattr(m, "lora_A") and "lcm" in getattr(m, "lora_A", {}))
     if lora_layers == 0:
         raise ValueError("LCM-LoRA attached to no UNet layers")
-    info = dict(default_scheduler=type(default).__name__, lora_layers=lora_layers)
+    info = dict(default_scheduler=type(default).__name__, lora_layers=lora_layers, lora_tensors=len(lora))
     pipe._study_schedulers = dict(slow=default, fast=LCMScheduler.from_config(default.config))
     return pipe, info
 
@@ -79,10 +81,9 @@ def load_pipeline(device: str) -> tuple[Any, dict[str, Any]]:
 def configure(pipe: Any, fast: bool) -> None:
     pipe.scheduler = pipe._study_schedulers["fast" if fast else "slow"]
     if fast:
-        pipe.enable_lora()
-        pipe.set_adapters(["lcm"], adapter_weights=[1.0])
+        pipe.unet.enable_adapters()
     else:
-        pipe.disable_lora()
+        pipe.unet.disable_adapters()
 
 
 def generate(pipe: Any, row: dict[str, Any], run: str, device: str) -> tuple[np.ndarray, dict[str, Any]]:
@@ -136,12 +137,12 @@ def main() -> None:
     device = "cuda"
     run_meta: dict[str, Any] = dict(start=now(), job_id=os.environ["JOB_ID"], commit=commit, host=platform.node(), gpu=torch.cuda.get_device_name(), rows=len(rows), runs=RUNS, models=dict(gligen=GLIGEN, lcm_lora=LCM_LORA), status="running")
     (out / f"run-{os.environ['JOB_ID']}.json").write_text(json.dumps(run_meta, indent=2))
-    checked = preflight(cache_path(), Path("data/coco2017-prompts"))
-    evaluator = PlacementEvaluator(checked)
-    pipe, info = load_pipeline(device)
-    run_meta.update(pipeline=info)
-    counts = {}
+    counts: dict[str, int] = {}
     try:
+        checked = preflight(cache_path(), Path("data/coco2017-prompts"))
+        evaluator = PlacementEvaluator(checked)
+        pipe, info = load_pipeline(device)
+        run_meta.update(pipeline=info)
         for run in RUNS:
             configure(pipe, RUNS[run][0])
             run_dir = out / run
