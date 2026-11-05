@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-05 — STUDY1 box-conditioned distilled pairs registered
+
+- **Unit/branch:** STUDY1-box-conditioned-distilled-pairs. The `STUDY` prefix is new, added at the user's request because this is a study, not an experiment of the main method, which is on hold.
+- **Literature study:**
+  - `studies/STUDY1-box-conditioned-distilled-pairs/literature-report.md` plus `research-notes/`.
+  - No published work measures box grounding before vs after few-step distillation.
+  - The only officially shared-weight pair is InstanceAssemble on FLUX.1-dev (28 steps) vs FLUX.1-schnell (4 steps).
+  - U-Net box models (GLIGEN, InstanceDiffusion, MIGC, GLIGEN-XL) can be paired with LCM/Hyper LoRAs, untested by anyone.
+- **Spec:** `studies/STUDY1-box-conditioned-distilled-pairs/spec.md`, registered before any run.
+  - Pairs: GLIGEN-1.4 ± LCM-LoRA first; InstanceAssemble dev vs schnell after the user obtains FLUX.1-dev access.
+  - 7 runs per pair.
+  - 813 never-used COCO val prompts; the confirmation set is excluded.
+  - The frozen RT-DETR/CLIP/Inception evaluator; inference only.
+- **Assets:** GLIGEN-1.4 @ d2820dc1 (fp16 .bin, safety checker not downloaded) and LCM-LoRA-SD1.5 @ cf2fced5 in `hf_cache`. InstanceAssemble code cloned at 39f98cd into the ignored `third_party/`.
+- **Next:** implement the generator/scorer, run CPU tests, then a GPU smoke job, then the full GLIGEN job.
+
 ## 2026-11-05 — merge E17 into main; branch cleanup to main only
 
 - **Merge:** E17-student-response-geometry merged into main after its verification 8434292 passed (354/354 at ba27203). The only conflicts were in UPDATES.md and JOB_LOG.md, where both sides added top entries. Both were kept: main's E18/E19/DOC8 entries first, then E17's. The outcome stays inconclusive.
