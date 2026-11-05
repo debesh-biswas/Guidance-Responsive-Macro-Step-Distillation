@@ -10,7 +10,8 @@
   - no-layout 0.562 / 0.657 / 0.660
   The adapter now genuinely beats the scalar at predicting r*; layout inputs add little to the fit.
 - **Replicate 0 IoU≥0.50 (one seed, not a decision):** plain 0.203, scalar 0.391, GAD 0.328, oracle 0.656, U-Net 0.422, no-layout 0.328. KID excess U-Net 0.0029 (within the allowance), CLIP 0.3200 (highest). 0.267 s/image vs scalar 0.237.
-- **Next:** replicates 1–2 submitted per the approved plan; the user reports job end, then aggregate.
+- **Hold:** user asked to hold off on seeds 1–2 right after submission; both jobs put on user hold with `qhold` (state hqw), never started, no GPU used. Release with `qrls 8438993 8438994` or cancel with `qdel` on the user's instruction.
+- **Next:** await user decision on replicates 1–2.
 
 ## 2026-11-04 — E19 replicate 0 pilot submitted (job 8435670)
 
