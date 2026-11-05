@@ -4,6 +4,30 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E19 layout-aware response adapter (branch ReAttempt) — replicate 0 done; 1–2 running; grid extension queued
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8435670|Replicate 0 (seed 9601) pilot: 4,160 pairs, two U-Nets, fit check, 6 methods; commit 35a630e, checkout .worktrees/E19-execution-35a630e|2026-11-04|1 GPU ≥48GB (A40/A100/L40S/H200) /8 slots /4 workers /64GiB /3h; mail abe|2026-11-04T22:02:24Z / 2026-11-04T23:27:07Z|NVIDIA L40S (scc-511) / 5083s app; replicate_completed|
+|8438993|Replicate 1 (seed 9613); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|2026-11-05T00:55:16Z / 02:56:00Z|NVIDIA A40 (scc-211) / 7243 s; **failed**: ConsistencyError E19_dev_state_vs_E14 (A40 vs E14's L40S dev cache) after all 4,160 pairs|
+|8438994|Replicate 2 (seed 9623); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|see run.json|NVIDIA L40S (scc-504) / 4957 s; replicate_completed|
+|8439556|Grid extension, seed 0; commit 260a041, checkout .worktrees/E19x-execution-260a041|2026-11-04|1 GPU ≥48GB /8 slots /4 workers /64GiB /1h; mail abe|ran 525 s|NVIDIA A100 80GB / **failed**: ConsistencyError E19_extension_live_state674 on tdm_box_nudge (A100 vs L40S cached state); 4 GAD methods 64/64 done|
+|8439557|Grid extension, seed 1; held then deleted (qdel) before start|2026-11-04|same as 8439556|never started|—|
+|8439558|Grid extension, seed 2; held then deleted (qdel) before start|2026-11-04|same as 8439556|never started|—|
+|8440546|Grid extension, seed 0, pinned gpu_type=L40S; commit 2f58b6d, checkout .worktrees/E19x-execution-2f58b6d|2026-11-04|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|see run.json|NVIDIA L40S / 286 s; extension_completed|
+|8440547|Grid extension, seed 1, pinned gpu_type=A40; -hold_jid 8438993|2026-11-04|1 A40, otherwise same|2026-11-05T02:57Z / 02:58Z|NVIDIA A40 / 84 s; **failed**: no frozen seed-1 primary report|
+|8446617|Replicate 1 rerun from scratch, pinned gpu_type=L40S (E14 seed 1 ran on L40S); commit 35a630e|2026-11-05|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-05T07:24:55Z start|NVIDIA L40S (scc-505) / 4812 s; replicate_completed|
+|8446618|Grid extension, seed 1 rerun, pinned gpu_type=L40S; -hold_jid 8446617; commit 2f58b6d|2026-11-05|1 L40S /1h|see run.json|NVIDIA L40S / 439 s; extension_completed|
+|8440548|Grid extension, seed 2, pinned gpu_type=L40S; -hold_jid 8438994|2026-11-04|1 L40S, otherwise same|see run.json|NVIDIA L40S / 279 s; extension_completed|
+
+## E18 learned costate push (branch ReAttempt) — all three jobs completed
+
+| Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
+|---|---|---|---|---|---|
+|8434431|Replicate 0 (seed 9601) pilot: costate targets, adapter, 7 methods; commit 0308f26, checkout .worktrees/E18-execution-0308f26|2026-11-04T19:52:02Z|1 GPU ≥48GB (A40/A100/L40S/H200) /8 slots /4 workers /64GiB /2h; mail abe|2026-11-04T19:53:58Z / 2026-11-04T20:02:32Z|NVIDIA L40S (scc-503) / 514s app; replicate_completed|
+|8434526|Replicate 1 (seed 9613); same commit/checkout|2026-11-04T20:03:59Z|same as 8434431|see run.json|NVIDIA L40S (scc-513) / 463s app; replicate_completed|
+|8434527|Replicate 2 (seed 9623); same commit/checkout|2026-11-04T20:04:00Z|same as 8434431|see run.json|NVIDIA L40S (scc-503) / 423s app; replicate_completed|
+
 ## E16 outcome-trained scalar residual — all four jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |

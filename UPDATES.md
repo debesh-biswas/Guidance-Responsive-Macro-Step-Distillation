@@ -1,5 +1,158 @@
 # Project Updates
 
+## 2026-11-05 — E18/E19 branch renamed and closed for merge
+
+- **Branch:** `ReAttempt` (user-named) renamed to `E19-layout-aware-response-adapter` to follow the `<PREFIX><number>-<description>` convention. It holds E18 (learned costate push, negative) and E19 (layout-aware response adapter, positive exploratory signal, plus the matched TDM/GAD grid addendum), and a presentation helper `scripts/presentation/midterm_strips.py`.
+- **Verification before merge:** full offline suite 361/361 OK (2 cores, `.venv`, 127 s) on the branch head. All E19 jobs complete; failed attempts are preserved under `*-failed-*` result folders and logged in JOB_LOG.md.
+- **Not merged by this unit:** E17-student-response-geometry (separate unmerged branch); user-owned dirty AGENTS.md and untracked root files are untouched.
+- **Next:** a GAD-trained response adapter (about 4 GPU-h on L40S); confirmation on fresh prompts.
+
+## 2026-11-05 — E19 complete: POSITIVE exploratory signal (registered rule passed)
+
+- **Jobs:** seed 1 rerun 8446617 (L40S, 4812 s) and extension 8446618 (L40S, 439 s) both completed. All 3 primaries and all 3 extensions are now complete. `aggregate` and `grid` were run on CPU; copies are in `experiments/E19-layout-aware-response-adapter/final-report/{aggregate-report,grid-report}.json`.
+- **Outcome:** `positive_exploratory_signal`; every gate is true (complete, above_scalar, at_least_gad, clip_quality, kid_quality).
+  - tdm_unet − tdm_scalar IoU≥0.50: +0.094, paired prompt-bootstrap 95% CI [+0.042, +0.151]. Hits are 80 vs 62 of 192.
+  - tdm_unet − gad_box_nudge: +0.094 [+0.042, +0.146].
+  - tdm_unet − no-layout ablation: +0.104 [+0.057, +0.151].
+- **IoU≥0.50, mean±std over 3 seeds:**
+  - teacher: unguided 18.8±4.7, guided 66.1±2.4;
+  - TDM: plain 16.7±3.3, scaled nudge 32.3±6.3, 1× nudge 36.5±3.3, U-Net 41.7±2.4, oracle 64.6±1.8;
+  - GAD: plain 17.2±1.6, nudge 32.3±3.9, TDM-α scalar 30.7±0.9, TDM-trained U-Net 35.9±7.2, oracle 66.1±3.3.
+- **Quality and timing:** KID excess ×10⁻³: U-Net 3.2±0.8, scalar 3.5±1.0 (allowance 6.85). CLIP 0.315 vs 0.314. Time 0.27 s vs guided teacher 1.20 s.
+- **Caveats:**
+  - At IoU≥0.3 and center, the U-Net is level with or below the simple baselines (67.7 vs 65.6 scalar and 71.4 GAD nudge), so the gain is in tight placement.
+  - Addendum contrasts are not gates. gad_unet − gad_box_nudge is +0.036 [−0.016, +0.094], an interval that includes zero.
+  - Selected epochs 10/8/10, which indicates overfitting and that more data is needed.
+  - The 64 development prompts were reused across E14–E19; confirmation on fresh prompts is still pending.
+- **Presentation:** deck updated to the 3-seed numbers.
+- **Next:** merge ReAttempt after review; confirmation on unused prompts; a GAD-trained adapter; more data.
+
+## 2026-11-05 — E19 seed 1 failed on GPU mismatch; seeds 0 and 2 plus their extensions complete
+
+- **Seed 1 primary (8438993):** ran on an A40 for 7243 s and collected all 4,160 pairs. It then failed the registered dev check against E14's seed-1 cache, which was produced on an L40S (ConsistencyError E19_dev_state_vs_E14). This is the same FP16 cross-architecture issue as extension 8439556. The primary jobs were never pinned to the source GPU type, which was an oversight when the extension fix was made. Its extension 8440547 then failed fast because no frozen primary report existed.
+- **Complete:** seed 2 primary 8438994 (L40S, 4957 s) and extensions 8440546 (seed 0, 286 s) and 8440548 (seed 2, 279 s).
+- **Preserved:** `results/E19-layout-aware-response-adapter/replicate-1/` (pairs cached on an A40) and `extension-1/`.
+- **Rerun (user approved option A):** failed dirs moved intact to `replicate-1-failed-8438993/` and `extension-1-failed-8440547/`. Resubmitted 8446617 (seed 1 primary, L40S, 3 h, commit 35a630e) and 8446618 (seed 1 extension, L40S, -hold_jid 8446617, commit 2f58b6d); qstat confirms gpu_type=L40S.
+- **2-seed interim (seeds 0 and 2, IoU≥0.50 mean±std, hits/128):**
+  - TDM: plain 17.2±4.4 (22), scaled nudge 35.2±5.5 (45), 1× nudge at 674 35.9±4.4 (46), U-Net 43.0±1.1 (55), oracle 65.6±0.0 (84);
+  - teacher: unguided 21.1±3.3 (27), guided 64.8±1.1 (83);
+  - GAD: plain 18.0±1.1 (23), nudge 34.4±2.2 (44), TDM-α scalar 30.5±1.1 (39), TDM-trained U-Net 39.8±3.3 (51), oracle 68.0±1.1 (87).
+  - KID excess ×10⁻³: U-Net 3.5±0.8, scalar 2.9±0.1, plain 2.5±0.6, GAD U-Net 6.0±4.5 (allowance 6.85). Both seeds select epoch 10.
+  - Descriptive only: the registered decision waits for all 3 seeds.
+- **Presentation:** midterm deck (Artifact, private) updated with these 2-seed numbers.
+
+## 2026-11-04 — E19 extensions resubmitted on matching GPU types (user approved)
+
+- **Fix:** 2f58b6d makes the extension fail fast unless its GPU name equals the primary run's `run.json` GPU. E19 tests 14/14 OK.
+- **Preserved:** the failed seed 0 extension was moved intact to `results/E19-layout-aware-response-adapter/extension-0-failed-8439556/`.
+- **Jobs:** held 8439557 and 8439558 were deleted before starting. Resubmitted from `.worktrees/E19x-execution-2f58b6d`:
+  - 8440546: seed 0, L40S;
+  - 8440547: seed 1, A40, -hold_jid 8438993;
+  - 8440548: seed 2, L40S, -hold_jid 8438994.
+  qstat confirms gpu_type and h_rt=3600. Not actively monitored.
+
+## 2026-11-04 — E19 extension seed 0 failed (job 8439556); seed 1–2 extensions held
+
+- **Failure:** 8439556 ran 525 s on an NVIDIA A100 80GB. gad_plain, gad_scalar, gad_unet and gad_transport_oracle completed 64/64. tdm_box_nudge failed the registered live-state check (`assert_same` atol 1e-4/rtol 1e-3) against the cached TDM s674, which seed 0's primary run produced on an L40S. FP16 kernels differ across GPU architectures; the check failed closed as designed. Outputs preserved in `results/E19-layout-aware-response-adapter/extension-0/`.
+- **Implication:** the extension must run on the same GPU type as its primary seed (seed 0 L40S, seed 1 A40, seed 2 L40S). Otherwise every cross-run contrast, GAD ones included, mixes in hardware noise.
+- **Action:** 8439557 and 8439558 put on user hold (qhold) so they cannot start on a mismatched GPU. Primaries 8438993 (A40) and 8438994 (L40S) are still running.
+- **Proposed fix (awaiting user OK):**
+  1. Add a fail-fast check that the extension's GPU name equals the primary run's.
+  2. Move the failed extension-0 to `extension-0-failed-8439556` (preserved).
+  3. Delete the held 8439557/8439558.
+  4. Resubmit 3 extensions pinned by gpu_type (seed 0 L40S; seed 1 A40 with -hold_jid 8438993; seed 2 L40S with -hold_jid 8438994).
+  That is about 3 × 10 min GPU, within the approved ceiling.
+
+## 2026-11-04 — E19 matched TDM/GAD grid addendum implemented; seeds 1–2 released
+
+- **Why:** the primary comparison with `gad_box_nudge` is confounded by student, strength, application step and training budget. The user asked to add the GAD methods, then release seeds.
+- **Registered first:** `experiments/E19-layout-aware-response-adapter/addendum-gad-grid.md` (3e18011). It was registered after seeing seed 0's primary methods but before any new method ran. The new contrasts are descriptive, not gates; the primary E19 rule is unchanged.
+- **New methods (per-seed extension job):**
+  - gad_plain;
+  - gad_scalar, using TDM's E14 α (transferred);
+  - gad_unet, the TDM-trained U-Net on live GAD inputs (transfer test);
+  - gad_transport_oracle, the teacher's r* from GAD's own s674;
+  - tdm_box_nudge, a 1× δ674 at 674 on TDM, matching gad_box_nudge.
+- **Inputs and outputs:** the extension reads the frozen primary report, best checkpoint and dev pairs read only, and writes `results/E19-layout-aware-response-adapter/extension-<i>/`. `grid` merges the primary and extension reports.
+- **Code:**
+  - `response_unet/extension.py`, plus extend/grid commands in `run.py`;
+  - `LayoutBackend` now subclasses E18's `CostateBackend` and adds `collect_gad_pair`;
+  - `scripts/active/run_e19_extension_scc.sh` (1 h);
+  - `student_response/backend.py`: no teacher nudge for any `*_plain` method. E14's behaviour is unchanged because tdm_plain was the only one.
+- **Seeds 1–2:** primary jobs 8438993/8438994 released with `qrls` (they run the unchanged frozen commit 35a630e).
+- **Verification:**
+  - 14/14 E19 tests;
+  - full offline suite 361/361 OK (2 cores, 119 s);
+  - on CPU, seed 0's real frozen report, selected epoch-10 weights and 64 dev pairs load and predict.
+- **Approval:** the extension (3 × 1 GPU, 8 slots, 1 h) falls within the user-approved E19 ceiling of 9 GPU-h and is recorded under `approval.json` → `extension`.
+- **Submitted:** extension commit 260a041, checkout `.worktrees/E19x-execution-260a041`. Jobs 8439556 (seed 0, queued), 8439557 (seed 1, -hold_jid 8438993), 8439558 (seed 2, -hold_jid 8438994). Primary seeds 1–2 are running (A40 scc-211, L40S scc-504). Not actively monitored; the user reports job end, then run `grid` and `aggregate` on CPU.
+
+## 2026-11-04 — E19 replicate 0 completed; replicates 1–2 submitted (8438993, 8438994)
+
+- **Replicate 0 (8435670):** replicate_completed, L40S scc-511, 5083 s app. Pairs: 3,680 train, 416 validation, 64 development, 0 errors. Dev pairs reproduce E14 exactly (max relative difference 0.0).
+- **Training:** U-Net best epoch 10 (validation MSE 0.537); it overfits afterwards (epoch 60 validation 0.723 at train 0.129), and selection uses epoch 10. The no-layout ablation selects epoch 9 (0.551).
+- **Fit on dev (relative MSE / cosine / norm ratio):**
+  - scalar 0.701 / 0.569 / 0.587
+  - U-Net 0.559 / 0.664 / 0.716
+  - no-layout 0.562 / 0.657 / 0.660
+  The adapter now genuinely beats the scalar at predicting r*; layout inputs add little to the fit.
+- **Replicate 0 IoU≥0.50 (one seed, not a decision):** plain 0.203, scalar 0.391, GAD 0.328, oracle 0.656, U-Net 0.422, no-layout 0.328. KID excess U-Net 0.0029 (within the allowance), CLIP 0.3200 (highest). 0.267 s/image vs scalar 0.237.
+- **Hold:** user asked to hold off on seeds 1–2 right after submission; both jobs put on user hold with `qhold` (state hqw), never started, no GPU used. Release with `qrls 8438993 8438994` or cancel with `qdel` on the user's instruction.
+- **Next:** await user decision on replicates 1–2.
+
+## 2026-11-04 — E19 replicate 0 pilot submitted (job 8435670)
+
+- Execution commit 35a630e in `.worktrees/E19-execution-35a630e` (clean). qstat audit: project cs599bg, gpus=1, gpu_memory=48G, h_rt=10800, mem_per_core=8G × omp 8, mail abe. Output `results/E19-layout-aware-response-adapter/replicate-0/`.
+- Not actively monitored at the user's request; the user reports job end. Then check `run.json`, `fit.json` and the report; submit replicates 1–2 only if replicate 0 completed cleanly.
+
+## 2026-11-04 — E19 layout-aware response adapter implemented; approved
+
+- **Unit/branch:** E19-layout-aware-response-adapter on `ReAttempt`; spec/config registered first in 65cb3e4.
+- **Why:** E14/E18 learning-setup flaws: no box/prompt input, 512 pairs, renormalised MSE direction (E18), and ResponseNet's ≈29-pixel receptive field. Target returns to E14's r* (oracle 65%).
+- **Design:**
+  - inputs s674, δ674, box mask and teacher object-token attention at 674 (10×64×64);
+  - LayoutUNet with widths 64/128/256/256 and 12,396,036 parameters (spec gives widths, not a count; my chat estimate of ~5M was wrong). Strided-conv down, conv+PixelShuffle up, so it is deterministic;
+  - 512 train rows × 8 noise seeds = 4,096 pairs per replicate. Every 10th train row is validation for epoch selection; dev untouched;
+  - AdamW 3e-4, cosine schedule, 60 epochs, keeping only `latest`/`best` checkpoints;
+  - ablation without box/attention.
+- **Files:** `src/guidance_benchmark/pixart/response_unet/{model,core,backend,run}.py`, `scripts/active/run_e19_scc.sh`, `tests/pixart/test_response_unet.py`.
+- **Verification:** 11/11 E19 CPU-fake tests pass (2 cores). Full offline suite 358/358 OK (2 cores, `.venv`, 196 s). No local GPU, so GPU determinism of training is first exercised by the replicate 0 pilot; pairs are cached, so a fix would not recollect.
+- **Approval:** user approved 3 jobs × (1 GPU, 8 slots, 3 h), pilot first, no active monitoring ("Yes. Also dont actively monitor. I will tell when job ends."). `approval.json` recorded.
+- **Next:** commit after the suite passes, submit replicate 0, wait for the user to report job end, then check and submit replicates 1–2.
+
+## 2026-11-04 — E18 complete: NEGATIVE
+
+- **Jobs:** 8434431/8434526/8434527 all replicate_completed on L40S; app runtimes 514/463/423 s (≈0.39 GPU-h of 6 approved). Aggregate `results/E18-learned-costate-push/report.json`, committed copy `experiments/E18-learned-costate-push/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean±std, 3 seeds × 64 rows):** plain 0.167±0.033, scalar 0.323±0.063, GAD+nudge 0.323±0.039, oracle 0.646±0.018, local push 0.375±0.031, exact costate 0.281±0.016, learned costate 0.198±0.018.
+- **Quality:** KID excess (allowance 0.0068) scalar 0.003, GAD 0.003, local 0.035, exact 0.017, learned 0.053; CLIP ratio learned 0.903 (<0.95), local 0.910, exact 0.958. FID vs teacher ref: scalar 149, learned 271.
+- **Gates:** complete ✓; learned>scalar ✗ (diff −0.125, 95% CI [−0.214, −0.042]); ≥GAD ✗; CLIP ✗; KID ✗. Secondary: exact−scalar −0.042 [−0.104, 0.016]; exact−local −0.094 [−0.177, −0.010]. Learned↔exact direction cosine on dev 0.079±0.017 (adapter did not learn the target; dev MSE rose while train fell).
+- **Reading:** the one-step pulled-back box-energy gradient is not a better push direction than the teacher's own local nudge, and the 512-row adapter cannot predict it. η=0.30 (5×) breaks quality for all push methods. E14 baselines reproduced exactly (same scalar/GAD/oracle numbers).
+- **Next:** user decision. Branch ReAttempt not yet merged into main.
+
+## 2026-11-04 — E18 replicate 0 completed; replicates 1–2 submitted (8434526, 8434527)
+
+- **Replicate 0 (8434431):** replicate_completed, NVIDIA L40S scc-503, 514 s app runtime (setup 133 s), peak 5.9 GB. All 7 methods complete 64/64.
+- **Replicate 0 IoU≥0.50 (one seed, not a decision):** plain 0.203, scalar 0.391, GAD+nudge 0.328, oracle 0.656, local push 0.406, exact costate 0.281, learned costate 0.219. KID excess: local push 0.031, exact 0.010, learned 0.040 (allowance 0.0068); scalar 0.0029. Learned-vs-exact direction cosine on dev 0.09; adapter dev MSE rose 0.994→1.064 while train fell 0.997→0.835 (no generalisation of the costate direction).
+- **Jobs:** 8434526 (replicate 1) and 8434527 (replicate 2) submitted from the same frozen checkout/commit per the approved release plan; both qw.
+- **Next:** on completion, aggregate with `python -m guidance_benchmark.pixart.student_costate.run aggregate` (CPU) and report against the registered rule.
+
+## 2026-11-04 — E18 replicate 0 pilot submitted (job 8434431)
+
+- **Branch:** ReAttempt; execution commit 0308f26 in frozen checkout `.worktrees/E18-execution-0308f26` (clean tracked tree; runtime dirs symlinked to the main checkout as in earlier execution worktrees).
+- **Job:** 8434431 `grmd-e18`, project cs599bg, qstat audit: gpus=1, gpu_memory=48G, gpu_type A40|A100|L40S|H200, h_rt=7200, mem_per_core=8G × omp 8, mail abe to dbeeby@bu.edu, notify TRUE. State qw at submission. Output `results/E18-learned-costate-push/replicate-0/`, scheduler log `runs/` in the execution checkout.
+- **Next:** when 8434431 ends, check `run.json`/report and runtime. Submit replicates 1 and 2 from the same checkout only if replicate 0 completed cleanly; otherwise preserve outputs and diagnose before any new allocation. No automatic retries.
+
+## 2026-11-04 — E18 learned costate push implemented on branch ReAttempt; awaiting resource approval
+
+- **Unit/branch:** E18-learned-costate-push on branch `ReAttempt` (name requested by the user; departs from the `E<n>-description` convention). E17 is allocated on its own unmerged branch, so this is E18. Spec/config registered first in 34592d9.
+- **Why:** E14–E16 asked the adapter to predict a five-nudge teacher response while it sees only the first nudge, so MSE training returned a shrunken mean (E15). E18 keeps the E14 adapter, inputs and optimiser and changes only the target to the costate push: the box-energy gradient at the student's own 449 landing state, pulled back through one differentiable TDM step to s674, applied at 674 with the teacher size rule and fixed η=0.30 (5×0.06).
+- **Files:** `src/guidance_benchmark/pixart/student_costate/{core,backend,run}.py`, `scripts/active/run_e18_scc.sh`, `tests/pixart/test_student_costate.py`, `experiments/E18-learned-costate-push/{spec.md,config.json}`. No earlier unit's code changed.
+- **Frozen inputs:** E14 replicate pair caches, teacher stores, scalar α and data rows are read only and hash-checked (checked on CPU for all three replicates: 512/64 pairs, matching seeds and teacher pairing). Teacher, students, detector, CLIP, thresholds unchanged; confirmation/test closed.
+- **Methods:** tdm_plain, tdm_scalar, gad_box_nudge, tdm_transport_oracle, tdm_local_push (ablation), tdm_costate (exact), tdm_costate_learned (primary). Decision: paired prompt-bootstrap lower 95% bound of learned−scalar IoU≥0.50 > 0, learned ≥ GAD, CLIP ratio ≥ 0.95, KID excess ≤ 0.006848.
+- **Verification:** 8/8 new E18 CPU-fake tests pass (2 cores). Full offline suite (2 cores, `.venv`): 347 tests, 345 passed; 2 failed only from setup — the launcher test read the walltime while it was being raised to 2 h mid-run, and an E13 test needed `third_party/GAD`, which the new worktree lacked (symlinked to the main checkout like earlier execution worktrees). Both modules rerun: 22/22 OK. No lint tool installed.
+- **Approval:** user approved 2 h walltime and submission ("keep 2 hours. then submiut"); recorded in `experiments/E18-learned-costate-push/approval.json`.
+- **Next:** submit replicate 0 as pilot (1 GPU, 8 slots, 2 h; user raised walltime from 1 h), replicates 1–2 only after it completes cleanly. Expected ~15 min per replicate, ceiling 6 GPU-hours.
+
 ## 2026-11-04T17:35:01.774480+00:00 — E16 closed for integration before E17 mechanism study
 
 - **Unit:** E16-outcome-trained-residual; completed report c85d236, execution f26eaa1. Authenticated339-test QA log and unchanged scientific src/tests/scripts/configs rechecked; all three frozen-model runs complete, generated aggregate and negative/seed caveats retained.

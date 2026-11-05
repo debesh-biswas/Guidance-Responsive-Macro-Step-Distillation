@@ -1,0 +1,43 @@
+{
+  "status": "approved_e19",
+  "approved_utc": "2026-11-04",
+  "approval_text": "Yes. Also dont actively monitor. I will tell when job ends.",
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "maximum_jobs": 3,
+  "walltime_seconds": 10800,
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "A40|A100|L40S|H200",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "release_plan": "replicate 0 first as pilot; replicates 1 and 2 only after replicate 0 completes cleanly (user reports job end; no active monitoring)",
+  "automatic_retries": false,
+  "extension": {
+    "approval_text": "yes add the GAD methods then release seeds",
+    "replicates": [
+      0,
+      1,
+      2
+    ],
+    "maximum_jobs": 3,
+    "walltime_seconds": 3600,
+    "resources": {
+      "gpus": 1,
+      "nominal_gpu_memory_gb": 48,
+      "cpu_slots": 8,
+      "worker_cores": 4
+    },
+    "within_ceiling_gpu_hours": 9.0,
+    "plan": "extension-0 immediately; extension-1/2 held on their primary jobs via -hold_jid"
+  }
+}
