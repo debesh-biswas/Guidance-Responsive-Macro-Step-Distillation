@@ -1,5 +1,30 @@
 # Project Updates
 
+## 2026-11-05 — STUDY1 GLIGEN pair complete
+
+- **Job 8457606:** completed on L40S scc-512, 21:33:51–22:39:29 UTC, peak 4.27 GB, 813/813 × 7 runs, 0 invalid. Report: `studies/STUDY1-box-conditioned-distilled-pairs/final-report/gligen-report.json`.
+- **IoU≥0.50 (hits/813):**
+  - slow 90.4% (735);
+  - fast (LCM-LoRA, 4 steps, box read 1 step) 68.8% (559);
+  - fast_box_all (box read all 4 steps) 91.9% (747);
+  - slow_at_4 53.1% (432);
+  - fast_box_off 11.6%, slow_box_off 11.9%, reference 10.6%.
+- **Paired bootstrap, points [95% CI]:**
+  - fast−slow −21.6 [−24.8, −18.6];
+  - fast_box_all−fast +23.1 [+20.2, +26.3];
+  - slow_at_4−slow −37.3 [−40.8, −33.7];
+  - fast−box_off +57.2;
+  - slow−box_off +78.5.
+- **Quality:**
+  - KID×10³ vs reference: slow 0.17, fast 2.25, fast_box_all 2.44, slow_at_4 24.21;
+  - CLIP: slow 0.307, fast 0.298, fast_box_all 0.292.
+- **Reading:**
+  - Trained box conditioning survives LCM distillation when the box is read at every student step.
+  - The default drop comes from GLIGEN's schedule (first 30% of steps, i.e. 1 of 4).
+  - Using the slow model at 4 steps without distillation is far worse.
+- **Limits:** one pair (LCM-LoRA, not a full distillation like TDM); one noise seed; RT-DETR detector; fast_box_all changes a sampling setting (no retraining).
+- **Next:** the FLUX InstanceAssemble pair, pending user FLUX.1-dev access.
+
 ## 2026-11-05 — STUDY1 GLIGEN smoke passed; full run submitted
 
 - **Smoke 8457441** (L40S, commit 700d5e8, 2 prompts × 7 runs): completed. PNDM default scheduler; LoRA 278 layers / 556 tensors; peak 4.27 GB; about 1.1 s per image at 50 steps and about 0.16 s at 4 steps. All 14 images were scored (descriptive only; 2 prompts).
