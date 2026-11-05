@@ -1,0 +1,36 @@
+{
+  "unit": "E17",
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "development_rows": 64,
+  "training_conflict_rows": 16,
+  "methods": [
+    "tdm_scalar",
+    "tdm_residual_mse",
+    "tdm_residual_joint"
+  ],
+  "fd_steps": [
+    0.125,
+    0.0625
+  ],
+  "fd_reliable_ratio": 0.25,
+  "metric_floor": 1e-12,
+  "gradient_scale": 128.0,
+  "geometry_seed_rule": "positive target-region gain/IoU Spearman minus input-MSE gain/IoU Spearman in at least two replicates",
+  "gradient_conflict_fraction": 0.25,
+  "soft_stop_seconds": 2160,
+  "admission_seconds": 2100,
+  "hard_wall_seconds": 2700,
+  "safety_multiplier": 1.5,
+  "finish_reserve_seconds": 120,
+  "minimum_tests": 354,
+  "gpu_type": "L40S",
+  "worker_cores": 2,
+  "reserved_slots": 8,
+  "project": "cs599bg",
+  "max_gpu_jobs": 1,
+  "max_gpu_hours": 0.75
+}

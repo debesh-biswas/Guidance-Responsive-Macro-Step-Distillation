@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-05 — merge E17 into main; branch cleanup to main only
+
+- **Merge:** E17-student-response-geometry merged into main after its verification 8434292 passed (354/354 at ba27203). The only conflicts were in UPDATES.md and JOB_LOG.md, where both sides added top entries. Both were kept: main's E18/E19/DOC8 entries first, then E17's. The outcome stays inconclusive.
+- **Cleanup (user approved):**
+  - Local branches deleted: 32 merged, plus E11 (merged into main but ahead of origin), plus A2-presentation-figures and W3-presentation-through-e7 (unmerged; their GitHub copies are kept).
+  - 24 worktrees removed after copying their 12 real scheduler logs to `runs/worktree-logs/`.
+  - 15 GitHub branches already in origin/main deleted.
+  - The full SHA inventory is in `runs/branch-inventory-before-cleanup-2026-11-05.txt`.
+- **Next:** delete the E17 branch and worktrees, push main to origin (user requested), then delete origin/E11 once it is contained in origin/main.
+
 ## 2026-11-05 — DOC8 record E19 merge reference
 
 - **Unit/branch:** DOC8-e19-merge-reference (docs only).
@@ -160,6 +170,52 @@
 - **Verification:** 8/8 new E18 CPU-fake tests pass (2 cores). Full offline suite (2 cores, `.venv`): 347 tests, 345 passed; 2 failed only from setup — the launcher test read the walltime while it was being raised to 2 h mid-run, and an E13 test needed `third_party/GAD`, which the new worktree lacked (symlinked to the main checkout like earlier execution worktrees). Both modules rerun: 22/22 OK. No lint tool installed.
 - **Approval:** user approved 2 h walltime and submission ("keep 2 hours. then submiut"); recorded in `experiments/E18-learned-costate-push/approval.json`.
 - **Next:** submit replicate 0 as pilot (1 GPU, 8 slots, 2 h; user raised walltime from 1 h), replicates 1–2 only after it completes cleanly. Expected ~15 min per replicate, ceiling 6 GPU-hours.
+
+## 2026-11-05 — E17 merge verification passed; closed for merge
+
+- **QA:** 8434292 released and passed: 354/354 full offline tests at ba27203, 201.9 s on 2 CPU cores, no GPU. The report-count repair is therefore verified. The E17 scientific outcome stays **inconclusive** (288/288 cases complete).
+- **Integration:** this branch is merged into main by the user-approved branch cleanup; main is then pushed to origin at the user's request. Original cases and reports are unchanged.
+
+## 2026-11-04T19:33:06.235478+00:00 — branch cleanup gated on E17 report-fix verification
+
+- **User scope:** Delete merged branches, integrate completed unmerged work; ReAttempt explicitly excluded, presentation branches retained under earlier exception. Origin refs fetched;30localbranches alreadyreachablefrommain,15remotebranches alreadyreachablefromorigin/main. Original worktreefiles/runtime data will remain; checked-outmergedrefs can be detachedatunchangedHEAD. Noforcepush/historyrewrite/mainpublication.
+- **E17:** Report countfix/result commitba27203; original288cases/sharedreports unchanged, correctedoutputunderrepaired-report and final-report. CPU-only verification8434292 submitted held,resource/env/mailauditpassed;2slots16GiB30min,0GPU,expected3–5min afterstart. Frozen .worktrees/E17-merge-verify-ba27203; original354tests passedbeforefix,15narrowtests passafterfix. JOB_LOG hascompletedoriginaljobactualapplicationtimes andnewQAID.
+- **Next:** ReleaseCPUQA;pruneonlyprovenmergedlocal/remote refs withSHAinventoryretained,neverReAttempt/presentations/unmergedE17. AfterfullQApassmergeE17,preserveuseredits,thenfinishcleanuprecordonboundedCHOREbranch. IfQAisqueued,do notmergeuntestedrepair. Do notread/modifyReAttemptfiles orlaunchmoremodeljobs.
+
+## 2026-11-04T19:31:29.974431+00:00 — E17 report finalized before authorized branch cleanup
+
+- **State:** Both E17jobs finished;354 original full-suite tests passed,288/288 authenticated case records complete,outcomeinconclusive. New final-report/report.json/report.md and verification/manifest generated from saved records only; no models/archives/newGPUjobs. GPU NVIDIA L40S, application411.182s; actualstart/end copiedtoJOB_LOG next.
+- **Repair:** Cleanup audit found requested-case count overwritten by boolean FDgroup loop variable. Regression observed False!=9; renamedlocalvariable,15/15 focusedtests pass0.323s,Ruff andBlackcheckpass. Repaired aggregate exactly matches original except requested=288. Original run/cases/rootreports preserved (important for concurrentReAttempt); corrected runtime under repaired-report/ and committed final-report. Fullpostfixsuite pendingCPUverification beforemerge.
+- **User request:** Mergefinishedbranches/prunemergedbranches;explicitlyignoreReAttempt. Preserveitsbranch/worktree and user-ownedmainAGENTS.md/untrackedskills/graph/research_notes/sidechat. Earlierpresentationexception remains; keepA2/W3. Remote refs refreshed successfully; only remove remotebranches alreadyreachablefromremote main,do notpublishunrequestedmainhistory.
+- **Next:** Committhisnarrowrepair/results,runfullCPUQA2cores,noGPU;afterpassmergeE17andperformadministrativecleanup. DetachcleanmergeddevelopmentworktreesatunchangedHEADbeforedeletingtheirbranchrefs;retainallfiles,runtimeoutputsandhistoricalexecutioncheckouts. Noforcehistoryrewrite or deletingunmergedwork.
+
+## 2026-11-04T18:01:59.379116+00:00 — E17 released; exact takeover state
+
+- **Jobs:** qrls succeeded for8433252 CPUverification and8433253 GPUdiagnostic. One qstat confirmation:8433252 qw,8433253 hqw on predecessor8433252; no diagnostic models running at this check. All unrelated harness/desktop jobs untouched.
+- **Source:** Frozen execution147b486a3e0c25f33aca7acd94a6d79e3b84f253; developmentbranch E17-student-response-geometry,submissionlogbf2ac12. Source/manifest/config remainunchanged; main20a9099 containscompletedE16 and user edits preserved. Local graph refreshed,guide points to activeE17.
+- **Pending verification:** Full354-test QA must pass and logfileSHA match before GPUmodel loading. RealGPUFP16/VRAM/timeprojection pendingpilot. Desktop15focusedtests+tinyfixture,lint/annotations/Black/shell/sourcepreflightpass. No backgroundlogmonitor; not claiming fullQA or actualGPUresults yet.
+- **Next requested status:** Read results/E17-student-response-geometry/verification/147b486a3e0c25f33aca7acd94a6d79e3b84f253/verification.json and run.json/report.json. If completed, authenticateall288cases,sourceSHA,reportedmetrics and collectboundedaccounting; commitcompactgeneratedsummary and updateJOB_LOG. Preserveinconclusive/negative/failedoutcomes. No replacementjob,training,conditioningarchitecture or integration until separately registered after findings. Ifpilotfails, preserveerror/partialsand diagnose; oneallocationbudget prohibits silentretry.
+
+## 2026-11-04T18:00:40.615948+00:00 — E17 held submissions audited
+
+- **Branch/execution:** E17-student-response-geometry, code147b486a3e0c25f33aca7acd94a6d79e3b84f253, immutable .worktrees/E17-execution-147b486. Registration64d642f and reviewed15-test implementation committed before submission.
+- **Jobs:** CPUQA8433252 (2slots16GiB30min,noGPU) → diagnosticGPU8433253 (oneL40S48GB,omp8×8GiB64GiB,2workercores45min). qstat projectcs599bg/cache/source/commit/paths/mailabe+notify/dependency audit passed. All held before release. Runtime audit/jobs.json saved under results/E17-student-response-geometry/submission/,JOB_LOG updated.
+- **Gates/next:** Release audited holds; code requires same-commit354-test pass before models, then measured≤2100s admission before bulk. GPU memory/precision reliability pending actual pilot. Expected15–35min afterGPUstart plusqueue/QA. No teacher/student/adapter training,decode,evaluatorinference,confirmation/test or retries. On next requested status read savedverification/run/report only; collectall288caseoutcomes,sourcechecksandaccounting,thenupdatehandoff. Do not start conditioning/target training until mechanism findings and separate registered unit.
+
+## 2026-11-04T17:58:39.092399+00:00 — E17 implementation and reviewed regression checks pass
+
+- **Branch/registration:** E17-student-response-geometry, preregistered64d642f. New response_geometry.py/response_geometry_run.py,15 analytic/boundary tests and CPU/GPU launchers; E1–E16 scientific source paths unchanged. Input manifest pins2445 existing files (613339bytes); real JSON/hash-only preflight completed, no model construction/inference locally.
+- **Checks:** 15/15 focused tests pass0.135s, including tiny complete geometry/conflict/aggregation pipeline, fractional cells, nonlinear residual, corruption/orphan preservation, fatal GPU classification, source row/hash/per-image seed identity, nested checkpoint seed lookup, budget and QA gates. Black1worker, Ruff E/F/annotations and shell syntax passed; full354-test suite pending CPUbatch. Static type checker unavailable; annotation checks performed. Desktop commands affinity1–2cores,BLAS/OpenMP≤2,interop1,sequential tests/smoke.
+- **Final review:** Fresh read-only review found two Important issues (corrupt/uncommitted recovery and omitted summary fields); tests observed failing then fixed. All registered per-replicate/snapshot means/std/undefined counts and separate unreliable probes now saved. Source preflight caught actual per-image E11 seed namespace, fixed with a literal seeded fixture. Ruling: fatal CUBLAS/device assertion handling upgraded to material because spec requires aborting fatalGPU failures; regression and explicit classifier implemented. No deferred minor findings or declined behaviors beyond allocation boundary.
+- **Allocation ruling:** Under maxONE45min GPUallocation, checkpoints recover only within the same job/source fingerprint. Cross-allocation automatic resume is explicitly not implemented/authorized; future replacement requires separate budget/protocol decision. Original payloads and partials are preserved. This avoids silently exceeding0.75GPUh.
+- **Next:** Commit exact source/manifest, freeze checkout; submit held2core CPUQA then dependent1L40S48GB/64GiB/2workerGPUdiagnostic, audit/log/release under existing authority. GPU memory, FP16 finite-directional reliability and actual admission remain unverified until pilot. No new training or confirmation/test access; future redesign requires findings and new spec.
+
+## 2026-11-04T17:37:42.265490+00:00 — E17 frozen response mechanism study registered
+
+- **Branch/base:** E17-student-response-geometry in .worktrees/E17-development, from main20a9099 (E16 local merge verified source-identical to339-test execution). User's dirty mainAGENTS.md/untracked skills/graph/sidechat untouched; isolated worktree clean at creation. No branch stacking or scientific source changes to E1–E16.
+- **Spec/plan:** experiments/E17-student-response-geometry/spec.md/config.json and docs/superpowers/plans/2026-11-04-e17-response-geometry.md registered before code/inference. Measures all192 existing devcase finite-directional propagation plus96 train snapshot gradient conflicts. Full/target-region clean-latent metrics are proxies; no exact RGB geometry claim. No training, decoding, detector calls,confirmation/test access.
+- **Authority/budget:** User “do it” approves proposed mechanism study; earlier necessary-submission authorization persists. One45min L40S48GBGPUjob maximum0.75GPUh,64GiBRAM,2workers; CPUQA2cores16GiB30min first. Pilot admission≤2100s before bulk,atomicpercase resume,no retries. Expected15–35min afterGPUstart subject to measuredpilot; emailbea enabled.
+- **Next:** TDD diagnostic core/fixtures, read-only frozen orchestration, focused/staticchecks/fullCPUbatchQA then auditedGPUsubmission. Full model/GPU metrics unverified. Ruling: inline execution/preapproved bounded study takes precedence over skill requests for another plan confirmation; no user authorization is being inferred for later architecture/training changes.
 
 ## 2026-11-04T17:35:01.774480+00:00 — E16 closed for integration before E17 mechanism study
 

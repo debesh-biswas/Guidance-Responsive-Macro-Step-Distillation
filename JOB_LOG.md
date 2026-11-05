@@ -4,7 +4,7 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
-## E19 layout-aware response adapter (branch ReAttempt) — replicate 0 done; 1–2 running; grid extension queued
+## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
@@ -27,6 +27,17 @@ status, and report paths after it leaves the scheduler.
 |8434431|Replicate 0 (seed 9601) pilot: costate targets, adapter, 7 methods; commit 0308f26, checkout .worktrees/E18-execution-0308f26|2026-11-04T19:52:02Z|1 GPU ≥48GB (A40/A100/L40S/H200) /8 slots /4 workers /64GiB /2h; mail abe|2026-11-04T19:53:58Z / 2026-11-04T20:02:32Z|NVIDIA L40S (scc-503) / 514s app; replicate_completed|
 |8434526|Replicate 1 (seed 9613); same commit/checkout|2026-11-04T20:03:59Z|same as 8434431|see run.json|NVIDIA L40S (scc-513) / 463s app; replicate_completed|
 |8434527|Replicate 2 (seed 9623); same commit/checkout|2026-11-04T20:04:00Z|same as 8434431|see run.json|NVIDIA L40S (scc-503) / 423s app; replicate_completed|
+
+## E17 frozen response geometry and loss conflict — completed; merge verification passed
+
+|Job|Brief description|Submitted UTC|Resources|Start/end UTC|Actual GPU/runtime|
+|---|---|---|---|---|---|
+|8433252|Full offline QA,354tests required before GPU|2026-11-04T17:59:38+00:00|2CPU/16GiB/30min/noGPU|2026-11-04T18:04:17.503947+00:00 / 2026-11-04T18:07:19.350971+00:00|none / 181.847s app;exit0|
+|8433253|All192dev propagation and96train-snapshot conflict cases; depends8433252|2026-11-04T17:59:50+00:00|1L40S48GB/8reserved slots/2workers/64GiB/45min|2026-11-04T18:09:06.895175+00:00 / 2026-11-04T18:15:58.077323+00:00|NVIDIA L40S / 411.182s app;completed;allocation wall pending|
+
+CPU-only post-report-fix verification 8434292 submitted held 2026-11-04T19:33:06Z (2 cores/16 GiB/30 min/no GPU; source ba27203), released by the user-approved cleanup on 2026-11-05. Ran 2026-11-05T16:50:39Z–16:54:01Z on scc-td2, 201.9 s, exit 0: **passed**, 354/354 tests (log sha256 4ec815fb…b347, `results/E17-student-response-geometry/verification/ba27203…/`). No new scientific or model run.
+
+Frozen execution147b486, .worktrees/E17-execution-147b486; projectcs599bg, private relocated E17_HF_HOME, mailbegin/end/abort dbeeby@bu.edu. Held qstat resource/env/dependency audit passed; user holds released. Scheduler confirmed8433252 qw and8433253 hqw on the CPU dependency. ExpectedGPU15–35min afterstart, replaced by pilot projection before bulk; hard ceiling45min=0.75GPUh, plusCPUQA andunknownqueuewait. No training/decoding/newimages/evaluatorchanges; original E16 outputs preserved. Atomic per-case checkpoints preserve partials; this one-allocation spec does not implement automatic cross-job resume/retry. Outputresults/E17-student-response-geometry/. Fillactualstart/end/GPU/runtime aftercompletion; do notmonitorlogsinbackground.
 
 ## E16 outcome-trained scalar residual — all four jobs completed
 
