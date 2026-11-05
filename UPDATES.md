@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-04 — E19 extension seed 0 failed (job 8439556); seed 1–2 extensions held
+
+- **Failure:** 8439556 ran 525 s on an NVIDIA A100 80GB. gad_plain, gad_scalar, gad_unet and gad_transport_oracle completed 64/64. tdm_box_nudge failed the registered live-state check (`assert_same` atol 1e-4/rtol 1e-3) against the cached TDM s674, which seed 0's primary run produced on an L40S. FP16 kernels differ across GPU architectures; the check failed closed as designed. Outputs preserved in `results/E19-layout-aware-response-adapter/extension-0/`.
+- **Implication:** the extension must run on the same GPU type as its primary seed (seed 0 L40S, seed 1 A40, seed 2 L40S). Otherwise every cross-run contrast, GAD ones included, mixes in hardware noise.
+- **Action:** 8439557 and 8439558 put on user hold (qhold) so they cannot start on a mismatched GPU. Primaries 8438993 (A40) and 8438994 (L40S) are still running.
+- **Proposed fix (awaiting user OK):**
+  1. Add a fail-fast check that the extension's GPU name equals the primary run's.
+  2. Move the failed extension-0 to `extension-0-failed-8439556` (preserved).
+  3. Delete the held 8439557/8439558.
+  4. Resubmit 3 extensions pinned by gpu_type (seed 0 L40S; seed 1 A40 with -hold_jid 8438993; seed 2 L40S with -hold_jid 8438994).
+  That is about 3 × 10 min GPU, within the approved ceiling.
+
 ## 2026-11-04 — E19 matched TDM/GAD grid addendum implemented; seeds 1–2 released
 
 - **Why:** the primary comparison with `gad_box_nudge` is confounded by student, strength, application step and training budget. The user asked to add the GAD methods, then release seeds.
