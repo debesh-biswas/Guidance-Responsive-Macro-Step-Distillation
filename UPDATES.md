@@ -14,7 +14,11 @@
   - 813 never-used COCO val prompts; the confirmation set is excluded.
   - The frozen RT-DETR/CLIP/Inception evaluator; inference only.
 - **Assets:** GLIGEN-1.4 @ d2820dc1 (fp16 .bin, safety checker not downloaded) and LCM-LoRA-SD1.5 @ cf2fced5 in `hf_cache`. InstanceAssemble code cloned at 39f98cd into the ignored `third_party/`.
-- **Next:** implement the generator/scorer, run CPU tests, then a GPU smoke job, then the full GLIGEN job.
+- **Implemented:**
+  - `src/guidance_benchmark/studies/box_conditioned/{data,gligen,report}.py`, `scripts/active/run_study1_gligen_scc.sh` (L40S, 4 h, `STUDY1_LIMIT` sets smoke mode), `tests/studies/test_box_conditioned.py`.
+  - 7/7 CPU tests pass, including the real COCO split (1,901 eligible → 813 study rows; no overlap with the confirmation, training or development rows).
+  - An inline CPU check of LCM-LoRA loading onto the GLIGEN UNet was interrupted, so the GPU smoke job verifies it instead (the code fails if the LoRA attaches to zero layers).
+- **Next:** GPU smoke job (2 rows × 7 runs), then the full job.
 
 ## 2026-11-05 — merge E17 into main; branch cleanup to main only
 
