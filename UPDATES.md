@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-05 — E19 seed 1 failed on GPU mismatch; seeds 0 and 2 plus their extensions complete
+
+- **Seed 1 primary (8438993):** ran on an A40 for 7243 s and collected all 4,160 pairs. It then failed the registered dev check against E14's seed-1 cache, which was produced on an L40S (ConsistencyError E19_dev_state_vs_E14). This is the same FP16 cross-architecture issue as extension 8439556. The primary jobs were never pinned to the source GPU type, which was an oversight when the extension fix was made. Its extension 8440547 then failed fast because no frozen primary report existed.
+- **Complete:** seed 2 primary 8438994 (L40S, 4957 s) and extensions 8440546 (seed 0, 286 s) and 8440548 (seed 2, 279 s).
+- **Preserved:** `results/E19-layout-aware-response-adapter/replicate-1/` (pairs cached on an A40) and `extension-1/`.
+- **Next (awaiting user OK):** rerun seed 1 on an L40S in a fresh root, then its extension pinned to an L40S.
+
 ## 2026-11-04 — E19 extensions resubmitted on matching GPU types (user approved)
 
 - **Fix:** 2f58b6d makes the extension fail fast unless its GPU name equals the primary run's `run.json` GPU. E19 tests 14/14 OK.
