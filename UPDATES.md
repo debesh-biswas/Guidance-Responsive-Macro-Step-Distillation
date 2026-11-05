@@ -22,6 +22,7 @@
   - full offline suite 361/361 OK (2 cores, 119 s);
   - on CPU, seed 0's real frozen report, selected epoch-10 weights and 64 dev pairs load and predict.
 - **Approval:** the extension (3 × 1 GPU, 8 slots, 1 h) falls within the user-approved E19 ceiling of 9 GPU-h and is recorded under `approval.json` → `extension`.
+- **Submitted:** extension commit 260a041, checkout `.worktrees/E19x-execution-260a041`. Jobs 8439556 (seed 0, queued), 8439557 (seed 1, -hold_jid 8438993), 8439558 (seed 2, -hold_jid 8438994). Primary seeds 1–2 are running (A40 scc-211, L40S scc-504). Not actively monitored; the user reports job end, then run `grid` and `aggregate` on CPU.
 
 ## 2026-11-04 — E19 replicate 0 completed; replicates 1–2 submitted (8438993, 8438994)
 

@@ -4,13 +4,16 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
-## E19 layout-aware response adapter (branch ReAttempt) — replicate 0 done; replicates 1–2 queued
+## E19 layout-aware response adapter (branch ReAttempt) — replicate 0 done; 1–2 running; grid extension queued
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
 |---|---|---|---|---|---|
 |8435670|Replicate 0 (seed 9601) pilot: 4,160 pairs, two U-Nets, fit check, 6 methods; commit 35a630e, checkout .worktrees/E19-execution-35a630e|2026-11-04|1 GPU ≥48GB (A40/A100/L40S/H200) /8 slots /4 workers /64GiB /3h; mail abe|2026-11-04T22:02:24Z / 2026-11-04T23:27:07Z|NVIDIA L40S (scc-511) / 5083s app; replicate_completed|
-|8438993|Replicate 1 (seed 9613); same commit/checkout; on user hold (qhold)|2026-11-04|same as 8435670|held, not started|—|
-|8438994|Replicate 2 (seed 9623); same commit/checkout; on user hold (qhold)|2026-11-04|same as 8435670|held, not started|—|
+|8438993|Replicate 1 (seed 9613); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|started 2026-11-04 (A40, scc-211)|pending|
+|8438994|Replicate 2 (seed 9623); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|started 2026-11-04 (L40S, scc-504)|pending|
+|8439556|Grid extension, seed 0; commit 260a041, checkout .worktrees/E19x-execution-260a041|2026-11-04|1 GPU ≥48GB /8 slots /4 workers /64GiB /1h; mail abe|pending|pending|
+|8439557|Grid extension, seed 1; -hold_jid 8438993|2026-11-04|same as 8439556|pending|pending|
+|8439558|Grid extension, seed 2; -hold_jid 8438994|2026-11-04|same as 8439556|pending|pending|
 
 ## E18 learned costate push (branch ReAttempt) — all three jobs completed
 
