@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-05 — STUDY1 GLIGEN smoke passed; full run submitted
+
+- **Smoke 8457441** (L40S, commit 700d5e8, 2 prompts × 7 runs): completed. PNDM default scheduler; LoRA 278 layers / 556 tensors; peak 4.27 GB; about 1.1 s per image at 50 steps and about 0.16 s at 4 steps. All 14 images were scored (descriptive only; 2 prompts).
+- **Full run:** submitted from `.worktrees/STUDY1-execution-700d5e8` (813 prompts × 7 runs, L40S, 4 h limit; estimate about 1.3 h). Output: `results/STUDY1-box-conditioned-distilled-pairs/gligen/`. When it completes, run `report.py`.
+
 ## 2026-11-05 — STUDY1 smoke 8457205 failed at LoRA loading; fixed
 
 - **Smoke job 8457205** (L40S scc-502): failed while loading. diffusers' `StableDiffusionGLIGENPipeline` has no `load_lora_weights`. Loading also sat outside the job's error handling, so `run-8457205.json` still reads `running` (kept as is). No images were generated.
