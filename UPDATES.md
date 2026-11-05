@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-04 — E19 replicate 0 completed; replicates 1–2 submitted (8438993, 8438994)
+
+- **Replicate 0 (8435670):** replicate_completed, L40S scc-511, 5083 s app. Pairs: 3,680 train, 416 validation, 64 development, 0 errors. Dev pairs reproduce E14 exactly (max relative difference 0.0).
+- **Training:** U-Net best epoch 10 (validation MSE 0.537); it overfits afterwards (epoch 60 validation 0.723 at train 0.129), and selection uses epoch 10. The no-layout ablation selects epoch 9 (0.551).
+- **Fit on dev (relative MSE / cosine / norm ratio):**
+  - scalar 0.701 / 0.569 / 0.587
+  - U-Net 0.559 / 0.664 / 0.716
+  - no-layout 0.562 / 0.657 / 0.660
+  The adapter now genuinely beats the scalar at predicting r*; layout inputs add little to the fit.
+- **Replicate 0 IoU≥0.50 (one seed, not a decision):** plain 0.203, scalar 0.391, GAD 0.328, oracle 0.656, U-Net 0.422, no-layout 0.328. KID excess U-Net 0.0029 (within the allowance), CLIP 0.3200 (highest). 0.267 s/image vs scalar 0.237.
+- **Next:** replicates 1–2 submitted per the approved plan; the user reports job end, then aggregate.
+
 ## 2026-11-04 — E19 replicate 0 pilot submitted (job 8435670)
 
 - Execution commit 35a630e in `.worktrees/E19-execution-35a630e` (clean). qstat audit: project cs599bg, gpus=1, gpu_memory=48G, h_rt=10800, mem_per_core=8G × omp 8, mail abe. Output `results/E19-layout-aware-response-adapter/replicate-0/`.
