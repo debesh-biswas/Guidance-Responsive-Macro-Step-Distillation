@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-04 — E19 extensions resubmitted on matching GPU types (user approved)
+
+- **Fix:** 2f58b6d makes the extension fail fast unless its GPU name equals the primary run's `run.json` GPU. E19 tests 14/14 OK.
+- **Preserved:** the failed seed 0 extension was moved intact to `results/E19-layout-aware-response-adapter/extension-0-failed-8439556/`.
+- **Jobs:** held 8439557 and 8439558 were deleted before starting. Resubmitted from `.worktrees/E19x-execution-2f58b6d`:
+  - 8440546: seed 0, L40S;
+  - 8440547: seed 1, A40, -hold_jid 8438993;
+  - 8440548: seed 2, L40S, -hold_jid 8438994.
+  qstat confirms gpu_type and h_rt=3600. Not actively monitored.
+
 ## 2026-11-04 — E19 extension seed 0 failed (job 8439556); seed 1–2 extensions held
 
 - **Failure:** 8439556 ran 525 s on an NVIDIA A100 80GB. gad_plain, gad_scalar, gad_unet and gad_transport_oracle completed 64/64. tdm_box_nudge failed the registered live-state check (`assert_same` atol 1e-4/rtol 1e-3) against the cached TDM s674, which seed 0's primary run produced on an L40S. FP16 kernels differ across GPU architectures; the check failed closed as designed. Outputs preserved in `results/E19-layout-aware-response-adapter/extension-0/`.

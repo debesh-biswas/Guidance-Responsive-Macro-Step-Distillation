@@ -12,8 +12,11 @@ status, and report paths after it leaves the scheduler.
 |8438993|Replicate 1 (seed 9613); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|started 2026-11-04 (A40, scc-211)|pending|
 |8438994|Replicate 2 (seed 9623); same commit/checkout; held then released (qrls)|2026-11-04|same as 8435670|started 2026-11-04 (L40S, scc-504)|pending|
 |8439556|Grid extension, seed 0; commit 260a041, checkout .worktrees/E19x-execution-260a041|2026-11-04|1 GPU ≥48GB /8 slots /4 workers /64GiB /1h; mail abe|ran 525 s|NVIDIA A100 80GB / **failed**: ConsistencyError E19_extension_live_state674 on tdm_box_nudge (A100 vs L40S cached state); 4 GAD methods 64/64 done|
-|8439557|Grid extension, seed 1; -hold_jid 8438993; user-hold (qhold) after 8439556 failure|2026-11-04|same as 8439556|held|—|
-|8439558|Grid extension, seed 2; -hold_jid 8438994; user-hold (qhold) after 8439556 failure|2026-11-04|same as 8439556|held|—|
+|8439557|Grid extension, seed 1; held then deleted (qdel) before start|2026-11-04|same as 8439556|never started|—|
+|8439558|Grid extension, seed 2; held then deleted (qdel) before start|2026-11-04|same as 8439556|never started|—|
+|8440546|Grid extension, seed 0, pinned gpu_type=L40S; commit 2f58b6d, checkout .worktrees/E19x-execution-2f58b6d|2026-11-04|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|pending|pending|
+|8440547|Grid extension, seed 1, pinned gpu_type=A40; -hold_jid 8438993|2026-11-04|1 A40, otherwise same|pending|pending|
+|8440548|Grid extension, seed 2, pinned gpu_type=L40S; -hold_jid 8438994|2026-11-04|1 L40S, otherwise same|pending|pending|
 
 ## E18 learned costate push (branch ReAttempt) — all three jobs completed
 
