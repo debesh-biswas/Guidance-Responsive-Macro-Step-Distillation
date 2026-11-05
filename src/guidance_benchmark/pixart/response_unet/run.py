@@ -114,6 +114,11 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
                 raise ValueError("E19 requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_capacity_check"] = validate_gpu_capacity(torch.cuda.get_device_properties(0).total_memory)
+            if extension:
+                # Paired contrasts with the primary run need identical FP16 kernels.
+                primary_gpu = load(BASE / f"replicate-{index}" / "run.json").get("gpu")
+                if meta["gpu"] != primary_gpu:
+                    raise ValueError(f"extension GPU {meta['gpu']!r} differs from primary run GPU {primary_gpu!r}")
             rep = cfg["replicates"][index]
             random.seed(rep["adapter_seed"])
             np.random.seed(rep["adapter_seed"])
