@@ -16,6 +16,8 @@ status, and report paths after it leaves the scheduler.
 |8439558|Grid extension, seed 2; held then deleted (qdel) before start|2026-11-04|same as 8439556|never started|—|
 |8440546|Grid extension, seed 0, pinned gpu_type=L40S; commit 2f58b6d, checkout .worktrees/E19x-execution-2f58b6d|2026-11-04|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|see run.json|NVIDIA L40S / 286 s; extension_completed|
 |8440547|Grid extension, seed 1, pinned gpu_type=A40; -hold_jid 8438993|2026-11-04|1 A40, otherwise same|2026-11-05T02:57Z / 02:58Z|NVIDIA A40 / 84 s; **failed**: no frozen seed-1 primary report|
+|8446617|Replicate 1 rerun from scratch, pinned gpu_type=L40S (E14 seed 1 ran on L40S); commit 35a630e|2026-11-05|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8446618|Grid extension, seed 1 rerun, pinned gpu_type=L40S; -hold_jid 8446617; commit 2f58b6d|2026-11-05|1 L40S /1h|pending|pending|
 |8440548|Grid extension, seed 2, pinned gpu_type=L40S; -hold_jid 8438994|2026-11-04|1 L40S, otherwise same|see run.json|NVIDIA L40S / 279 s; extension_completed|
 
 ## E18 learned costate push (branch ReAttempt) — all three jobs completed

@@ -5,7 +5,14 @@
 - **Seed 1 primary (8438993):** ran on an A40 for 7243 s and collected all 4,160 pairs. It then failed the registered dev check against E14's seed-1 cache, which was produced on an L40S (ConsistencyError E19_dev_state_vs_E14). This is the same FP16 cross-architecture issue as extension 8439556. The primary jobs were never pinned to the source GPU type, which was an oversight when the extension fix was made. Its extension 8440547 then failed fast because no frozen primary report existed.
 - **Complete:** seed 2 primary 8438994 (L40S, 4957 s) and extensions 8440546 (seed 0, 286 s) and 8440548 (seed 2, 279 s).
 - **Preserved:** `results/E19-layout-aware-response-adapter/replicate-1/` (pairs cached on an A40) and `extension-1/`.
-- **Next (awaiting user OK):** rerun seed 1 on an L40S in a fresh root, then its extension pinned to an L40S.
+- **Rerun (user approved option A):** failed dirs moved intact to `replicate-1-failed-8438993/` and `extension-1-failed-8440547/`. Resubmitted 8446617 (seed 1 primary, L40S, 3 h, commit 35a630e) and 8446618 (seed 1 extension, L40S, -hold_jid 8446617, commit 2f58b6d); qstat confirms gpu_type=L40S.
+- **2-seed interim (seeds 0 and 2, IoU≥0.50 mean±std, hits/128):**
+  - TDM: plain 17.2±4.4 (22), scaled nudge 35.2±5.5 (45), 1× nudge at 674 35.9±4.4 (46), U-Net 43.0±1.1 (55), oracle 65.6±0.0 (84);
+  - teacher: unguided 21.1±3.3 (27), guided 64.8±1.1 (83);
+  - GAD: plain 18.0±1.1 (23), nudge 34.4±2.2 (44), TDM-α scalar 30.5±1.1 (39), TDM-trained U-Net 39.8±3.3 (51), oracle 68.0±1.1 (87).
+  - KID excess ×10⁻³: U-Net 3.5±0.8, scalar 2.9±0.1, plain 2.5±0.6, GAD U-Net 6.0±4.5 (allowance 6.85). Both seeds select epoch 10.
+  - Descriptive only: the registered decision waits for all 3 seeds.
+- **Presentation:** midterm deck (Artifact, private) updated with these 2-seed numbers.
 
 ## 2026-11-04 — E19 extensions resubmitted on matching GPU types (user approved)
 
