@@ -27,13 +27,17 @@ from guidance_benchmark.pixart.student_response import formal
 from guidance_benchmark.pixart.student_response.core import rng, set_rng
 
 UNIT = Path("experiments/E19-layout-aware-response-adapter")
-UNET_METHODS = {"tdm_unet": True, "tdm_unet_no_layout": False}  # method -> uses layout inputs
+TRAINED = {"tdm_unet": True, "tdm_unet_no_layout": False}  # trained model -> uses layout inputs
+# Image methods that call a U-Net: method -> uses layout inputs. gad_unet is the
+# addendum transfer test: the TDM-trained model applied to live GAD inputs.
+UNET_METHODS = {**TRAINED, "gad_unet": True}
+MODEL_OF = {"tdm_unet": "tdm_unet", "tdm_unet_no_layout": "tdm_unet_no_layout", "gad_unet": "tdm_unet"}
 KEEP = ("state", "delta", "response", "attention")
 
 
 def config() -> dict[str, Any]:
     cfg = formal.load(UNIT / "config.json")
-    if any(m.endswith("guided") for m in cfg["student_methods"]) or not set(UNET_METHODS) <= set(cfg["student_methods"]):
+    if any(m.endswith("guided") for m in cfg["student_methods"]) or not set(TRAINED) <= set(cfg["student_methods"]):
         raise ValueError("E19 method names invalid")
     return cfg
 
@@ -232,7 +236,7 @@ def evaluate_fit(groups: dict[str, list[dict[str, Any]]], models: dict[str, Layo
             scalar=fit_metrics([alpha * p["delta"] for p in pairs], targets),
             identity=fit_metrics([p["delta"] for p in pairs], targets),
         )
-        for method, layout in UNET_METHODS.items():
+        for method, layout in TRAINED.items():
             row[method] = fit_metrics([predict(models[method], p["state"], p["delta"], p["attention"], p["record"]["row"], stats, layout, device) for p in pairs], targets)
         result[split] = row
     return result
@@ -242,16 +246,16 @@ def make_corrector(alpha: float, models: dict[str, LayoutUNet], stats: dict[str,
     """t=449 corrections; U-Net methods also receive the row and live attention."""
 
     def correct(method: str, state: np.ndarray, delta: np.ndarray, pair: dict[str, Any], row: dict[str, Any] | None = None, attention: np.ndarray | None = None) -> np.ndarray:
-        if method == "tdm_plain":
+        if method in ("tdm_plain", "gad_plain"):
             return np.zeros_like(state)
-        if method == "tdm_scalar":
+        if method in ("tdm_scalar", "gad_scalar"):
             return alpha * delta
-        if method == "tdm_transport_oracle":
+        if method in ("tdm_transport_oracle", "gad_transport_oracle"):
             return pair["response"]
         if method in UNET_METHODS:
             if row is None or attention is None:
                 raise ValueError("U-Net correction needs the row and live attention")
-            return predict(models[method], state, delta, attention, row, stats, UNET_METHODS[method], device)
+            return predict(models[MODEL_OF[method]], state, delta, attention, row, stats, UNET_METHODS[method], device)
         raise ValueError("no registered corrector for " + method)
 
     return correct
@@ -302,7 +306,7 @@ def execute_replicate(
     x, y = tensors(groups["train"], stats, True, device)
     vx, vy = tensors(groups["validation"], stats, True, device)
     models, training = {}, {}
-    for method, layout in UNET_METHODS.items():
+    for method, layout in TRAINED.items():
         if not layout:
             x[:, 8:] = 0
             vx[:, 8:] = 0
@@ -385,7 +389,7 @@ def decide(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]
         clip_quality=U["pooled_clip_ratio"] is not None and U["pooled_clip_ratio"] >= cfg["clip_ratio_minimum"],
         kid_quality=U["kid_excess"] is not None and U["kid_excess"]["mean"] <= cfg["kid_allowance"],
     )
-    fit = {split: {m: mean_std([r["fit"][split][m]["cosine"] for r in reports]) for m in ("scalar", *UNET_METHODS)} for split in ("validation", "development")}
+    fit = {split: {m: mean_std([r["fit"][split][m]["cosine"] for r in reports]) for m in ("scalar", *TRAINED)} for split in ("validation", "development")}
     return dict(
         outcome="positive_exploratory_signal" if all(gates.values()) else "negative",
         gates=gates, comparisons=comparisons, fit_cosine=fit, summary=summary,

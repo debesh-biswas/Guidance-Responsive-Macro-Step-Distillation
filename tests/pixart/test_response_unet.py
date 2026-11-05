@@ -15,7 +15,7 @@ import torch
 from guidance_benchmark.pixart.layout.storage import Store
 from guidance_benchmark.pixart.response.protocol import noise_seed as development_noise_seed
 from guidance_benchmark.pixart.response.storage import Artifacts
-from guidance_benchmark.pixart.response_unet import core, run as e19_run
+from guidance_benchmark.pixart.response_unet import core, extension, run as e19_run
 from guidance_benchmark.pixart.response_unet.model import LayoutUNet
 from guidance_benchmark.pixart.student.controls import collect_units
 from guidance_benchmark.pixart.student_response import formal
@@ -51,12 +51,20 @@ class Fake(E14Fake):
         out["attention"] = np.abs(big(noise(seed + 7))[0])
         return out, record
 
+    shift_gad_noise = False
+
+    def collect_gad_pair(self, row: dict[str, Any], seed: int) -> Any:
+        values, record = self.collect_pair(row, seed)
+        if self.shift_gad_noise:
+            record["initial_noise_sha256"] = "different"
+        return values, record
+
     def run_method(self, row: dict[str, Any], seed: int, method: str, correct: Any, pair: dict[str, Any]) -> Any:
         self.calls += 1
         z = noise(seed)
         state, delta = big(0.5 * z), big(0.1 * np.tanh(z))
         live = dict(state=state, delta=delta)
-        if method == "gad_box_nudge":
+        if method in ("gad_box_nudge", "tdm_box_nudge"):
             final = state + delta
         else:
             extra = dict(row=row, attention=np.abs(big(noise(seed + 7))[0])) if method in core.UNET_METHODS else {}
@@ -103,6 +111,46 @@ class ModelTests(unittest.TestCase):
         names = {type(m).__name__ for m in LayoutUNet(8).modules()}
         self.assertNotIn("Upsample", names)
         self.assertIn("PixelShuffle", names)
+
+
+def run_extension(base: Path, backend: Fake) -> dict[str, Any]:
+    cfg = small_config()
+    _, teacher = e14_sources(base, 0, cfg)
+    e19_fp = dict(unit="E19-test", replicate=0)
+    return extension.execute_extension(
+        base / "ext", cfg, 0, data(), dict(unit="E19-extension-test"), backend, evaluate, secondary, "cpu", lambda: False, base / "e19", e19_fp, teacher
+    )
+
+
+class ExtensionTests(unittest.TestCase):
+    def test_grid_end_to_end_resume_and_aggregate(self) -> None:
+        cfg = small_config()
+        with tempfile.TemporaryDirectory() as tmp:
+            main = run_replicate(Path(tmp), 0, Fake())
+            ext = run_extension(Path(tmp), Fake())
+            self.assertEqual(ext["status"], "extension_completed")
+            for m in extension.METHODS:
+                self.assertTrue(ext["methods"][m]["complete"], m)
+            again = Fake()
+            self.assertEqual(json.dumps(ext, sort_keys=True, default=str), json.dumps(run_extension(Path(tmp), again), sort_keys=True, default=str))
+            self.assertEqual(again.calls, 0)
+            grid = extension.aggregate_grid([main], [ext], cfg)
+        self.assertEqual(set(grid["summary"]), set(cfg["student_methods"]) | set(extension.METHODS))
+        self.assertEqual(len(grid["contrasts"]), len(extension.CONTRASTS))
+
+    def test_requires_frozen_primary_and_matching_gad_noise(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "frozen E19"):
+                run_extension(Path(tmp), Fake())
+            run_replicate(Path(tmp), 0, Fake())
+            bad = Fake()
+            bad.shift_gad_noise = True
+            with self.assertRaisesRegex(ValueError, "share initial noise"):
+                run_extension(Path(tmp), bad)
+
+    def test_gad_unet_uses_the_tdm_trained_model(self) -> None:
+        self.assertEqual(core.MODEL_OF["gad_unet"], "tdm_unet")
+        self.assertNotIn("gad_unet", core.TRAINED)
 
 
 class CoreTests(unittest.TestCase):
@@ -212,6 +260,9 @@ class CoreTests(unittest.TestCase):
         text = (REPO / "scripts/active/run_e19_scc.sh").read_text()
         for needle in ("-m bea", "h_rt=03:00:00", "gpus=1", 'HF_HOME="$E19_HF_HOME"', "response_unet.run"):
             self.assertIn(needle, text)
+        ext = (REPO / "scripts/active/run_e19_extension_scc.sh").read_text()
+        for needle in ("-m bea", "h_rt=01:00:00", "-- extend --replicate"):
+            self.assertIn(needle, ext)
 
 
 if __name__ == "__main__":

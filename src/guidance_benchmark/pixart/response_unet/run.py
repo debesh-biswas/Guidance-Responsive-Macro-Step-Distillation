@@ -26,6 +26,7 @@ from guidance_benchmark.pixart.student_response.formal_run import admit, now, st
 
 BASE = Path("results/E19-layout-aware-response-adapter")
 _STOP = False
+EXTENSION_WALLTIME = 3600
 
 
 def check_approval(index: int, cfg: dict[str, Any]) -> dict[str, Any]:
@@ -49,12 +50,15 @@ def source_hashes() -> dict[str, str]:
         core.UNIT / "spec.md",
         core.UNIT / "config.json",
         Path("scripts/active/run_e19_scc.sh"),
+        Path("scripts/active/run_e19_extension_scc.sh"),
+        core.UNIT / "addendum-gad-grid.md",
         Path("scripts/e8_cpu_guard.py"),
     ]
     return {str(p): digest(p) for p in sorted(paths)}
 
 
-def run(index: int, expected_commit: str) -> None:
+def run(index: int, expected_commit: str, extension: bool = False) -> None:
+    """Primary E19 replicate, or (extension=True) the registered TDM/GAD grid addendum."""
     import numpy as np
     import torch
     from guidance_benchmark.pixart.layout.assets import cache_path, preflight
@@ -64,7 +68,10 @@ def run(index: int, expected_commit: str) -> None:
     from guidance_benchmark.pixart.student_response.run import metadata_environment
 
     cfg = core.config()
-    check_approval(index, cfg)
+    plan = check_approval(index, cfg)
+    if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
+        raise PermissionError("E19 extension approval does not cover this replicate/resources")
+    soft_stop = EXTENSION_WALLTIME - 300 if extension else cfg["soft_stop_seconds"]
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True).strip()
     if commit != expected_commit or dirty or not os.environ.get("JOB_ID") or os.environ.get("E19_APPROVED") != "1":
@@ -72,7 +79,7 @@ def run(index: int, expected_commit: str) -> None:
     env = metadata_environment()
     if int(os.environ.get("NSLOTS", "0")) != 8 or not 1 <= len(env["affinity"]) <= 4:
         raise ValueError("E19 allocated/worker CPU budget mismatch")
-    root = BASE / f"replicate-{index}"
+    root = BASE / (f"extension-{index}" if extension else f"replicate-{index}")
     root.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     with (root / "writer.lock").open("a") as lease:
@@ -87,7 +94,8 @@ def run(index: int, expected_commit: str) -> None:
             commit=commit,
             host=platform.node(),
             environment=env,
-            walltime_seconds_requested=cfg["walltime_seconds"],
+            walltime_seconds_requested=EXTENSION_WALLTIME if extension else cfg["walltime_seconds"],
+            mode="extension" if extension else "primary",
         )
         _atomic_json(meta, root / "run.json")
 
@@ -99,7 +107,7 @@ def run(index: int, expected_commit: str) -> None:
             signal.signal(sig, request_stop)
 
         def stop() -> bool:
-            return _STOP or time.monotonic() - started >= cfg["soft_stop_seconds"]
+            return _STOP or time.monotonic() - started >= soft_stop
 
         try:
             if not torch.cuda.is_available():
@@ -128,8 +136,11 @@ def run(index: int, expected_commit: str) -> None:
                 or checked["model_sha256"] != source["fingerprint"]["model_sha256"]
             ):
                 raise ValueError("frozen students/teacher differ from the E14 replicate")
+            e19_root = BASE / f"replicate-{index}"
+            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension else None
             fingerprint = dict(
-                unit="E19",
+                unit="E19-extension" if extension else "E19",
+                e19_fingerprint=e19_fingerprint,
                 replicate=index,
                 config=cfg,
                 e14_replicate_report_sha256=source["report_sha256"],
@@ -152,21 +163,29 @@ def run(index: int, expected_commit: str) -> None:
             evaluator = PlacementEvaluator(checked)
             torch.cuda.synchronize()
             meta["setup_seconds"] = time.perf_counter() - setup
-            result = core.execute_replicate(
-                root,
-                cfg,
-                index,
-                rows,
-                fingerprint,
-                backend,
-                evaluator.evaluate,
-                partial(clip_condition, evaluator),
-                "cuda",
-                stop,
-                e14_development,
-                source["teacher"],
-                source["alpha"],
-            )
+            if extension:
+                from guidance_benchmark.pixart.response_unet.extension import execute_extension
+
+                result = execute_extension(
+                    root, cfg, index, rows, fingerprint, backend, evaluator.evaluate, partial(clip_condition, evaluator),
+                    "cuda", stop, e19_root, e19_fingerprint, source["teacher"],
+                )
+            else:
+                result = core.execute_replicate(
+                    root,
+                    cfg,
+                    index,
+                    rows,
+                    fingerprint,
+                    backend,
+                    evaluator.evaluate,
+                    partial(clip_condition, evaluator),
+                    "cuda",
+                    stop,
+                    e14_development,
+                    source["teacher"],
+                    source["alpha"],
+                )
             meta.update(status=result["status"], peak_allocated=torch.cuda.max_memory_allocated())
         except InterruptedError as exc:
             meta.update(status="resume_ready", error=str(exc))
@@ -205,17 +224,44 @@ def aggregate(output: Path) -> dict[str, Any]:
     return result
 
 
+def grid(output: Path) -> dict[str, Any]:
+    """CPU-only: merge frozen primary and extension reports into the addendum grid."""
+    from guidance_benchmark.pixart.response_unet.extension import aggregate_grid
+
+    cfg = core.config()
+    main_reports, extension_reports = [], []
+    for rep in cfg["replicates"]:
+        for name, kind, bucket in (("replicate", "replicate-report", main_reports), ("extension", "extension-report", extension_reports)):
+            root = BASE / f"{name}-{rep['index']}"
+            value = Store(root, load(root / "resolved.json")["fingerprint"]).frozen(kind)
+            if value is None:
+                raise ValueError(f"missing frozen {kind} for replicate {rep['index']}")
+            bucket.append(value)
+    result = aggregate_grid(main_reports, extension_reports, cfg)
+    _atomic_json(result, output)
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run")
     r.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     r.add_argument("--expected-commit", required=True)
+    x = sub.add_parser("extend")
+    x.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    x.add_argument("--expected-commit", required=True)
+    g = sub.add_parser("grid")
+    g.add_argument("--output", type=Path, default=BASE / "grid-report.json")
     a = sub.add_parser("aggregate")
     a.add_argument("--output", type=Path, default=BASE / "report.json")
     args = parser.parse_args()
     if args.command == "run":
         run(args.replicate, args.expected_commit)
+    elif args.command == "extend":
+        run(args.replicate, args.expected_commit, extension=True)
+    elif args.command == "grid":
+        grid(args.output)
     else:
         aggregate(args.output)
 

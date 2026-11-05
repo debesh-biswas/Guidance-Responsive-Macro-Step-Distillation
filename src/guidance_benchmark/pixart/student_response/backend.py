@@ -271,7 +271,7 @@ class FormalBackend(PilotBackend):
         live["state"] = state[0].float().cpu().numpy()
         forwards, backwards, nudge_seconds, adapter_seconds = 1, 0, 0.0, 0.0
         delta = None
-        if method != "tdm_plain":
+        if not method.endswith("_plain"):
             at = time.perf_counter()
             delta = self.first_nudge(row, state)
             torch.cuda.synchronize()

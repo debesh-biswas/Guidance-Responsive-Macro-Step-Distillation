@@ -1,5 +1,28 @@
 # Project Updates
 
+## 2026-11-04 — E19 matched TDM/GAD grid addendum implemented; seeds 1–2 released
+
+- **Why:** the primary comparison with `gad_box_nudge` is confounded by student, strength, application step and training budget. The user asked to add the GAD methods, then release seeds.
+- **Registered first:** `experiments/E19-layout-aware-response-adapter/addendum-gad-grid.md` (3e18011). It was registered after seeing seed 0's primary methods but before any new method ran. The new contrasts are descriptive, not gates; the primary E19 rule is unchanged.
+- **New methods (per-seed extension job):**
+  - gad_plain;
+  - gad_scalar, using TDM's E14 α (transferred);
+  - gad_unet, the TDM-trained U-Net on live GAD inputs (transfer test);
+  - gad_transport_oracle, the teacher's r* from GAD's own s674;
+  - tdm_box_nudge, a 1× δ674 at 674 on TDM, matching gad_box_nudge.
+- **Inputs and outputs:** the extension reads the frozen primary report, best checkpoint and dev pairs read only, and writes `results/E19-layout-aware-response-adapter/extension-<i>/`. `grid` merges the primary and extension reports.
+- **Code:**
+  - `response_unet/extension.py`, plus extend/grid commands in `run.py`;
+  - `LayoutBackend` now subclasses E18's `CostateBackend` and adds `collect_gad_pair`;
+  - `scripts/active/run_e19_extension_scc.sh` (1 h);
+  - `student_response/backend.py`: no teacher nudge for any `*_plain` method. E14's behaviour is unchanged because tdm_plain was the only one.
+- **Seeds 1–2:** primary jobs 8438993/8438994 released with `qrls` (they run the unchanged frozen commit 35a630e).
+- **Verification:**
+  - 14/14 E19 tests;
+  - full offline suite 361/361 OK (2 cores, 119 s);
+  - on CPU, seed 0's real frozen report, selected epoch-10 weights and 64 dev pairs load and predict.
+- **Approval:** the extension (3 × 1 GPU, 8 slots, 1 h) falls within the user-approved E19 ceiling of 9 GPU-h and is recorded under `approval.json` → `extension`.
+
 ## 2026-11-04 — E19 replicate 0 completed; replicates 1–2 submitted (8438993, 8438994)
 
 - **Replicate 0 (8435670):** replicate_completed, L40S scc-511, 5083 s app. Pairs: 3,680 train, 416 validation, 64 development, 0 errors. Dev pairs reproduce E14 exactly (max relative difference 0.0).
