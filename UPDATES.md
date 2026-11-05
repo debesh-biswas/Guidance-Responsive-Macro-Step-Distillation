@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-05 — E18/E19 branch renamed and closed for merge
+
+- **Branch:** `ReAttempt` (user-named) renamed to `E19-layout-aware-response-adapter` to follow the `<PREFIX><number>-<description>` convention. It holds E18 (learned costate push, negative) and E19 (layout-aware response adapter, positive exploratory signal, plus the matched TDM/GAD grid addendum), and a presentation helper `scripts/presentation/midterm_strips.py`.
+- **Verification before merge:** full offline suite 361/361 OK (2 cores, `.venv`, 127 s) on the branch head. All E19 jobs complete; failed attempts are preserved under `*-failed-*` result folders and logged in JOB_LOG.md.
+- **Not merged by this unit:** E17-student-response-geometry (separate unmerged branch); user-owned dirty AGENTS.md and untracked root files are untouched.
+- **Next:** a GAD-trained response adapter (about 4 GPU-h on L40S); confirmation on fresh prompts.
+
 ## 2026-11-05 — E19 complete: POSITIVE exploratory signal (registered rule passed)
 
 - **Jobs:** seed 1 rerun 8446617 (L40S, 4812 s) and extension 8446618 (L40S, 439 s) both completed. All 3 primaries and all 3 extensions are now complete. `aggregate` and `grid` were run on CPU; copies are in `experiments/E19-layout-aware-response-adapter/final-report/{aggregate-report,grid-report}.json`.
