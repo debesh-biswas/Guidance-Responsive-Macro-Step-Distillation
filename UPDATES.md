@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 FLUX smoke 8481899 failed (missing cv2); resubmitted as 8482030
+
+- **8481899** (H200 NVL): failed at import. InstanceAssemble's code needs `cv2`. No images were generated; the start, GPU and rows files are kept in `results/.../flux-smoke/`.
+- **Fix:** installed `opencv-python-headless==4.10.0.84` into `.venv-ia` (numpy stays 1.26.4). Every InstanceAssemble import (`src.flux.generate`, `src.layout`, `src.model_utils`) was verified on CPU.
+- **Resubmitted** smoke 8482030 from the same checkout, 9f4bb27 (code unchanged).
+
 ## 2026-11-06 — STUDY1 FLUX pair implemented; smoke submitted
 
 - **Access:** the user's Hugging Face token was saved to `hf_cache/token` (git-ignored); permissions tightened from 644 to 600. Downloaded FLUX.1-dev @ 3de623fc and FLUX.1-schnell @ 741f7c3c (diffusers format only, 32 GB each) and InstanceAssemble @ ef39f02e (`flux/`). `layout.pth` loads with `weights_only=True`.
