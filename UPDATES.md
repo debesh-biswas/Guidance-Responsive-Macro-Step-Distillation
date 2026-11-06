@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 addendum A (box timing) implemented and submitted
+
+- **Spec:** addendum A registered in 8ed4bbc, before these runs. Five new runs: slow_mid, slow_late, slow_pixart_window, fast_mid, fast_late.
+- **Code:**
+  - `BoxWindow` switches GLIGEN's gated box layers per UNet call via forward pre-hooks, with `beta=1.0` so the pipeline does not switch them off itself.
+  - `window_calls` derives the call indices from each run's own timestep list:
+    - PNDM "50 steps" = 51 calls; mid = 15–29, late = 30–50, the PixArt window [494, 674] = calls 17–25;
+    - LCM 4 steps at timesteps 999/759/499/259; mid = {1}, late = {2, 3}.
+  - Every image fails unless the box was read at exactly the registered calls.
+  - The report adds the addendum contrasts.
+- **Tests:** 9/9 study tests pass on CPU.
+- **Job:** submitted from a frozen checkout of this commit. The 7 completed runs are skipped; only the 5 new runs are generated (813 prompts each).
+
 ## 2026-11-05 — STUDY1 GLIGEN pair complete
 
 - **Job 8457606:** completed on L40S scc-512, 21:33:51–22:39:29 UTC, peak 4.27 GB, 813/813 × 7 runs, 0 invalid. Report: `studies/STUDY1-box-conditioned-distilled-pairs/final-report/gligen-report.json`.

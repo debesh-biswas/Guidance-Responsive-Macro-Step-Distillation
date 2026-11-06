@@ -30,7 +30,60 @@ RUNS: dict[str, tuple[bool, int, float, float, str]] = {
     "fast_box_off": (True, 4, 1.0, 0.0, "main"),
     "slow_box_off": (False, 50, 7.5, 0.0, "main"),
     "reference": (False, 50, 7.5, 0.0, "reference"),
+    # Addendum A: box read only in a chosen window (beta 1.0 so the pipeline never switches it off itself).
+    "slow_mid": (False, 50, 7.5, 1.0, "main"),
+    "slow_late": (False, 50, 7.5, 1.0, "main"),
+    "slow_pixart_window": (False, 50, 7.5, 1.0, "main"),
+    "fast_mid": (True, 4, 1.0, 1.0, "main"),
+    "fast_late": (True, 4, 1.0, 1.0, "main"),
 }
+# run: (call index i, timestep t, number of model calls n) -> is the box read at this call?
+WINDOWS = {
+    "slow_mid": lambda i, t, n: int(0.3 * n) <= i < int(0.6 * n),
+    "slow_late": lambda i, t, n: i >= int(0.6 * n),
+    "slow_pixart_window": lambda i, t, n: 494 <= t <= 674,
+    "fast_mid": lambda i, t, n: i == 1,
+    "fast_late": lambda i, t, n: i >= 2,
+}
+
+
+class BoxWindow:
+    """Switches GLIGEN's box layers per model call; inactive outside windowed runs."""
+
+    def __init__(self, unet: Any) -> None:
+        from diffusers.models.attention import GatedSelfAttentionDense
+
+        self.allowed: set[int] | None = None
+        self.call = -1
+        self.used: list[int] = []
+        unet.register_forward_pre_hook(self._count)
+        self.layers = [m for m in unet.modules() if type(m) is GatedSelfAttentionDense]
+        if not self.layers:
+            raise ValueError("no GLIGEN box layers found")
+        for m in self.layers:
+            m.register_forward_pre_hook(self._gate)
+
+    def _count(self, module: Any, args: Any) -> None:
+        self.call += 1
+        if self.allowed is not None and self.call in self.allowed:
+            self.used.append(self.call)
+
+    def _gate(self, module: Any, args: Any) -> None:
+        if self.allowed is not None:
+            module.enabled = self.call in self.allowed
+
+    def arm(self, allowed: set[int] | None) -> None:
+        self.allowed, self.call, self.used = allowed, -1, []
+
+
+def window_calls(run: str, scheduler: Any, steps: int) -> set[int] | None:
+    """Model-call indices where the box is read, from the run's own timestep list."""
+    if run not in WINDOWS:
+        return None
+    copy = type(scheduler).from_config(scheduler.config)
+    copy.set_timesteps(steps)
+    ts = [int(t) for t in copy.timesteps]
+    return {i for i, t in enumerate(ts) if WINDOWS[run](i, t, len(ts))}
 
 
 def now() -> str:
@@ -75,6 +128,7 @@ def load_pipeline(device: str) -> tuple[Any, dict[str, Any]]:
         raise ValueError("LCM-LoRA attached to no UNet layers")
     info = dict(default_scheduler=type(default).__name__, lora_layers=lora_layers, lora_tensors=len(lora))
     pipe._study_schedulers = dict(slow=default, fast=LCMScheduler.from_config(default.config))
+    pipe._study_window = BoxWindow(pipe.unet)
     return pipe, info
 
 
@@ -94,6 +148,8 @@ def generate(pipe: Any, row: dict[str, Any], run: str, device: str) -> tuple[np.
     latents = torch.randn((1, 4, 64, 64), generator=torch.Generator("cpu").manual_seed(seed), dtype=torch.float32).to(device, torch.float16)
     torch.cuda.synchronize()
     start = time.perf_counter()
+    allowed = window_calls(run, pipe.scheduler, steps)
+    pipe._study_window.arm(allowed)
     out = pipe(
         prompt=row["prompt"],
         gligen_phrases=[row["category"]],
@@ -109,7 +165,11 @@ def generate(pipe: Any, row: dict[str, Any], run: str, device: str) -> tuple[np.
     ).images[0]
     torch.cuda.synchronize()
     image = (np.clip(out, 0, 1) * 255).round().astype(np.uint8)
-    return image, dict(run=run, seed=seed, steps=steps, cfg=cfg, beta=beta, fast=fast, seconds=time.perf_counter() - start)
+    window = sorted(pipe._study_window.used) if allowed is not None else None
+    if allowed is not None and set(window) != allowed:
+        raise ValueError(f"box window not applied as registered for {run}")
+    pipe._study_window.arm(None)
+    return image, dict(run=run, seed=seed, steps=steps, cfg=cfg, beta=beta, fast=fast, box_calls=window, seconds=time.perf_counter() - start)
 
 
 def main() -> None:

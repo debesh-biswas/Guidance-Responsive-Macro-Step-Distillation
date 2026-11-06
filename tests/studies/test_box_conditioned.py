@@ -100,3 +100,50 @@ class ReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowTests(unittest.TestCase):
+    def test_windows_on_real_samplers(self) -> None:
+        import glob
+        from diffusers import LCMScheduler, PNDMScheduler
+        from guidance_benchmark.studies.box_conditioned.gligen import window_calls
+
+        cfgs = glob.glob(str(REPO / "hf_cache/hub/models--masterful--gligen-1-4-generation-text-box/snapshots/*/scheduler/scheduler_config.json"))
+        if not cfgs:
+            self.skipTest("GLIGEN scheduler config not cached")
+        pndm = PNDMScheduler.from_config(json.loads(Path(cfgs[0]).read_text()))
+        lcm = LCMScheduler.from_config(pndm.config)
+        self.assertEqual(window_calls("slow_mid", pndm, 50), set(range(15, 30)))
+        self.assertEqual(window_calls("slow_late", pndm, 50), set(range(30, 51)))
+        self.assertEqual(window_calls("slow_pixart_window", pndm, 50), set(range(17, 26)))
+        self.assertEqual(window_calls("fast_mid", lcm, 4), {1})
+        self.assertEqual(window_calls("fast_late", lcm, 4), {2, 3})
+        self.assertIsNone(window_calls("slow", pndm, 50))
+
+    def test_box_window_gates_layers_per_call(self) -> None:
+        import torch
+        from diffusers.models.attention import GatedSelfAttentionDense
+        from guidance_benchmark.studies.box_conditioned.gligen import BoxWindow
+
+        class Net(torch.nn.Module):
+            def __init__(self) -> None:
+                super().__init__()
+                self.fuser = GatedSelfAttentionDense(query_dim=8, context_dim=8, n_heads=1, d_head=8)
+                self.seen: list[bool] = []
+
+            def forward(self, x: torch.Tensor) -> torch.Tensor:
+                self.seen.append(self.fuser.enabled)
+                return self.fuser(x, x)
+
+        net = Net()
+        window = BoxWindow(net)
+        window.arm({1, 3})
+        for _ in range(4):
+            net(torch.zeros(1, 2, 8))
+        self.assertEqual(window.used, [1, 3])
+        flags = []
+        net.fuser.register_forward_hook(lambda m, a, o: flags.append(m.enabled))
+        window.arm({0})
+        for _ in range(3):
+            net(torch.zeros(1, 2, 8))
+        self.assertEqual(flags, [True, False, False])

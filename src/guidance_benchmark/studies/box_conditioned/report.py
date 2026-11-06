@@ -7,7 +7,11 @@ from pathlib import Path
 from typing import Any
 import numpy as np
 
-CONTRASTS = (("fast", "slow"), ("slow_at_4", "slow"), ("fast_box_all", "fast"), ("fast", "fast_box_off"), ("slow", "slow_box_off"))
+CONTRASTS = (
+    ("fast", "slow"), ("slow_at_4", "slow"), ("fast_box_all", "fast"), ("fast", "fast_box_off"), ("slow", "slow_box_off"),
+    # Addendum A: box read only in a window
+    ("slow_mid", "slow"), ("slow_late", "slow"), ("slow_pixart_window", "slow"), ("fast_mid", "fast_box_all"), ("fast_late", "fast_box_all"),
+)
 FIELDS = ("placement_iou_050", "placement_iou_030", "placement_center")
 
 
