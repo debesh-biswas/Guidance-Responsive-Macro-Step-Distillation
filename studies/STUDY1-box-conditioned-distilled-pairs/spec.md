@@ -75,8 +75,10 @@ Reported like the main runs; paired bootstrap of IoU≥0.50 for each new run aga
 | schnell | FLUX.1-schnell, 4 steps, box first 30% (1 step) |
 | dev_at_4 | FLUX.1-dev at 4 steps |
 | schnell_box_all | schnell, box all 4 steps |
-| schnell_box_off | schnell, no layout |
-| reference | dev, no layout, reference noise (KID/FID reference) |
+| schnell_box_off | schnell, layout given but `grounding_ratio` 0 (layout_scale 0 from the first step; see note) |
+| reference | dev, `grounding_ratio` 0, reference noise (KID/FID reference) |
 
 - **Prompts:** the first N of the 813 study rows, in their fixed order (N recorded at submission). The analysis is as in the main spec; contrasts are schnell−dev, dev_at_4−dev, schnell_box_all−schnell and schnell−schnell_box_off.
 - **Resources:** one 80 GB GPU (A100/H200; the release loader briefly holds two transformer copies), 8 slots × 12 GB, email begin/end/abort. Smoke test (N=2) first.
+
+Note (2026-11-06, after the smoke tests, before any full FLUX run): InstanceAssemble's transformer fails when `layout=None`, so "box off" is implemented with the release's own off-switch, `layout_scale = 0` at every step (`grounding_ratio` 0). That is the same mechanism the release uses to end grounding after 30%. Smoke timing on an H200: about 7 s per FLUX-dev image at 1024², 28 steps. The full job is pinned to H200 with an 8 h limit.

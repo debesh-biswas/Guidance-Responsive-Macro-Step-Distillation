@@ -17,14 +17,16 @@ import time
 from pathlib import Path
 from typing import Any
 
-# name: (model, steps, grounding_ratio or None for no layout, noise stream)
-RUNS: dict[str, tuple[str, int, float | None, str]] = {
+# name: (model, steps, grounding_ratio, noise stream). Box off = ratio 0: InstanceAssemble's transformer
+# always needs layout inputs, and its own way of turning the box off is layout_scale 0 (set at the
+# first step when grounding_ratio is 0), which is how the release ends grounding after 30%.
+RUNS: dict[str, tuple[str, int, float, str]] = {
     "dev": ("fluxdev", 28, 0.3, "main"),
     "schnell": ("fluxschnell", 4, 0.3, "main"),
     "dev_at_4": ("fluxdev", 4, 0.3, "main"),
     "schnell_box_all": ("fluxschnell", 4, 1.0, "main"),
-    "schnell_box_off": ("fluxschnell", 4, None, "main"),
-    "reference": ("fluxdev", 28, None, "reference"),
+    "schnell_box_off": ("fluxschnell", 4, 0.0, "main"),
+    "reference": ("fluxdev", 28, 0.0, "reference"),
 }
 MODELS = {"fluxdev": ("black-forest-labs/FLUX.1-dev", "3de623fc3c33e44ffbe2bad470d0f45bccf2eb21"), "fluxschnell": ("black-forest-labs/FLUX.1-schnell", "741f7c3ce8b383c54771c7003378a50191e9efe9")}
 SIZE = 1024
@@ -73,13 +75,13 @@ def main() -> None:
         for name, row in todo:
             _, steps, ratio, stream = RUNS[name]
             seed = noise_seed(row, stream)
-            layout = Layout(layout_annos(row), max_objs=50) if ratio is not None else None
+            layout = Layout(layout_annos(row), max_objs=50)
             torch.cuda.synchronize()
             start = time.perf_counter()
             image = generate(
                 pipeline=pipe, layout_transformer=layout_transformer, prompt=row["prompt"],
                 generator=torch.Generator(device="cuda").manual_seed(seed), num_inference_steps=steps,
-                layout_scale=1.0, grounding_ratio=ratio if ratio is not None else 0.0, layout=layout, height=SIZE, width=SIZE,
+                layout_scale=1.0, grounding_ratio=ratio, layout=layout, height=SIZE, width=SIZE,
             ).images[0]
             torch.cuda.synchronize()
             seconds = time.perf_counter() - start
@@ -89,7 +91,7 @@ def main() -> None:
             image.convert("RGB").resize((512, 512), Image.LANCZOS).save(str(png) + ".tmp", format="PNG")
             os.replace(str(png) + ".tmp", png)
             meta = dict(run=name, model=model, model_revision=rev, seed=seed, steps=steps, grounding_ratio=ratio,
-                        box_steps=(int(ratio * steps) if ratio is not None else 0), seconds=seconds, generated_size=SIZE)
+                        box_steps=int(ratio * steps), seconds=seconds, generated_size=SIZE)
             (run_dir / f"{row['image_id']}.meta.tmp").write_text(json.dumps(meta))
             os.replace(run_dir / f"{row['image_id']}.meta.tmp", run_dir / f"{row['image_id']}.meta")
         del pipe, layout_transformer

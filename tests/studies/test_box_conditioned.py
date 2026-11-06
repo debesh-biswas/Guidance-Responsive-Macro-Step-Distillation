@@ -161,7 +161,8 @@ class FluxTests(unittest.TestCase):
         self.assertEqual(anno["hw"], [1024, 1024])
         self.assertEqual(fg.RUNS["dev"], ("fluxdev", 28, 0.3, "main"))
         self.assertEqual(int(0.3 * fg.RUNS["schnell"][1]), 1)
-        self.assertIsNone(fg.RUNS["schnell_box_off"][2])
+        self.assertEqual(fg.RUNS["schnell_box_off"][2], 0.0)
+        self.assertEqual(int(fg.RUNS["reference"][2] * 28), 0)  # box layers never active
         self.assertEqual(fg.RUNS["reference"][3], "reference")
 
     def test_generator_is_standalone(self) -> None:

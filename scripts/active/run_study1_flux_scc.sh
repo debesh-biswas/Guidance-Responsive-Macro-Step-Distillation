@@ -3,10 +3,10 @@
 #$ -cwd
 #$ -o runs
 #$ -j y
-#$ -l h_rt=06:00:00
+#$ -l h_rt=08:00:00
 #$ -l gpus=1
 #$ -l gpu_memory=80G
-#$ -l gpu_type=A100|H200
+#$ -l gpu_type=H200
 #$ -l mem_per_core=12G
 #$ -pe omp 8
 #$ -m bea

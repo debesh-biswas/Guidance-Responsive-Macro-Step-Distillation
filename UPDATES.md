@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 FLUX smoke 8482030: box-on runs OK, box-off failed; fixed
+
+- **8482030** (H200 NVL): dev and dev_at_4 generated 2/2 each (FLUX-dev 28 steps about 7.1 s per image after warm-up). The reference run failed: InstanceAssemble's transformer raises `TypeError` when `layout=None` (`transformer.py:670`).
+- **Fix:** box-off runs now pass the layout with `grounding_ratio=0`, so `layout_scale=0` from the first call. That is the release's own off-switch, the same one that ends grounding after 30%. Spec addendum B updated with a note before any full run; tests 12/12.
+- **Job script:** pinned to H200 with an 8 h limit, since the timing was measured there.
+
 ## 2026-11-06 — STUDY1 FLUX smoke 8481899 failed (missing cv2); resubmitted as 8482030
 
 - **8481899** (H200 NVL): failed at import. InstanceAssemble's code needs `cv2`. No images were generated; the start, GPU and rows files are kept in `results/.../flux-smoke/`.
