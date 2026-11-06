@@ -45,3 +45,19 @@ Paired prompt bootstrap (10,000 resamples, seed 1) of IoU ≥ 0.5 success differ
 ## Resources
 
 GLIGEN: one GPU job (1× 48 GB-class, 8 slots, 4 h walltime), L40S pinned, email begin/end/abort. A short smoke job first (2 prompts per run, ≤ 20 min) to confirm the LoRA loads and measure time and memory. Expected full run about 2–2.5 GPU-h. Outputs under `results/STUDY1-box-conditioned-distilled-pairs/`, one atomic file set per image so a stopped job resumes. User authorized running the GLIGEN pair (“go ahead with everything and start the 2 pair”).
+
+## Addendum A — when the box is read (registered 2026-11-06, after the GLIGEN main runs, before these runs)
+
+Question (user): with the same model, what happens if the box is applied only part-way through generation? This mirrors the main project's guidance window (teacher timesteps 674→494), which sits mid-generation.
+
+Method: GLIGEN's box layers (gated self-attention) are switched on only for a chosen set of sampling steps. A forward pre-hook sets them on or off from the current step index; the pipeline's own schedule is neutralised with `gligen_scheduled_sampling_beta=1.0`. Same 813 prompts, the same initial noise, sampler, steps and CFG as the matching main run; no model change.
+
+| Run | Model | Box active at (0-indexed steps) |
+|---|---|---|
+| slow_mid | slow, 50 steps | 15–29 (the middle 30%) |
+| slow_late | slow, 50 steps | 30–49 |
+| slow_pixart_window | slow, 50 steps | steps whose timestep is within [494, 674] |
+| fast_mid | fast, 4 steps | 1 |
+| fast_late | fast, 4 steps | 2–3 |
+
+Reported like the main runs; paired bootstrap of IoU≥0.50 for each new run against `slow` (slow_*) or `fast_box_all` (fast_*). Descriptive; no thresholds.
