@@ -147,3 +147,41 @@ class WindowTests(unittest.TestCase):
         for _ in range(3):
             net(torch.zeros(1, 2, 8))
         self.assertEqual(flags, [True, False, False])
+
+
+class FluxTests(unittest.TestCase):
+    def test_flux_seeds_boxes_and_runs(self) -> None:
+        from guidance_benchmark.studies.box_conditioned import flux_generate as fg
+
+        row = fake_rows(1)[0]
+        self.assertEqual(fg.noise_seed(row, "main"), data.noise_seed(row, "main"))
+        self.assertEqual(fg.noise_seed(row, "reference"), data.noise_seed(row, "reference"))
+        anno = fg.layout_annos(row)[0]
+        self.assertEqual(anno["bbox"], [128.0, 64.0, 384.0, 960.0])  # xywh at 1024²
+        self.assertEqual(anno["hw"], [1024, 1024])
+        self.assertEqual(fg.RUNS["dev"], ("fluxdev", 28, 0.3, "main"))
+        self.assertEqual(int(0.3 * fg.RUNS["schnell"][1]), 1)
+        self.assertIsNone(fg.RUNS["schnell_box_off"][2])
+        self.assertEqual(fg.RUNS["reference"][3], "reference")
+
+    def test_generator_is_standalone(self) -> None:
+        src = (REPO / "src/guidance_benchmark/studies/box_conditioned/flux_generate.py").read_text()
+        self.assertNotIn("from guidance_benchmark", src)
+        self.assertNotIn("import guidance_benchmark", src)
+
+    def test_rows_file_matches_study_rows(self) -> None:
+        if not (REPO / "data/coco2017-annotations/instances_val2017.json").exists():
+            self.skipTest("COCO annotations not available")
+        from guidance_benchmark.studies.box_conditioned import score
+
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(REPO)
+                n = score.write_rows(Path(tmp) / "rows.jsonl", 5)
+                rows = [json.loads(l) for l in (Path(tmp) / "rows.jsonl").read_text().splitlines()]
+                expected = data.study_rows(data.eligible())[:5]
+            finally:
+                os.chdir(old)
+        self.assertEqual(n, 5)
+        self.assertEqual(rows, [json.loads(json.dumps(r, sort_keys=True)) for r in expected])

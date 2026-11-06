@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 FLUX pair implemented; smoke submitted
+
+- **Access:** the user's Hugging Face token was saved to `hf_cache/token` (git-ignored); permissions tightened from 644 to 600. Downloaded FLUX.1-dev @ 3de623fc and FLUX.1-schnell @ 741f7c3c (diffusers format only, 32 GB each) and InstanceAssemble @ ef39f02e (`flux/`). `layout.pth` loads with `weights_only=True`.
+- **Environment:** new `.venv-ia` (git-ignored, 5.9 GB) with InstanceAssemble's pins (diffusers 0.33.1, transformers 4.51.3, torch 2.8.0+cu126, accelerate 0.32.0, peft 0.17.1), because the frozen evaluator requires diffusers 0.35.2 / transformers 4.57.1. `.venv-t2i` is unchanged apart from the earlier peft addition.
+- **Code (three stages):**
+  - `score.py rows` writes the prompt list;
+  - `flux_generate.py` generates in `.venv-ia` and imports nothing from the project;
+  - `score.py score` scores with the frozen evaluator.
+  - Job script: `scripts/active/run_study1_flux_scc.sh` (80 GB GPU, 12 GB per slot, 6 h).
+- **Tests:** 12/12 study tests pass. Spec addendum B registered before any FLUX run.
+
 ## 2026-11-06 — STUDY1 addendum A (box timing) complete
 
 - **Job 8479202:** completed on L40S scc-509, 18:18–19:22 UTC, 5 × 813 images, 0 invalid. The registered call windows were verified per image (e.g. slow_mid calls 15–29, the PixArt window 17–25, fast_mid {1}). The report is regenerated in `final-report/gligen-report.json`.

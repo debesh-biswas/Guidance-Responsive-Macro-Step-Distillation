@@ -61,3 +61,22 @@ Method: GLIGEN's box layers (gated self-attention) are switched on only for a ch
 | fast_late | fast, 4 steps | 2–3 |
 
 Reported like the main runs; paired bootstrap of IoU≥0.50 for each new run against `slow` (slow_*) or `fast_box_all` (fast_*). Descriptive; no thresholds.
+
+## Addendum B — FLUX pair settings (registered 2026-11-06, before any FLUX run)
+
+- **Code and weights:** InstanceAssemble code @ 39f98cd (unchanged, imported from `third_party/`), weights `FireRedTeam/InstanceAssemble` @ ef39f02e (`flux/`, Apache-2.0); `layout.pth` verified to load with `weights_only=True` (24 tensors, 98.5M params).
+- **Base models:** FLUX.1-dev @ 3de623fc (non-commercial licence) and FLUX.1-schnell @ 741f7c3c (Apache-2.0), diffusers-format files only.
+- **Environment:** generation in `.venv-ia` (diffusers 0.33.1, transformers 4.51.3, torch 2.8.0, as InstanceAssemble pins); scoring in the unchanged `.venv-t2i` frozen evaluator. Images are generated at 1024² and downsized (Lanczos) to 512² for scoring; boxes are scaled ×2 to the 1024² canvas.
+- **Runs** (same prompts and initial noise; release defaults: `layout_scale` 1.0, guidance 3.5 for dev):
+
+| Run | Setting |
+|---|---|
+| dev | FLUX.1-dev, 28 steps, box first 30% (8 steps) |
+| schnell | FLUX.1-schnell, 4 steps, box first 30% (1 step) |
+| dev_at_4 | FLUX.1-dev at 4 steps |
+| schnell_box_all | schnell, box all 4 steps |
+| schnell_box_off | schnell, no layout |
+| reference | dev, no layout, reference noise (KID/FID reference) |
+
+- **Prompts:** the first N of the 813 study rows, in their fixed order (N recorded at submission). The analysis is as in the main spec; contrasts are schnell−dev, dev_at_4−dev, schnell_box_all−schnell and schnell−schnell_box_off.
+- **Resources:** one 80 GB GPU (A100/H200; the release loader briefly holds two transformer copies), 8 slots × 12 GB, email begin/end/abort. Smoke test (N=2) first.

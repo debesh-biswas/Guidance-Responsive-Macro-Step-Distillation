@@ -11,6 +11,8 @@ CONTRASTS = (
     ("fast", "slow"), ("slow_at_4", "slow"), ("fast_box_all", "fast"), ("fast", "fast_box_off"), ("slow", "slow_box_off"),
     # Addendum A: box read only in a window
     ("slow_mid", "slow"), ("slow_late", "slow"), ("slow_pixart_window", "slow"), ("fast_mid", "fast_box_all"), ("fast_late", "fast_box_all"),
+    # FLUX pair (InstanceAssemble)
+    ("schnell", "dev"), ("dev_at_4", "dev"), ("schnell_box_all", "schnell"), ("schnell", "schnell_box_off"),
 )
 FIELDS = ("placement_iou_050", "placement_iou_030", "placement_center")
 

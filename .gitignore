@@ -22,3 +22,4 @@ hf_cache/
 /runs
 /third_party
 /.venv-t2i
+.venv-ia/
