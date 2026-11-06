@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 FLUX smoke 8482781 passed
+
+- **8482781** (H200, commit 4e42f31): all 6 runs generated and scored 2/2; peak 57.8 GB, which confirms an 80 GB-class GPU is needed.
+- **Timing:** FLUX-dev 28 steps about 7.1 s per image; 4-step runs about 1.1 s.
+- **Estimate for all 813 prompts:** about 4.5 H200-hours (8 h limit).
+- **Next:** awaiting user approval to submit the full FLUX job.
+
 ## 2026-11-06 — STUDY1 FLUX smoke 8482030: box-on runs OK, box-off failed; fixed
 
 - **8482030** (H200 NVL): dev and dev_at_4 generated 2/2 each (FLUX-dev 28 steps about 7.1 s per image after warm-up). The reference run failed: InstanceAssemble's transformer raises `TypeError` when `layout=None` (`transformer.py:670`).
