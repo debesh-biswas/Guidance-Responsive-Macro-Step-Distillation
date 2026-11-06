@@ -1,5 +1,23 @@
 # Project Updates
 
+## 2026-11-06 — STUDY1 addendum A (box timing) complete
+
+- **Job 8479202:** completed on L40S scc-509, 18:18–19:22 UTC, 5 × 813 images, 0 invalid. The registered call windows were verified per image (e.g. slow_mid calls 15–29, the PixArt window 17–25, fast_mid {1}). The report is regenerated in `final-report/gligen-report.json`.
+- **IoU≥0.50, box active at …:**
+  - Slow: early 0–14: 90.4%; mid 15–29: 46.4%; late 30–50: 14.5%; PixArt window 674–494 (calls 17–25): 35.8%; never: 11.9%.
+  - Fast: all 4 steps: 91.9%; step 1 only (default): 68.8%; step 2 only: 49.6%; steps 3–4: 19.7%; never: 11.6%.
+- **Paired differences, points [95% CI]:**
+  - slow_mid−slow −44.0 [−47.8, −40.2];
+  - slow_late−slow −75.9 [−79.0, −72.8];
+  - pixart_window−slow −54.6 [−58.2, −51.0];
+  - fast_mid−fast_box_all −42.3;
+  - fast_late−fast_box_all −72.2.
+- **Reading:**
+  - Box placement is decided early. The same model with the box read only mid-way recovers about half the effect; read late, almost none.
+  - A box arriving in the same timestep window as the main project's guidance (674–494) reaches 35.8%, vs 90.4% when read from the start.
+  - Quality is unchanged (KID within noise).
+- **Limits:** one model family (GLIGEN-1.4), one seed, the RT-DETR detector; box conditioning, not training-free guidance.
+
 ## 2026-11-06 — STUDY1 addendum A (box timing) implemented and submitted
 
 - **Spec:** addendum A registered in 8ed4bbc, before these runs. Five new runs: slow_mid, slow_late, slow_pixart_window, fast_mid, fast_late.
