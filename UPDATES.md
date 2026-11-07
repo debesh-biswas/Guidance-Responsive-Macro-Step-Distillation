@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-07 — STUDY1 full FLUX run submitted (job 8495002)
+
+- **Approval:** the user approved all 813 prompts ("yes submit all 813").
+- **Job 8495002:** commit 4e42f31, checkout `.worktrees/STUDY1-execution-4e42f31`, H200, 8 h limit, 8 slots × 12 GB. Estimate about 4.5 h.
+- **Output:** `results/STUDY1-box-conditioned-distilled-pairs/flux/`. Not actively monitored; when it ends, run `report.py --root .../flux`.
+
 ## 2026-11-06 — STUDY1 FLUX smoke 8482781 passed
 
 - **8482781** (H200, commit 4e42f31): all 6 runs generated and scored 2/2; peak 57.8 GB, which confirms an 80 GB-class GPU is needed.
