@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-10 — E20 complete: NEGATIVE (registered rule failed)
+
+- **Jobs:** 8547709 (replicate 0, 4235 s), 8551459 (replicate 1, 3938 s) and 8551461 (replicate 2, 4042 s), all `replicate_completed` on L40S. Aggregate (CPU, from the frozen checkout): `results/E20-gad-trained-response-adapter/report.json`; committed copy `experiments/E20-gad-trained-response-adapter/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean ± std, 3 seeds × 64 dev rows):** gad_plain 17.2 ± 1.6, gad_box_nudge 32.3 ± 3.9, gad_scalar_own 31.2 ± 1.6 (α_GAD 2.97/3.01/2.99), **gad_unet_own 37.0 ± 3.3**, gad_unet_transfer 35.9 ± 7.2, oracle 66.1 ± 3.3.
+- **Primary:** gad_unet_own − gad_box_nudge = +4.7 points, 95% CI [−0.5, +9.9]. The lower bound is not > 0, so the outcome is **negative**. Quality gates pass (CLIP ratio 1.000, KID excess 6.09e-3 ≤ 6.85e-3, close to the limit).
+- **Secondary:** own − scalar_own +5.7 [+1.0, +10.9]; own − transfer +1.0 [−3.1, +5.2]. Training on GAD's own pairs is no better than the TDM-trained transfer (fit cosine 0.665 vs 0.663 on seed 0). Selected epochs 11/11/10.
+- **Reading:** the response network beats a refit scalar on GAD but not the plain 1× GAD nudge. Student-specific training data does not matter: the GAD and TDM responses look interchangeable.
+- **Next:** merge E20 into main (core.py `UNET_METHODS` will conflict with E21/E22: keep all names).
+
 ## 2026-11-10 — E20 replicate 0 job 8547553 failed at startup (runner bug); fixed and resubmitted
 
 - **Failure:** job 8547553 ran 178 s on an L40S, then raised `UnboundLocalError` in `run.py`. The new `gad` flag of `run()` was shadowed by the local `gad, gad_info = student_state(...)` and then deleted (`del tdm, gad`). No pairs, training or images were produced. The folder was moved to `results/E20-gad-trained-response-adapter/replicate-0-failed-8547553`.
