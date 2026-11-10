@@ -1,5 +1,27 @@
 # Project Updates
 
+## 2026-11-10 — STUDY1 FLUX pair complete
+
+- **Job 8495002:** H200 NVL, 2026-11-07 06:17–11:28 UTC (qacct wall 18,655 s, exit 0, failed 0). 813 × 6 generated and scored, 0 invalid. Report: `final-report/flux-report.json`.
+- **IoU≥0.50 (hits/813):**
+  - dev (28 steps, box first 8 steps) 70.5% (573);
+  - schnell (4 steps, box 1 step) 77.9% (633);
+  - schnell_box_all 73.4% (597);
+  - dev_at_4 61.7% (502);
+  - schnell_box_off 14.5%; reference 17.7%.
+- **Paired, points [95% CI]:**
+  - schnell−dev +7.4 [+4.1, +10.8];
+  - dev_at_4−dev −8.7 [−11.9, −5.5];
+  - schnell_box_all−schnell −4.4 [−6.5, −2.5];
+  - schnell−box_off +63.3.
+- **Quality, KID×10³ vs reference:** dev 4.11, schnell 4.99, schnell_box_all 10.31, dev_at_4 13.14. CLIP: dev 0.313, schnell 0.317.
+- **Reading:**
+  - With FLUX, trained box conditioning does not degrade in the 4-step distilled model; schnell is slightly better than dev.
+  - Reading the box at all 4 steps slightly hurts, unlike GLIGEN+LCM.
+  - Running dev at 4 steps without distillation is worse.
+  - Together with GLIGEN: trained box inputs survive few-step distillation when read at a step the fast model actually takes.
+- **Limits:** dev and schnell are different distillations of the same base; it is unverified which model the adapter was trained on; one seed; RT-DETR at 512² after downscaling.
+
 ## 2026-11-07 — STUDY1 full FLUX run submitted (job 8495002)
 
 - **Approval:** the user approved all 813 prompts ("yes submit all 813").
