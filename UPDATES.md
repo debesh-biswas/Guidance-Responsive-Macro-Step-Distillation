@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-10 — E22 implemented; tuning job submitted
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/fresh.py`:
+    - method naming and parsing;
+    - `FreshBackend` with M1 (student nudges via `nudge` on student energy), M2 (norm-projected Adam on the initial noise through all 4 differentiable student steps), and M3 (normalised gradient refinement of the 449 correction, starting from the U-Net or from zero, through 449/224);
+    - an optimization snapshot cache (one run serves all K for each row);
+    - `select` (the registered tuning rule), `decide` and `execute`.
+  - `core.summarize`: the same refactor as on E20/E21 (identical text).
+  - `run.py`: `e22-tune`, `e22-select`, `e22` and `e22-aggregate` commands. The approval is checked per mode.
+  - `scripts/active/run_e22_scc.sh`: L40S, `E22_COMMAND`.
+- **Pre-run amendment A (spec):** the existing noise rule; the M3 step grid {0.1, 0.25, 0.5} × E19 training RMS of r*. With that unit, the zero-start control never calls the teacher.
+- **Fresh rows:** dry check passed. 256 rows, no overlap with the E14 train/dev rows or the 256-row confirmation file.
+- **Verification:** `tests/pixart/test_fresh.py` (10 tests: naming, selection rule, M2/M3 loop logic on a CPU stand-in, cache, end to end with resume and decision, runner flag regression). Full offline suite 398/398 OK (2 cores, 166 s). GPU-side Capture/backprop through the student and M2 memory are untested; M2/M3 run first in the tuning job so failures surface early.
+- **Approval:** "ok implement it and run tuning". `approval.json` covers mode `tune` only. The fresh-prompt replicates need separate approval after `tuning-selection.json` is committed.
+
 ## 2026-11-10 — E22 fresh-prompt confirmation and frozen-student optimization baselines: registered
 
 - **Branch:** `E22-fresh-prompts-and-student-optimization`, from `main`. It is not stacked on E20/E21, which are open with jobs running; E22 needs only E19 code on main.

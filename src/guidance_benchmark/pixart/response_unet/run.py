@@ -25,17 +25,18 @@ from guidance_benchmark.pixart.student_response.formal import load
 from guidance_benchmark.pixart.student_response.formal_run import admit, now, student_state
 
 BASE = Path("results/E19-layout-aware-response-adapter")
+BASE22 = Path("results/E22-fresh-prompts-and-student-optimization")
 _STOP = False
 EXTENSION_WALLTIME = 3600
 
 
-def check_approval(index: int, cfg: dict[str, Any]) -> dict[str, Any]:
-    path = core.UNIT / "approval.json"
+def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
+    path = (Path("experiments/E22-fresh-prompts-and-student-optimization") if unit == "e22" else core.UNIT) / "approval.json"
     if not path.exists():
-        raise PermissionError("explicit user approval of the exact E19 resources required")
+        raise PermissionError(f"explicit user approval of the exact {unit.upper()} resources required")
     plan = load(path)
     if (
-        plan.get("status") != "approved_e19"
+        plan.get("status") != f"approved_{unit}"
         or index not in plan.get("replicates", [])
         or plan.get("walltime_seconds") != cfg["walltime_seconds"]
     ):
@@ -52,13 +53,16 @@ def source_hashes() -> dict[str, str]:
         Path("scripts/active/run_e19_scc.sh"),
         Path("scripts/active/run_e19_extension_scc.sh"),
         core.UNIT / "addendum-gad-grid.md",
+        Path("experiments/E22-fresh-prompts-and-student-optimization/spec.md"),
+        Path("experiments/E22-fresh-prompts-and-student-optimization/config.json"),
+        Path("scripts/active/run_e22_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
     ]
     return {str(p): digest(p) for p in sorted(paths)}
 
 
-def run(index: int, expected_commit: str, extension: bool = False) -> None:
-    """Primary E19 replicate, or (extension=True) the registered TDM/GAD grid addendum."""
+def run(index: int, expected_commit: str, extension: bool = False, e22: str = "") -> None:
+    """Primary E19 replicate, (extension=True) the TDM/GAD grid addendum, or E22 (e22="tune"/"fresh")."""
     import numpy as np
     import torch
     from guidance_benchmark.pixart.layout.assets import cache_path, preflight
@@ -68,7 +72,9 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
     from guidance_benchmark.pixart.student_response.run import metadata_environment
 
     cfg = core.config()
-    plan = check_approval(index, cfg)
+    plan = check_approval(index, cfg, "e22" if e22 else "e19")
+    if e22 and e22 not in plan.get("modes", []):
+        raise PermissionError(f"E22 approval does not cover mode {e22!r}")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
         raise PermissionError("E19 extension approval does not cover this replicate/resources")
     soft_stop = EXTENSION_WALLTIME - 300 if extension else cfg["soft_stop_seconds"]
@@ -79,7 +85,10 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
     env = metadata_environment()
     if int(os.environ.get("NSLOTS", "0")) != 8 or not 1 <= len(env["affinity"]) <= 4:
         raise ValueError("E19 allocated/worker CPU budget mismatch")
-    root = BASE / (f"extension-{index}" if extension else f"replicate-{index}")
+    if e22:
+        root = BASE22 / ("tuning" if e22 == "tune" else f"replicate-{index}")
+    else:
+        root = BASE / (f"extension-{index}" if extension else f"replicate-{index}")
     root.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     with (root / "writer.lock").open("a") as lease:
@@ -95,7 +104,7 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             host=platform.node(),
             environment=env,
             walltime_seconds_requested=EXTENSION_WALLTIME if extension else cfg["walltime_seconds"],
-            mode="extension" if extension else "primary",
+            mode=f"e22-{e22}" if e22 else "extension" if extension else "primary",
         )
         _atomic_json(meta, root / "run.json")
 
@@ -114,11 +123,11 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
                 raise ValueError("E19 requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_capacity_check"] = validate_gpu_capacity(torch.cuda.get_device_properties(0).total_memory)
-            if extension:
+            if extension or e22:
                 # Paired contrasts with the primary run need identical FP16 kernels.
                 primary_gpu = load(BASE / f"replicate-{index}" / "run.json").get("gpu")
                 if meta["gpu"] != primary_gpu:
-                    raise ValueError(f"extension GPU {meta['gpu']!r} differs from primary run GPU {primary_gpu!r}")
+                    raise ValueError(f"{meta['mode']} GPU {meta['gpu']!r} differs from primary run GPU {primary_gpu!r}")
             rep = cfg["replicates"][index]
             random.seed(rep["adapter_seed"])
             np.random.seed(rep["adapter_seed"])
@@ -142,9 +151,26 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             ):
                 raise ValueError("frozen students/teacher differ from the E14 replicate")
             e19_root = BASE / f"replicate-{index}"
-            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension else None
+            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension or e22 else None
+            if e22:
+                from guidance_benchmark.pixart.response_unet import fresh
+                from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
+
+                cfg22 = fresh.config()
+                fresh_rows = study_rows(eligible())[: cfg22["fresh_rows"]]
+                fresh.check_fresh_rows(fresh_rows, source["rows"]["train"] + source["rows"]["development"])
+                check_confirmation(fresh_rows)
+                if e22 == "fresh":
+                    selection = load(fresh.UNIT / "tuning-selection.json")
+                    methods22 = fresh.fresh_methods(cfg22, selection)
+                else:
+                    if index != 0:
+                        raise ValueError("E22 tuning runs on replicate 0 only")
+                    methods22 = fresh.tuning_methods(cfg22)
             fingerprint = dict(
-                unit="E19-extension" if extension else "E19",
+                unit=f"E22-{e22}" if e22 else "E19-extension" if extension else "E19",
+                e22_config=cfg22 if e22 else None,
+                e22_methods=list(methods22) if e22 else None,
                 e19_fingerprint=e19_fingerprint,
                 replicate=index,
                 config=cfg,
@@ -158,17 +184,27 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             )
             _atomic_json(dict(fingerprint=fingerprint), root / "resolved.json")
             from guidance_benchmark.pixart.response_unet.backend import LayoutBackend
+            from guidance_benchmark.pixart.response_unet.fresh import FreshBackend
 
             setup = time.perf_counter()
             rows = source["rows"]
-            backend = LayoutBackend(
-                checked["models"]["teacher"], rows["train"] + rows["development"], tdm["models"]["unet"], gad["models"]["unet"]
+            backend = (FreshBackend if e22 else LayoutBackend)(
+                checked["models"]["teacher"], rows["train"] + rows["development"] + (fresh_rows if e22 else []), tdm["models"]["unet"], gad["models"]["unet"]
             )
             del tdm, gad
             evaluator = PlacementEvaluator(checked)
             torch.cuda.synchronize()
             meta["setup_seconds"] = time.perf_counter() - setup
-            if extension:
+            if e22:
+                from guidance_benchmark.pixart.response_unet.extension import frozen_e19
+
+                e19_report, model = frozen_e19(e19_root, e19_fingerprint, "cuda")
+                result = fresh.execute(
+                    root, cfg22, index, fresh_rows if e22 == "fresh" else rows["development"], methods22, fingerprint, backend,
+                    evaluator.evaluate, partial(clip_condition, evaluator), stop, rep["development_noise_seed"],
+                    None if e22 == "fresh" else source["teacher"], source["alpha"], model, e19_report["statistics"], "cuda",
+                )
+            elif extension:
                 from guidance_benchmark.pixart.response_unet.extension import execute_extension
 
                 result = execute_extension(
@@ -229,6 +265,41 @@ def aggregate(output: Path) -> dict[str, Any]:
     return result
 
 
+def frozen_report(root: Path) -> dict[str, Any]:
+    value = Store(root, load(root / "resolved.json")["fingerprint"]).frozen("replicate-report")
+    if value is None:
+        raise ValueError(f"no frozen report in {root}")
+    return value
+
+
+def select22() -> dict[str, Any]:
+    """CPU-only: apply the registered tuning rule; writes the committed selection file."""
+    from guidance_benchmark.pixart.response_unet import fresh
+
+    report = frozen_report(BASE22 / "tuning")
+    result = fresh.select(report["methods"], fresh.config())
+    _atomic_json(result, fresh.UNIT / "tuning-selection.json")
+    return result
+
+
+def aggregate22(output: Path) -> dict[str, Any]:
+    """CPU-only: apply the registered E22 rule to the three fresh-prompt reports."""
+    from guidance_benchmark.pixart.response_unet import fresh
+
+    cfg = fresh.config()
+    reports, missing = [], []
+    for i in (0, 1, 2):
+        try:
+            reports.append(frozen_report(BASE22 / f"replicate-{i}"))
+        except (OSError, ValueError, KeyError) as exc:
+            missing.append(dict(replicate=i, error=str(exc)))
+    methods = tuple(reports[0]["method_list"]) if reports else ()
+    result = fresh.decide(reports, cfg, methods)
+    result.update(missing=missing, replicates_reported=len(reports))
+    _atomic_json(result, output)
+    return result
+
+
 def grid(output: Path) -> dict[str, Any]:
     """CPU-only: merge frozen primary and extension reports into the addendum grid."""
     from guidance_benchmark.pixart.response_unet.extension import aggregate_grid
@@ -253,6 +324,15 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     r.add_argument("--expected-commit", required=True)
+    t22 = sub.add_parser("e22-tune")
+    t22.add_argument("--replicate", type=int, default=0, choices=(0,))
+    t22.add_argument("--expected-commit", required=True)
+    f22 = sub.add_parser("e22")
+    f22.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    f22.add_argument("--expected-commit", required=True)
+    sub.add_parser("e22-select")
+    a22 = sub.add_parser("e22-aggregate")
+    a22.add_argument("--output", type=Path, default=BASE22 / "report.json")
     x = sub.add_parser("extend")
     x.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     x.add_argument("--expected-commit", required=True)
@@ -263,6 +343,14 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "run":
         run(args.replicate, args.expected_commit)
+    elif args.command == "e22-tune":
+        run(0, args.expected_commit, e22="tune")
+    elif args.command == "e22":
+        run(args.replicate, args.expected_commit, e22="fresh")
+    elif args.command == "e22-select":
+        select22()
+    elif args.command == "e22-aggregate":
+        aggregate22(args.output)
     elif args.command == "extend":
         run(args.replicate, args.expected_commit, extension=True)
     elif args.command == "grid":

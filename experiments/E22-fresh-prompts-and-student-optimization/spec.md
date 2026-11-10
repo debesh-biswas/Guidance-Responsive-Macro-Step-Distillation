@@ -14,7 +14,7 @@ The teacher and the students are never retrained. The user excluded the "guided 
 
 - **Fresh test set:** the first 256 rows of the STUDY1 pool (`guidance_benchmark.studies.box_conditioned.data.study_rows(eligible())`, its fixed order). These COCO val2017 prompt/box pairs were never used by any PixArt experiment. They were seen only in STUDY1 with other models (GLIGEN, FLUX), and no PixArt method decision was made on them. The project confirmation file (positions 256–511, opened once by E10) stays closed and is asserted absent.
 - **Tuning set:** the existing 64 E14 development prompts. They are already seen, so every strength and step size below is chosen on them and then frozen before the fresh set is generated.
-- **Noise:** per replicate, one noise per fresh row, seed = SHA256(`E22|fresh|{development_noise_seed}|{image_id}|{caption_id}`) first 8 bytes mod 2^63.
+- **Noise:** per replicate, one noise per fresh row, from the project's existing per-row rule (`response.protocol.noise_seed('development', development_noise_seed, row)`, the same rule E14–E21 use). The rows are new, so the noises are new.
 
 ## Frozen components (read only, hash-checked)
 
@@ -44,7 +44,7 @@ The teacher and the students are never retrained. The user excluded the "guided 
 
 - **M1:** S ∈ {{899}, {899, 674}, {899, 674, 449}}, n ∈ {1, 2}, η ∈ {0.06, 0.12, 0.18}, 18 configurations.
 - **M2:** Adam learning rate ∈ {0.005, 0.01, 0.02}, at K = 10.
-- **M3:** step size ∈ {0.5, 1, 2} × rms(c₀) per step (for the zero start, × rms of the U-Net output), at K = 5.
+- **M3:** normalised gradient step size ∈ {0.1, 0.25, 0.5} × (E19 training-set RMS of r*) per step, at K = 5. This applies to both starts, and each start is tuned separately.
 - **Selection:** highest IoU ≥ 0.50 among configurations with CLIP ratio ≥ 0.95 and KID excess ≤ 0.006848; ties go to the cheaper configuration. If none passes the quality limits, the method is reported as failing quality, using its best configuration.
 - The selected configurations are written to `tuning-selection.json` and committed before any fresh-set job is submitted.
 
@@ -78,3 +78,9 @@ Pool 3 replicates × 256 fresh rows. Run a paired prompt-cluster bootstrap (10,0
 - **Total:** about 1 + 3 × 1.2 ≈ 4.6 GPU-h, ceiling 9 GPU-h. Tuning runs first; fresh-set replicate 0 next; replicates 1–2 after it completes cleanly.
 - **Memory risk:** M2 backpropagates through 4 PixArt passes. If it exceeds 48 GB, gradient checkpointing is turned on; the results do not change, only the time.
 - Submitted only after explicit user approval.
+
+## Amendment A (before implementation and any run, 2026-11-10)
+
+1. **Noise rule.** The fresh-row noise uses the project's existing per-row derivation, so the shared evaluation code and the teacher-pairing checks apply unchanged.
+2. **M3 step grid and scale.** It was {0.5, 1, 2} and is now {0.1, 0.25, 0.5}. The unit is now the training-set RMS of r* (E19 normalisation statistic, one constant per replicate) instead of the per-image U-Net output. This keeps the zero-start control teacher-free, because it never runs the U-Net. With K up to 10, the old grid could move c by up to 20× the U-Net's own correction. E18 showed that a single push 5× the normal size already breaks image quality.
+3. **Exact grids.** All grids are fixed in `config.json`.

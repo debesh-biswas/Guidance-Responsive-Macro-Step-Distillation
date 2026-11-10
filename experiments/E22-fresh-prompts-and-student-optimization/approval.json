@@ -1,0 +1,13 @@
+{
+  "status": "approved_e22",
+  "approved_utc": "2026-11-10",
+  "approval_text": "ok implement it and run tuning",
+  "modes": ["tune"],
+  "replicates": [0],
+  "maximum_jobs": 1,
+  "walltime_seconds": 10800,
+  "resources": {"gpus": 1, "nominal_gpu_memory_gb": 48, "gpu_type": "L40S", "cpu_slots": 8, "worker_cores": 4, "mem_per_core_gb": 8, "project": "cs599bg", "email": "dbeeby@bu.edu", "notifications": "bea"},
+  "note": "tuning job only; fresh-prompt replicates need a separate approval after tuning-selection.json is committed",
+  "within_ceiling_gpu_hours": 9.0,
+  "automatic_retries": false
+}
