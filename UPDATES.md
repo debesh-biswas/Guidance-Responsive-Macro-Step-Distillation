@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-10 — E20 implemented; replicate 0 pilot submitted
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/gad_trained.py` is new. It collects GAD pairs through the existing `collect_gad_pair`, fits α_GAD with `scalar_fit` on the train split, trains the E19 U-Net on GAD pairs, and evaluates 6 GAD methods. `decide` holds the registered rule.
+  - `core.py` gains a shared `summarize` (extracted from `decide`, no behaviour change), and `UNET_METHODS` gains `gad_unet_own` and `gad_unet_transfer`.
+  - `run.py` gains the `e20` and `e20-aggregate` commands.
+  - `scripts/active/run_e20_scc.sh` is the E19 launcher pinned to L40S.
+- **Integrity:** recollected GAD dev pairs must equal the E19 extension `gad_pairs` (`assert_same`). The GPU must match the E19 replicate (all six E19 runs were L40S). The transfer U-Net uses E19's own normalisation statistics.
+- **Verification:** new `tests/pixart/test_gad_trained.py` (4 tests). Full offline suite 392/392 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 167 s).
+- **Approval:** user text "yes yes do off. dont over engineer." Resources are recorded in `experiments/E20-gad-trained-response-adapter/approval.json`.
+- **Next:** when replicate 0 ends, check `results/E20-gad-trained-response-adapter/replicate-0/run.json`, then release replicates 1–2 (L40S) and run `e20-aggregate`.
+
 ## 2026-11-10 — E20 GAD-trained response adapter registered
 
 - **Branch:** `E20-gad-trained-response-adapter` (E20 allocated).

@@ -25,17 +25,18 @@ from guidance_benchmark.pixart.student_response.formal import load
 from guidance_benchmark.pixart.student_response.formal_run import admit, now, student_state
 
 BASE = Path("results/E19-layout-aware-response-adapter")
+BASE20 = Path("results/E20-gad-trained-response-adapter")
 _STOP = False
 EXTENSION_WALLTIME = 3600
 
 
-def check_approval(index: int, cfg: dict[str, Any]) -> dict[str, Any]:
-    path = core.UNIT / "approval.json"
+def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
+    path = (Path("experiments/E20-gad-trained-response-adapter") if unit == "e20" else core.UNIT) / "approval.json"
     if not path.exists():
-        raise PermissionError("explicit user approval of the exact E19 resources required")
+        raise PermissionError(f"explicit user approval of the exact {unit.upper()} resources required")
     plan = load(path)
     if (
-        plan.get("status") != "approved_e19"
+        plan.get("status") != f"approved_{unit}"
         or index not in plan.get("replicates", [])
         or plan.get("walltime_seconds") != cfg["walltime_seconds"]
     ):
@@ -52,13 +53,15 @@ def source_hashes() -> dict[str, str]:
         Path("scripts/active/run_e19_scc.sh"),
         Path("scripts/active/run_e19_extension_scc.sh"),
         core.UNIT / "addendum-gad-grid.md",
+        Path("experiments/E20-gad-trained-response-adapter/spec.md"),
+        Path("scripts/active/run_e20_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
     ]
     return {str(p): digest(p) for p in sorted(paths)}
 
 
-def run(index: int, expected_commit: str, extension: bool = False) -> None:
-    """Primary E19 replicate, or (extension=True) the registered TDM/GAD grid addendum."""
+def run(index: int, expected_commit: str, extension: bool = False, gad: bool = False) -> None:
+    """Primary E19 replicate, (extension=True) the TDM/GAD grid addendum, or (gad=True) E20."""
     import numpy as np
     import torch
     from guidance_benchmark.pixart.layout.assets import cache_path, preflight
@@ -68,7 +71,7 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
     from guidance_benchmark.pixart.student_response.run import metadata_environment
 
     cfg = core.config()
-    plan = check_approval(index, cfg)
+    plan = check_approval(index, cfg, "e20" if gad else "e19")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
         raise PermissionError("E19 extension approval does not cover this replicate/resources")
     soft_stop = EXTENSION_WALLTIME - 300 if extension else cfg["soft_stop_seconds"]
@@ -79,7 +82,7 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
     env = metadata_environment()
     if int(os.environ.get("NSLOTS", "0")) != 8 or not 1 <= len(env["affinity"]) <= 4:
         raise ValueError("E19 allocated/worker CPU budget mismatch")
-    root = BASE / (f"extension-{index}" if extension else f"replicate-{index}")
+    root = BASE20 / f"replicate-{index}" if gad else BASE / (f"extension-{index}" if extension else f"replicate-{index}")
     root.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     with (root / "writer.lock").open("a") as lease:
@@ -95,7 +98,7 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             host=platform.node(),
             environment=env,
             walltime_seconds_requested=EXTENSION_WALLTIME if extension else cfg["walltime_seconds"],
-            mode="extension" if extension else "primary",
+            mode="e20" if gad else "extension" if extension else "primary",
         )
         _atomic_json(meta, root / "run.json")
 
@@ -114,11 +117,11 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
                 raise ValueError("E19 requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_capacity_check"] = validate_gpu_capacity(torch.cuda.get_device_properties(0).total_memory)
-            if extension:
+            if extension or gad:
                 # Paired contrasts with the primary run need identical FP16 kernels.
                 primary_gpu = load(BASE / f"replicate-{index}" / "run.json").get("gpu")
                 if meta["gpu"] != primary_gpu:
-                    raise ValueError(f"extension GPU {meta['gpu']!r} differs from primary run GPU {primary_gpu!r}")
+                    raise ValueError(f"{meta['mode']} GPU {meta['gpu']!r} differs from primary run GPU {primary_gpu!r}")
             rep = cfg["replicates"][index]
             random.seed(rep["adapter_seed"])
             np.random.seed(rep["adapter_seed"])
@@ -142,9 +145,9 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             ):
                 raise ValueError("frozen students/teacher differ from the E14 replicate")
             e19_root = BASE / f"replicate-{index}"
-            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension else None
+            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension or gad else None
             fingerprint = dict(
-                unit="E19-extension" if extension else "E19",
+                unit="E20" if gad else "E19-extension" if extension else "E19",
                 e19_fingerprint=e19_fingerprint,
                 replicate=index,
                 config=cfg,
@@ -168,7 +171,16 @@ def run(index: int, expected_commit: str, extension: bool = False) -> None:
             evaluator = PlacementEvaluator(checked)
             torch.cuda.synchronize()
             meta["setup_seconds"] = time.perf_counter() - setup
-            if extension:
+            if gad:
+                from guidance_benchmark.pixart.response_unet import gad_trained
+
+                e19x_root = BASE / f"extension-{index}"
+                result = gad_trained.execute(
+                    root, cfg, index, rows, fingerprint, backend, evaluator.evaluate, partial(clip_condition, evaluator),
+                    "cuda", stop, e19_root, e19_fingerprint, e19x_root, load(e19x_root / "resolved.json")["fingerprint"],
+                    source["teacher"],
+                )
+            elif extension:
                 from guidance_benchmark.pixart.response_unet.extension import execute_extension
 
                 result = execute_extension(
@@ -229,6 +241,27 @@ def aggregate(output: Path) -> dict[str, Any]:
     return result
 
 
+def aggregate20(output: Path) -> dict[str, Any]:
+    """CPU-only: apply the registered E20 rule to the frozen E20 replicate reports."""
+    from guidance_benchmark.pixart.response_unet import gad_trained
+
+    cfg = core.config()
+    reports, missing = [], []
+    for rep in cfg["replicates"]:
+        root = BASE20 / f"replicate-{rep['index']}"
+        try:
+            value = Store(root, load(root / "resolved.json")["fingerprint"]).frozen("replicate-report")
+            if value is None:
+                raise ValueError("no frozen report")
+            reports.append(value)
+        except (OSError, ValueError, KeyError) as exc:
+            missing.append(dict(replicate=rep["index"], error=str(exc)))
+    result = gad_trained.decide(reports, cfg)
+    result.update(missing=missing, replicates_reported=len(reports))
+    _atomic_json(result, output)
+    return result
+
+
 def grid(output: Path) -> dict[str, Any]:
     """CPU-only: merge frozen primary and extension reports into the addendum grid."""
     from guidance_benchmark.pixart.response_unet.extension import aggregate_grid
@@ -253,6 +286,11 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     r.add_argument("--expected-commit", required=True)
+    e = sub.add_parser("e20")
+    e.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    e.add_argument("--expected-commit", required=True)
+    d = sub.add_parser("e20-aggregate")
+    d.add_argument("--output", type=Path, default=BASE20 / "report.json")
     x = sub.add_parser("extend")
     x.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     x.add_argument("--expected-commit", required=True)
@@ -263,6 +301,10 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "run":
         run(args.replicate, args.expected_commit)
+    elif args.command == "e20":
+        run(args.replicate, args.expected_commit, gad=True)
+    elif args.command == "e20-aggregate":
+        aggregate20(args.output)
     elif args.command == "extend":
         run(args.replicate, args.expected_commit, extension=True)
     elif args.command == "grid":
