@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-10 — STUDY1 closed: study report written; branch closed for merge
+
+- **Report:** `studies/STUDY1-box-conditioned-distilled-pairs/study-report.md` covers why the study was run, the three experiments (GLIGEN pair, GLIGEN timing addendum, FLUX pair), results with paired CIs, conclusions and limits, and a closing section on why training-free guidance still matters compared with box conditioning (user-provided rationale, with trade-offs).
+- **Conclusion:**
+  - Trained box conditioning survives few-step distillation when the box is read at a step the fast model takes (GLIGEN 90.4%→91.9% with the box at all steps; FLUX dev 70.5% → schnell 77.9%).
+  - Box information arriving mid-generation has much less effect.
+  - So the main project's guidance drop is specific to guidance.
+- **Environments:** `.venv-ia` (git-ignored, InstanceAssemble pins plus opencv-python-headless 4.10.0.84) and `peft` 0.17.1 added to `.venv-t2i`; both recorded above.
+- **Next:** merge into main and remove the study worktrees and branch.
+
 ## 2026-11-10 — STUDY1 FLUX pair complete
 
 - **Job 8495002:** H200 NVL, 2026-11-07 06:17–11:28 UTC (qacct wall 18,655 s, exit 0, failed 0). 813 × 6 generated and scored, 0 invalid. Report: `final-report/flux-report.json`.
