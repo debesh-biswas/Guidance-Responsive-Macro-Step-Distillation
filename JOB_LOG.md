@@ -8,7 +8,8 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8547553|Replicate 0 pilot (seed 9601): 4,160 GAD pairs, GAD U-Net, 6 GAD methods; commit 65f2131, checkout .worktrees/E20-execution-65f2131|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8547553|Replicate 0 pilot (seed 9601): 4,160 GAD pairs, GAD U-Net, 6 GAD methods; commit 65f2131, checkout .worktrees/E20-execution-65f2131|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|ran 178 s|NVIDIA L40S / **failed**: UnboundLocalError (run flag shadowed); no outputs; moved to replicate-0-failed-8547553|
+|8547709|Replicate 0 pilot resubmitted from fixed commit 36367fb, checkout .worktrees/E20-execution-36367fb|2026-11-10|same as 8547553|pending|pending|
 
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 
