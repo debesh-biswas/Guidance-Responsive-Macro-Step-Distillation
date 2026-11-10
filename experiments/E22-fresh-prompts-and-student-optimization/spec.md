@@ -1,0 +1,80 @@
+# E22 — fresh-prompt confirmation and frozen-student optimization baselines
+
+Branch `E22-fresh-prompts-and-student-optimization`, from `main`. Registered before implementation and any run. E20 and E21 are still open on their own branches while their jobs run; E22 needs only code already on `main` (E19), so it is not stacked on them.
+
+## Why
+
+1. **Reused prompts.** Every result since E14 used the same 64 development prompts, and choices (architecture, inputs, baselines) were made while looking at them. The E19 gain (TDM U-Net − scalar, +9.4 points, 95% CI [4.2, 15.1]) has never been checked on unseen prompts.
+2. **Weak baselines.** The only teacher-free baseline so far is a single 1× nudge. Reviewers will ask what simply guiding the frozen student harder, or optimizing through it, achieves, and at what cost per image.
+3. **A role for the response network.** E21 (seed 0) suggests the network is weaker without the teacher. Even so, it may still save compute as a starting guess for optimization.
+
+The teacher and the students are never retrained. The user excluded the "guided teacher for the first step" hybrid because it is not teacher-free.
+
+## Prompts
+
+- **Fresh test set:** the first 256 rows of the STUDY1 pool (`guidance_benchmark.studies.box_conditioned.data.study_rows(eligible())`, its fixed order). These COCO val2017 prompt/box pairs were never used by any PixArt experiment. They were seen only in STUDY1 with other models (GLIGEN, FLUX), and no PixArt method decision was made on them. The project confirmation file (positions 256–511, opened once by E10) stays closed and is asserted absent.
+- **Tuning set:** the existing 64 E14 development prompts. They are already seen, so every strength and step size below is chosen on them and then frozen before the fresh set is generated.
+- **Noise:** per replicate, one noise per fresh row, seed = SHA256(`E22|fresh|{development_noise_seed}|{image_id}|{caption_id}`) first 8 bytes mod 2^63.
+
+## Frozen components (read only, hash-checked)
+
+- The teacher PixArt-α, and the E12 TDM students 9601/9613/9623.
+- E14 scalar α per replicate.
+- The E19 selected `tdm_unet` weights and normalisation statistics per replicate.
+- The detector (RT-DETR, confidence ≥ 0.3), CLIP, IoU cutoffs, CLIP ratio 0.95 and KID allowance 0.006848.
+
+## Methods (TDM student, frozen)
+
+| Method | What | Teacher at generation? |
+|---|---|---|
+| `teacher_unguided`, `teacher_guided` | 20-step teacher, without and with box guidance (the reference and the ceiling) | — |
+| `tdm_plain` | no guidance | no |
+| `tdm_scalar` | α · teacher δ674, added at 449 (E14) | yes |
+| `tdm_unet` | E19 U-Net correction, added at 449 | yes |
+| **M1 `tdm_student_nudges`** | box nudge computed through the student, applied before student steps in a tuned set S ⊆ {899, 674, 449}, n nudges per step, strength η | no |
+| **M2 `tdm_noise_opt_K`** | Adam on the initial noise z for K steps. Loss: the student box energy summed over the student's 4 forward passes, plus a ReNO-style penalty keeping ‖z‖ near its initial value. Backprop through all 4 student steps. The image is generated from the final z. | no |
+| **M3 `tdm_refine_net_K`** | correction c at 449, initialised at the E19 U-Net output, then K gradient steps on the student box energy over the student's 449 and 224 forward passes (backprop through 2 student steps) | yes (the U-Net uses the teacher δ674 and attention) |
+| **M3 control `tdm_refine_zero_K`** | identical to M3, but c starts at 0 | no |
+
+- K ∈ {1, 2, 5, 10} for M2 and M3. Each K is one image from the same optimization run, saved at that iteration.
+- The box energy is the project's existing E = 1 − (object-token attention inside box) / (total), computed with the student's cross-attention (the same layers as the teacher's). The detector is never used for any gradient or tuning.
+- Every method is timed on the same GPU type (seconds per image, including all backward passes) and counts its forward and backward passes.
+
+## Tuning (on the 64 development prompts, replicate 0 noise, then frozen)
+
+- **M1:** S ∈ {{899}, {899, 674}, {899, 674, 449}}, n ∈ {1, 2}, η ∈ {0.06, 0.12, 0.18}, 18 configurations.
+- **M2:** Adam learning rate ∈ {0.005, 0.01, 0.02}, at K = 10.
+- **M3:** step size ∈ {0.5, 1, 2} × rms(c₀) per step (for the zero start, × rms of the U-Net output), at K = 5.
+- **Selection:** highest IoU ≥ 0.50 among configurations with CLIP ratio ≥ 0.95 and KID excess ≤ 0.006848; ties go to the cheaper configuration. If none passes the quality limits, the method is reported as failing quality, using its best configuration.
+- The selected configurations are written to `tuning-selection.json` and committed before any fresh-set job is submitted.
+
+## Primary question and decision rule (fixed in advance)
+
+Pool 3 replicates × 256 fresh rows. Run a paired prompt-cluster bootstrap (10,000 resamples, seed 19) of the IoU ≥ 0.50 success difference.
+
+- **Confirmation (primary):** `tdm_unet` − `tdm_scalar` has a 95% lower bound > 0, pooled CLIP ratio ≥ 0.95 and mean KID excess ≤ 0.006848.
+  - Outcome `confirmed`, `not_confirmed` or `incomplete`.
+  - If `not_confirmed`, the E19 claim is withdrawn.
+- **Secondary (reported, not gating):**
+  - `tdm_unet` vs M1, M2 (each K) and M3 (each K).
+  - **Warm start:** `tdm_refine_net_K` − `tdm_refine_zero_K` at each K. The network "saves compute" if this is positive with a lower bound > 0 at K ≤ 2.
+  - **Pareto:** a placement vs seconds-per-image chart over all methods, with the frontier marked.
+- All IoU cutoffs (0.50/0.30/0.20/0.15), center-in-box, mean IoU, CLIP, FID/KID against `teacher_unguided`, and failure counts are reported for every method.
+
+## Caveats stated up front
+
+- The fresh rows come from the same COCO val2017 pool and eligibility rule, so this tests prompt overfitting, not domain shift.
+- Training-seed variance is shown as mean ± std over 3 replicates. The bootstrap resamples prompts only.
+- M3 is not teacher-free. Its control is.
+
+## Resources
+
+- **Tuning job:** 1× L40S, about 1 h.
+- **Fresh-set jobs:** one per replicate, 1× L40S (pinned), 8 slots, 3 h walltime, email on begin/end/abort. Estimate per replicate:
+  - teacher references, about 256 × 2.5 s ≈ 11 min;
+  - plain/scalar/U-Net/M1, about 5 min;
+  - M2, about 256 × 10 × 0.6 s ≈ 26 min;
+  - M3 net and zero start, about 26 min.
+- **Total:** about 1 + 3 × 1.2 ≈ 4.6 GPU-h, ceiling 9 GPU-h. Tuning runs first; fresh-set replicate 0 next; replicates 1–2 after it completes cleanly.
+- **Memory risk:** M2 backpropagates through 4 PixArt passes. If it exceeds 48 GB, gradient checkpointing is turned on; the results do not change, only the time.
+- Submitted only after explicit user approval.

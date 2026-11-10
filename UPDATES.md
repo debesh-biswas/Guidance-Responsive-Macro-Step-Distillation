@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-10 — E22 fresh-prompt confirmation and frozen-student optimization baselines: registered
+
+- **Branch:** `E22-fresh-prompts-and-student-optimization`, from `main`. It is not stacked on E20/E21, which are open with jobs running; E22 needs only E19 code on main.
+- **Spec:** `experiments/E22-fresh-prompts-and-student-optimization/spec.md`.
+  - **Primary:** confirm E19 `tdm_unet` > `tdm_scalar` on 256 fresh prompts (the first 256 STUDY1-pool rows, never used by any PixArt run; the confirmation file stays closed).
+  - **Secondary:** teacher-free baselines with the student frozen: M1 repeated student nudges and M2 ReNO-style noise optimization. Also M3: U-Net correction refined by K student-energy gradient steps, against a zero-start control.
+  - All strengths and step sizes are tuned on the 64 already-seen development prompts and frozen before the fresh set.
+  - The user excluded the "guided teacher for the first step" hybrid (not teacher-free).
+- **Budget:** about 4.6 GPU-h (ceiling 9). Not implemented, not submitted; needs user approval.
+- **Next:** implement after approval; run tuning first.
+
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
 - **Merge:** `STUDY1-box-conditioned-distilled-pairs` merged into main as 033c2a4 (`merge: STUDY1-box-conditioned-distilled-pairs box conditioning survives few-step distillation (GLIGEN, FLUX)`), no conflicts. Full suite 388/388 on the branch head before the merge; study tests OK on main after it.
