@@ -9,8 +9,8 @@ status, and report paths after it leaves the scheduler.
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |8547689|Replicate 0 pilot (seed 9601): student inputs for 4,160 E19 pairs, 3 U-Nets, 4 live methods; commit f898230, checkout .worktrees/E21-execution-f898230|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|ran 1409 s|NVIDIA L40S / replicate_completed|
-|8551460|Replicate 1; same commit/checkout|2026-11-10|same|pending|pending|
-|8551462|Replicate 2; same commit/checkout|2026-11-10|same|pending|pending|
+|8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
+|8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 

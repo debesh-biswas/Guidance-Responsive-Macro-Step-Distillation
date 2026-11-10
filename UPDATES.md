@@ -1,5 +1,24 @@
 # Project Updates
 
+## 2026-11-10 — E21 complete: NEGATIVE for both teacher-free variants (A and B)
+
+- **Jobs:** 8547689 (replicate 0, 1409 s), 8551460 (replicate 1, 1393 s) and 8551462 (replicate 2, 1296 s), all `replicate_completed` on L40S. Aggregate: `results/E21-teacher-free-response-inputs/report.json`; committed copy `experiments/E21-teacher-free-response-inputs/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean ± std, 3 seeds × 64 dev rows; E19 rows read only):**
+  - E19 tdm_unet 41.7 ± 2.4, **tdm_unet_student_attn 40.1 ± 3.3**;
+  - E19 tdm_scalar 32.3 ± 6.3, tdm_student_box_nudge 31.2 ± 0.0;
+  - **A tdm_unet_student_nudge 30.7 ± 0.9**, **B tdm_unet_no_nudge 30.7 ± 3.3**;
+  - tdm_plain 16.7.
+- **Primary:**
+  - A − scalar −1.6 points [−7.3, +4.2];
+  - B − scalar −1.6 [−7.8, +4.7].
+  - Both **negative**; quality gates pass.
+- **Secondary:**
+  - student_attn − tdm_unet −1.6 [−5.2, +2.1]: swapping in the student's attention costs little or nothing.
+  - A − tdm_unet −10.9 [−17.2, −5.2] and B − tdm_unet −10.9 [−17.7, −4.7]: removing the teacher's nudge loses the whole E19 gain.
+  - A − student box nudge −0.5 [−5.2, +4.2].
+- **Reading:** the teacher's attention map is replaceable; the teacher's first nudge is not. With only student-side inputs, the 12M U-Net does no better than plain student guidance.
+- **Next:** merge E21 into main (core.py `UNET_METHODS` conflict with E20: keep all names).
+
 ## 2026-11-10 — E21 teacher-free response inputs: registered, implemented, replicate 0 submitted
 
 - **Branch:** `E21-teacher-free-response-inputs`, branched from `main` while E20 runs. It does not stack on E20: E21 needs only E19 code. **Merge note:** both E20 and E21 add the same `core.summarize` (identical text) and each adds its own method names to `core.UNET_METHODS`, so that one line will conflict; keep both sets of names.
