@@ -4,6 +4,12 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E20 GAD-trained response adapter (branch E20-gad-trained-response-adapter)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8547553|Replicate 0 pilot (seed 9601): 4,160 GAD pairs, GAD U-Net, 6 GAD methods; commit 65f2131, checkout .worktrees/E20-execution-65f2131|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
