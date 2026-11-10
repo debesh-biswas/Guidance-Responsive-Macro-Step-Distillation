@@ -4,6 +4,12 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E22 fresh prompts and student optimization (branch E22-fresh-prompts-and-student-optimization)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8563201|Tuning on the 64 dev prompts, replicate 0 (30 methods: M2/M3/M1 grids + references); commit 556b040, checkout .worktrees/E22-execution-556b040|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 
 | Job | Brief description | Submitted UTC | Resources | Start / end UTC | Actual GPU / runtime |
