@@ -112,5 +112,19 @@ class E20Tests(unittest.TestCase):
             core.predict = original
 
 
+
+class RunnerTests(unittest.TestCase):
+    def test_run_flags_are_never_reassigned(self) -> None:
+        """Regression: E20 job 8547553 failed because `run`'s flag was shadowed by a local."""
+        import ast
+        import inspect
+        from guidance_benchmark.pixart.response_unet import run as runner
+
+        fn = ast.parse(inspect.getsource(runner.run)).body[0]
+        params = {a.arg for a in fn.args.args}
+        assigned = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del))}
+        self.assertEqual(params & assigned, set())
+
+
 if __name__ == "__main__":
     unittest.main()

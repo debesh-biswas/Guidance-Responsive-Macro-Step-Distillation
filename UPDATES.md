@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-10 — E20 replicate 0 job 8547553 failed at startup (runner bug); fixed and resubmitted
+
+- **Failure:** job 8547553 ran 178 s on an L40S, then raised `UnboundLocalError` in `run.py`. The new `gad` flag of `run()` was shadowed by the local `gad, gad_info = student_state(...)` and then deleted (`del tdm, gad`). No pairs, training or images were produced. The folder was moved to `results/E20-gad-trained-response-adapter/replicate-0-failed-8547553`.
+- **Fix:** the flag is renamed to `e20`. New regression test `RunnerTests.test_run_flags_are_never_reassigned` (AST check that no `run()` parameter is reassigned or deleted). E21's flag (`free`) does not collide; the test will cover it after merge.
+- **Verification:** full offline suite 393/393 OK (2 cores, 166 s).
+- **Next:** resubmitted replicate 0 from the fixed commit (see JOB_LOG).
+
 ## 2026-11-10 — E20 implemented; replicate 0 pilot submitted
 
 - **Code:**
