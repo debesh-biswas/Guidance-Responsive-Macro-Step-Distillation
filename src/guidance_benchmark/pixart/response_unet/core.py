@@ -31,6 +31,7 @@ TRAINED = {"tdm_unet": True, "tdm_unet_no_layout": False}  # trained model -> us
 # Image methods that call a U-Net: method -> uses layout inputs. gad_unet is the
 # addendum transfer test: the TDM-trained model applied to live GAD inputs.
 UNET_METHODS = {**TRAINED, "gad_unet": True}
+UNET_METHODS.update(tdm_unet_student_attn=True, tdm_unet_student_nudge=True, tdm_unet_no_nudge=True)  # E21
 MODEL_OF = {"tdm_unet": "tdm_unet", "tdm_unet_no_layout": "tdm_unet_no_layout", "gad_unet": "tdm_unet"}
 KEEP = ("state", "delta", "response", "attention")
 
@@ -344,16 +345,8 @@ def execute_replicate(
     return result
 
 
-def decide(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
-    """Registered E19 rule over the three replicate reports."""
-    methods = cfg["student_methods"]
-    complete = len(reports) == len(cfg["replicates"]) and all(
-        r.get("status") == "replicate_completed" and all(r["methods"][m]["complete"] for m in methods) for r in reports
-    )
-    if not complete:
-        return dict(outcome="incomplete", gates=dict(complete=False), summary={})
-    if len({tuple(r["row_ids"]) for r in reports}) != 1:
-        raise ValueError("replicates must share development rows")
+def summarize(reports: list[dict[str, Any]], methods: Any, cfg: dict[str, Any]) -> tuple[dict[str, Any], Callable[[str], np.ndarray]]:
+    """Per-method mean±std over replicates, and a replicates × rows IoU≥0.50 success getter."""
     from guidance_benchmark.pixart.layout.metrics import mean_std
 
     def per(m: str, field: str) -> list[Any]:
@@ -375,6 +368,22 @@ def decide(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]
         row["pooled_iou_050"] = float(success(m).mean())
         row["pooled_clip_ratio"] = sum(per(m, "clip")) / teacher_clip if teacher_clip > 0 else None
         summary[m] = row
+    return summary, success
+
+
+def decide(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E19 rule over the three replicate reports."""
+    methods = cfg["student_methods"]
+    complete = len(reports) == len(cfg["replicates"]) and all(
+        r.get("status") == "replicate_completed" and all(r["methods"][m]["complete"] for m in methods) for r in reports
+    )
+    if not complete:
+        return dict(outcome="incomplete", gates=dict(complete=False), summary={})
+    if len({tuple(r["row_ids"]) for r in reports}) != 1:
+        raise ValueError("replicates must share development rows")
+    from guidance_benchmark.pixart.layout.metrics import mean_std
+
+    summary, success = summarize(reports, methods, cfg)
     boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
     comparisons = {
         "unet_vs_scalar": boot("tdm_unet", "tdm_scalar"),

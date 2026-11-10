@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-10 — E21 teacher-free response inputs: registered, implemented, replicate 0 submitted
+
+- **Branch:** `E21-teacher-free-response-inputs`, branched from `main` while E20 runs. It does not stack on E20: E21 needs only E19 code. **Merge note:** both E20 and E21 add the same `core.summarize` (identical text) and each adds its own method names to `core.UNET_METHODS`, so that one line will conflict; keep both sets of names.
+- **Summary:**
+  - Spec: `experiments/E21-teacher-free-response-inputs/spec.md`. The E19 U-Net on TDM, with the teacher's attention and/or first nudge replaced by student versions. Variants: `tdm_unet_student_attn` (student attention + teacher nudge), A `tdm_unet_student_nudge` (student attention + student nudge, one student backward), B `tdm_unet_no_nudge` (student attention, no nudge, no backward). Baseline: `tdm_student_box_nudge`.
+  - Primary gates: A and B, each vs E19 `tdm_scalar` at IoU≥0.50 (bootstrap lower bound > 0), with quality preserved.
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/teacher_free.py`: `StudentInputs` (LayoutBackend that routes `attention_map`/`first_nudge` to the student per method), reading E19 pairs read only, caching student inputs, three trainings, `decide`.
+  - `run.py`: `e21` and `e21-aggregate` commands.
+  - `scripts/active/run_e21_scc.sh`: pinned to L40S.
+- **Verification:** `tests/pixart/test_teacher_free.py` (4 tests: end to end with resume, variant inputs, decision, teacher/student routing). Full offline suite 392/392 OK (`e8_cpu_guard.py --cores 2 --tests`, 159 s). Student attention capture and the student backward are untested on GPU; replicate 0 is the pilot.
+- **Next:** check replicate 0's `run.json` when it ends, then release replicates 1–2 and run `e21-aggregate`.
+
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
 - **Merge:** `STUDY1-box-conditioned-distilled-pairs` merged into main as 033c2a4 (`merge: STUDY1-box-conditioned-distilled-pairs box conditioning survives few-step distillation (GLIGEN, FLUX)`), no conflicts. Full suite 388/388 on the branch head before the merge; study tests OK on main after it.
