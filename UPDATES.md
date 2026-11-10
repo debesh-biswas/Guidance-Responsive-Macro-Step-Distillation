@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-10 — DOC9 record STUDY1 merge reference
+
+- **Merge:** `STUDY1-box-conditioned-distilled-pairs` merged into main as 033c2a4 (`merge: STUDY1-box-conditioned-distilled-pairs box conditioning survives few-step distillation (GLIGEN, FLUX)`), no conflicts. Full suite 388/388 on the branch head before the merge; study tests OK on main after it.
+- **Cleanup:** the study worktree and its five execution worktrees were removed (their `runs/` were links to the main `runs/`; no logs lost), and the study branch was deleted. Results stay in the git-ignored `results/STUDY1-box-conditioned-distilled-pairs/`.
+- **State:** the main method is on hold. The user-owned dirty AGENTS.md and untracked root files are untouched. Not pushed.
+
 ## 2026-11-10 — STUDY1 closed: study report written; branch closed for merge
 
 - **Report:** `studies/STUDY1-box-conditioned-distilled-pairs/study-report.md` covers why the study was run, the three experiments (GLIGEN pair, GLIGEN timing addendum, FLUX pair), results with paired CIs, conclusions and limits, and a closing section on why training-free guidance still matters compared with box conditioning (user-provided rationale, with trade-offs).
