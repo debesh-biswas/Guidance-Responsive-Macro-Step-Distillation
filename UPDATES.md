@@ -1,5 +1,12 @@
 # Project Updates
 
+## 2026-11-10 — E20 GAD-trained response adapter registered
+
+- **Branch:** `E20-gad-trained-response-adapter` (E20 allocated).
+- **Summary:** spec `experiments/E20-gad-trained-response-adapter/spec.md` registered before implementation. It trains the E19 layout U-Net on the GAD student's own 4,096 pairs per replicate. Primary gate: `gad_unet_own` beats `gad_box_nudge` at IoU≥0.50 (bootstrap lower bound > 0) with quality preserved.
+- **Budget:** expected about 4.2 GPU-h on L40S (3 replicates × about 1.4 h), ceiling 9 GPU-h. Not submitted; needs user approval.
+- **Next:** implement on the E19 `response_unet` code (GAD pair collection, GAD α fit, GAD-only method set), add tests, then a smoke job.
+
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
 - **Merge:** `STUDY1-box-conditioned-distilled-pairs` merged into main as 033c2a4 (`merge: STUDY1-box-conditioned-distilled-pairs box conditioning survives few-step distillation (GLIGEN, FLUX)`), no conflicts. Full suite 388/388 on the branch head before the merge; study tests OK on main after it.
