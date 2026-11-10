@@ -1,5 +1,164 @@
 # Project Updates
 
+## 2026-11-10 — STUDY1 closed: study report written; branch closed for merge
+
+- **Report:** `studies/STUDY1-box-conditioned-distilled-pairs/study-report.md` covers why the study was run, the three experiments (GLIGEN pair, GLIGEN timing addendum, FLUX pair), results with paired CIs, conclusions and limits, and a closing section on why training-free guidance still matters compared with box conditioning (user-provided rationale, with trade-offs).
+- **Conclusion:**
+  - Trained box conditioning survives few-step distillation when the box is read at a step the fast model takes (GLIGEN 90.4%→91.9% with the box at all steps; FLUX dev 70.5% → schnell 77.9%).
+  - Box information arriving mid-generation has much less effect.
+  - So the main project's guidance drop is specific to guidance.
+- **Environments:** `.venv-ia` (git-ignored, InstanceAssemble pins plus opencv-python-headless 4.10.0.84) and `peft` 0.17.1 added to `.venv-t2i`; both recorded above.
+- **Next:** merge into main and remove the study worktrees and branch.
+
+## 2026-11-10 — STUDY1 FLUX pair complete
+
+- **Job 8495002:** H200 NVL, 2026-11-07 06:17–11:28 UTC (qacct wall 18,655 s, exit 0, failed 0). 813 × 6 generated and scored, 0 invalid. Report: `final-report/flux-report.json`.
+- **IoU≥0.50 (hits/813):**
+  - dev (28 steps, box first 8 steps) 70.5% (573);
+  - schnell (4 steps, box 1 step) 77.9% (633);
+  - schnell_box_all 73.4% (597);
+  - dev_at_4 61.7% (502);
+  - schnell_box_off 14.5%; reference 17.7%.
+- **Paired, points [95% CI]:**
+  - schnell−dev +7.4 [+4.1, +10.8];
+  - dev_at_4−dev −8.7 [−11.9, −5.5];
+  - schnell_box_all−schnell −4.4 [−6.5, −2.5];
+  - schnell−box_off +63.3.
+- **Quality, KID×10³ vs reference:** dev 4.11, schnell 4.99, schnell_box_all 10.31, dev_at_4 13.14. CLIP: dev 0.313, schnell 0.317.
+- **Reading:**
+  - With FLUX, trained box conditioning does not degrade in the 4-step distilled model; schnell is slightly better than dev.
+  - Reading the box at all 4 steps slightly hurts, unlike GLIGEN+LCM.
+  - Running dev at 4 steps without distillation is worse.
+  - Together with GLIGEN: trained box inputs survive few-step distillation when read at a step the fast model actually takes.
+- **Limits:** dev and schnell are different distillations of the same base; it is unverified which model the adapter was trained on; one seed; RT-DETR at 512² after downscaling.
+
+## 2026-11-07 — STUDY1 full FLUX run submitted (job 8495002)
+
+- **Approval:** the user approved all 813 prompts ("yes submit all 813").
+- **Job 8495002:** commit 4e42f31, checkout `.worktrees/STUDY1-execution-4e42f31`, H200, 8 h limit, 8 slots × 12 GB. Estimate about 4.5 h.
+- **Output:** `results/STUDY1-box-conditioned-distilled-pairs/flux/`. Not actively monitored; when it ends, run `report.py --root .../flux`.
+
+## 2026-11-06 — STUDY1 FLUX smoke 8482781 passed
+
+- **8482781** (H200, commit 4e42f31): all 6 runs generated and scored 2/2; peak 57.8 GB, which confirms an 80 GB-class GPU is needed.
+- **Timing:** FLUX-dev 28 steps about 7.1 s per image; 4-step runs about 1.1 s.
+- **Estimate for all 813 prompts:** about 4.5 H200-hours (8 h limit).
+- **Next:** awaiting user approval to submit the full FLUX job.
+
+## 2026-11-06 — STUDY1 FLUX smoke 8482030: box-on runs OK, box-off failed; fixed
+
+- **8482030** (H200 NVL): dev and dev_at_4 generated 2/2 each (FLUX-dev 28 steps about 7.1 s per image after warm-up). The reference run failed: InstanceAssemble's transformer raises `TypeError` when `layout=None` (`transformer.py:670`).
+- **Fix:** box-off runs now pass the layout with `grounding_ratio=0`, so `layout_scale=0` from the first call. That is the release's own off-switch, the same one that ends grounding after 30%. Spec addendum B updated with a note before any full run; tests 12/12.
+- **Job script:** pinned to H200 with an 8 h limit, since the timing was measured there.
+
+## 2026-11-06 — STUDY1 FLUX smoke 8481899 failed (missing cv2); resubmitted as 8482030
+
+- **8481899** (H200 NVL): failed at import. InstanceAssemble's code needs `cv2`. No images were generated; the start, GPU and rows files are kept in `results/.../flux-smoke/`.
+- **Fix:** installed `opencv-python-headless==4.10.0.84` into `.venv-ia` (numpy stays 1.26.4). Every InstanceAssemble import (`src.flux.generate`, `src.layout`, `src.model_utils`) was verified on CPU.
+- **Resubmitted** smoke 8482030 from the same checkout, 9f4bb27 (code unchanged).
+
+## 2026-11-06 — STUDY1 FLUX pair implemented; smoke submitted
+
+- **Access:** the user's Hugging Face token was saved to `hf_cache/token` (git-ignored); permissions tightened from 644 to 600. Downloaded FLUX.1-dev @ 3de623fc and FLUX.1-schnell @ 741f7c3c (diffusers format only, 32 GB each) and InstanceAssemble @ ef39f02e (`flux/`). `layout.pth` loads with `weights_only=True`.
+- **Environment:** new `.venv-ia` (git-ignored, 5.9 GB) with InstanceAssemble's pins (diffusers 0.33.1, transformers 4.51.3, torch 2.8.0+cu126, accelerate 0.32.0, peft 0.17.1), because the frozen evaluator requires diffusers 0.35.2 / transformers 4.57.1. `.venv-t2i` is unchanged apart from the earlier peft addition.
+- **Code (three stages):**
+  - `score.py rows` writes the prompt list;
+  - `flux_generate.py` generates in `.venv-ia` and imports nothing from the project;
+  - `score.py score` scores with the frozen evaluator.
+  - Job script: `scripts/active/run_study1_flux_scc.sh` (80 GB GPU, 12 GB per slot, 6 h).
+- **Tests:** 12/12 study tests pass. Spec addendum B registered before any FLUX run.
+
+## 2026-11-06 — STUDY1 addendum A (box timing) complete
+
+- **Job 8479202:** completed on L40S scc-509, 18:18–19:22 UTC, 5 × 813 images, 0 invalid. The registered call windows were verified per image (e.g. slow_mid calls 15–29, the PixArt window 17–25, fast_mid {1}). The report is regenerated in `final-report/gligen-report.json`.
+- **IoU≥0.50, box active at …:**
+  - Slow: early 0–14: 90.4%; mid 15–29: 46.4%; late 30–50: 14.5%; PixArt window 674–494 (calls 17–25): 35.8%; never: 11.9%.
+  - Fast: all 4 steps: 91.9%; step 1 only (default): 68.8%; step 2 only: 49.6%; steps 3–4: 19.7%; never: 11.6%.
+- **Paired differences, points [95% CI]:**
+  - slow_mid−slow −44.0 [−47.8, −40.2];
+  - slow_late−slow −75.9 [−79.0, −72.8];
+  - pixart_window−slow −54.6 [−58.2, −51.0];
+  - fast_mid−fast_box_all −42.3;
+  - fast_late−fast_box_all −72.2.
+- **Reading:**
+  - Box placement is decided early. The same model with the box read only mid-way recovers about half the effect; read late, almost none.
+  - A box arriving in the same timestep window as the main project's guidance (674–494) reaches 35.8%, vs 90.4% when read from the start.
+  - Quality is unchanged (KID within noise).
+- **Limits:** one model family (GLIGEN-1.4), one seed, the RT-DETR detector; box conditioning, not training-free guidance.
+
+## 2026-11-06 — STUDY1 addendum A (box timing) implemented and submitted
+
+- **Spec:** addendum A registered in 8ed4bbc, before these runs. Five new runs: slow_mid, slow_late, slow_pixart_window, fast_mid, fast_late.
+- **Code:**
+  - `BoxWindow` switches GLIGEN's gated box layers per UNet call via forward pre-hooks, with `beta=1.0` so the pipeline does not switch them off itself.
+  - `window_calls` derives the call indices from each run's own timestep list:
+    - PNDM "50 steps" = 51 calls; mid = 15–29, late = 30–50, the PixArt window [494, 674] = calls 17–25;
+    - LCM 4 steps at timesteps 999/759/499/259; mid = {1}, late = {2, 3}.
+  - Every image fails unless the box was read at exactly the registered calls.
+  - The report adds the addendum contrasts.
+- **Tests:** 9/9 study tests pass on CPU.
+- **Job:** submitted from a frozen checkout of this commit. The 7 completed runs are skipped; only the 5 new runs are generated (813 prompts each).
+
+## 2026-11-05 — STUDY1 GLIGEN pair complete
+
+- **Job 8457606:** completed on L40S scc-512, 21:33:51–22:39:29 UTC, peak 4.27 GB, 813/813 × 7 runs, 0 invalid. Report: `studies/STUDY1-box-conditioned-distilled-pairs/final-report/gligen-report.json`.
+- **IoU≥0.50 (hits/813):**
+  - slow 90.4% (735);
+  - fast (LCM-LoRA, 4 steps, box read 1 step) 68.8% (559);
+  - fast_box_all (box read all 4 steps) 91.9% (747);
+  - slow_at_4 53.1% (432);
+  - fast_box_off 11.6%, slow_box_off 11.9%, reference 10.6%.
+- **Paired bootstrap, points [95% CI]:**
+  - fast−slow −21.6 [−24.8, −18.6];
+  - fast_box_all−fast +23.1 [+20.2, +26.3];
+  - slow_at_4−slow −37.3 [−40.8, −33.7];
+  - fast−box_off +57.2;
+  - slow−box_off +78.5.
+- **Quality:**
+  - KID×10³ vs reference: slow 0.17, fast 2.25, fast_box_all 2.44, slow_at_4 24.21;
+  - CLIP: slow 0.307, fast 0.298, fast_box_all 0.292.
+- **Reading:**
+  - Trained box conditioning survives LCM distillation when the box is read at every student step.
+  - The default drop comes from GLIGEN's schedule (first 30% of steps, i.e. 1 of 4).
+  - Using the slow model at 4 steps without distillation is far worse.
+- **Limits:** one pair (LCM-LoRA, not a full distillation like TDM); one noise seed; RT-DETR detector; fast_box_all changes a sampling setting (no retraining).
+- **Next:** the FLUX InstanceAssemble pair, pending user FLUX.1-dev access.
+
+## 2026-11-05 — STUDY1 GLIGEN smoke passed; full run submitted
+
+- **Smoke 8457441** (L40S, commit 700d5e8, 2 prompts × 7 runs): completed. PNDM default scheduler; LoRA 278 layers / 556 tensors; peak 4.27 GB; about 1.1 s per image at 50 steps and about 0.16 s at 4 steps. All 14 images were scored (descriptive only; 2 prompts).
+- **Full run:** submitted from `.worktrees/STUDY1-execution-700d5e8` (813 prompts × 7 runs, L40S, 4 h limit; estimate about 1.3 h). Output: `results/STUDY1-box-conditioned-distilled-pairs/gligen/`. When it completes, run `report.py`.
+
+## 2026-11-05 — STUDY1 smoke 8457205 failed at LoRA loading; fixed
+
+- **Smoke job 8457205** (L40S scc-502): failed while loading. diffusers' `StableDiffusionGLIGENPipeline` has no `load_lora_weights`. Loading also sat outside the job's error handling, so `run-8457205.json` still reads `running` (kept as is). No images were generated.
+- **Fix:**
+  - The LCM-LoRA is now attached directly to the GLIGEN UNet (`StableDiffusionPipeline.lora_state_dict` + `load_lora_into_unet`) and switched with `unet.enable_adapters()`/`disable_adapters()`.
+  - Loading is now inside the error handling.
+  - Verified on CPU: 556 LoRA tensors attach to 278 UNet layers, and toggling changes the output.
+- **Dependency:** `peft==0.17.1` installed into `.venv-t2i` with `--no-deps`, because diffusers requires it for LoRA loading. `pip freeze` before and after differs only by this line.
+- **Next:** resubmit the smoke job.
+
+## 2026-11-05 — STUDY1 box-conditioned distilled pairs registered
+
+- **Unit/branch:** STUDY1-box-conditioned-distilled-pairs. The `STUDY` prefix is new, added at the user's request because this is a study, not an experiment of the main method, which is on hold.
+- **Literature study:**
+  - `studies/STUDY1-box-conditioned-distilled-pairs/literature-report.md` plus `research-notes/`.
+  - No published work measures box grounding before vs after few-step distillation.
+  - The only officially shared-weight pair is InstanceAssemble on FLUX.1-dev (28 steps) vs FLUX.1-schnell (4 steps).
+  - U-Net box models (GLIGEN, InstanceDiffusion, MIGC, GLIGEN-XL) can be paired with LCM/Hyper LoRAs, untested by anyone.
+- **Spec:** `studies/STUDY1-box-conditioned-distilled-pairs/spec.md`, registered before any run.
+  - Pairs: GLIGEN-1.4 ± LCM-LoRA first; InstanceAssemble dev vs schnell after the user obtains FLUX.1-dev access.
+  - 7 runs per pair.
+  - 813 never-used COCO val prompts; the confirmation set is excluded.
+  - The frozen RT-DETR/CLIP/Inception evaluator; inference only.
+- **Assets:** GLIGEN-1.4 @ d2820dc1 (fp16 .bin, safety checker not downloaded) and LCM-LoRA-SD1.5 @ cf2fced5 in `hf_cache`. InstanceAssemble code cloned at 39f98cd into the ignored `third_party/`.
+- **Implemented:**
+  - `src/guidance_benchmark/studies/box_conditioned/{data,gligen,report}.py`, `scripts/active/run_study1_gligen_scc.sh` (L40S, 4 h, `STUDY1_LIMIT` sets smoke mode), `tests/studies/test_box_conditioned.py`.
+  - 7/7 CPU tests pass, including the real COCO split (1,901 eligible → 813 study rows; no overlap with the confirmation, training or development rows).
+  - An inline CPU check of LCM-LoRA loading onto the GLIGEN UNet was interrupted, so the GPU smoke job verifies it instead (the code fails if the LoRA attaches to zero layers).
+- **Next:** GPU smoke job (2 rows × 7 runs), then the full job.
+
 ## 2026-11-05 — merge E17 into main; branch cleanup to main only
 
 - **Merge:** E17-student-response-geometry merged into main after its verification 8434292 passed (354/354 at ba27203). The only conflicts were in UPDATES.md and JOB_LOG.md, where both sides added top entries. Both were kept: main's E18/E19/DOC8 entries first, then E17's. The outcome stays inconclusive.
