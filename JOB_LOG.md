@@ -4,6 +4,23 @@ Record every formal SCC job here. Add the submission details when the job is
 queued and fill in the end time, actual runtime, execution host, GPU model, exit
 status, and report paths after it leaves the scheduler.
 
+## E20 GAD-trained response adapter (branch E20-gad-trained-response-adapter)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8547553|Replicate 0 pilot (seed 9601): 4,160 GAD pairs, GAD U-Net, 6 GAD methods; commit 65f2131, checkout .worktrees/E20-execution-65f2131|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|ran 178 s|NVIDIA L40S / **failed**: UnboundLocalError (run flag shadowed); no outputs; moved to replicate-0-failed-8547553|
+|8547709|Replicate 0 pilot resubmitted from fixed commit 36367fb, checkout .worktrees/E20-execution-36367fb|2026-11-10|same as 8547553|ran 4235 s|NVIDIA L40S / replicate_completed|
+|8551459|Replicate 1; same commit/checkout as 8547709|2026-11-10|same|ran 3938 s|NVIDIA L40S / replicate_completed|
+|8551461|Replicate 2; same commit/checkout as 8547709|2026-11-10|same|ran 4042 s|NVIDIA L40S / replicate_completed|
+
+## E21 teacher-free response inputs (branch E21-teacher-free-response-inputs)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8547689|Replicate 0 pilot (seed 9601): student inputs for 4,160 E19 pairs, 3 U-Nets, 4 live methods; commit f898230, checkout .worktrees/E21-execution-f898230|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|ran 1409 s|NVIDIA L40S / replicate_completed|
+|8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
+|8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
+
 ## E22 fresh prompts and student optimization (branch E22-fresh-prompts-and-student-optimization)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

@@ -25,13 +25,15 @@ from guidance_benchmark.pixart.student_response.formal import load
 from guidance_benchmark.pixart.student_response.formal_run import admit, now, student_state
 
 BASE = Path("results/E19-layout-aware-response-adapter")
+BASE20 = Path("results/E20-gad-trained-response-adapter")
+BASE21 = Path("results/E21-teacher-free-response-inputs")
 BASE22 = Path("results/E22-fresh-prompts-and-student-optimization")
 _STOP = False
 EXTENSION_WALLTIME = 3600
 
 
 def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
-    path = (Path("experiments/E22-fresh-prompts-and-student-optimization") if unit == "e22" else core.UNIT) / "approval.json"
+    path = ({"e20": Path("experiments/E20-gad-trained-response-adapter"), "e21": Path("experiments/E21-teacher-free-response-inputs"), "e22": Path("experiments/E22-fresh-prompts-and-student-optimization")}.get(unit, core.UNIT)) / "approval.json"
     if not path.exists():
         raise PermissionError(f"explicit user approval of the exact {unit.upper()} resources required")
     plan = load(path)
@@ -53,6 +55,10 @@ def source_hashes() -> dict[str, str]:
         Path("scripts/active/run_e19_scc.sh"),
         Path("scripts/active/run_e19_extension_scc.sh"),
         core.UNIT / "addendum-gad-grid.md",
+        Path("experiments/E20-gad-trained-response-adapter/spec.md"),
+        Path("scripts/active/run_e20_scc.sh"),
+        Path("experiments/E21-teacher-free-response-inputs/spec.md"),
+        Path("scripts/active/run_e21_scc.sh"),
         Path("experiments/E22-fresh-prompts-and-student-optimization/spec.md"),
         Path("experiments/E22-fresh-prompts-and-student-optimization/config.json"),
         Path("scripts/active/run_e22_scc.sh"),
@@ -61,8 +67,8 @@ def source_hashes() -> dict[str, str]:
     return {str(p): digest(p) for p in sorted(paths)}
 
 
-def run(index: int, expected_commit: str, extension: bool = False, e22: str = "") -> None:
-    """Primary E19 replicate, (extension=True) the TDM/GAD grid addendum, or E22 (e22="tune"/"fresh")."""
+def run(index: int, expected_commit: str, extension: bool = False, e20: bool = False, free: bool = False, e22: str = "") -> None:
+    """Primary E19 replicate, (extension=True) the TDM/GAD grid addendum, (e20=True) E20, (free=True) E21, or E22 (e22="tune"/"fresh")."""
     import numpy as np
     import torch
     from guidance_benchmark.pixart.layout.assets import cache_path, preflight
@@ -72,7 +78,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
     from guidance_benchmark.pixart.student_response.run import metadata_environment
 
     cfg = core.config()
-    plan = check_approval(index, cfg, "e22" if e22 else "e19")
+    plan = check_approval(index, cfg, "e20" if e20 else "e21" if free else "e22" if e22 else "e19")
     if e22 and e22 not in plan.get("modes", []):
         raise PermissionError(f"E22 approval does not cover mode {e22!r}")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
@@ -88,7 +94,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
     if e22:
         root = BASE22 / ("tuning" if e22 == "tune" else f"replicate-{index}")
     else:
-        root = BASE / (f"extension-{index}" if extension else f"replicate-{index}")
+        root = BASE20 / f"replicate-{index}" if e20 else BASE21 / f"replicate-{index}" if free else BASE / (f"extension-{index}" if extension else f"replicate-{index}")
     root.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     with (root / "writer.lock").open("a") as lease:
@@ -104,7 +110,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
             host=platform.node(),
             environment=env,
             walltime_seconds_requested=EXTENSION_WALLTIME if extension else cfg["walltime_seconds"],
-            mode=f"e22-{e22}" if e22 else "extension" if extension else "primary",
+            mode="e20" if e20 else "e21" if free else f"e22-{e22}" if e22 else "extension" if extension else "primary",
         )
         _atomic_json(meta, root / "run.json")
 
@@ -123,7 +129,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
                 raise ValueError("E19 requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_capacity_check"] = validate_gpu_capacity(torch.cuda.get_device_properties(0).total_memory)
-            if extension or e22:
+            if extension or e20 or free or e22:
                 # Paired contrasts with the primary run need identical FP16 kernels.
                 primary_gpu = load(BASE / f"replicate-{index}" / "run.json").get("gpu")
                 if meta["gpu"] != primary_gpu:
@@ -151,7 +157,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
             ):
                 raise ValueError("frozen students/teacher differ from the E14 replicate")
             e19_root = BASE / f"replicate-{index}"
-            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension or e22 else None
+            e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension or e20 or free or e22 else None
             if e22:
                 from guidance_benchmark.pixart.response_unet import fresh
                 from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
@@ -168,7 +174,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
                         raise ValueError("E22 tuning runs on replicate 0 only")
                     methods22 = fresh.tuning_methods(cfg22)
             fingerprint = dict(
-                unit=f"E22-{e22}" if e22 else "E19-extension" if extension else "E19",
+                unit="E20" if e20 else "E21" if free else f"E22-{e22}" if e22 else "E19-extension" if extension else "E19",
                 e22_config=cfg22 if e22 else None,
                 e22_methods=list(methods22) if e22 else None,
                 e19_fingerprint=e19_fingerprint,
@@ -185,10 +191,11 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
             _atomic_json(dict(fingerprint=fingerprint), root / "resolved.json")
             from guidance_benchmark.pixart.response_unet.backend import LayoutBackend
             from guidance_benchmark.pixart.response_unet.fresh import FreshBackend
+            from guidance_benchmark.pixart.response_unet.teacher_free import StudentInputs
 
             setup = time.perf_counter()
             rows = source["rows"]
-            backend = (FreshBackend if e22 else LayoutBackend)(
+            backend = (FreshBackend if e22 else StudentInputs if free else LayoutBackend)(
                 checked["models"]["teacher"], rows["train"] + rows["development"] + (fresh_rows if e22 else []), tdm["models"]["unet"], gad["models"]["unet"]
             )
             del tdm, gad
@@ -203,6 +210,22 @@ def run(index: int, expected_commit: str, extension: bool = False, e22: str = ""
                     root, cfg22, index, fresh_rows if e22 == "fresh" else rows["development"], methods22, fingerprint, backend,
                     evaluator.evaluate, partial(clip_condition, evaluator), stop, rep["development_noise_seed"],
                     None if e22 == "fresh" else source["teacher"], source["alpha"], model, e19_report["statistics"], "cuda",
+                )
+            elif e20:
+                from guidance_benchmark.pixart.response_unet import gad_trained
+
+                e19x_root = BASE / f"extension-{index}"
+                result = gad_trained.execute(
+                    root, cfg, index, rows, fingerprint, backend, evaluator.evaluate, partial(clip_condition, evaluator),
+                    "cuda", stop, e19_root, e19_fingerprint, e19x_root, load(e19x_root / "resolved.json")["fingerprint"],
+                    source["teacher"],
+                )
+            elif free:
+                from guidance_benchmark.pixart.response_unet import teacher_free
+
+                result = teacher_free.execute(
+                    root, cfg, index, rows, fingerprint, backend, evaluator.evaluate, partial(clip_condition, evaluator),
+                    "cuda", stop, e19_root, e19_fingerprint, source["teacher"],
                 )
             elif extension:
                 from guidance_benchmark.pixart.response_unet.extension import execute_extension
@@ -260,6 +283,48 @@ def aggregate(output: Path) -> dict[str, Any]:
         except (OSError, ValueError, KeyError) as exc:
             missing.append(dict(replicate=rep["index"], error=str(exc)))
     result = core.decide(reports, cfg)
+    result.update(missing=missing, replicates_reported=len(reports))
+    _atomic_json(result, output)
+    return result
+
+
+def aggregate20(output: Path) -> dict[str, Any]:
+    """CPU-only: apply the registered E20 rule to the frozen E20 replicate reports."""
+    from guidance_benchmark.pixart.response_unet import gad_trained
+
+    cfg = core.config()
+    reports, missing = [], []
+    for rep in cfg["replicates"]:
+        root = BASE20 / f"replicate-{rep['index']}"
+        try:
+            value = Store(root, load(root / "resolved.json")["fingerprint"]).frozen("replicate-report")
+            if value is None:
+                raise ValueError("no frozen report")
+            reports.append(value)
+        except (OSError, ValueError, KeyError) as exc:
+            missing.append(dict(replicate=rep["index"], error=str(exc)))
+    result = gad_trained.decide(reports, cfg)
+    result.update(missing=missing, replicates_reported=len(reports))
+    _atomic_json(result, output)
+    return result
+
+
+def aggregate21(output: Path) -> dict[str, Any]:
+    """CPU-only: apply the registered E21 rule to the frozen E21 replicate reports."""
+    from guidance_benchmark.pixart.response_unet import teacher_free
+
+    cfg = core.config()
+    reports, missing = [], []
+    for rep in cfg["replicates"]:
+        root = BASE21 / f"replicate-{rep['index']}"
+        try:
+            value = Store(root, load(root / "resolved.json")["fingerprint"]).frozen("replicate-report")
+            if value is None:
+                raise ValueError("no frozen report")
+            reports.append(value)
+        except (OSError, ValueError, KeyError) as exc:
+            missing.append(dict(replicate=rep["index"], error=str(exc)))
+    result = teacher_free.decide(reports, cfg)
     result.update(missing=missing, replicates_reported=len(reports))
     _atomic_json(result, output)
     return result
@@ -324,6 +389,16 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     r.add_argument("--expected-commit", required=True)
+    e = sub.add_parser("e20")
+    e.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    e.add_argument("--expected-commit", required=True)
+    d = sub.add_parser("e20-aggregate")
+    d.add_argument("--output", type=Path, default=BASE20 / "report.json")
+    f = sub.add_parser("e21")
+    f.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    f.add_argument("--expected-commit", required=True)
+    h = sub.add_parser("e21-aggregate")
+    h.add_argument("--output", type=Path, default=BASE21 / "report.json")
     t22 = sub.add_parser("e22-tune")
     t22.add_argument("--replicate", type=int, default=0, choices=(0,))
     t22.add_argument("--expected-commit", required=True)
@@ -343,6 +418,14 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "run":
         run(args.replicate, args.expected_commit)
+    elif args.command == "e20":
+        run(args.replicate, args.expected_commit, e20=True)
+    elif args.command == "e20-aggregate":
+        aggregate20(args.output)
+    elif args.command == "e21":
+        run(args.replicate, args.expected_commit, free=True)
+    elif args.command == "e21-aggregate":
+        aggregate21(args.output)
     elif args.command == "e22-tune":
         run(0, args.expected_commit, e22="tune")
     elif args.command == "e22":
