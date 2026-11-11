@@ -13,6 +13,7 @@
     - `fresh_methods` adds `tdm_best4`, `gad_m1_<frozen config>` and `gad_plain`;
     - `decide` reports `amendment_b` bootstraps.
 - **Verification:** `tests/pixart/test_fresh.py` 12 tests (new: best-of keeps the lowest energy with earlier-on-tie and 16 forwards; GAD M1 routes to the GAD model). Full offline suite 409/409 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 233 s).
+- **Approval (2026-11-11):** user: "approved and submit all jobs"; `approval.json` now covers `fresh` for replicates 0–2.
 - **Next:** on user approval, set `approval.json` modes to include `fresh`, then submit fresh replicate 0 (`E22_COMMAND=e22`) from a frozen worktree at the commit, then replicates 1–2.
 
 ## 2026-11-11 — E22 tuning complete; selection frozen

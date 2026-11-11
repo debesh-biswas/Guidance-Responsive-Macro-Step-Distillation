@@ -25,7 +25,7 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8563201|Tuning on the 64 dev prompts, replicate 0 (30 methods: M2/M3/M1 grids + references); commit 556b040, checkout .worktrees/E22-execution-556b040|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8563201|Tuning on the 64 dev prompts, replicate 0 (30 methods: M2/M3/M1 grids + references); commit 556b040, checkout .worktrees/E22-execution-556b040|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-10T21:08:09Z / 21:35:41Z|L40S / 1652 s app; replicate_completed|
 
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 
