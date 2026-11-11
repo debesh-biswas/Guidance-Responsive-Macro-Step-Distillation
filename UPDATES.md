@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-11 — E22 tuning complete; selection frozen
+
+- **Job:** 8563201 (`e22-tune`, replicate 0, 64 dev prompts), `replicate_completed` on L40S in 1652 s, exit 0. Report: `results/E22-fresh-prompts-and-student-optimization/tuning/replicate-report.json`.
+- **Selection (registered rule, `e22-select`, CPU):** `experiments/E22-fresh-prompts-and-student-optimization/tuning-selection.json`. IoU≥0.50 on the dev prompts:
+  - M1 `tdm_m1_s899-674-449_n2_e060` 65.6 (0.47 s/img);
+  - M3 net `tdm_m3_net_s010_k5` 54.7 (0.83 s/img);
+  - M3 zero `tdm_m3_zero_s010_k5` 25.0;
+  - M2 `tdm_m2_lr020_k10` 23.4 (2.4 s/img).
+  - References in the same run: tdm_plain 20.3, tdm_scalar 39.1, tdm_unet 42.2. All selected configurations pass the quality limits.
+- **Caveat:** these are tuning numbers. Each is the best of up to 18 configurations on the same 64 seen prompts with one noise seed, so they are optimistically biased. Only the fresh-prompt runs count.
+- **Next:** user approval of the fresh-set jobs (3 replicates × 256 fresh prompts; estimated 4.6 GPU-h, ceiling 9), then `E22_COMMAND=e22`, replicate 0 first.
+
 ## 2026-11-11 — Merge E20 and E21 into main
 
 - **Status:** E20 (`E20-gad-trained-response-adapter`, final 4f4fbdd) and E21 (`E21-teacher-free-response-inputs`, final f5be9c9) are merged into `main` with `--no-ff`. Both are complete and negative (see their entries below).
