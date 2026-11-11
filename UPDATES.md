@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-11 — E22 fresh-prompt replicates 0–2 submitted
+
+- **Jobs:** 8576561 (replicate 0), 8576562 (replicate 1) and 8576563 (replicate 2), all `E22_COMMAND=e22` from the frozen checkout `.worktrees/E22-execution-afa6a26` (commit afa6a26). Each is 1 L40S, 8 slots, 3 h, with mail on begin/end/abort.
+- **Deviation from the spec order:** the spec ran replicate 0 first. The user asked for all three at once ("approved and submit all jobs").
+- **Next:** when all three finish, run `e22-aggregate` (CPU) and report the primary result (tdm_unet − tdm_scalar), M1 vs best-of-4, M1 vs tdm_unet, GAD M1 vs gad_plain, and the warm start.
+
 ## 2026-11-11 — E22 Amendment B: matched-cost control and GAD M1
 
 - **Status:** implemented and tested; no job submitted. Fresh-set approval is still pending (`approval.json` covers `tune` only).
