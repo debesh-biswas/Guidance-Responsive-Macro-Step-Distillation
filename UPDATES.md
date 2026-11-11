@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-11-11 — E23 implemented (Amendment A) and approved
+
+- **Amendment A (spec, before any run):**
+  - DSG's closed form (Eqs. 13–15) needs a stochastic noise term. The faithful adaptation `b_dsg_g{0.1,0.2,0.4}` uses the student's deterministic re-noise term as d_sample. `b_sphere` stays as registered and is reported as "norm projection".
+  - E23 runs as 3 jobs (one per replicate).
+  - GAD scope: b_none_e120, M1 and plain.
+- **Code:**
+  - `response_unet/wall.py`:
+    - names/parse; `lowpass`, `constrained_update`, `dsg_renoise`;
+    - `WallBackend` (B schedule, DSG, oracle with the unguided teacher `advance` over 899→494 then student 449/224);
+    - `execute`, `decide` (B wall gate and selection, A oracle gate, GAD contrasts).
+  - `run.py`: `e23` and `e23-aggregate`.
+  - `scripts/active/run_e23_scc.sh`.
+  - `experiments/E23-.../config.json`.
+- **Verification:** `tests/pixart/test_wall.py` (9 tests: naming, nudge arithmetic, norm preservation, low-pass, DSG g_r=0 equals the plain step and keeps the radius, oracle teacher windows and counts, GAD routing, decision gates). Full offline suite 418/418 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 200 s). The GPU paths (teacher `advance` from a nudged student state, the DSG step) are untested on GPU; replicate jobs are the first run.
+- **Approval:** user: "implement it and submit the job". `approval.json` covers replicates 0–2, 1 L40S each, 3 h, ceiling 3 GPU-h.
+
 ## 2026-11-11 — E22 merged into main; E23 quality wall and repair oracle registered
 
 - **Merge:** `E22-fresh-prompts-and-student-optimization` merged into `main` as 5b396e9 (`--no-ff`, no conflicts). The tree equals the E22 tip, last verified there at 409/409.
