@@ -2,6 +2,8 @@
 
 M1 repeated student nudges, M2 noise optimization (ReNO-style, norm-projected
 Adam), M3 refinement of the 449 correction from the E19 U-Net or from zero.
+Amendment B adds a matched-cost control (best of N plain student samples by
+student box energy) and M1 on the GAD student with the frozen TDM configuration.
 All box energies use the student's own cross-attention; the detector is never
 used for gradients or tuning. Teacher and students are never trained.
 """
@@ -27,6 +29,7 @@ from guidance_benchmark.pixart.student_response import formal
 UNIT = Path("experiments/E22-fresh-prompts-and-student-optimization")
 TIMES = (899, 674, 449, 224)
 REFERENCE = ("tdm_plain", "tdm_scalar", "tdm_unet")
+GAD_REFERENCE = ("gad_plain",)
 
 
 def _sync() -> None:
@@ -40,8 +43,19 @@ def config() -> dict[str, Any]:
 
 # ---------- method names (pure) ----------
 
-def m1_name(steps: list[int], n: int, eta: float) -> str:
-    return f"tdm_m1_s{'-'.join(map(str, steps))}_n{n}_e{round(eta * 1000):03d}"
+def m1_name(steps: list[int], n: int, eta: float, student: str = "tdm") -> str:
+    return f"{student}_m1_s{'-'.join(map(str, steps))}_n{n}_e{round(eta * 1000):03d}"
+
+
+def best_name(n: int) -> str:
+    return f"tdm_best{n}"
+
+
+def best_seed(seed: int, j: int) -> int:
+    """Noise seed of best-of-N sample j; sample 0 is the row's paired noise."""
+    if j == 0:
+        return seed
+    return int.from_bytes(hashlib.sha256(f"E22|best_of|{seed}|{j}".encode()).digest()[:8], "big") % 2**63
 
 
 def m2_name(lr: float, k: int) -> str:
@@ -53,13 +67,15 @@ def m3_name(start: str, step: float, k: int) -> str:
 
 
 def parse(method: str) -> dict[str, Any]:
-    if m := re.fullmatch(r"tdm_m1_s([\d-]+)_n(\d+)_e(\d+)", method):
-        return dict(family="m1", steps=[int(t) for t in m[1].split("-")], n=int(m[2]), eta=int(m[3]) / 1000)
+    if m := re.fullmatch(r"(tdm|gad)_m1_s([\d-]+)_n(\d+)_e(\d+)", method):
+        return dict(family="m1", student=m[1], steps=[int(t) for t in m[2].split("-")], n=int(m[3]), eta=int(m[4]) / 1000)
+    if m := re.fullmatch(r"tdm_best(\d+)", method):
+        return dict(family="best", n=int(m[1]))
     if m := re.fullmatch(r"tdm_m2_lr(\d+)_k(\d+)", method):
         return dict(family="m2", lr=int(m[1]) / 1000, k=int(m[2]))
     if m := re.fullmatch(r"tdm_m3_(net|zero)_s(\d+)_k(\d+)", method):
         return dict(family="m3", start=m[1], step=int(m[2]) / 100, k=int(m[3]))
-    if method in REFERENCE:
+    if method in REFERENCE + GAD_REFERENCE:
         return dict(family="reference")
     raise ValueError("unregistered E22 method: " + method)
 
@@ -85,6 +101,10 @@ def fresh_methods(cfg: dict[str, Any], selection: dict[str, Any]) -> tuple[str, 
         *[m3_name("zero", selection["m3_zero"]["step"], k) for k in ks],
         m1_name(m1["steps"], m1["n"], m1["eta"]),
         *REFERENCE,
+        # Amendment B (after the tuning selection was frozen; no tuning):
+        best_name(cfg["best_of_n"]),
+        m1_name(m1["steps"], m1["n"], m1["eta"], "gad"),
+        *GAD_REFERENCE,
     )
 
 
@@ -102,13 +122,14 @@ class FreshBackend(LayoutBackend):
     def noise(self, seed: int) -> torch.Tensor:
         return torch.randn((1, 4, 64, 64), device="cuda", dtype=torch.float16, generator=torch.Generator(device="cuda").manual_seed(seed))
 
-    def forward(self, row: dict[str, Any], x: torch.Tensor, t: int, with_energy: bool) -> tuple[torch.Tensor, torch.Tensor | None]:
-        """One student forward; with_energy also returns the student box energy from the same pass."""
+    def forward(self, row: dict[str, Any], x: torch.Tensor, t: int, with_energy: bool, model: Any = None) -> tuple[torch.Tensor, torch.Tensor | None]:
+        """One student forward (TDM unless `model`); with_energy also returns that student's box energy from the same pass."""
+        model = self.student if model is None else model
         if not with_energy:
-            return self.predict_with(self.student, row, x, t), None
+            return self.predict_with(model, row, x, t), None
         text = self.text[row["prompt"], row["category"]]
-        with Capture(self.student, text["tokens"], text["mask"].cuda()) as captured:
-            eps = self.predict_with(self.student, row, x, t)
+        with Capture(model, text["tokens"], text["mask"].cuda()) as captured:
+            eps = self.predict_with(model, row, x, t)
             value = energy(captured.mass(), box_mask(row["box_xyxy_512"], device="cuda"))
         return eps, value
 
@@ -129,17 +150,35 @@ class FreshBackend(LayoutBackend):
         return ((image[0].float().clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).cpu().numpy()
 
     def m1(self, row: dict[str, Any], x: torch.Tensor, p: dict[str, Any]) -> tuple[torch.Tensor, dict[str, int]]:
+        model = self.gad if p.get("student") == "gad" else self.student
         count = dict(student_forwards=0, student_backwards=0)
         for t in TIMES:
             if t in p["steps"]:
                 for _ in range(p["n"]):
-                    x, _ = nudge(x, lambda v: self.forward(row, v, t, True)[1], p["eta"])
+                    x, _ = nudge(x, lambda v: self.forward(row, v, t, True, model)[1], p["eta"])
                     count["student_forwards"] += 1
                     count["student_backwards"] += 1
             with torch.no_grad():
-                x = self.step(x, self.forward(row, x, t, False)[0], t)
+                x = self.step(x, self.forward(row, x, t, False, model)[0], t)
             count["student_forwards"] += 1
         return x, count
+
+    def best_of(self, row: dict[str, Any], seed: int, n: int) -> tuple[torch.Tensor, dict[str, Any]]:
+        """Matched-cost control: n plain TDM samples, keep the lowest box energy summed over the 4 student passes."""
+        best, energies = None, []
+        for j in range(n):
+            x, total = self.noise(best_seed(seed, j)), 0.0
+            with torch.no_grad():
+                for t in TIMES:
+                    eps, e = self.forward(row, x, t, True)
+                    total += float(e)
+                    x = self.step(x, eps, t)
+            if not np.isfinite(total):
+                raise AlgorithmFailure("nonfinite_student_energy")
+            energies.append(total)
+            if best is None or total < min(energies[:-1]):
+                best = x
+        return best, dict(student_forwards=4 * n, student_backwards=0, chosen=int(np.argmin(energies)), energies=energies)
 
     def optimize(self, row: dict[str, Any], seed: int, p: dict[str, Any], kmax: int, ks: list[int], start: float, predictor: Any, response_rms: float) -> dict[int, tuple[np.ndarray, dict[str, Any]]]:
         """M2 / M3 from one run; snapshot k is the image after k updates (timed cumulatively)."""
@@ -210,10 +249,10 @@ class FreshBackend(LayoutBackend):
         noise_hash = hashlib.sha256(self.noise(seed).cpu().numpy().tobytes()).hexdigest()
         if p["family"] == "reference":
             pixels, meta, _ = self.run_method(row, seed, method, correct, {})
-        elif p["family"] == "m1":
+        elif p["family"] in ("m1", "best"):
             _sync()
             start = time.perf_counter()
-            final, count = self.m1(row, self.noise(seed), p)
+            final, count = self.m1(row, self.noise(seed), p) if p["family"] == "m1" else self.best_of(row, seed, p["n"])
             pixels = self.decode(final)
             _sync()
             meta = dict(count, end_to_end_seconds=time.perf_counter() - start)
@@ -312,7 +351,11 @@ def decide(reports: list[dict[str, Any]], cfg: dict[str, Any], methods: tuple[st
             warm[f"k{p['k']}"] = boot(m, m.replace("_net_", "_zero_"))
     return dict(
         outcome="confirmed" if all(gates.values()) else "not_confirmed", gates=gates, primary=primary,
-        unet_vs={m: boot("tdm_unet", m) for m in methods if parse(m)["family"] in ("m1", "m2", "m3")},
+        unet_vs={m: boot("tdm_unet", m) for m in methods if parse(m)["family"] in ("m1", "m2", "m3", "best") and m.startswith("tdm_")},
+        amendment_b={
+            **{f"{m}_vs_{b}": boot(m, b) for m in methods if parse(m)["family"] == "m1" and m.startswith("tdm_") for b in methods if parse(b)["family"] == "best"},
+            **{f"{m}_vs_gad_plain": boot(m, "gad_plain") for m in methods if parse(m)["family"] == "m1" and m.startswith("gad_") and "gad_plain" in methods},
+        },
         warm_start=warm, summary=summary,
         pareto=sorted(((summary[m]["generation_seconds_mean"] or {}).get("mean"), summary[m]["pooled_iou_050"], m) for m in methods),
         scope="fresh prompts (256 STUDY1-pool rows); bootstrap resamples prompts; seeds shown as mean±std",

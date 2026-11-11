@@ -18,5 +18,6 @@
   "bootstrap_seed": 19,
   "walltime_seconds": 10800,
   "soft_stop_seconds": 10200,
-  "maximum_gpu_hours_total": 9.0
+  "maximum_gpu_hours_total": 9.0,
+  "best_of_n": 4
 }

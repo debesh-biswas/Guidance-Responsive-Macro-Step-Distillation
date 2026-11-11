@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-11 — E22 Amendment B: matched-cost control and GAD M1
+
+- **Status:** implemented and tested; no job submitted. Fresh-set approval is still pending (`approval.json` covers `tune` only).
+- **Why:** a review of the tuning results (M1 65.6 vs tdm_unet 42.2 on the dev prompts) found that E22 lacked a matched-cost control and a second student. Both additions were registered after the selection was frozen (a43fb5b) and need no tuning.
+- **Changes:**
+  - `spec.md`: new Amendment B section.
+  - `config.json`: `best_of_n: 4`.
+  - `fresh.py`:
+    - `best_name`/`best_seed`, `FreshBackend.best_of` (4 plain samples; keeps the lowest student box energy summed over the 4 passes);
+    - `m1_name(..., student)` and the `(tdm|gad)_m1` parse; `forward`/`m1` take the student model;
+    - `fresh_methods` adds `tdm_best4`, `gad_m1_<frozen config>` and `gad_plain`;
+    - `decide` reports `amendment_b` bootstraps.
+- **Verification:** `tests/pixart/test_fresh.py` 12 tests (new: best-of keeps the lowest energy with earlier-on-tie and 16 forwards; GAD M1 routes to the GAD model). Full offline suite 409/409 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 233 s).
+- **Next:** on user approval, set `approval.json` modes to include `fresh`, then submit fresh replicate 0 (`E22_COMMAND=e22`) from a frozen worktree at the commit, then replicates 1–2.
+
 ## 2026-11-11 — E22 tuning complete; selection frozen
 
 - **Job:** 8563201 (`e22-tune`, replicate 0, 64 dev prompts), `replicate_completed` on L40S in 1652 s, exit 0. Report: `results/E22-fresh-prompts-and-student-optimization/tuning/replicate-report.json`.

@@ -84,3 +84,19 @@ Pool 3 replicates × 256 fresh rows. Run a paired prompt-cluster bootstrap (10,0
 1. **Noise rule.** The fresh-row noise uses the project's existing per-row derivation, so the shared evaluation code and the teacher-pairing checks apply unchanged.
 2. **M3 step grid and scale.** It was {0.5, 1, 2} and is now {0.1, 0.25, 0.5}. The unit is now the training-set RMS of r* (E19 normalisation statistic, one constant per replicate) instead of the per-image U-Net output. This keeps the zero-start control teacher-free, because it never runs the U-Net. With K up to 10, the old grid could move c by up to 20× the U-Net's own correction. E18 showed that a single push 5× the normal size already breaks image quality.
 3. **Exact grids.** All grids are fixed in `config.json`.
+
+## Amendment B (2026-11-11, after the tuning selection was frozen at a43fb5b, before any fresh-set job)
+
+The two additions below need no tuning. Neither changes the primary question, its decision rule, or any selected configuration.
+
+1. **Matched-cost control `tdm_best4`.**
+   - Draw 4 plain TDM samples per row and keep the one with the lowest student box energy, summed over the student's 4 forward passes. This is the same energy and summation as M2's loss. No gradients are used.
+   - Sample 0 uses the row's paired noise, the same as every other method. Samples j = 1–3 use `sha256("E22|best_of|<seed>|<j>")` (first 8 bytes, mod 2^63).
+   - Cost: 16 student forwards. That is about 4× `tdm_plain` and roughly the cost of the selected M1 (0.47 s, which is 3.6× plain).
+   - Reported (not gating): selected M1 − `tdm_best4` (paired bootstrap), and `tdm_unet` − `tdm_best4`.
+2. **M1 on the GAD student `gad_m1_<frozen TDM config>`, with reference `gad_plain`.**
+   - The selected TDM M1 configuration is applied unchanged to the frozen GAD student (E12), using GAD's own cross-attention energy.
+   - Reported (not gating): `gad_m1` − `gad_plain`.
+   - Context only, not a comparison: E20's GAD dev numbers.
+3. **Resources:** about 6 extra minutes per replicate. The total estimate is about 5 GPU-h, within the 9 GPU-h ceiling.
+4. **Test-set use:** the 256 fresh rows are evaluated once per frozen method. A later method may use them only if its settings are frozen on the 64 dev prompts first. Any method that is iterated after seeing fresh results needs a separate unseen set.

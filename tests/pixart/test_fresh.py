@@ -40,10 +40,15 @@ class NamingTests(unittest.TestCase):
         for m in tune:
             self.assertFalse(m.endswith("guided"))
             fresh.parse(m)
-        self.assertEqual(fresh.parse(fresh.m1_name([899, 674], 2, 0.12)), dict(family="m1", steps=[899, 674], n=2, eta=0.12))
+        self.assertEqual(fresh.parse(fresh.m1_name([899, 674], 2, 0.12)), dict(family="m1", student="tdm", steps=[899, 674], n=2, eta=0.12))
         self.assertEqual(fresh.parse(fresh.m3_name("zero", 0.25, 5)), dict(family="m3", start="zero", step=0.25, k=5))
         with self.assertRaises(ValueError):
             fresh.parse("tdm_unknown")
+        self.assertEqual(fresh.parse(fresh.m1_name([899, 674], 2, 0.06, "gad")), dict(family="m1", student="gad", steps=[899, 674], n=2, eta=0.06))
+        self.assertEqual(fresh.parse(fresh.best_name(4)), dict(family="best", n=4))
+        self.assertEqual(fresh.parse("gad_plain"), dict(family="reference"))
+        self.assertEqual(fresh.best_seed(123, 0), 123)
+        self.assertEqual(len({fresh.best_seed(123, j) for j in range(4)}), 4)
         kmax, ks = fresh.k_plan((fresh.m2_name(0.01, 2), fresh.m2_name(0.01, 10), fresh.m3_name("net", 0.1, 5)))
         self.assertEqual(kmax, {"tdm_m2_lr010": 10, "tdm_m3_net_s010": 5})
         self.assertEqual(ks, [2, 5, 10])
@@ -71,7 +76,10 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual((chosen["m1"]["steps"], chosen["m1"]["n"], chosen["m1"]["eta"]), ([899], 2, 0.12))
         self.assertEqual(set(chosen), {"m1", "m2", "m3_net", "m3_zero"})
         selected = fresh.fresh_methods(cfg, chosen)
-        self.assertEqual(len(selected), 3 + 1 + 4 + 8)
+        self.assertEqual(len(selected), 3 + 1 + 4 + 8 + 3)
+        self.assertIn("tdm_best4", selected)
+        self.assertIn(fresh.m1_name([899], 2, 0.12, "gad"), selected)  # same frozen TDM configuration
+        self.assertIn("gad_plain", selected)
 
     def test_no_passing_config_is_flagged(self) -> None:
         cfg = cfg22()
@@ -118,6 +126,27 @@ class OptimizeTests(unittest.TestCase):
         seen = []
         out = b.optimize({}, 0, dict(family="m3", start="net", step=0.1, k=1), 1, [1], 0.0, lambda *a: seen.append(1) or np.ones((4, 64, 64), np.float32), 1.0)
         self.assertEqual((seen, b.teacher_calls, out[1][1]["teacher_forwards"]), ([1], 2, 2))
+
+
+class AmendmentBTests(unittest.TestCase):
+    def test_best_of_keeps_lowest_energy_sample(self) -> None:
+        b = object.__new__(fresh.FreshBackend)
+        energy_of = {fresh.best_seed(7, j): e for j, e in enumerate((0.9, 0.2, 0.5, 0.2))}
+        b.noise = lambda seed: torch.tensor([[energy_of[seed]]])
+        b.forward = lambda row, x, t, e, model=None: (torch.zeros_like(x), x.sum() if e else None)
+        b.step = lambda x, eps, t: x
+        final, meta = b.best_of({}, 7, 4)
+        self.assertEqual(meta["chosen"], 1)  # ties keep the earlier sample
+        self.assertAlmostEqual(float(final), 0.2, places=6)
+        self.assertEqual((meta["student_forwards"], meta["student_backwards"]), (16, 0))
+
+    def test_gad_m1_uses_gad_model(self) -> None:
+        b = object.__new__(fresh.FreshBackend)
+        b.student, b.gad, used = "TDM", "GAD", set()
+        b.forward = lambda row, x, t, e, model=None: (used.add(model), (torch.zeros_like(x), None))[1]
+        b.step = lambda x, eps, t: x
+        b.m1({}, torch.zeros(1), dict(family="m1", student="gad", steps=[], n=0, eta=0.06))
+        self.assertEqual(used, {"GAD"})
 
 
 class CacheTests(unittest.TestCase):
