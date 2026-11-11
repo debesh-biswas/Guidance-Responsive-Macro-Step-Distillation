@@ -26,9 +26,9 @@ status, and report paths after it leaves the scheduler.
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |8563201|Tuning on the 64 dev prompts, replicate 0 (30 methods: M2/M3/M1 grids + references); commit 556b040, checkout .worktrees/E22-execution-556b040|2026-11-10|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-10T21:08:09Z / 21:35:41Z|L40S / 1652 s app; replicate_completed|
-|8576561|Fresh-prompt replicate 0 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8576562|Fresh-prompt replicate 1 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8576563|Fresh-prompt replicate 2 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8576561|Fresh-prompt replicate 0 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T18:07:15Z / 19:16:22Z|L40S / 4147 s app; replicate_completed|
+|8576562|Fresh-prompt replicate 1 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T18:12:06Z / 19:21:45Z|L40S / 4180 s app; replicate_completed|
+|8576563|Fresh-prompt replicate 2 (256 STUDY1-pool rows; selected M1/M2/M3 + references + Amendment B); commit afa6a26, checkout .worktrees/E22-execution-afa6a26|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T18:52:40Z / 19:57:33Z|L40S / 3893 s app; replicate_completed|
 
 ## E19 layout-aware response adapter (branch ReAttempt, renamed E19-layout-aware-response-adapter) — all jobs completed
 

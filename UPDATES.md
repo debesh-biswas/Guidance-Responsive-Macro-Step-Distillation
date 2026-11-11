@@ -1,5 +1,29 @@
 # Project Updates
 
+## 2026-11-11 — E22 complete: E19 CONFIRMED on fresh prompts; teacher-free M1 is the strongest method
+
+- **Jobs:** 8576561, 8576562 and 8576563, all `replicate_completed` (4147/4180/3893 s, L40S). Aggregate: `results/E22-fresh-prompts-and-student-optimization/report.json`; committed copy `experiments/E22-fresh-prompts-and-student-optimization/final-report/aggregate-report.json`.
+- **Primary (registered):** tdm_unet − tdm_scalar = +4.2 points, 95% CI [+1.6, +6.8], with quality gates passed. Outcome **confirmed**.
+  - The absolute gain shrank on fresh prompts: tdm_unet 29.0 ± 2.0 vs tdm_scalar 24.9 ± 1.6, against 41.7 vs 32.3 on the dev prompts.
+- **IoU≥0.50 on 256 fresh prompts × 3 seeds (mean ± std):**
+  - teacher guided 67.3 (70.3/65.2/66.4);
+  - **tdm M1 (899/674/449 × 2, η=0.06) 60.9 ± 0.4, 0.48 s/img**;
+  - **gad M1, same config, 59.1 ± 3.9**;
+  - M3 net K=10 51.2 ± 3.4 (1.59 s);
+  - tdm_unet 29.0; tdm_scalar 24.9; M3 zero K=10 23.3; best-of-4 22.1 (0.46 s); M2 K=10 21.9 (2.47 s); tdm_plain 14.8; gad_plain 14.3.
+  - All methods pass the quality limits. M1's CLIP ratio is 0.973, KID excess 0.0032.
+- **Paired bootstraps (points, 95% CI):**
+  - M1 − best-of-4 +38.8 [+34.2, +43.5];
+  - M1 − tdm_unet +31.9 [+27.2, +36.6];
+  - gad M1 − gad_plain +44.8 [+40.2, +49.3];
+  - warm start (net − zero) +20.7 at K=1, +22.4 at K=2, +27.2 at K=5, +27.9 at K=10, all with lower bounds > 0, so by the registered criterion the network saves compute as a warm start;
+  - best-of-4 is below tdm_unet (−6.9).
+- **Interpretation:**
+  - Repeated early student nudges, teacher-free, reach about 90% of the guided teacher on unseen prompts. They hold across both students and are not explained by spending the same compute on more samples.
+  - The E19 response U-Net's advantage over scalar is real but small; as a stand-alone method it is far below M1.
+  - M1's dev number (65.6) shrank by about 5 points on fresh prompts, consistent with selection bias.
+- **Next:** E23 (registered before running): B's quality-wall sweep with DSG as the named baseline, plus A's repair-network oracle, on the dev prompts only.
+
 ## 2026-11-11 — E22 fresh-prompt replicates 0–2 submitted
 
 - **Jobs:** 8576561 (replicate 0), 8576562 (replicate 1) and 8576563 (replicate 2), all `E22_COMMAND=e22` from the frozen checkout `.worktrees/E22-execution-afa6a26` (commit afa6a26). Each is 1 L40S, 8 slots, 3 h, with mail on begin/end/abort.
