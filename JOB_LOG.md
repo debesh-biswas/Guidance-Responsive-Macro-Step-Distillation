@@ -21,6 +21,14 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E23 quality wall and repair oracle (branch E23-quality-wall-and-repair-oracle)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8580979|Dev-prompt replicate 0: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8580980|Dev-prompt replicate 1: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8580981|Dev-prompt replicate 2: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## E22 fresh prompts and student optimization (branch E22-fresh-prompts-and-student-optimization)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

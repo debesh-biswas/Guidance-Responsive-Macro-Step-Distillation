@@ -16,6 +16,8 @@
   - `experiments/E23-.../config.json`.
 - **Verification:** `tests/pixart/test_wall.py` (9 tests: naming, nudge arithmetic, norm preservation, low-pass, DSG g_r=0 equals the plain step and keeps the radius, oracle teacher windows and counts, GAD routing, decision gates). Full offline suite 418/418 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 200 s). The GPU paths (teacher `advance` from a nudged student state, the DSG step) are untested on GPU; replicate jobs are the first run.
 - **Approval:** user: "implement it and submit the job". `approval.json` covers replicates 0–2, 1 L40S each, 3 h, ceiling 3 GPU-h.
+- **Jobs:** 8580979, 8580980 and 8580981 (replicates 0–2) from `.worktrees/E23-execution-c3fc673`.
+- **Next:** when all three finish, run `e23-aggregate` (CPU) and report the B selection and the A gate.
 
 ## 2026-11-11 — E22 merged into main; E23 quality wall and repair oracle registered
 
