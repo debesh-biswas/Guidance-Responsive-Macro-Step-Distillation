@@ -25,9 +25,9 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8580979|Dev-prompt replicate 0: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8580980|Dev-prompt replicate 1: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8580981|Dev-prompt replicate 2: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8580979|Dev-prompt replicate 0: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T22:48:36Z / 23:05:48Z|L40S / 1032 s app; replicate_completed|
+|8580980|Dev-prompt replicate 1: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T22:48:36Z / 23:06:01Z|L40S / 1045 s app; replicate_completed|
+|8580981|Dev-prompt replicate 2: 13 B variants, 4 A oracle methods, references, 3 GAD methods; commit c3fc673, checkout .worktrees/E23-execution-c3fc673|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-11T22:48:51Z / 23:06:33Z|L40S / 1062 s app; replicate_completed|
 
 ## E22 fresh prompts and student optimization (branch E22-fresh-prompts-and-student-optimization)
 

@@ -1,5 +1,23 @@
 # Project Updates
 
+## 2026-11-11 — E23 complete: wall stands (B) and oracle fails (A), both NEGATIVE
+
+- **Jobs:** 8580979, 8580980 and 8580981, all `replicate_completed` (1032/1045/1062 s, L40S). Aggregate: `results/E23-quality-wall-and-repair-oracle/report.json`; committed copy `experiments/E23-quality-wall-and-repair-oracle/final-report/aggregate-report.json`.
+- **Scope:** IoU≥0.50, pooled over 64 dev prompts × 3 seeds. Reference M1 (η=0.06) scores 66.1 ± 0.9 (CLIP 0.980, KID excess 0.0057); tdm_plain scores 16.7.
+- **B: no variant breaks the wall.**
+  - Every η ≥ 0.09 variant fails quality, mostly on KID: excess 0.012–0.026 against the 0.0068 limit.
+  - The best is b_lp2_e090 at 68.8 (CLIP 0.951 passes, KID 0.0128 fails), +2.6 vs M1 [−2.6, +7.8].
+  - Unconstrained b_none_e120 reaches 70.8 but fails quality (CLIP 0.894).
+  - The DSG adaptation is weak: g_r 0.1 gives 42.2 (passes quality), 0.2 gives 54.2 (fails), 0.4 gives 11.5 (breaks images).
+- **A: the oracle fails its gate.**
+  - a_oracle_e120 scores 60.4 with CLIP 0.902, below the student alone with the same nudges (a_student_e120, 64.1). Repair gain −3.6 [−10.4, +2.6].
+  - The unguided teacher steps do not repair a strong push: quality stays broken, and some placement is lost.
+  - a_oracle_none scores 20.3.
+  - By the registered rule, the response network has no remaining role in this line.
+- **GAD:** M1 − plain = +50.0 [+40.6, +58.9]; b_none_e120 − M1 = +2.6 [−5.2, +10.4], which also fails quality.
+- **Conclusion:** M1 at η=0.06 is the result. Training-free constraints on the nudge (norm, low-pass, DSG-style) do not trade placement for quality better than simply using η=0.06. Phase 2 is not triggered.
+- **Next:** merge E23 into `main`; write up M1 (E22 fresh numbers) with E19–E23 as the account of the response-network line.
+
 ## 2026-11-11 — E23 implemented (Amendment A) and approved
 
 - **Amendment A (spec, before any run):**
