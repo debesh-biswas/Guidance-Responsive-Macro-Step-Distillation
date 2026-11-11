@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-11 — E22 merged into main; E23 quality wall and repair oracle registered
+
+- **Merge:** `E22-fresh-prompts-and-student-optimization` merged into `main` as 5b396e9 (`--no-ff`, no conflicts). The tree equals the E22 tip, last verified there at 409/409.
+- **E23 (branch `E23-quality-wall-and-repair-oracle`):** spec `experiments/E23-quality-wall-and-repair-oracle/spec.md`, registered before implementation. Dev prompts only.
+  - **B:** constrained nudges at η ∈ {0.09, 0.12}: none, DSG-style norm projection, gradient low-pass σ 2/4, and sphere + low-pass. Gate: passes both quality limits and is ≥ 5 points above M1 η=0.06, with bootstrap lower bound > 0.
+  - **A:** repair oracle, a diagnostic only. Strong student nudges, with the unguided teacher across 899→449, then the student finishes. Gate: ≥ 70 with both quality limits. Only then does E24 (fit check, then training) follow.
+  - Phase 2 (fresh rows, run once) is conditional and needs its own approval.
+- **Budget:** about 1 GPU-h (ceiling 3), 1 L40S job. Not submitted; needs user approval.
+- **Next:** implement (read DSG's method section first; record any deviation as an amendment), add tests, then ask for approval.
+
 ## 2026-11-11 — E22 complete: E19 CONFIRMED on fresh prompts; teacher-free M1 is the strongest method
 
 - **Jobs:** 8576561, 8576562 and 8576563, all `replicate_completed` (4147/4180/3893 s, L40S). Aggregate: `results/E22-fresh-prompts-and-student-optimization/report.json`; committed copy `experiments/E22-fresh-prompts-and-student-optimization/final-report/aggregate-report.json`.
