@@ -1,5 +1,63 @@
 # Project Updates
 
+## 2026-11-11 — E22 complete: E19 CONFIRMED on fresh prompts; teacher-free M1 is the strongest method
+
+- **Jobs:** 8576561, 8576562 and 8576563, all `replicate_completed` (4147/4180/3893 s, L40S). Aggregate: `results/E22-fresh-prompts-and-student-optimization/report.json`; committed copy `experiments/E22-fresh-prompts-and-student-optimization/final-report/aggregate-report.json`.
+- **Primary (registered):** tdm_unet − tdm_scalar = +4.2 points, 95% CI [+1.6, +6.8], with quality gates passed. Outcome **confirmed**.
+  - The absolute gain shrank on fresh prompts: tdm_unet 29.0 ± 2.0 vs tdm_scalar 24.9 ± 1.6, against 41.7 vs 32.3 on the dev prompts.
+- **IoU≥0.50 on 256 fresh prompts × 3 seeds (mean ± std):**
+  - teacher guided 67.3 (70.3/65.2/66.4);
+  - **tdm M1 (899/674/449 × 2, η=0.06) 60.9 ± 0.4, 0.48 s/img**;
+  - **gad M1, same config, 59.1 ± 3.9**;
+  - M3 net K=10 51.2 ± 3.4 (1.59 s);
+  - tdm_unet 29.0; tdm_scalar 24.9; M3 zero K=10 23.3; best-of-4 22.1 (0.46 s); M2 K=10 21.9 (2.47 s); tdm_plain 14.8; gad_plain 14.3.
+  - All methods pass the quality limits. M1's CLIP ratio is 0.973, KID excess 0.0032.
+- **Paired bootstraps (points, 95% CI):**
+  - M1 − best-of-4 +38.8 [+34.2, +43.5];
+  - M1 − tdm_unet +31.9 [+27.2, +36.6];
+  - gad M1 − gad_plain +44.8 [+40.2, +49.3];
+  - warm start (net − zero) +20.7 at K=1, +22.4 at K=2, +27.2 at K=5, +27.9 at K=10, all with lower bounds > 0, so by the registered criterion the network saves compute as a warm start;
+  - best-of-4 is below tdm_unet (−6.9).
+- **Interpretation:**
+  - Repeated early student nudges, teacher-free, reach about 90% of the guided teacher on unseen prompts. They hold across both students and are not explained by spending the same compute on more samples.
+  - The E19 response U-Net's advantage over scalar is real but small; as a stand-alone method it is far below M1.
+  - M1's dev number (65.6) shrank by about 5 points on fresh prompts, consistent with selection bias.
+- **Next:** E23 (registered before running): B's quality-wall sweep with DSG as the named baseline, plus A's repair-network oracle, on the dev prompts only.
+
+## 2026-11-11 — E22 fresh-prompt replicates 0–2 submitted
+
+- **Jobs:** 8576561 (replicate 0), 8576562 (replicate 1) and 8576563 (replicate 2), all `E22_COMMAND=e22` from the frozen checkout `.worktrees/E22-execution-afa6a26` (commit afa6a26). Each is 1 L40S, 8 slots, 3 h, with mail on begin/end/abort.
+- **Deviation from the spec order:** the spec ran replicate 0 first. The user asked for all three at once ("approved and submit all jobs").
+- **Next:** when all three finish, run `e22-aggregate` (CPU) and report the primary result (tdm_unet − tdm_scalar), M1 vs best-of-4, M1 vs tdm_unet, GAD M1 vs gad_plain, and the warm start.
+
+## 2026-11-11 — E22 Amendment B: matched-cost control and GAD M1
+
+- **Status:** implemented and tested; no job submitted. Fresh-set approval is still pending (`approval.json` covers `tune` only).
+- **Why:** a review of the tuning results (M1 65.6 vs tdm_unet 42.2 on the dev prompts) found that E22 lacked a matched-cost control and a second student. Both additions were registered after the selection was frozen (a43fb5b) and need no tuning.
+- **Changes:**
+  - `spec.md`: new Amendment B section.
+  - `config.json`: `best_of_n: 4`.
+  - `fresh.py`:
+    - `best_name`/`best_seed`, `FreshBackend.best_of` (4 plain samples; keeps the lowest student box energy summed over the 4 passes);
+    - `m1_name(..., student)` and the `(tdm|gad)_m1` parse; `forward`/`m1` take the student model;
+    - `fresh_methods` adds `tdm_best4`, `gad_m1_<frozen config>` and `gad_plain`;
+    - `decide` reports `amendment_b` bootstraps.
+- **Verification:** `tests/pixart/test_fresh.py` 12 tests (new: best-of keeps the lowest energy with earlier-on-tie and 16 forwards; GAD M1 routes to the GAD model). Full offline suite 409/409 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 233 s).
+- **Approval (2026-11-11):** user: "approved and submit all jobs"; `approval.json` now covers `fresh` for replicates 0–2.
+- **Next:** on user approval, set `approval.json` modes to include `fresh`, then submit fresh replicate 0 (`E22_COMMAND=e22`) from a frozen worktree at the commit, then replicates 1–2.
+
+## 2026-11-11 — E22 tuning complete; selection frozen
+
+- **Job:** 8563201 (`e22-tune`, replicate 0, 64 dev prompts), `replicate_completed` on L40S in 1652 s, exit 0. Report: `results/E22-fresh-prompts-and-student-optimization/tuning/replicate-report.json`.
+- **Selection (registered rule, `e22-select`, CPU):** `experiments/E22-fresh-prompts-and-student-optimization/tuning-selection.json`. IoU≥0.50 on the dev prompts:
+  - M1 `tdm_m1_s899-674-449_n2_e060` 65.6 (0.47 s/img);
+  - M3 net `tdm_m3_net_s010_k5` 54.7 (0.83 s/img);
+  - M3 zero `tdm_m3_zero_s010_k5` 25.0;
+  - M2 `tdm_m2_lr020_k10` 23.4 (2.4 s/img).
+  - References in the same run: tdm_plain 20.3, tdm_scalar 39.1, tdm_unet 42.2. All selected configurations pass the quality limits.
+- **Caveat:** these are tuning numbers. Each is the best of up to 18 configurations on the same 64 seen prompts with one noise seed, so they are optimistically biased. Only the fresh-prompt runs count.
+- **Next:** user approval of the fresh-set jobs (3 replicates × 256 fresh prompts; estimated 4.6 GPU-h, ceiling 9), then `E22_COMMAND=e22`, replicate 0 first.
+
 ## 2026-11-11 — Merge E20 and E21 into main
 
 - **Status:** E20 (`E20-gad-trained-response-adapter`, final 4f4fbdd) and E21 (`E21-teacher-free-response-inputs`, final f5be9c9) are merged into `main` with `--no-ff`. Both are complete and negative (see their entries below).
@@ -76,6 +134,33 @@
   - `scripts/active/run_e21_scc.sh`: pinned to L40S.
 - **Verification:** `tests/pixart/test_teacher_free.py` (4 tests: end to end with resume, variant inputs, decision, teacher/student routing). Full offline suite 392/392 OK (`e8_cpu_guard.py --cores 2 --tests`, 159 s). Student attention capture and the student backward are untested on GPU; replicate 0 is the pilot.
 - **Next:** check replicate 0's `run.json` when it ends, then release replicates 1–2 and run `e21-aggregate`.
+
+## 2026-11-10 — E22 implemented; tuning job submitted
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/fresh.py`:
+    - method naming and parsing;
+    - `FreshBackend` with M1 (student nudges via `nudge` on student energy), M2 (norm-projected Adam on the initial noise through all 4 differentiable student steps), and M3 (normalised gradient refinement of the 449 correction, starting from the U-Net or from zero, through 449/224);
+    - an optimization snapshot cache (one run serves all K for each row);
+    - `select` (the registered tuning rule), `decide` and `execute`.
+  - `core.summarize`: the same refactor as on E20/E21 (identical text).
+  - `run.py`: `e22-tune`, `e22-select`, `e22` and `e22-aggregate` commands. The approval is checked per mode.
+  - `scripts/active/run_e22_scc.sh`: L40S, `E22_COMMAND`.
+- **Pre-run amendment A (spec):** the existing noise rule; the M3 step grid {0.1, 0.25, 0.5} × E19 training RMS of r*. With that unit, the zero-start control never calls the teacher.
+- **Fresh rows:** dry check passed. 256 rows, no overlap with the E14 train/dev rows or the 256-row confirmation file.
+- **Verification:** `tests/pixart/test_fresh.py` (10 tests: naming, selection rule, M2/M3 loop logic on a CPU stand-in, cache, end to end with resume and decision, runner flag regression). Full offline suite 398/398 OK (2 cores, 166 s). GPU-side Capture/backprop through the student and M2 memory are untested; M2/M3 run first in the tuning job so failures surface early.
+- **Approval:** "ok implement it and run tuning". `approval.json` covers mode `tune` only. The fresh-prompt replicates need separate approval after `tuning-selection.json` is committed.
+
+## 2026-11-10 — E22 fresh-prompt confirmation and frozen-student optimization baselines: registered
+
+- **Branch:** `E22-fresh-prompts-and-student-optimization`, from `main`. It is not stacked on E20/E21, which are open with jobs running; E22 needs only E19 code on main.
+- **Spec:** `experiments/E22-fresh-prompts-and-student-optimization/spec.md`.
+  - **Primary:** confirm E19 `tdm_unet` > `tdm_scalar` on 256 fresh prompts (the first 256 STUDY1-pool rows, never used by any PixArt run; the confirmation file stays closed).
+  - **Secondary:** teacher-free baselines with the student frozen: M1 repeated student nudges and M2 ReNO-style noise optimization. Also M3: U-Net correction refined by K student-energy gradient steps, against a zero-start control.
+  - All strengths and step sizes are tuned on the 64 already-seen development prompts and frozen before the fresh set.
+  - The user excluded the "guided teacher for the first step" hybrid (not teacher-free).
+- **Budget:** about 4.6 GPU-h (ceiling 9). Not implemented, not submitted; needs user approval.
+- **Next:** implement after approval; run tuning first.
 
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
