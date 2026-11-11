@@ -31,6 +31,7 @@ TRAINED = {"tdm_unet": True, "tdm_unet_no_layout": False}  # trained model -> us
 # Image methods that call a U-Net: method -> uses layout inputs. gad_unet is the
 # addendum transfer test: the TDM-trained model applied to live GAD inputs.
 UNET_METHODS = {**TRAINED, "gad_unet": True, "gad_unet_own": True, "gad_unet_transfer": True}  # E20 adds the last two
+UNET_METHODS.update(tdm_unet_student_attn=True, tdm_unet_student_nudge=True, tdm_unet_no_nudge=True)  # E21
 MODEL_OF = {"tdm_unet": "tdm_unet", "tdm_unet_no_layout": "tdm_unet_no_layout", "gad_unet": "tdm_unet"}
 KEEP = ("state", "delta", "response", "attention")
 

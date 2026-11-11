@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-11 — Merge E20 and E21 into main
+
+- **Status:** E20 (`E20-gad-trained-response-adapter`, final 4f4fbdd) and E21 (`E21-teacher-free-response-inputs`, final f5be9c9) are merged into `main` with `--no-ff`. Both are complete and negative (see their entries below).
+- **Conflicts resolved:**
+  - `response_unet/core.py`: `UNET_METHODS` keeps both the E20 and the E21 method names.
+  - `response_unet/run.py`: `run()` takes both flags (`e20`, `free`), with separate `BASE20`/`BASE21` roots and approvals, both aggregators, and both CLI commands (`e20`, `e20-aggregate`, `e21`, `e21-aggregate`).
+  - `UPDATES.md` and `JOB_LOG.md`: both sides kept.
+- **Verification:** full offline suite 397/397 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 208 s).
+- **Next:** merge `main` into E22 so its branch carries the E20/E21 code. The E22 tuning job runs from its frozen worktree (556b040) and is unaffected.
+
 ## 2026-11-10 — E20 complete: NEGATIVE (registered rule failed)
 
 - **Jobs:** 8547709 (replicate 0, 4235 s), 8551459 (replicate 1, 3938 s) and 8551461 (replicate 2, 4042 s), all `replicate_completed` on L40S. Aggregate (CPU, from the frozen checkout): `results/E20-gad-trained-response-adapter/report.json`; committed copy `experiments/E20-gad-trained-response-adapter/final-report/aggregate-report.json`.
@@ -34,6 +44,38 @@
 - **Summary:** spec `experiments/E20-gad-trained-response-adapter/spec.md` registered before implementation. It trains the E19 layout U-Net on the GAD student's own 4,096 pairs per replicate. Primary gate: `gad_unet_own` beats `gad_box_nudge` at IoU≥0.50 (bootstrap lower bound > 0) with quality preserved.
 - **Budget:** expected about 4.2 GPU-h on L40S (3 replicates × about 1.4 h), ceiling 9 GPU-h. Not submitted; needs user approval.
 - **Next:** implement on the E19 `response_unet` code (GAD pair collection, GAD α fit, GAD-only method set), add tests, then a smoke job.
+
+## 2026-11-10 — E21 complete: NEGATIVE for both teacher-free variants (A and B)
+
+- **Jobs:** 8547689 (replicate 0, 1409 s), 8551460 (replicate 1, 1393 s) and 8551462 (replicate 2, 1296 s), all `replicate_completed` on L40S. Aggregate: `results/E21-teacher-free-response-inputs/report.json`; committed copy `experiments/E21-teacher-free-response-inputs/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean ± std, 3 seeds × 64 dev rows; E19 rows read only):**
+  - E19 tdm_unet 41.7 ± 2.4, **tdm_unet_student_attn 40.1 ± 3.3**;
+  - E19 tdm_scalar 32.3 ± 6.3, tdm_student_box_nudge 31.2 ± 0.0;
+  - **A tdm_unet_student_nudge 30.7 ± 0.9**, **B tdm_unet_no_nudge 30.7 ± 3.3**;
+  - tdm_plain 16.7.
+- **Primary:**
+  - A − scalar −1.6 points [−7.3, +4.2];
+  - B − scalar −1.6 [−7.8, +4.7].
+  - Both **negative**; quality gates pass.
+- **Secondary:**
+  - student_attn − tdm_unet −1.6 [−5.2, +2.1]: swapping in the student's attention costs little or nothing.
+  - A − tdm_unet −10.9 [−17.2, −5.2] and B − tdm_unet −10.9 [−17.7, −4.7]: removing the teacher's nudge loses the whole E19 gain.
+  - A − student box nudge −0.5 [−5.2, +4.2].
+- **Reading:** the teacher's attention map is replaceable; the teacher's first nudge is not. With only student-side inputs, the 12M U-Net does no better than plain student guidance.
+- **Next:** merge E21 into main (core.py `UNET_METHODS` conflict with E20: keep all names).
+
+## 2026-11-10 — E21 teacher-free response inputs: registered, implemented, replicate 0 submitted
+
+- **Branch:** `E21-teacher-free-response-inputs`, branched from `main` while E20 runs. It does not stack on E20: E21 needs only E19 code. **Merge note:** both E20 and E21 add the same `core.summarize` (identical text) and each adds its own method names to `core.UNET_METHODS`, so that one line will conflict; keep both sets of names.
+- **Summary:**
+  - Spec: `experiments/E21-teacher-free-response-inputs/spec.md`. The E19 U-Net on TDM, with the teacher's attention and/or first nudge replaced by student versions. Variants: `tdm_unet_student_attn` (student attention + teacher nudge), A `tdm_unet_student_nudge` (student attention + student nudge, one student backward), B `tdm_unet_no_nudge` (student attention, no nudge, no backward). Baseline: `tdm_student_box_nudge`.
+  - Primary gates: A and B, each vs E19 `tdm_scalar` at IoU≥0.50 (bootstrap lower bound > 0), with quality preserved.
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/teacher_free.py`: `StudentInputs` (LayoutBackend that routes `attention_map`/`first_nudge` to the student per method), reading E19 pairs read only, caching student inputs, three trainings, `decide`.
+  - `run.py`: `e21` and `e21-aggregate` commands.
+  - `scripts/active/run_e21_scc.sh`: pinned to L40S.
+- **Verification:** `tests/pixart/test_teacher_free.py` (4 tests: end to end with resume, variant inputs, decision, teacher/student routing). Full offline suite 392/392 OK (`e8_cpu_guard.py --cores 2 --tests`, 159 s). Student attention capture and the student backward are untested on GPU; replicate 0 is the pilot.
+- **Next:** check replicate 0's `run.json` when it ends, then release replicates 1–2 and run `e21-aggregate`.
 
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
