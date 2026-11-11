@@ -1,5 +1,52 @@
 # Project Updates
 
+## 2026-11-11 — E23 complete: wall stands (B) and oracle fails (A), both NEGATIVE
+
+- **Jobs:** 8580979, 8580980 and 8580981, all `replicate_completed` (1032/1045/1062 s, L40S). Aggregate: `results/E23-quality-wall-and-repair-oracle/report.json`; committed copy `experiments/E23-quality-wall-and-repair-oracle/final-report/aggregate-report.json`.
+- **Scope:** IoU≥0.50, pooled over 64 dev prompts × 3 seeds. Reference M1 (η=0.06) scores 66.1 ± 0.9 (CLIP 0.980, KID excess 0.0057); tdm_plain scores 16.7.
+- **B: no variant breaks the wall.**
+  - Every η ≥ 0.09 variant fails quality, mostly on KID: excess 0.012–0.026 against the 0.0068 limit.
+  - The best is b_lp2_e090 at 68.8 (CLIP 0.951 passes, KID 0.0128 fails), +2.6 vs M1 [−2.6, +7.8].
+  - Unconstrained b_none_e120 reaches 70.8 but fails quality (CLIP 0.894).
+  - The DSG adaptation is weak: g_r 0.1 gives 42.2 (passes quality), 0.2 gives 54.2 (fails), 0.4 gives 11.5 (breaks images).
+- **A: the oracle fails its gate.**
+  - a_oracle_e120 scores 60.4 with CLIP 0.902, below the student alone with the same nudges (a_student_e120, 64.1). Repair gain −3.6 [−10.4, +2.6].
+  - The unguided teacher steps do not repair a strong push: quality stays broken, and some placement is lost.
+  - a_oracle_none scores 20.3.
+  - By the registered rule, the response network has no remaining role in this line.
+- **GAD:** M1 − plain = +50.0 [+40.6, +58.9]; b_none_e120 − M1 = +2.6 [−5.2, +10.4], which also fails quality.
+- **Conclusion:** M1 at η=0.06 is the result. Training-free constraints on the nudge (norm, low-pass, DSG-style) do not trade placement for quality better than simply using η=0.06. Phase 2 is not triggered.
+- **Next:** merge E23 into `main`; write up M1 (E22 fresh numbers) with E19–E23 as the account of the response-network line.
+
+## 2026-11-11 — E23 implemented (Amendment A) and approved
+
+- **Amendment A (spec, before any run):**
+  - DSG's closed form (Eqs. 13–15) needs a stochastic noise term. The faithful adaptation `b_dsg_g{0.1,0.2,0.4}` uses the student's deterministic re-noise term as d_sample. `b_sphere` stays as registered and is reported as "norm projection".
+  - E23 runs as 3 jobs (one per replicate).
+  - GAD scope: b_none_e120, M1 and plain.
+- **Code:**
+  - `response_unet/wall.py`:
+    - names/parse; `lowpass`, `constrained_update`, `dsg_renoise`;
+    - `WallBackend` (B schedule, DSG, oracle with the unguided teacher `advance` over 899→494 then student 449/224);
+    - `execute`, `decide` (B wall gate and selection, A oracle gate, GAD contrasts).
+  - `run.py`: `e23` and `e23-aggregate`.
+  - `scripts/active/run_e23_scc.sh`.
+  - `experiments/E23-.../config.json`.
+- **Verification:** `tests/pixart/test_wall.py` (9 tests: naming, nudge arithmetic, norm preservation, low-pass, DSG g_r=0 equals the plain step and keeps the radius, oracle teacher windows and counts, GAD routing, decision gates). Full offline suite 418/418 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 200 s). The GPU paths (teacher `advance` from a nudged student state, the DSG step) are untested on GPU; replicate jobs are the first run.
+- **Approval:** user: "implement it and submit the job". `approval.json` covers replicates 0–2, 1 L40S each, 3 h, ceiling 3 GPU-h.
+- **Jobs:** 8580979, 8580980 and 8580981 (replicates 0–2) from `.worktrees/E23-execution-c3fc673`.
+- **Next:** when all three finish, run `e23-aggregate` (CPU) and report the B selection and the A gate.
+
+## 2026-11-11 — E22 merged into main; E23 quality wall and repair oracle registered
+
+- **Merge:** `E22-fresh-prompts-and-student-optimization` merged into `main` as 5b396e9 (`--no-ff`, no conflicts). The tree equals the E22 tip, last verified there at 409/409.
+- **E23 (branch `E23-quality-wall-and-repair-oracle`):** spec `experiments/E23-quality-wall-and-repair-oracle/spec.md`, registered before implementation. Dev prompts only.
+  - **B:** constrained nudges at η ∈ {0.09, 0.12}: none, DSG-style norm projection, gradient low-pass σ 2/4, and sphere + low-pass. Gate: passes both quality limits and is ≥ 5 points above M1 η=0.06, with bootstrap lower bound > 0.
+  - **A:** repair oracle, a diagnostic only. Strong student nudges, with the unguided teacher across 899→449, then the student finishes. Gate: ≥ 70 with both quality limits. Only then does E24 (fit check, then training) follow.
+  - Phase 2 (fresh rows, run once) is conditional and needs its own approval.
+- **Budget:** about 1 GPU-h (ceiling 3), 1 L40S job. Not submitted; needs user approval.
+- **Next:** implement (read DSG's method section first; record any deviation as an amendment), add tests, then ask for approval.
+
 ## 2026-11-11 — E22 complete: E19 CONFIRMED on fresh prompts; teacher-free M1 is the strongest method
 
 - **Jobs:** 8576561, 8576562 and 8576563, all `replicate_completed` (4147/4180/3893 s, L40S). Aggregate: `results/E22-fresh-prompts-and-student-optimization/report.json`; committed copy `experiments/E22-fresh-prompts-and-student-optimization/final-report/aggregate-report.json`.
