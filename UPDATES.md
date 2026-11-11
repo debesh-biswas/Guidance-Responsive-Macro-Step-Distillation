@@ -1,5 +1,40 @@
 # Project Updates
 
+## 2026-11-10 — E20 complete: NEGATIVE (registered rule failed)
+
+- **Jobs:** 8547709 (replicate 0, 4235 s), 8551459 (replicate 1, 3938 s) and 8551461 (replicate 2, 4042 s), all `replicate_completed` on L40S. Aggregate (CPU, from the frozen checkout): `results/E20-gad-trained-response-adapter/report.json`; committed copy `experiments/E20-gad-trained-response-adapter/final-report/aggregate-report.json`.
+- **IoU≥0.50 (mean ± std, 3 seeds × 64 dev rows):** gad_plain 17.2 ± 1.6, gad_box_nudge 32.3 ± 3.9, gad_scalar_own 31.2 ± 1.6 (α_GAD 2.97/3.01/2.99), **gad_unet_own 37.0 ± 3.3**, gad_unet_transfer 35.9 ± 7.2, oracle 66.1 ± 3.3.
+- **Primary:** gad_unet_own − gad_box_nudge = +4.7 points, 95% CI [−0.5, +9.9]. The lower bound is not > 0, so the outcome is **negative**. Quality gates pass (CLIP ratio 1.000, KID excess 6.09e-3 ≤ 6.85e-3, close to the limit).
+- **Secondary:** own − scalar_own +5.7 [+1.0, +10.9]; own − transfer +1.0 [−3.1, +5.2]. Training on GAD's own pairs is no better than the TDM-trained transfer (fit cosine 0.665 vs 0.663 on seed 0). Selected epochs 11/11/10.
+- **Reading:** the response network beats a refit scalar on GAD but not the plain 1× GAD nudge. Student-specific training data does not matter: the GAD and TDM responses look interchangeable.
+- **Next:** merge E20 into main (core.py `UNET_METHODS` will conflict with E21/E22: keep all names).
+
+## 2026-11-10 — E20 replicate 0 job 8547553 failed at startup (runner bug); fixed and resubmitted
+
+- **Failure:** job 8547553 ran 178 s on an L40S, then raised `UnboundLocalError` in `run.py`. The new `gad` flag of `run()` was shadowed by the local `gad, gad_info = student_state(...)` and then deleted (`del tdm, gad`). No pairs, training or images were produced. The folder was moved to `results/E20-gad-trained-response-adapter/replicate-0-failed-8547553`.
+- **Fix:** the flag is renamed to `e20`. New regression test `RunnerTests.test_run_flags_are_never_reassigned` (AST check that no `run()` parameter is reassigned or deleted). E21's flag (`free`) does not collide; the test will cover it after merge.
+- **Verification:** full offline suite 393/393 OK (2 cores, 166 s).
+- **Next:** resubmitted replicate 0 from the fixed commit (see JOB_LOG).
+
+## 2026-11-10 — E20 implemented; replicate 0 pilot submitted
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/response_unet/gad_trained.py` is new. It collects GAD pairs through the existing `collect_gad_pair`, fits α_GAD with `scalar_fit` on the train split, trains the E19 U-Net on GAD pairs, and evaluates 6 GAD methods. `decide` holds the registered rule.
+  - `core.py` gains a shared `summarize` (extracted from `decide`, no behaviour change), and `UNET_METHODS` gains `gad_unet_own` and `gad_unet_transfer`.
+  - `run.py` gains the `e20` and `e20-aggregate` commands.
+  - `scripts/active/run_e20_scc.sh` is the E19 launcher pinned to L40S.
+- **Integrity:** recollected GAD dev pairs must equal the E19 extension `gad_pairs` (`assert_same`). The GPU must match the E19 replicate (all six E19 runs were L40S). The transfer U-Net uses E19's own normalisation statistics.
+- **Verification:** new `tests/pixart/test_gad_trained.py` (4 tests). Full offline suite 392/392 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 167 s).
+- **Approval:** user text "yes yes do off. dont over engineer." Resources are recorded in `experiments/E20-gad-trained-response-adapter/approval.json`.
+- **Next:** when replicate 0 ends, check `results/E20-gad-trained-response-adapter/replicate-0/run.json`, then release replicates 1–2 (L40S) and run `e20-aggregate`.
+
+## 2026-11-10 — E20 GAD-trained response adapter registered
+
+- **Branch:** `E20-gad-trained-response-adapter` (E20 allocated).
+- **Summary:** spec `experiments/E20-gad-trained-response-adapter/spec.md` registered before implementation. It trains the E19 layout U-Net on the GAD student's own 4,096 pairs per replicate. Primary gate: `gad_unet_own` beats `gad_box_nudge` at IoU≥0.50 (bootstrap lower bound > 0) with quality preserved.
+- **Budget:** expected about 4.2 GPU-h on L40S (3 replicates × about 1.4 h), ceiling 9 GPU-h. Not submitted; needs user approval.
+- **Next:** implement on the E19 `response_unet` code (GAD pair collection, GAD α fit, GAD-only method set), add tests, then a smoke job.
+
 ## 2026-11-10 — DOC9 record STUDY1 merge reference
 
 - **Merge:** `STUDY1-box-conditioned-distilled-pairs` merged into main as 033c2a4 (`merge: STUDY1-box-conditioned-distilled-pairs box conditioning survives few-step distillation (GLIGEN, FLUX)`), no conflicts. Full suite 388/388 on the branch head before the merge; study tests OK on main after it.
