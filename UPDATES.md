@@ -14,6 +14,7 @@
   - Position labels are correct.
   - The entrypoint `--help` test passes.
   - Full offline suite OK.
+- **Approval (2026-11-12):** user: "approve".
 - **Next:** user approval of the 1-job run.
 
 ## 2026-11-12 — E27 merged; staged plan approved; A13 KID uncertainty registered (Stage 0)
