@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-12 — E26 implemented; awaiting approval
+
+- **Code:**
+  - `response_unet/learnable.py`:
+    - `LearnBackend` on `AnchoredBackend`: d per noise via window-0 `advance`; scaled, blurred, cross-noise and noise-averaged masked oracles; per-sample diagnostics;
+    - `colour_shift`; `execute`; `decide`, which applies the registered reading-rule flags.
+  - `run.py`: `e26` and `e26-aggregate`. The E25/E26 dispatch is merged into one if/elif chain, unchanged for E25.
+  - `scripts/active/run_e26_scc.sh`; `experiments/E26-.../config.json`.
+- **Verification:** `tests/pixart/test_learnable.py` 7 tests OK (parse, other-noise selection excludes the own noise, diagnostics, colour shift, oracle deltas, reading-rule flags), plus E25 tests and the entrypoint test OK. The full offline suite is running.
+- **Next:** user approval of 3 jobs (about 1.5 GPU-h, ceiling 3).
+
 ## 2026-11-12 — E25 merged; E26 masked-B learnability checks registered
 
 - **Merge:** `E25-scene-anchored-response-oracles` merged into `main` as 24eff5f (`--no-ff`). It had been verified on the branch at 431/431.
