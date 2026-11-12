@@ -1,0 +1,173 @@
+"""M3/E28/E29/E30: pool and box rules, targets/reconstruction, PushNet, data loading, decisions (CPU)."""
+
+from __future__ import annotations
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+import numpy as np
+import torch
+from guidance_benchmark.pixart.response_unet import pushdata, pusheval, pushnet
+from guidance_benchmark.pixart.response_unet.run import push_parts, push_root
+from tests.pixart.test_wall import report
+
+
+class PoolTests(unittest.TestCase):
+    def test_disjoint_and_boxes(self) -> None:
+        rows = [dict(image_id=i, box_xyxy_512=[100, 100, 200, 260]) for i in range(5)]
+        pushdata.check_disjoint(rows, {99})
+        with self.assertRaises(ValueError):
+            pushdata.check_disjoint(rows, {3})
+        alt = pushdata.alternative_box(rows[0])
+        self.assertIsNotNone(alt)
+        self.assertAlmostEqual(alt[2] - alt[0], 100)
+        self.assertAlmostEqual(alt[3] - alt[1], 160)
+        self.assertLess(pushdata.iou(alt, rows[0]["box_xyxy_512"]), 0.3)
+        self.assertTrue(0 <= alt[0] and alt[2] <= 512 and 0 <= alt[1] and alt[3] <= 512)
+        self.assertEqual(alt, pushdata.alternative_box(rows[0]))  # deterministic
+        self.assertIsNone(pushdata.alternative_box(dict(image_id=1, box_xyxy_512=[0, 0, 500, 500])))  # no room
+
+    def test_split_and_shards(self) -> None:
+        self.assertEqual(sum(pushdata.held_out(i, 4096) for i in range(4096)), 410)
+        self.assertFalse(pushdata.held_out(3685, 4096))
+        self.assertEqual(sorted(sum((pushdata.shard_indices(12, k) for k in range(6)), [])), list(range(12)))
+        self.assertEqual([pushdata.student_replicate(i) for i in range(7)], [0, 1, 2, 0, 1, 2, 0])
+
+    def test_push_parts(self) -> None:
+        self.assertEqual(push_parts("m3-pilot"), ("m3", "pilot", -1))
+        self.assertEqual(push_parts("m3-shard-4"), ("m3", "full", 4))
+        self.assertEqual(push_parts("e29-data-shard-2"), ("e29", "data", 2))
+        self.assertEqual(push_parts("e28"), ("e28", "eval", -1))
+        self.assertEqual(push_root("e30", 1), Path("results/E30-learned-push-fresh-confirmation/replicate-1"))
+        with self.assertRaises(ValueError):
+            push_parts("e31")
+
+
+class TargetTests(unittest.TestCase):
+    def test_reconstruction_preserves_size_and_masks(self) -> None:
+        from guidance_benchmark.pixart.response_unet.wall import lowpass
+
+        g = torch.Generator().manual_seed(0)
+        d = lowpass(torch.randn((2, 4, 64, 64), generator=g), 3.0)  # smooth field, like the σ-blur-tolerant targets
+        M = torch.zeros((2, 1, 64, 64))
+        M[..., 10:40, 20:50] = 1
+        s = pushnet.size_of(d, M)
+        delta = pushnet.reconstruct(pushnet.direction_target(d, M), s, M)
+        self.assertTrue(torch.allclose(pushnet.size_of(delta, M), s, atol=1e-4))
+        self.assertTrue((delta[..., :10, :] == 0).all())
+        T = pushnet.direction_target(d, M)
+        self.assertTrue(torch.allclose(pushnet.masked_cosine(T, T, torch.nn.functional.avg_pool2d(M, 2)), torch.ones(2), atol=1e-5))
+        self.assertGreater(float(pushnet.explained(delta, d, M).min()), 0.5)  # 2× downsampling keeps most energy of a smooth-ish field? random field: still > 0.5 on 2×2 blocks is not guaranteed
+
+
+class NetTests(unittest.TestCase):
+    def synthetic(self, root: Path, prompts: int, kind: dict[str, Any]) -> None:
+        (root / "prompts").mkdir(parents=True)
+        rng = np.random.default_rng(0)
+        for p in range(prompts):
+            n = 4
+            arrays = {f: rng.normal(size=(n, pushnet.CHANNELS[f], 64, 64)).astype(np.float16) for f in kind["fields"]}
+            arrays["M"] = np.ones((n, 1, 64, 64), np.float16)
+            arrays["d"] = rng.normal(size=(n, 4, 64, 64)).astype(np.float16)
+            arrays.update(energy_guided=np.zeros(n, np.float32), energy_unguided=np.ones(n, np.float32),
+                          meta=np.array([[k, b, 0, 0, 0, 1, 1] for k in (0, 1) for b in (0, 1)], np.float64),
+                          text=rng.normal(size=(120, 4096)).astype(np.float16), text_mask=np.r_[np.ones(10), np.zeros(110)].astype(np.int8),
+                          object_tokens=np.r_[np.ones(2), np.zeros(118)].astype(np.int8), index=np.int64(p))
+            pushdata.save_atomic(pushdata.prompt_file(root, p), arrays)
+
+    def test_load_train_fit_predict(self) -> None:
+        cfg = dict(lr=1e-3, weight_decay=0.0, batch=4, max_epochs=1, patience=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.synthetic(Path(tmp), 10, pushnet.FIRST)
+            data = pushnet.load_examples([Path(tmp)], pushnet.FIRST)
+            self.assertEqual(data["d"].shape, (40, 4, 64, 64))
+            self.assertEqual(len(pushnet.other_noise_partner(data)), 40)
+            tr, ho = pushnet.split(data, 10, 1.0)
+            self.assertEqual((len(tr), len(ho)), (36, 4))
+            trh, _ = pushnet.split(data, 10, 0.5)
+            self.assertTrue(set(trh) < set(tr))
+            res = pushnet.train(data, pushnet.FIRST, "none", 1.0, 0, 10, cfg, device="cpu")
+            self.assertEqual(len(res["history"]), 1)
+            fit = pushnet.fit_check(res["model"], data, pushnet.FIRST, "none", res["scales"], 10, pushnet.fit_alpha(data, tr, pushnet.FIRST), device="cpu")
+            self.assertAlmostEqual(fit["zero_explained"]["mean"], 0.0, places=5)
+            self.assertEqual(fit["other_noise_cosine"]["n"], 4)
+            pushnet.save(Path(tmp) / "m", res, dict(name="m"))
+            m, scales, meta = pushnet.load_model(Path(tmp) / "m", pushnet.FIRST, device="cpu")
+            inputs = {f: torch.randn((1, pushnet.CHANNELS[f], 64, 64)) for f in pushnet.FIRST["fields"]}
+            inputs["M"] = torch.ones((1, 1, 64, 64))
+            text = dict(embeddings=torch.randn((1, 120, 4096)), mask=torch.ones((1, 120), dtype=torch.long), tokens=(1, 2))
+            delta = pushnet.predict(m, scales, pushnet.FIRST, "both", inputs, text, device="cpu")
+            self.assertEqual(tuple(delta.shape), (1, 4, 64, 64))
+
+    def test_variant_zeroes_nudges(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.synthetic(Path(tmp), 2, pushnet.FIRST)
+            data = pushnet.load_examples([Path(tmp)], pushnet.FIRST)
+            rows = np.arange(4)
+            scales = pushnet.channel_scales(data, rows, pushnet.FIRST)
+            x = pushnet.assemble(data, rows, pushnet.FIRST, "n899", scales, "cpu")[0]
+            # channel order: x674(4) clean(4) nudge899(4) nudge674(4) ...
+            self.assertTrue((x[:, 12:16] == 0).all() and not (x[:, 8:12] == 0).all())
+            x = pushnet.assemble(data, rows, pushnet.FIRST, "none", scales, "cpu")[0]
+            self.assertTrue((x[:, 8:16] == 0).all())
+
+
+class DecisionTests(unittest.TestCase):
+    def reports(self, methods: tuple[str, ...], rates: dict[str, float]) -> list[dict[str, Any]]:
+        out = []
+        for _ in range(3):
+            r = report(methods, rates)
+            for m in methods:
+                r["methods"][m]["per_seed"][0].update(masked_kid_excess=0.005, scene_S=0.7)
+            out.append(r)
+        return out
+
+    def cfg(self) -> dict[str, Any]:
+        cfg = json.loads(Path("experiments/E28-first-push-network/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        return cfg
+
+    def test_decide28(self) -> None:
+        base = {pusheval.CTL: 0.3, pusheval.M1: 0.6, "net_q": 0.5, "net_h": 0.6}
+        d = pusheval.decide28(self.reports(pusheval.E28_METHODS, {**base, "net_full": 0.8}), self.cfg(), {})
+        self.assertEqual(d["outcome"], "continue_to_stage3")
+        d = pusheval.decide28(self.reports(pusheval.E28_METHODS, {**base, "net_full": 0.5}), self.cfg(), {})
+        self.assertEqual(d["outcome"], "stop_negative")
+        flat = self.reports(pusheval.E28_METHODS, base)
+        for r in flat:
+            same = r["methods"][pusheval.CTL]["per_seed"][0]["per_image_iou"]
+            for m in ("net_q", "net_full"):
+                r["methods"][m]["per_seed"][0]["per_image_iou"] = list(same)
+        d = pusheval.decide28(flat, self.cfg(), {})
+        self.assertTrue(d["flat_curve"])
+
+    def test_decide29_and_30(self) -> None:
+        cfg = self.cfg()
+        orig = pusheval.frozen_first
+        pusheval.frozen_first = lambda models=None: "net_full_s1"
+        try:
+            d = pusheval.decide29(self.reports(pusheval.E29_METHODS, {pusheval.M1: 0.5, "net12": 0.9}), cfg, {})
+            self.assertEqual(d["selected"], "net12")
+            d = pusheval.decide29(self.reports(pusheval.E29_METHODS, {pusheval.M1: 0.5, "net12": 0.4, "net1": 0.9}), cfg, {})
+            self.assertEqual(d["selected"], "net1")
+            d = pusheval.decide29(self.reports(pusheval.E29_METHODS, {pusheval.M1: 0.9, "net12": 0.4, "net1": 0.4}), cfg, {})
+            self.assertIsNone(d["selected"])
+        finally:
+            pusheval.frozen_first = orig
+        mine = self.reports(("net12",), {"net12": 0.9})
+        e22 = self.reports((pusheval.M1,), {pusheval.M1: 0.4})
+        for a, b in zip(mine, e22):
+            a["row_ids"] = b["row_ids"] = list(range(64))
+        self.assertEqual(pusheval.decide30(mine, e22, "net12", cfg)["outcome"], "confirmed")
+
+    def test_frozen_first_uses_heldout_loss_only(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for s, loss in ((0, 0.5), (1, 0.3), (2, 0.4)):
+                (Path(tmp) / f"net_full_s{s}").mkdir()
+                (Path(tmp) / f"net_full_s{s}" / "train.json").write_text(json.dumps(dict(best_heldout_loss=loss)))
+            self.assertEqual(pusheval.frozen_first(Path(tmp)), "net_full_s1")
+
+
+if __name__ == "__main__":
+    unittest.main()

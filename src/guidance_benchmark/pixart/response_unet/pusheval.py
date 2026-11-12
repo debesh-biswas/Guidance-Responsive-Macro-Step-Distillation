@@ -1,0 +1,210 @@
+"""E28/E29/E30 generation and registered decisions for the learned push.
+
+Network methods are teacher-free at generation (student nudges/attention only);
+`oracle_ds`, `b_mask`, `mask2` and `net1_exact2` use the teacher and are references.
+"""
+
+from __future__ import annotations
+import hashlib
+import json
+import time
+from pathlib import Path
+from typing import Any, Callable
+import numpy as np
+import torch
+from guidance_benchmark.pixart.layout.guidance import AlgorithmFailure
+from guidance_benchmark.pixart.layout.metrics import kid
+from guidance_benchmark.pixart.layout.storage import Store
+from guidance_benchmark.pixart.response_unet import core
+from guidance_benchmark.pixart.response_unet.anchored import masked_features, png, scene_score
+from guidance_benchmark.pixart.response_unet.fresh import _sync, score
+from guidance_benchmark.pixart.response_unet.oracle import WINDOW1
+from guidance_benchmark.pixart.response_unet.pushdata import PushDataBackend
+from guidance_benchmark.pixart.response_unet.pushnet import FIRST, SECOND, direction_target, load_model, predict, reconstruct, size_of
+from guidance_benchmark.pixart.student.controls import collect_units, key, validate_store
+from guidance_benchmark.pixart.student_costate.core import paired_bootstrap
+from guidance_benchmark.pixart.student_response import formal
+
+M1 = "tdm_m1_s899-674-449_n2_e060"
+CTL = "ctl_mask_e120"
+E28_UNIT, E29_UNIT, E30_UNIT = (Path(f"experiments/{n}") for n in ("E28-first-push-network", "E29-second-push-network", "E30-learned-push-fresh-confirmation"))
+E28_MODELS, E29_MODELS = Path("results/E28-first-push-network/models"), Path("results/E29-second-push-network/models")
+E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
+E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
+NET = {"net_q": ("net_q", "both"), "net_h": ("net_h", "both"), "abl_none": ("abl_none", "none"), "abl_n899": ("abl_n899", "n899"), "abl_n674": ("abl_n674", "n674")}
+
+
+def config(unit: Path) -> dict[str, Any]:
+    return formal.load(unit / "config.json")
+
+
+def heldout_loss(path: Path) -> float:
+    return float(json.loads((path / "train.json").read_text())["best_heldout_loss"])
+
+
+def frozen_first(models: Path = E28_MODELS) -> str:
+    """E29's first network: the full-data primary seed with the lowest held-out E28 loss (no dev data)."""
+    return min((f"net_full_s{s}" for s in (0, 1, 2)), key=lambda n: heldout_loss(models / n))
+
+
+class PushEvalBackend(PushDataBackend):
+    models: dict[str, Any]
+    replicate: int = 0
+
+    def model(self, root: Path, name: str, kind: dict[str, Any]) -> tuple[Any, dict[str, float]]:
+        k = str(root / name)
+        if k not in self.models:
+            m, scales, _ = load_model(root / name, kind)
+            self.models[k] = (m, scales)
+        return self.models[k]
+
+    def first_push(self, row: dict[str, Any], inp: dict[str, torch.Tensor], name: str, variant: str) -> torch.Tensor:
+        m, scales = self.model(E28_MODELS, name, FIRST)
+        return predict(m, scales, FIRST, variant, inp, self.text[row["prompt"], row["category"]])
+
+    def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        z = self.noise(seed)
+        inp = self.inputs674(row, z)
+        count["student_backwards"] += 2
+        if method == "oracle_ds":
+            d = self.d_for(row, seed)
+            delta = reconstruct(direction_target(d, inp["M"]), size_of(d, inp["M"]), inp["M"])
+        elif method == "net_full":
+            delta = self.first_push(row, inp, f"net_full_s{self.replicate}", "both")
+        elif method in NET:
+            delta = self.first_push(row, inp, NET[method][0] + "_s0", NET[method][1])
+        elif method in ("net1", "net1_exact2", "net12"):
+            delta = self.first_push(row, inp, frozen_first(), "both")
+        else:
+            raise ValueError("unregistered push method: " + method)
+        xc = (inp["x674"] + delta).to(torch.float16)
+        if method not in ("net1_exact2", "net12"):
+            return self.finish(row, xc, (674, 449, 224), count)
+        x449 = self.student_step(row, xc, 674, self.student, count)
+        i449 = self.inputs449(row, x449)
+        count["student_backwards"] += 1
+        if method == "net1_exact2":
+            d2 = self.teacher_pair(row, xc, WINDOW1, (row["image_id"], seed, "u449"))[0]
+            delta2 = i449["M"] * d2
+        else:
+            m2, scales2 = self.model(E29_MODELS, f"net2_s{self.replicate}", SECOND)
+            delta2 = predict(m2, scales2, SECOND, "both", i449, self.text[row["prompt"], row["category"]])
+        return self.finish(row, (i449["x449"] + delta2).to(torch.float16), (449, 224), count)
+
+    def generate_push(self, row: dict[str, Any], seed: int, method: str) -> tuple[np.ndarray, dict[str, Any]]:
+        if not self.text[row["prompt"], row["category"]]["tokens"]:
+            raise AlgorithmFailure("token_invalid")
+        if method in ("tdm_plain", M1):
+            return self.generate_e23(row, seed, method)
+        if method in ("b_mask", CTL):
+            return self.generate_e25(row, seed, method)
+        if method == "mask2":
+            return self.generate_e27(row, seed, method)
+        z = self.noise(seed)
+        count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+        _sync()
+        start = time.perf_counter()
+        pixels = self.decode(self.run_push(row, seed, method, count))
+        _sync()
+        self.validate_frozen()
+        self.extra_cache.clear()
+        return pixels, dict(count, end_to_end_seconds=time.perf_counter() - start, valid=True,
+                            initial_noise_sha256=hashlib.sha256(z.cpu().numpy().tobytes()).hexdigest())
+
+
+def execute(root: Path, cfg: dict[str, Any], index: int, rows: list[dict[str, Any]], fingerprint: dict[str, Any], backend: Any,
+            evaluate: Any, secondary: Any, stop: Callable[[], bool], seed: int, dev_bases: list[int], teacher: Store,
+            featurize: Callable[[np.ndarray], np.ndarray], methods: tuple[str, ...], scene: bool = True) -> dict[str, Any]:
+    backend.own_base, backend.dev_bases, backend.replicate, backend.models = seed, list(dev_bases), index, {}
+    store = Store(root / "student", dict(fingerprint, scope="student"))
+    for method in methods:
+        gen = lambda row, s, guided, trace, m=method: backend.generate_push(row, s, m)
+        collect_units(store, rows, [seed], (method,), gen, evaluate, secondary, stop)
+    validate_store(root / "student", store.fingerprint, rows, [seed], methods)
+    formal.check_teacher_pairing(store, teacher, rows, seed, methods)
+    report = score(store, rows, seed, methods, teacher, cfg)
+    ref, orig = masked_features(teacher, rows, seed, "reference", featurize), masked_features(teacher, rows, seed, "original", featurize)
+    base = kid(orig, ref)
+    for m in methods:
+        mk = kid(masked_features(store, rows, seed, m, featurize), ref) - base
+        S = None
+        if scene and "tdm_plain" in methods:
+            S = float(np.mean([scene_score(png(store.path(key(seed, r, m), ".png")), png(store.path(key(seed, r, "tdm_plain"), ".png")),
+                                           backend.region(r, seed)["M"], r["box_xyxy_512"])["S"] for r in rows]))
+        report[m]["per_seed"][0].update(masked_kid_excess=mk, scene_S=S)
+    result = dict(status="replicate_completed", replicate=index, methods=report,
+                  teacher=score(teacher, rows, seed, tuple(cfg["teacher_methods"]), teacher, cfg),
+                  row_ids=[r["image_id"] for r in rows], method_list=list(methods))
+    Store(root, fingerprint).freeze("replicate-report", result)
+    return result
+
+
+# ---------- decisions ----------
+
+def _summary(reports: list[dict[str, Any]], methods: tuple[str, ...], cfg: dict[str, Any]) -> tuple[dict[str, Any], Callable[..., Any]]:
+    summary, success = core.summarize(reports, methods, cfg)
+    for m in methods:
+        summary[m]["masked_kid_excess"] = float(np.mean([r["methods"][m]["per_seed"][0]["masked_kid_excess"] for r in reports]))
+        vals = [r["methods"][m]["per_seed"][0].get("scene_S") for r in reports]
+        summary[m]["scene_S"] = float(np.mean(vals)) if all(v is not None for v in vals) else None
+    return summary, success
+
+
+def quality(s: dict[str, Any], cfg: dict[str, Any]) -> dict[str, bool]:
+    return dict(clip=s["pooled_clip_ratio"] is not None and s["pooled_clip_ratio"] >= cfg["clip_ratio_minimum"],
+                kid=s["kid_excess"] is not None and s["kid_excess"]["mean"] <= cfg["kid_allowance"],
+                masked_kid=s["masked_kid_excess"] <= cfg["masked_kid_allowance"])
+
+
+def _complete(reports: list[dict[str, Any]], methods: tuple[str, ...]) -> bool:
+    return len(reports) == 3 and all(r.get("status") == "replicate_completed" and all(r["methods"][m]["complete"] for m in methods) for r in reports)
+
+
+def decide28(reports: list[dict[str, Any]], cfg: dict[str, Any], fits: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, E28_METHODS):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, E28_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    iou = lambda m: summary[m]["pooled_iou_050"]
+    q = {m: quality(summary[m], cfg) for m in E28_METHODS}
+
+    def continue_rule(m: str) -> dict[str, Any]:
+        vc = boot(m, CTL)
+        checks = dict(beats_control=vc["lower95"] > 0, iou=iou(m) >= cfg["continue_iou"], quality=all(q[m].values()))
+        return dict(passes=all(checks.values()), checks=checks, vs_control=vc)
+
+    rule = continue_rule("net_full")
+    flat = (iou("net_full") - iou("net_q") < cfg["flat_gain"]) and (iou("net_full") < iou(CTL) + cfg["flat_margin"])
+    comparisons = {m: dict(vs_m1=boot(m, M1), vs_b_mask=boot(m, "b_mask"), vs_control=boot(m, CTL), quality=q[m])
+                   for m in E28_METHODS if m not in ("tdm_plain", M1)}
+    return dict(outcome="continue_to_stage3" if rule["passes"] and not flat else "stop_negative", continue_rule=rule, flat_curve=flat,
+                curve={m: iou(m) for m in ("net_q", "net_h", "net_full")}, abl_none_rule=continue_rule("abl_none"),
+                net_vs_oracle_ds=boot("net_full", "oracle_ds"), comparisons=comparisons, fits=fits, summary=summary)
+
+
+def decide29(reports: list[dict[str, Any]], cfg: dict[str, Any], fits: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, E29_METHODS):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, E29_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    q = {m: quality(summary[m], cfg) for m in E29_METHODS}
+    ok = lambda m: boot(m, M1)["lower95"] > 0 and all(q[m].values())
+    selected = "net12" if ok("net12") else "net1" if ok("net1") else None
+    comparisons = {m: dict(vs_m1=boot(m, M1), vs_b_mask=boot(m, "b_mask"), vs_control=boot(m, CTL), quality=q[m])
+                   for m in E29_METHODS if m not in ("tdm_plain", M1)}
+    return dict(outcome=f"proceed_with_{selected}" if selected else "stop_negative", selected=selected, comparisons=comparisons,
+                first_network=frozen_first(), fits=fits, summary=summary)
+
+
+def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, (method,)):
+        return dict(outcome="incomplete")
+    for r, e in zip(reports, e22_reports):
+        if r["row_ids"] != e["row_ids"]:
+            raise ValueError("E30 rows must match E22 fresh rows")
+    summary, success = _summary(reports, (method,), cfg)
+    m1 = np.array([[v >= 0.5 for v in e["methods"][M1]["per_seed"][0]["per_image_iou"]] for e in e22_reports], dtype=float)
+    vs = paired_bootstrap(success(method), m1, cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    q = quality(summary[method], cfg)
+    return dict(outcome="confirmed" if vs["lower95"] > 0 and all(q.values()) else "not_confirmed", vs_m1=vs, quality=q,
+                m1_pooled_iou_050=float(m1.mean()), summary=summary)

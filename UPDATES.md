@@ -1,5 +1,31 @@
 # Project Updates
 
+## 2026-11-12 — Learned-push pipeline implemented (M3, E28, E29, E30); approved; runs start with the M3 pilot
+
+- **Code:**
+  - `response_unet/pushdata.py`:
+    - train2017 pool through `annotations.records`, with val2017 disjointness asserted;
+    - alternative-box rule; shards; held-out split;
+    - `PushDataBackend`: `inputs674` and `inputs449`, which are the same student-input functions used at generation; `teacher_pair` (guided − unguided plus teacher box energies); `example`; `example449`;
+    - resumable per-prompt `build`; `pilot_report`.
+  - `response_unet/pushnet.py`:
+    - targets (size and half-resolution direction) and reconstruction;
+    - `PushNet` (conv U-Net, T5 cross-attention at the 8×8 bottleneck, object-token FiLM, direction and size heads);
+    - data loading; nudge-variant masking; training with held-out selection; fit check against the zero, scalar×nudge and other-noise references;
+    - save/load; generation-time `predict`; training CLI.
+  - `response_unet/pusheval.py`:
+    - `PushEvalBackend` (oracle_ds, network methods, net1_exact2, net12, plus references);
+    - generic `execute` (scores, masked KID, S);
+    - `decide28`, `decide29`, `decide30` (the registered rules); `frozen_first` (held-out loss only).
+  - `run.py`: `push --part {m3-pilot, m3-shard-K, e28, e29-data-shard-K, e29, e30}` and `push-aggregate --unit`.
+  - `scripts/active/run_push_scc.sh` (PUSH_MODE=generate|train).
+  - Configs and approvals for all four units.
+- **Real-data check (CPU):** `train_pool(4096)` returns 4,096 rows in 23 s. 3,972 (97%) have a valid alternative box. Pool id-list SHA-256 prefix 0765193d06dc. Disjointness from val2017 is asserted.
+- **Verification:**
+  - `tests/pixart/test_push.py`, 9 tests OK: pool and box rules, splits and shards, push-part parsing (which caught a real `m3` parsing bug), reconstruction size and mask, PushNet training/fit/save/load/predict on CPU, variant zeroing, and the E28/E29/E30 decisions plus `frozen_first`.
+  - Full offline suite 452 OK, 1 skipped (the GLIGEN cache was removed in the cleanup).
+- **Approval:** user: "yes yes build all stages theen start runs". Runs proceed stage by stage under each unit's registered rule. The M3 full build is reported to the user first if the pilot extrapolation exceeds 12 GPU-h.
+
 ## 2026-11-12 — M3/E28/E29/E30 registered (learned-push pipeline, Stages 1–4)
 
 - **Branch** `M3-learned-push-pipeline`, from `main` fb9a7d1.
