@@ -21,6 +21,15 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E25 scene-anchored response oracles (branch E25-scene-anchored-response-oracles)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8586167|Stage 0: scene-score validation on rep-0 E24 images; commit 369d14f, checkout .worktrees/E25-execution-369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8586168|Stage 1 oracles, replicate 0 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8586169|Stage 1 oracles, replicate 1 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8586170|Stage 1 oracles, replicate 2 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## A12 KID layout check (branch A12-kid-layout-check)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

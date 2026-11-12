@@ -15,6 +15,7 @@
   - Full offline suite: still running at commit time on a loaded node; the result is recorded below once it finishes.
   - GPU paths (Capture with two token sets, anchored teacher loop, masked features) are untested on GPU.
 - **Approval:** user: "approved". `approval.json` covers 4 jobs: Stage 0, then replicates 0–2 held on it.
+- **Jobs:** 8586167 (Stage 0); 8586168, 8586169 and 8586170 (replicates 0–2, `-hold_jid 8586167`), from `.worktrees/E25-execution-369d14f`.
 
 ## 2026-11-12 — A12 merged; E25 scene-anchored response oracles registered
 
