@@ -21,6 +21,12 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8595801|M3 pilot: 64 train2017 prompts × 2 noises × 2 boxes, replicate-0 student; commit 6ecf2b7, checkout .worktrees/PUSH-execution-6ecf2b7|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
