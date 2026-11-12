@@ -1,5 +1,24 @@
 # Project Updates
 
+## 2026-11-12 — E25 complete: masked B passes every gate (route "1a_target")
+
+- **Jobs:** 8586167 (Stage 0, 85 s); 8586168, 8586169 and 8586170 (replicates 0–2, about 1,400 s each), L40S.
+- **Committed copies:** aggregate `experiments/E25-.../final-report/aggregate-report.json`, `stage0.json`, and the image grids `grid-rep0-rows{0-7,8-15}.png`.
+- **Stage 0:** the scene score is valid. AUC 0.861; teacher reference mean S 0.616 > B 0.452; M1's dark rows flagged. τ_S = 0.481. The labels were assigned by the assistant, not rated by the owner row by row.
+- **Stage 1 (dev × 3 seeds):**
+  - **b_mask (M ⊙ d) 72.9 ± 4.5:** CLIP 0.988, KID excess 0.0055, masked KID 0.0062, S 0.641. vs the strongest control (ctl_mask_e120, 46.9): +26.0 [+18.7, +33.9]. vs M1 (66.1): +6.8 [+0.5, +13.0]. PASS.
+  - **b_safe 77.1:** passes, +10.9 [+5.2, +17.2] vs M1. It is a selection oracle; mean selected scale ≈ 0.98.
+  - **Unmasked B 71.9:** masked KID 0.0225.
+  - **Anchored-teacher variants 27–65:** clean quality, but none reaches 70. **b_contrast 56.8; mean-removed variants 50–55.**
+  - **Masked student-nudge controls 44–47; M1 at 899 only 46.9.**
+- **Diagnostics:**
+  - 35–38% of ‖d‖² lies outside M.
+  - In b_contrast, the mean over other boxes explains 23–34% of d outside M.
+- **Results sent to fable-driver**, numbers only, at the user's request.
+- **Fix:** `pixart/kid_check.py` now parses `--help`. Without it, `test_every_subcommand_and_module_entrypoint_help` ran the real A12 analysis and stalled the suite.
+- **Verification:** full offline suite 431/431 OK (`e8_cpu_guard.py --cores 2 --tests`, 648 s on a loaded node).
+- **Next:** E26, no-training learnability checks for the masked-B target (requested by fable-driver, approved by the user to prepare). Spec first; jobs only after user approval.
+
 ## 2026-11-12 — E25 implemented and approved
 
 - **Code:**

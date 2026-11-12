@@ -25,10 +25,10 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8586167|Stage 0: scene-score validation on rep-0 E24 images; commit 369d14f, checkout .worktrees/E25-execution-369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8586168|Stage 1 oracles, replicate 0 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8586169|Stage 1 oracles, replicate 1 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8586170|Stage 1 oracles, replicate 2 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8586167|Stage 0: scene-score validation on rep-0 E24 images; commit 369d14f, checkout .worktrees/E25-execution-369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T04:48:27Z / 04:49:52Z|L40S / 85 s app; completed|
+|8586168|Stage 1 oracles, replicate 0 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T04:52:17Z / 05:16:16Z|L40S / 1440 s app; completed|
+|8586169|Stage 1 oracles, replicate 1 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T04:52:17Z / 05:16:29Z|L40S / 1452 s app; completed|
+|8586170|Stage 1 oracles, replicate 2 (held on 8586167); commit 369d14f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T04:52:33Z / 05:15:58Z|L40S / 1405 s app; completed|
 
 ## A12 KID layout check (branch A12-kid-layout-check)
 

@@ -38,6 +38,9 @@ def load_scored(path: Path) -> dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+
+    argparse.ArgumentParser(description=__doc__).parse_args()
     import torch
     from PIL import Image
     from torchvision.models import Inception_V3_Weights, inception_v3
