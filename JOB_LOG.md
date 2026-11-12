@@ -26,6 +26,12 @@ status, and report paths after it leaves the scheduler.
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |8595801|M3 pilot: 64 train2017 prompts × 2 noises × 2 boxes, replicate-0 student; commit 6ecf2b7, checkout .worktrees/PUSH-execution-6ecf2b7|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12 14:54–15:03 (local)|L40S / 495 s app (setup 150 s); replicate_completed|
+|8595940|M3 full build shard 0 (student replicate 0); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8595941|M3 full build shard 1 (student replicate 1); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8595942|M3 full build shard 2 (student replicate 2); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8595943|M3 full build shard 3 (student replicate 0); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8595944|M3 full build shard 4 (student replicate 1); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8595945|M3 full build shard 5 (student replicate 2); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
 
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
