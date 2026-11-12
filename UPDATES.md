@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-12 — M3/E28/E29/E30 registered (learned-push pipeline, Stages 1–4)
+
+- **Branch** `M3-learned-push-pipeline`, from `main` fb9a7d1.
+- **Specs, committed before any code:**
+  - `experiments/M3-first-push-training-data/spec.md`: train2017 data for prompt variety; pilot, then 6 shards.
+  - `experiments/E28-first-push-network/spec.md`: PushNet with text cross-attention and object-token FiLM, a direction field plus a size head; learning curve; nudge ablations; output-form oracle; continue and flat-curve rules.
+  - `experiments/E29-second-push-network/spec.md`: second push trained on targets from the network-corrected state, with M recomputed at 449; `net1_exact2` separation row.
+  - `experiments/E30-learned-push-fresh-confirmation/spec.md`: fresh rows, compared against E22 M1.
+- **Deviation:** four units on one branch. The user asked for all stages to be built before running ("build all stages then start runs"). Runs still stop at each unit's registered rule.
+
 ## 2026-11-12 — A13 complete: mask2's KID failure is real; other rows' intervals straddle the limits
 
 - **Job:** 8595587 (L40S, 122 s, exit 0). The pipeline check is valid: recomputed features match the stored ones (max cosine gap 1e-7). Report: `experiments/A13-kid-uncertainty/final-report/report.json`.
