@@ -14,6 +14,7 @@
   - The Part 1/2 deltas are checked, including that d2 comes from the corrected vs uncorrected state.
   - Routing covers headroom, quality_limited, the two-correction network and the ceiling.
   - Full offline suite 440/440 OK (`e8_cpu_guard.py --cores 2 --tests`, 201 s).
+- **Approval (2026-11-12):** user: "apprive".
 - **Next:** user approval of 3 jobs (about 2 GPU-h, ceiling 4).
 
 ## 2026-11-12 15:23 UTC — Research survey saved as a standalone draft
