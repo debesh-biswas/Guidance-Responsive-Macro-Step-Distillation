@@ -8,7 +8,7 @@
     - `colour_shift`; `execute`; `decide`, which applies the registered reading-rule flags.
   - `run.py`: `e26` and `e26-aggregate`. The E25/E26 dispatch is merged into one if/elif chain, unchanged for E25.
   - `scripts/active/run_e26_scc.sh`; `experiments/E26-.../config.json`.
-- **Verification:** `tests/pixart/test_learnable.py` 7 tests OK (parse, other-noise selection excludes the own noise, diagnostics, colour shift, oracle deltas, reading-rule flags), plus E25 tests and the entrypoint test OK. The full offline suite is running.
+- **Verification:** `tests/pixart/test_learnable.py` 7 tests OK (parse, other-noise selection excludes the own noise, diagnostics, colour shift, oracle deltas, reading-rule flags), plus E25 tests and the entrypoint test OK. Full offline suite 437/437 OK (`e8_cpu_guard.py --cores 2 --tests`, 170 s).
 - **Approval (2026-11-12):** user: "Yes". Jobs 8587786, 8587787 and 8587788 were submitted from `.worktrees/E26-execution-396d69e`.
 - **Next:** user approval of 3 jobs (about 1.5 GPU-h, ceiling 3).
 
