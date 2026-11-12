@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-12 — E26 merged; E27 stronger masked-target headroom registered
+
+- **Merge:** `E26-masked-b-learnability-checks` merged into `main` as 92da794 (`--no-ff`). It had been verified on the branch at 437/437.
+- **E27 (branch `E27-stronger-masked-target-headroom`):** spec `experiments/E27-stronger-masked-target-headroom/spec.md`. The plan came from fable-driver and was corrected after the assistant found that E24's 10/15-nudge schedule adds no nudges before 674.
+  - **Part 1:** k ∈ {2, 3} nudges per window-0 teacher step, masked at 674, plus robustness variants, avg4 and an unmasked reference.
+  - **Part 2:** a second masked teacher displacement at 449, computed from the corrected 674 state, plus `unmask2` and `mask2_only`.
+  - **Reading rule:** headroom, no_headroom or quality_limited per part, then routing. No training.
+- **Next:** implement and test, then ask the user to approve 3 jobs (about 2 GPU-h, ceiling 4).
+
 ## 2026-11-12 — E26 complete: flags regression_learnable = true; state_dependent, noise_independent, too_sharp = false
 
 - **Jobs:** 8587786, 8587787 and 8587788, all `replicate_completed` (632/645/597 s, L40S).
