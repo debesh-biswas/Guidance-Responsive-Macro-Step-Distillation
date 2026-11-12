@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-12 — E25 merged; E26 masked-B learnability checks registered
+
+- **Merge:** `E25-scene-anchored-response-oracles` merged into `main` as 24eff5f (`--no-ff`). It had been verified on the branch at 431/431.
+- **E26** (branch `E26-masked-b-learnability-checks`): spec `experiments/E26-masked-b-learnability-checks/spec.md`. The plan came from fable-driver; the user approved preparing it.
+- **Checks** (no training): the masked-B target is shrunk (0.5×, 0.75×), blurred (σ 1 and 2), taken from another noise (cross-noise), and averaged over 4 other noises.
+- **Diagnostics:** per-channel offset (the red cast), noise consistency, spectrum.
+- **Reading rule:** flags for regression_learnable, state_dependent, noise_independent and too_sharp_for_regression.
+- **Next:** implement and test, then ask the user to approve 3 jobs (about 1.5 GPU-h, ceiling 3).
+
 ## 2026-11-12 — E25 complete: masked B passes every gate (route "1a_target")
 
 - **Jobs:** 8586167 (Stage 0, 85 s); 8586168, 8586169 and 8586170 (replicates 0–2, about 1,400 s each), L40S.
