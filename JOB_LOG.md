@@ -21,6 +21,14 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E26 masked-B learnability checks (branch E26-masked-b-learnability-checks)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8587786|Learnability checks, replicate 0 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8587787|Learnability checks, replicate 1 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8587788|Learnability checks, replicate 2 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+
 ## E25 scene-anchored response oracles (branch E25-scene-anchored-response-oracles)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
