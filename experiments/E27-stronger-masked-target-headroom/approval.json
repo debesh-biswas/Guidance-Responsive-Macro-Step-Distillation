@@ -1,0 +1,12 @@
+{
+  "status": "approved_e27",
+  "approved_utc": "2026-11-11",
+  "approval_text": "apprive",
+  "replicates": [0, 1, 2],
+  "maximum_jobs": 3,
+  "walltime_seconds": 10800,
+  "resources": {"gpus": 1, "nominal_gpu_memory_gb": 48, "gpu_type": "L40S", "cpu_slots": 8, "worker_cores": 4, "mem_per_core_gb": 8, "project": "cs599bg", "email": "dbeeby@bu.edu", "notifications": "bea"},
+  "note": "headroom oracles only (dev prompts, no training)",
+  "within_ceiling_gpu_hours": 4.0,
+  "automatic_retries": false
+}

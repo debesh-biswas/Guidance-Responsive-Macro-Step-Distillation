@@ -1,5 +1,79 @@
 # Project Updates
 
+## 2026-11-12 — E27 complete: route "ceiling_about_b_mask_no_training"; Part 2 quality-limited
+
+- **Jobs:** 8591487, 8591488 and 8591489, all `replicate_completed` (1182/1170/957 s, L40S).
+- **Committed copies:** `experiments/E27-.../final-report/aggregate-report.json` and grids `grid-rep0-rows{0-7,8-15}.png`.
+- **Part 1 (candidate `mask_k2`, the higher of k2/k3): no_headroom.**
+  - 74.0 ± 3.9; vs b_mask +1.0 [−5.7, +7.8]; vs M1 +7.8.
+  - Fails quality: CLIP 0.950 (limit 0.95, −0.0002), KID 0.0137, masked KID 0.0133.
+  - mask_k3 70.8 (CLIP 0.902). unmask_k2 69.3 (masked KID 0.0597).
+  - mask_k2_s075 75.5: clearly above M1, +9.4 [+2.1, +17.2]; KID 0.0069 and masked KID 0.0075, both just over the limits.
+  - mask_k2_blur1 71.4; mask_k2_avg4 76.0 (KID 0.0093).
+- **Part 2 (`mask2`): quality_limited.**
+  - **82.3 ± 0.9**; vs b_mask **+9.4 [+3.6, +15.1]**; vs M1 +16.1 [+8.9, +23.4].
+  - CLIP 0.959 passes; **KID 0.0099 (limit 0.0068, over by 0.0031) and masked KID 0.0117 (limit 0.0073, over by 0.0044) fail.**
+  - unmask2 82.3 (masked KID 0.0252). mask2_only 64.1, passes quality, vs b_mask −8.9.
+- **References:** b_mask 72.9; M1 66.1; ctl_mask_e120 46.9; tdm_plain 16.7.
+- **Diagnostics:**
+  - RMS(M⊙d^(k)) / RMS(M⊙d^(1)): k2 1.52, k3 1.92. Cosine with M⊙d^(1): 0.77, 0.68.
+  - Fraction of energy outside M: 0.37 (k1 0.36).
+  - d2: RMS ratio 1.29; fraction outside M 0.46.
+  - Colour shift vs plain (RGB, inside box / outside): mask_k2 [+18.2, +8.0, −2.3] / [+10.1, +15.7, +17.0]; mask2 [+16.6, +9.8, +3.6] / [+15.0, +25.3, +20.4].
+- **Reading-rule result:** neither part has headroom. Route `ceiling_about_b_mask_no_training`, so no training is proposed. Two primaries were tested without a multiplicity correction.
+- **Also this session:** storage cleanup recorded above.
+- **Next:** user decision.
+
+## 2026-11-12 — Storage cleanup (user-approved): 481 GB → 217 GB
+
+- **Deleted** at the user's request ("delete all of these"). All of it is git-ignored runtime data that no current code loads.
+  - **E12 preflight checkpoints**, `results/E12-pixart-student-baselines/training/*/*/preflight` (118 GB): trial checkpoints from before the formal student training.
+  - **E12 `checkpoint-slot-0.pt`** × 6 (42 GB). All six `latest.json` pointers were verified to name `checkpoint-slot-1.pt` before deletion, and the slot-1 final students are kept.
+  - **Hugging Face cache:** FLUX.1-dev and FLUX.1-schnell (64 GB); GLIGEN, LCM-LoRA and InstanceAssemble (STUDY1 only); released GAD-PixArt (forbidden by the E12 rules). All are re-downloadable.
+  - **`results/M2-pixart-gad-setup-tracker-fix/attempt-3`** (28 GB).
+  - **`.venv-ia`** (the STUDY1 InstanceAssemble environment).
+  - **STUDY1 generated PNGs** (14,660 files, 5.9 GB). The STUDY1 score and metadata files under `results/` are kept, and its reports are committed under `studies/`.
+- **Kept:**
+  - the PixArt teacher, RT-DETR, CLIP and taesdxl caches;
+  - the E12 slot-1 students and `conditioning.sqlite` (116 GB; needed only to retrain students);
+  - all other results.
+- **Checks:** preflight requires only the teacher, detector and CLIP pins. E27 replicates 0–1 completed during the cleanup; replicate 2 is still queued.
+- **Consequences:** the old E12 and M2 training runs can no longer be resumed or audited from their intermediate checkpoints, and STUDY1 images would need regenerating.
+
+## 2026-11-12 — E27 implemented; awaiting approval
+
+- **Code:**
+  - `response_unet/headroom.py`: `HeadroomBackend` on `LearnBackend`.
+    - Window-0 teacher with k nudges per step (each nudge recomputes the gradient), then the CFG step; unguided 674 via `advance`.
+    - d2 = window-1 guided − unguided from a given 674 state, for the corrected state and the uncorrected one.
+    - Part 1/2 oracles; diagnostics; `execute`; `decide` (registered per-part outcome and routing).
+  - `run.py`: `e27` and `e27-aggregate`.
+  - `scripts/active/run_e27_scc.sh`; `experiments/E27-.../config.json`.
+- **Verification:** `tests/pixart/test_headroom.py` 3 tests OK.
+  - k = 3 gives 15 nudges, all before 674, and is cached.
+  - The Part 1/2 deltas are checked, including that d2 comes from the corrected vs uncorrected state.
+  - Routing covers headroom, quality_limited, the two-correction network and the ceiling.
+  - Full offline suite 440/440 OK (`e8_cpu_guard.py --cores 2 --tests`, 201 s).
+- **Approval (2026-11-12):** user: "apprive". Jobs 8591487, 8591488 and 8591489 were submitted from `.worktrees/E27-execution-de7ee6f`.
+- **Next:** user approval of 3 jobs (about 2 GPU-h, ceiling 4).
+
+## 2026-11-12 15:23 UTC — Research survey saved as a standalone draft
+
+- **Request / scope:** user requested deep web research across teacher–student distillation, with citations and ranking for this project. Added root `survey.md`: 133 annotated catalog entries, a 20-item ranked reading list, taxonomy, theoretical synthesis, novelty boundaries, and source/search limitations. Some entries group multiple papers; adjacent non-distillation approaches are explicitly labeled.
+- **Context:** research reviewed against proposal and current E26 report at `84900c0`; GAD is Geometry-Aware Distillation and includes intermediate noisy inputs. A masked oracle is an attainable reference, not a trained method or mathematical upper bound.
+- **Verification:** primary-source searches plus a separate bibliography/math review; document checks cover catalog IDs, relative links, table structure, math delimiters and unsafe completion markers. No code changed, model calls, archive access, evaluations, training, or jobs; helper commands capped to one CPU core.
+- **Git / concurrent work:** no branch operations, commit, merge, push, or code edits were performed for this survey. Verification observed another agent advancing the checkout to `E27-stronger-masked-target-headroom`; its code/config/scripts/tests are unrelated and preserved. `survey.md` remains an untracked research draft, not an experiment spec or authorization. The literature ranking uses the completed E26 evidence snapshot; it does not direct or supersede E27.
+- **Next:** read the P0 list and use the survey to choose a research question; any implementation/training requires its own registered unit. The survey is broad representative coverage, not every published method or an equation-level audit of every paper.
+
+## 2026-11-12 — E26 merged; E27 stronger masked-target headroom registered
+
+- **Merge:** `E26-masked-b-learnability-checks` merged into `main` as 92da794 (`--no-ff`). It had been verified on the branch at 437/437.
+- **E27 (branch `E27-stronger-masked-target-headroom`):** spec `experiments/E27-stronger-masked-target-headroom/spec.md`. The plan came from fable-driver and was corrected after the assistant found that E24's 10/15-nudge schedule adds no nudges before 674.
+  - **Part 1:** k ∈ {2, 3} nudges per window-0 teacher step, masked at 674, plus robustness variants, avg4 and an unmasked reference.
+  - **Part 2:** a second masked teacher displacement at 449, computed from the corrected 674 state, plus `unmask2` and `mask2_only`.
+  - **Reading rule:** headroom, no_headroom or quality_limited per part, then routing. No training.
+- **Next:** implement and test, then ask the user to approve 3 jobs (about 2 GPU-h, ceiling 4).
+
 ## 2026-11-12 — E26 complete: flags regression_learnable = true; state_dependent, noise_independent, too_sharp = false
 
 - **Jobs:** 8587786, 8587787 and 8587788, all `replicate_completed` (632/645/597 s, L40S).
