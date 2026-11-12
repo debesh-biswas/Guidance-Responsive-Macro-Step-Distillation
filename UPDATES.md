@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-12 — A13 implemented; awaiting approval
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/kid_ci.py`:
+    - masked features via the A12 masking;
+    - a paired prompt-cluster bootstrap of KID excess (U-statistic, same-row within-set pairs dropped);
+    - intervals, position relative to each limit, and paired differences vs M1.
+  - `scripts/active/run_a13_scc.sh` (1 L40S, 1 h).
+- **Verification:** `tests/pixart/test_kid_ci.py`, 3 tests OK.
+  - The full-sample point estimate equals the official KID.
+  - Duplicate pairs are excluded.
+  - Position labels are correct.
+  - The entrypoint `--help` test passes.
+  - Full offline suite OK.
+- **Next:** user approval of the 1-job run.
+
 ## 2026-11-12 — E27 merged; staged plan approved; A13 KID uncertainty registered (Stage 0)
 
 - **Merge:** `E27-stronger-masked-target-headroom` merged into `main` as 0070c4c (`--no-ff`). It had been verified on the branch at 440/440.
