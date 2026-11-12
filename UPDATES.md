@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-12 — A12 merged; E25 scene-anchored response oracles registered
+
+- **Merge:** `A12-kid-layout-check` merged into `main` as 1012e52 (`--no-ff`, no conflicts).
+- **E25 (branch `E25-scene-anchored-response-oracles`):** spec `experiments/E25-scene-anchored-response-oracles/spec.md`. The plan was sent by the fable-driver session at the user's request. Diagnostics only, no training.
+  - **Stage 0:** validate a scene score (fidelity outside an attention-plus-box edit region M, and a flat/saturated fraction) on existing rep-0 E24 images.
+  - **Stage 1a:** masked and mean-removed B, with a masked student-nudge control and M1 at 899 only.
+  - **Stage 1b:** anchored teacher guidance (λ × τ grid).
+  - **Stage 1c:** box-contrastive displacement.
+  - **Stage 1d:** maximal-safe-strength selection.
+  - **Pass rule:** IoU ≥ 70, both quality limits, masked KID ≤ 0.0073, and a win over the masked control.
+- **Provenance note:** the Stage 0 good/unrealistic labels were assigned by the assistant from the A12 grids. The owner gave only a qualitative judgement.
+- **Next:** implement, test, then ask the user to approve 4 jobs (Stage 0, then 3 replicates held on it).
+
 ## 2026-11-12 — A12 complete: KID failures are damage OUTSIDE the object region
 
 - **Job:** 8584182 (L40S). Report: `results/A12-kid-layout-check/report.json`; committed copy `experiments/A12-kid-layout-check/final-report/report.json`.
