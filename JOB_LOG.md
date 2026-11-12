@@ -25,9 +25,9 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8591487|Headroom oracles, replicate 0 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8591488|Headroom oracles, replicate 1 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8591489|Headroom oracles, replicate 2 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8591487|Headroom oracles, replicate 0 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T15:50:09Z / 16:09:52Z|L40S / 1182 s app; replicate_completed|
+|8591488|Headroom oracles, replicate 1 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T15:50:09Z / 16:09:39Z|L40S / 1170 s app; replicate_completed|
+|8591489|Headroom oracles, replicate 2 (13 methods); commit de7ee6f, checkout .worktrees/E27-execution-de7ee6f|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T16:12:35Z / 16:28:32Z|L40S / 957 s app; replicate_completed|
 
 ## E26 masked-B learnability checks (branch E26-masked-b-learnability-checks)
 

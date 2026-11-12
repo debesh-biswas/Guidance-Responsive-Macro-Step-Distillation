@@ -1,5 +1,29 @@
 # Project Updates
 
+## 2026-11-12 — E27 complete: route "ceiling_about_b_mask_no_training"; Part 2 quality-limited
+
+- **Jobs:** 8591487, 8591488 and 8591489, all `replicate_completed` (1182/1170/957 s, L40S).
+- **Committed copies:** `experiments/E27-.../final-report/aggregate-report.json` and grids `grid-rep0-rows{0-7,8-15}.png`.
+- **Part 1 (candidate `mask_k2`, the higher of k2/k3): no_headroom.**
+  - 74.0 ± 3.9; vs b_mask +1.0 [−5.7, +7.8]; vs M1 +7.8.
+  - Fails quality: CLIP 0.950 (limit 0.95, −0.0002), KID 0.0137, masked KID 0.0133.
+  - mask_k3 70.8 (CLIP 0.902). unmask_k2 69.3 (masked KID 0.0597).
+  - mask_k2_s075 75.5: clearly above M1, +9.4 [+2.1, +17.2]; KID 0.0069 and masked KID 0.0075, both just over the limits.
+  - mask_k2_blur1 71.4; mask_k2_avg4 76.0 (KID 0.0093).
+- **Part 2 (`mask2`): quality_limited.**
+  - **82.3 ± 0.9**; vs b_mask **+9.4 [+3.6, +15.1]**; vs M1 +16.1 [+8.9, +23.4].
+  - CLIP 0.959 passes; **KID 0.0099 (limit 0.0068, over by 0.0031) and masked KID 0.0117 (limit 0.0073, over by 0.0044) fail.**
+  - unmask2 82.3 (masked KID 0.0252). mask2_only 64.1, passes quality, vs b_mask −8.9.
+- **References:** b_mask 72.9; M1 66.1; ctl_mask_e120 46.9; tdm_plain 16.7.
+- **Diagnostics:**
+  - RMS(M⊙d^(k)) / RMS(M⊙d^(1)): k2 1.52, k3 1.92. Cosine with M⊙d^(1): 0.77, 0.68.
+  - Fraction of energy outside M: 0.37 (k1 0.36).
+  - d2: RMS ratio 1.29; fraction outside M 0.46.
+  - Colour shift vs plain (RGB, inside box / outside): mask_k2 [+18.2, +8.0, −2.3] / [+10.1, +15.7, +17.0]; mask2 [+16.6, +9.8, +3.6] / [+15.0, +25.3, +20.4].
+- **Reading-rule result:** neither part has headroom. Route `ceiling_about_b_mask_no_training`, so no training is proposed. Two primaries were tested without a multiplicity correction.
+- **Also this session:** storage cleanup recorded above.
+- **Next:** user decision.
+
 ## 2026-11-12 — Storage cleanup (user-approved): 481 GB → 217 GB
 
 - **Deleted** at the user's request ("delete all of these"). All of it is git-ignored runtime data that no current code loads.
