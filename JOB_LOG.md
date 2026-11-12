@@ -25,7 +25,7 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8584182|Object-masked KID on saved E24 images (3 replicates, 8 methods); commit 4c8d4a1, checkout .worktrees/A12-execution-4c8d4a1|2026-11-12|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|pending|pending|
+|8584182|Object-masked KID on saved E24 images (3 replicates, 8 methods); commit 4c8d4a1, checkout .worktrees/A12-execution-4c8d4a1|2026-11-12|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|2026-11-12 / ~10 min|L40S; completed, pipeline and control valid|
 
 ## E24 first-interval response oracles (branch E24-first-interval-response-oracles)
 

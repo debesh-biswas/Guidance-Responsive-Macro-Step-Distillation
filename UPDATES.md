@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-12 — A12 complete: KID failures are damage OUTSIDE the object region
+
+- **Job:** 8584182 (L40S). Report: `results/A12-kid-layout-check/report.json`; committed copy `experiments/A12-kid-layout-check/final-report/report.json`.
+- **Validity:**
+  - The recomputed unmasked Inception features match the stored ones (min cosine 1.0).
+  - Control is valid: masked excess is 0.0048 for tdm_plain and 0.0062 for M1, both ≤ 0.0068.
+- **Masked KID excess (official → masked, mean of 3 replicates; mask covers 24–40% of the image):**
+  - b_add674_e060: 0.0098 → **0.0225**;
+  - a_swap449_e060_s2: 0.0128 → 0.0344;
+  - teacher n05 / n10 / n15: 0.017 / 0.017 / 0.021 → 0.054 / 0.072 / 0.073.
+  - Reference values: guided teacher reference 0.0073 masked, M1 0.0062.
+- **Verdict (registered rule):** every officially failing method is "damage outside the object region". Its excess roughly doubles or more once objects are hidden. The KID limit is catching background/scene loss, not layout change.
+- **This matches Check 1:** early or strong box-energy guidance tends to replace the scene with flat backgrounds, in the student oracles and in the 20-step teacher alike. The user notes that B is "pretty decent time to time"; the damage is frequent, not universal.
+- **Implication:** the box energy rewards emptying the background. Any network target built from early-guided teacher runs would inherit this.
+
 ## 2026-11-12 — E24 merged; A12 KID layout check registered and submitted
 
 - **Merge:** `E24-first-interval-response-oracles` merged into `main` as 8dafaae (`--no-ff`, no conflicts). It had been verified on the branch at 423/423.
