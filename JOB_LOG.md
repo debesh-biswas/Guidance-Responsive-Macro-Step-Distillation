@@ -21,6 +21,12 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## A13 KID uncertainty (branch A13-kid-uncertainty)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8595587|Masked-feature recomputation + KID bootstrap (E27 rows, 3 replicates); commit 43b8ed5, checkout .worktrees/A13-execution-43b8ed5|2026-11-12|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|2026-11-12 14:30–14:32 (local)|L40S / 122 s; exit 0|
+
 ## E27 stronger masked-target headroom (branch E27-stronger-masked-target-headroom)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

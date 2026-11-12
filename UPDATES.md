@@ -1,5 +1,53 @@
 # Project Updates
 
+## 2026-11-12 — A13 complete: mask2's KID failure is real; other rows' intervals straddle the limits
+
+- **Job:** 8595587 (L40S, 122 s, exit 0). The pipeline check is valid: recomputed features match the stored ones (max cosine gap 1e-7). Report: `experiments/A13-kid-uncertainty/final-report/report.json`.
+- **KID excess, point [95% CI]; limit 0.006848:**
+  - tdm_plain 0.0025 [0.0010, 0.0044]: below the limit.
+  - M1 0.0057 [0.0050, 0.0101]: across.
+  - b_mask 0.0055 [0.0050, 0.0096]: across.
+  - **mask2 0.0099 [0.0085, 0.0169]: entirely above.**
+  - mask_k2_s075 0.0069 [0.0059, 0.0119]: across.
+  - Guided teacher reference 0.0033 [0.0025, 0.0073]: across.
+- **Masked KID; limit 0.0073:** every row is across the limit except **mask2 0.0117 [0.0088, 0.0208], entirely above.**
+- **Paired vs M1:**
+  - KID: mask2 **+0.0043 [+0.0020, +0.0086]**; b_mask −0.0001 [−0.0028, +0.0022]; mask_k2_s075 +0.0013 [−0.0010, +0.0039]; plain −0.0032 [−0.0078, −0.0021].
+  - Masked KID: mask2 **+0.0055 [+0.0015, +0.0109]**; b_mask +0.0000 [−0.0035, +0.0031].
+- **Caveat:** the single-row intervals are skewed upward. The point estimate sits near the lower bound for most rows, likely because resampling with duplicate-pair exclusion lowers the effective sample size. The paired differences vs M1 are less affected.
+- **Note:** after the storage cleanup, the full suite reports 1 skipped test: STUDY1's GLIGEN scheduler test, whose model cache was deleted.
+- **Next:** Stage 1 (training data) spec.
+
+## 2026-11-12 — A13 implemented; awaiting approval
+
+- **Code:**
+  - `src/guidance_benchmark/pixart/kid_ci.py`:
+    - masked features via the A12 masking;
+    - a paired prompt-cluster bootstrap of KID excess (U-statistic, same-row within-set pairs dropped);
+    - intervals, position relative to each limit, and paired differences vs M1.
+  - `scripts/active/run_a13_scc.sh` (1 L40S, 1 h).
+- **Verification:** `tests/pixart/test_kid_ci.py`, 3 tests OK.
+  - The full-sample point estimate equals the official KID.
+  - Duplicate pairs are excluded.
+  - Position labels are correct.
+  - The entrypoint `--help` test passes.
+  - Full offline suite OK.
+- **Approval (2026-11-12):** user: "approve".
+- **Next:** user approval of the 1-job run.
+
+## 2026-11-12 — E27 merged; staged plan approved; A13 KID uncertainty registered (Stage 0)
+
+- **Merge:** `E27-stronger-masked-target-headroom` merged into `main` as 0070c4c (`--no-ff`). It had been verified on the branch at 440/440.
+- **Staged plan** (approved by the user; reviewed by fable-driver, amendments adopted):
+  - Stage 0: KID intervals.
+  - Stage 1: train2017 training data built for prompt variety.
+  - Stage 2: first-push network, learning curve and ablations.
+  - Stage 3: second push as a correction.
+  - Stage 4: fresh confirmation.
+  - Each stage gets its own spec and compute approval, and stops and reports.
+- **A13** (branch `A13-kid-uncertainty`): spec `experiments/A13-kid-uncertainty/spec.md`. Paired prompt-cluster bootstrap intervals for KID excess and masked KID on the E27 student rows, plus the guided teacher reference, with paired differences vs M1. One short GPU job recomputes the masked features.
+- **Next:** implement and test, then ask for job approval.
+
 ## 2026-11-12 — E27 complete: route "ceiling_about_b_mask_no_training"; Part 2 quality-limited
 
 - **Jobs:** 8591487, 8591488 and 8591489, all `replicate_completed` (1182/1170/957 s, L40S).
