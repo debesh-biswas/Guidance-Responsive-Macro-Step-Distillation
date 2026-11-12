@@ -25,9 +25,9 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8587786|Learnability checks, replicate 0 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8587787|Learnability checks, replicate 1 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8587788|Learnability checks, replicate 2 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8587786|Learnability checks, replicate 0 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T06:11:37Z / 06:22:09Z|L40S / 632 s app; replicate_completed|
+|8587787|Learnability checks, replicate 1 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T06:11:37Z / 06:22:22Z|L40S / 645 s app; replicate_completed|
+|8587788|Learnability checks, replicate 2 (10 methods); commit 396d69e, checkout .worktrees/E26-execution-396d69e|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T06:11:37Z / 06:21:33Z|L40S / 597 s app; replicate_completed|
 
 ## E25 scene-anchored response oracles (branch E25-scene-anchored-response-oracles)
 

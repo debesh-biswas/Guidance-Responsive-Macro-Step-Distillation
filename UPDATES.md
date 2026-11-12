@@ -1,5 +1,27 @@
 # Project Updates
 
+## 2026-11-12 — E26 complete: flags regression_learnable = true; state_dependent, noise_independent, too_sharp = false
+
+- **Jobs:** 8587786, 8587787 and 8587788, all `replicate_completed` (632/645/597 s, L40S).
+- **Committed copies:** `experiments/E26-.../final-report/aggregate-report.json` and grids `grid-rep0-rows{0-7,8-15}.png`.
+- **IoU≥0.5 (dev × 3 seeds), with paired differences vs M1 and vs the control ctl_mask_e120:**
+  - b_mask 72.9 ± 4.5: +6.8 [+0.5, +13.0] vs M1.
+  - mask_blur1 71.4: +5.2 [−1.0, +11.5] vs M1; −1.6 [−4.2, +0.5] vs b_mask.
+  - mask_s075 67.7: +1.6 [−4.7, +7.8] vs M1.
+  - M1 66.1.
+  - mask_blur2 66.1: +0.0 [−5.7, +5.2] vs M1.
+  - mask_xnoise 64.6: −1.6 [−8.9, +5.7] vs M1; +17.7 [+11.5, +24.5] vs the control; −8.3 [−14.6, −2.6] vs b_mask.
+  - mask_avg4 62.5: −3.6 [−9.9, +3.1] vs M1; +15.6 vs the control; −10.4 [−16.7, −4.2] vs b_mask.
+  - mask_s050 56.8: −9.4 [−16.7, −2.1] vs M1.
+  - ctl_mask_e120 46.9.
+  - Every oracle passes quality (CLIP ≥ 0.984, KID ≤ 0.0060, masked KID ≤ 0.0063).
+- **Diagnostics (192 samples):**
+  - d's per-channel offset inside the box and inside M is small next to its spread (|mean| ≤ 0.07, std 0.10–0.17), with sign agreement 0.54–0.71.
+  - Cosine of d between noises inside M: 0.52 ± 0.34. The noise-averaged d explains a mean of 0.38 (median 0.53) of M ⊙ d.
+  - Energy kept by blur: σ1 0.87, σ2 0.77.
+  - Decoded colour shift of b_mask − plain (RGB, 0–255): inside the box +20.6 / +8.4 / +5.2; outside +15.4 / +23.7 / +20.2.
+- **Next:** user decision. Training is not part of this unit.
+
 ## 2026-11-12 — E26 implemented; awaiting approval
 
 - **Code:**
