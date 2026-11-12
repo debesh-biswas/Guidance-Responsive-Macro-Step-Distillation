@@ -1,5 +1,29 @@
 # Project Updates
 
+## 2026-11-12 — E27 implemented; awaiting approval
+
+- **Code:**
+  - `response_unet/headroom.py`: `HeadroomBackend` on `LearnBackend`.
+    - Window-0 teacher with k nudges per step (each nudge recomputes the gradient), then the CFG step; unguided 674 via `advance`.
+    - d2 = window-1 guided − unguided from a given 674 state, for the corrected state and the uncorrected one.
+    - Part 1/2 oracles; diagnostics; `execute`; `decide` (registered per-part outcome and routing).
+  - `run.py`: `e27` and `e27-aggregate`.
+  - `scripts/active/run_e27_scc.sh`; `experiments/E27-.../config.json`.
+- **Verification:** `tests/pixart/test_headroom.py` 3 tests OK.
+  - k = 3 gives 15 nudges, all before 674, and is cached.
+  - The Part 1/2 deltas are checked, including that d2 comes from the corrected vs uncorrected state.
+  - Routing covers headroom, quality_limited, the two-correction network and the ceiling.
+  - Full offline suite 440/440 OK (`e8_cpu_guard.py --cores 2 --tests`, 201 s).
+- **Next:** user approval of 3 jobs (about 2 GPU-h, ceiling 4).
+
+## 2026-11-12 15:23 UTC — Research survey saved as a standalone draft
+
+- **Request / scope:** user requested deep web research across teacher–student distillation, with citations and ranking for this project. Added root `survey.md`: 133 annotated catalog entries, a 20-item ranked reading list, taxonomy, theoretical synthesis, novelty boundaries, and source/search limitations. Some entries group multiple papers; adjacent non-distillation approaches are explicitly labeled.
+- **Context:** research reviewed against proposal and current E26 report at `84900c0`; GAD is Geometry-Aware Distillation and includes intermediate noisy inputs. A masked oracle is an attainable reference, not a trained method or mathematical upper bound.
+- **Verification:** primary-source searches plus a separate bibliography/math review; document checks cover catalog IDs, relative links, table structure, math delimiters and unsafe completion markers. No code changed, model calls, archive access, evaluations, training, or jobs; helper commands capped to one CPU core.
+- **Git / concurrent work:** no branch operations, commit, merge, push, or code edits were performed for this survey. Verification observed another agent advancing the checkout to `E27-stronger-masked-target-headroom`; its code/config/scripts/tests are unrelated and preserved. `survey.md` remains an untracked research draft, not an experiment spec or authorization. The literature ranking uses the completed E26 evidence snapshot; it does not direct or supersede E27.
+- **Next:** read the P0 list and use the survey to choose a research question; any implementation/training requires its own registered unit. The survey is broad representative coverage, not every published method or an equation-level audit of every paper.
+
 ## 2026-11-12 — E26 merged; E27 stronger masked-target headroom registered
 
 - **Merge:** `E26-masked-b-learnability-checks` merged into `main` as 92da794 (`--no-ff`). It had been verified on the branch at 437/437.
