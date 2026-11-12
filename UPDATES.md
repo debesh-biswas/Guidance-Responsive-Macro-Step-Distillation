@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-11 — E24 first-interval response oracles registered (Stages 0–1)
+
+- **Branch** `E24-first-interval-response-oracles`, from `main` c02e9cf. W4 (write-up draft) is parked unmerged on its branch at the user's request ("stop thinking about paper for now").
+- **Spec** `experiments/E24-first-interval-response-oracles/spec.md`, from the plan proposed by Fable and approved by the user to register:
+  - **Stage 0:** a stronger guided teacher at η=0.06 with 5/10/15 early nudges.
+  - **Stage 1:** oracles with no training. A is a low-frequency destination swap of the teacher's clean estimate at 674 (and 449). B adds the teacher's guided-minus-unguided displacement at 674. Diagnostics: gradient cosine and state alignment.
+  - **Gates:** an oracle must reach M1's score and pass both quality limits. Stages 2–4 need separate approval.
+- **Discrepancy recorded:** the registered guided-teacher reference (`window-1-0.30`) applies no guidance during 899→674. The oracles therefore define first-interval teacher guidance as window 0 at η ∈ {0.06, 0.30}.
+- **Next:** implement Stages 0–1, add tests, then ask the user to approve the 3 replicate jobs.
+
 ## 2026-11-11 — E23 complete: wall stands (B) and oracle fails (A), both NEGATIVE
 
 - **Jobs:** 8580979, 8580980 and 8580981, all `replicate_completed` (1032/1045/1062 s, L40S). Aggregate: `results/E23-quality-wall-and-repair-oracle/report.json`; committed copy `experiments/E23-quality-wall-and-repair-oracle/final-report/aggregate-report.json`.
