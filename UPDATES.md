@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-11 — E24 Stages 0–1 implemented; awaiting approval
+
+- **Code:**
+  - `response_unet/oracle.py`:
+    - names/parse; `band_swap`, `cosine`, `rel_rms`;
+    - `OracleBackend` (on `WallBackend`): Stage 0 teacher via `sample_path`; guided teacher trajectories by `advance` over window 0 then window 1, cached per (row, seed, η); teacher clean estimates at 674/449; A swap at 674 or 674+449; B displacement add; per-row gradient cosine and state alignment;
+    - `execute` (with per-replicate diagnostics), `decide` (A/B gates vs M1, Stage 0 bootstraps, teacher reference).
+  - `run.py`: `e24` and `e24-aggregate`.
+  - `scripts/active/run_e24_scc.sh`.
+  - `experiments/E24-.../config.json`.
+- **Verification:** `tests/pixart/test_oracle.py` 5 tests (naming, band swap keeps the teacher's coarse and the student's fine content, routing and teacher caching, B displacement and diagnostics, gates). Full offline suite 423/423 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 214 s). The GPU paths (guided teacher `advance` from z, teacher clean estimates, the teacher energy gradient at 899) are untested on GPU.
+- **Next:** user approval for 3 replicate jobs (1 L40S each, 3 h, about 2 GPU-h total, ceiling 4).
+
 ## 2026-11-11 — E24 first-interval response oracles registered (Stages 0–1)
 
 - **Branch** `E24-first-interval-response-oracles`, from `main` c02e9cf. W4 (write-up draft) is parked unmerged on its branch at the user's request ("stop thinking about paper for now").
