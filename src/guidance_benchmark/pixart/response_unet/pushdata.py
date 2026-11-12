@@ -151,7 +151,8 @@ class PushDataBackend(HeadroomBackend):
         z = self.noise(seed)
         inp = self.inputs674(row, z)
         d, eg, eu = self.teacher_pair(row, z, WINDOW0, (row["image_id"], seed, "u674"))
-        out = {k: f16(inp[k]) for k in ("x674", "clean", "nudge899", "nudge674")}
+        out = {k: f16(inp[k]) for k in ("x674", "clean")}
+        out.update({k: f32(inp[k]) for k in ("nudge899", "nudge674")})  # ~1e-4 magnitudes: fp16 would round them
         out.update({k: f16(inp[k][0]) for k in ("attention", "box", "M")})
         return dict(out, d=f16(d), energy_guided=np.float32(eg), energy_unguided=np.float32(eu))
 
@@ -164,9 +165,15 @@ class PushDataBackend(HeadroomBackend):
             x449 = self.step(xc, self.forward(row, xc, 674, False)[0], 674)
         i449 = self.inputs449(row, x449)
         d2, eg, eu = self.teacher_pair(row, xc, WINDOW1, (row["image_id"], seed, tuple(row["box_xyxy_512"]), "u449"))
-        out = {k: f16(i449[k]) for k in ("x449", "clean", "nudge449")}
+        out = {k: f16(i449[k]) for k in ("x449", "clean")}
+        out["nudge449"] = f32(i449["nudge449"])
         out.update({k: f16(i449[k][0]) for k in ("attention", "box", "M")})
         return dict(out, d=f16(d2), energy_guided=np.float32(eg), energy_unguided=np.float32(eu))
+
+
+def f32(v: Any) -> np.ndarray:
+    a = v.detach().float().cpu().numpy() if torch.is_tensor(v) else np.asarray(v, np.float32)
+    return (a[0] if a.ndim == 4 else a).astype(np.float32)
 
 
 def f16(v: Any) -> np.ndarray:

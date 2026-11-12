@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-12 — M3 pilot complete; nudges now stored in float32; full build submitted
+
+- **Pilot:** job 8595801, L40S, 495 s (150 s of setup), replicate_completed. Report committed at `experiments/M3-first-push-training-data/pilot-report.json`.
+  - **Cost:** 64 prompts in about 345 s, so **5.4 s/prompt**. Disk is 1.73 MB/prompt.
+  - **Extrapolation to 4,096 prompts:** about 6.1 GPU-h plus setup, so **about 6.4 GPU-h** (under the 12 GPU-h report-first limit) and about 7.1 GB.
+  - **Alternative box present:** 96.9% of prompts.
+  - **Teacher box-energy drop** (unguided − guided at 674):
+    - real box: mean 0.258, median 0.256, 10–90% range 0.109–0.383; none ≤ 0 (n = 128);
+    - alternative box: mean 0.257, median 0.264, range 0.113–0.378; none ≤ 0 (n = 124).
+    - So the teacher moves attention toward the box in every pilot example, for both box types.
+- **Fix before the full build:** the student nudges have magnitudes around 1e-4 and lose precision in fp16, so they are now stored as float32. This adds about 15% to disk. Test `test_nudges_keep_precision` covers it. The pilot directory kept its fp16 nudges; it is not used for training.
+- **Next:** the 6 shard jobs (shard k uses the replicate k mod 3 student), about 65 min each.
+
 ## 2026-11-12 — Learned-push pipeline implemented (M3, E28, E29, E30); approved; runs start with the M3 pilot
 
 - **Code:**

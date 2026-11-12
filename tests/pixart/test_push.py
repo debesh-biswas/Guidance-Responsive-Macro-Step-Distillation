@@ -28,6 +28,12 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(alt, pushdata.alternative_box(rows[0]))  # deterministic
         self.assertIsNone(pushdata.alternative_box(dict(image_id=1, box_xyxy_512=[0, 0, 500, 500])))  # no room
 
+    def test_nudges_keep_precision(self) -> None:
+        v = torch.full((1, 4, 2, 2), 3.3e-6)
+        self.assertEqual(pushdata.f32(v).dtype, np.float32)
+        self.assertAlmostEqual(float(pushdata.f32(v)[0, 0, 0]), 3.3e-6, places=12)
+        self.assertNotAlmostEqual(float(pushdata.f16(v)[0, 0, 0]), 3.3e-6, places=9)  # why fp16 is not used for nudges
+
     def test_split_and_shards(self) -> None:
         self.assertEqual(sum(pushdata.held_out(i, 4096) for i in range(4096)), 410)
         self.assertFalse(pushdata.held_out(3685, 4096))

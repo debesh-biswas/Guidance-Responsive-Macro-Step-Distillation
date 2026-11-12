@@ -1,0 +1,21 @@
+{
+  "prompts": 64,
+  "bytes_per_prompt": 1729134.0,
+  "alternative_fraction": 0.96875,
+  "energy_drop_real": {
+    "n": 128,
+    "mean": 0.2575954678468406,
+    "q10": 0.10902069211006164,
+    "median": 0.2555338740348816,
+    "q90": 0.38308447003364565,
+    "frac_nonpositive": 0.0
+  },
+  "energy_drop_alternative": {
+    "n": 124,
+    "mean": 0.2571647272955987,
+    "q10": 0.11269396543502808,
+    "median": 0.2644479274749756,
+    "q90": 0.37846872210502625,
+    "frac_nonpositive": 0.0
+  }
+}
