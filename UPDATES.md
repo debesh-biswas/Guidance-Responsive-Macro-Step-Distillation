@@ -1,5 +1,51 @@
 # Project Updates
 
+## 2026-11-12 — E24 Stages 0–1 complete: both oracle gates FAIL (registered stop); B is a near miss on KID
+
+- **Jobs:** 8583887, 8583888 and 8583889, all `replicate_completed` (949/889/1033 s, L40S). Aggregate: `results/E24-first-interval-response-oracles/report.json`; committed copy `experiments/E24-first-interval-response-oracles/final-report/aggregate-report.json`.
+- **Scope:** IoU≥0.50, pooled over 64 dev prompts × 3 seeds. M1 scores 66.1 (CLIP 0.980, KID excess 0.0057); the guided teacher reference (window 1, η 0.30) scores 66.1; tdm_plain scores 16.7.
+- **Stage 0:** the teacher with early η=0.06 nudges places far better but fails quality too.
+  - n=5: 67.7 (CLIP 0.896).
+  - n=10: 82.8 (CLIP 0.876, KID 0.017).
+  - n=15: 83.3 (CLIP 0.841).
+  - So the quality wall also appears in the 20-step teacher when guidance starts at 899. It is not specific to the student.
+- **B (displacement add at 674):**
+  - η=0.06 scores **71.9**, +5.7 vs M1 [−1.6, +13.5]. CLIP passes (0.954); **KID fails (0.0098 vs 0.0068)**.
+  - η=0.30 breaks the images (2.1).
+- **A (low-frequency destination swap):**
+  - The best is swap449 η=0.06 σ=2 at 69.8, +3.6 [−3.1, +10.9], which fails CLIP (0.931) and KID (0.0128).
+  - At 674 only, A falls to 35–50 (passes quality at σ ≥ 2). All η=0.30 variants break.
+- **Diagnostics (mean per replicate):**
+  - Student vs teacher box-energy gradient cosine at 899: 0.668 / 0.683 / 0.580.
+  - Student 674 state vs unguided teacher 674 state, same noise: cosine 0.998, relative RMS 0.06–0.08. The student tracks the unguided teacher closely through step 1.
+- **Decision:** by the registered gates (≥ M1 with both quality limits), A and B both fail. E24 stops; no training (Stage 2 not run).
+- **Caveat:** the s/img column for the oracles is not a cost. The teacher trajectory is cached and timed only in the first method that uses it.
+- **Next:** user decision. Any follow-up on B's near miss (for example a smaller displacement scale) would be new tuning and needs its own registered spec.
+
+## 2026-11-11 — E24 Stages 0–1 implemented; awaiting approval
+
+- **Code:**
+  - `response_unet/oracle.py`:
+    - names/parse; `band_swap`, `cosine`, `rel_rms`;
+    - `OracleBackend` (on `WallBackend`): Stage 0 teacher via `sample_path`; guided teacher trajectories by `advance` over window 0 then window 1, cached per (row, seed, η); teacher clean estimates at 674/449; A swap at 674 or 674+449; B displacement add; per-row gradient cosine and state alignment;
+    - `execute` (with per-replicate diagnostics), `decide` (A/B gates vs M1, Stage 0 bootstraps, teacher reference).
+  - `run.py`: `e24` and `e24-aggregate`.
+  - `scripts/active/run_e24_scc.sh`.
+  - `experiments/E24-.../config.json`.
+- **Verification:** `tests/pixart/test_oracle.py` 5 tests (naming, band swap keeps the teacher's coarse and the student's fine content, routing and teacher caching, B displacement and diagnostics, gates). Full offline suite 423/423 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 214 s). The GPU paths (guided teacher `advance` from z, teacher clean estimates, the teacher energy gradient at 899) are untested on GPU.
+- **Approval (2026-11-11):** user: "go aahead". Jobs 8583887, 8583888 and 8583889 (replicates 0–2) were submitted from `.worktrees/E24-execution-14941ab`.
+- **Next:** user approval for 3 replicate jobs (1 L40S each, 3 h, about 2 GPU-h total, ceiling 4).
+
+## 2026-11-11 — E24 first-interval response oracles registered (Stages 0–1)
+
+- **Branch** `E24-first-interval-response-oracles`, from `main` c02e9cf. W4 (write-up draft) is parked unmerged on its branch at the user's request ("stop thinking about paper for now").
+- **Spec** `experiments/E24-first-interval-response-oracles/spec.md`, from the plan proposed by Fable and approved by the user to register:
+  - **Stage 0:** a stronger guided teacher at η=0.06 with 5/10/15 early nudges.
+  - **Stage 1:** oracles with no training. A is a low-frequency destination swap of the teacher's clean estimate at 674 (and 449). B adds the teacher's guided-minus-unguided displacement at 674. Diagnostics: gradient cosine and state alignment.
+  - **Gates:** an oracle must reach M1's score and pass both quality limits. Stages 2–4 need separate approval.
+- **Discrepancy recorded:** the registered guided-teacher reference (`window-1-0.30`) applies no guidance during 899→674. The oracles therefore define first-interval teacher guidance as window 0 at η ∈ {0.06, 0.30}.
+- **Next:** implement Stages 0–1, add tests, then ask the user to approve the 3 replicate jobs.
+
 ## 2026-11-11 — E23 complete: wall stands (B) and oracle fails (A), both NEGATIVE
 
 - **Jobs:** 8580979, 8580980 and 8580981, all `replicate_completed` (1032/1045/1062 s, L40S). Aggregate: `results/E23-quality-wall-and-repair-oracle/report.json`; committed copy `experiments/E23-quality-wall-and-repair-oracle/final-report/aggregate-report.json`.
