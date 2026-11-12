@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-12 — E25 implemented and approved
+
+- **Code:**
+  - `response_unet/anchored.py`:
+    - pure pieces: `edit_region`, `other_tokens`, `contrast_boxes`, `scene_score`, `auc`;
+    - `AnchoredBackend` on `OracleBackend`: student-attention region M; E24 displacement recomputed; box-specific displacements; unguided twin with clean estimates and other-token attention; anchored teacher loop with stop rule; 1a/control/1b/1c/1d oracles;
+    - `stage0`; `execute` (masked KID via the evaluator's Inception, scene score, diagnostics); `decide` (registered pass rule and routing).
+  - `run.py`: `e25-stage0`, `e25`, `e25-aggregate`.
+  - `scripts/active/run_e25_scc.sh`.
+  - `experiments/E25-.../config.json`.
+- **Verification:**
+  - `tests/pixart/test_anchored.py`: 7 tests OK (naming, edit region, tokens and boxes, scene score, b/mean-removed/contrast arithmetic, control masking, pass rule and routing).
+  - Full offline suite: still running at commit time on a loaded node; the result is recorded below once it finishes.
+  - GPU paths (Capture with two token sets, anchored teacher loop, masked features) are untested on GPU.
+- **Approval:** user: "approved". `approval.json` covers 4 jobs: Stage 0, then replicates 0–2 held on it.
+
 ## 2026-11-12 — A12 merged; E25 scene-anchored response oracles registered
 
 - **Merge:** `A12-kid-layout-check` merged into `main` as 1012e52 (`--no-ff`, no conflicts).
