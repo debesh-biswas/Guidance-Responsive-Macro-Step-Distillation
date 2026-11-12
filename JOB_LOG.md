@@ -25,7 +25,7 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8595587|Masked-feature recomputation + KID bootstrap (E27 rows, 3 replicates); commit 43b8ed5, checkout .worktrees/A13-execution-43b8ed5|2026-11-12|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|pending|pending|
+|8595587|Masked-feature recomputation + KID bootstrap (E27 rows, 3 replicates); commit 43b8ed5, checkout .worktrees/A13-execution-43b8ed5|2026-11-12|1 L40S /8 slots /4 workers /64GiB /1h; mail abe|2026-11-12 14:30–14:32 (local)|L40S / 122 s; exit 0|
 
 ## E27 stronger masked-target headroom (branch E27-stronger-masked-target-headroom)
 

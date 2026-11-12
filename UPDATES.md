@@ -1,5 +1,23 @@
 # Project Updates
 
+## 2026-11-12 — A13 complete: mask2's KID failure is real; other rows' intervals straddle the limits
+
+- **Job:** 8595587 (L40S, 122 s, exit 0). The pipeline check is valid: recomputed features match the stored ones (max cosine gap 1e-7). Report: `experiments/A13-kid-uncertainty/final-report/report.json`.
+- **KID excess, point [95% CI]; limit 0.006848:**
+  - tdm_plain 0.0025 [0.0010, 0.0044]: below the limit.
+  - M1 0.0057 [0.0050, 0.0101]: across.
+  - b_mask 0.0055 [0.0050, 0.0096]: across.
+  - **mask2 0.0099 [0.0085, 0.0169]: entirely above.**
+  - mask_k2_s075 0.0069 [0.0059, 0.0119]: across.
+  - Guided teacher reference 0.0033 [0.0025, 0.0073]: across.
+- **Masked KID; limit 0.0073:** every row is across the limit except **mask2 0.0117 [0.0088, 0.0208], entirely above.**
+- **Paired vs M1:**
+  - KID: mask2 **+0.0043 [+0.0020, +0.0086]**; b_mask −0.0001 [−0.0028, +0.0022]; mask_k2_s075 +0.0013 [−0.0010, +0.0039]; plain −0.0032 [−0.0078, −0.0021].
+  - Masked KID: mask2 **+0.0055 [+0.0015, +0.0109]**; b_mask +0.0000 [−0.0035, +0.0031].
+- **Caveat:** the single-row intervals are skewed upward. The point estimate sits near the lower bound for most rows, likely because resampling with duplicate-pair exclusion lowers the effective sample size. The paired differences vs M1 are less affected.
+- **Note:** after the storage cleanup, the full suite reports 1 skipped test: STUDY1's GLIGEN scheduler test, whose model cache was deleted.
+- **Next:** Stage 1 (training data) spec.
+
 ## 2026-11-12 — A13 implemented; awaiting approval
 
 - **Code:**
