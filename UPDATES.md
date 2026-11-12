@@ -11,6 +11,7 @@
   - `scripts/active/run_e24_scc.sh`.
   - `experiments/E24-.../config.json`.
 - **Verification:** `tests/pixart/test_oracle.py` 5 tests (naming, band swap keeps the teacher's coarse and the student's fine content, routing and teacher caching, B displacement and diagnostics, gates). Full offline suite 423/423 OK (`e8_cpu_guard.py --cores 2 --tests`, `.venv`, 214 s). The GPU paths (guided teacher `advance` from z, teacher clean estimates, the teacher energy gradient at 899) are untested on GPU.
+- **Approval (2026-11-11):** user: "go aahead".
 - **Next:** user approval for 3 replicate jobs (1 L40S each, 3 h, about 2 GPU-h total, ceiling 4).
 
 ## 2026-11-11 — E24 first-interval response oracles registered (Stages 0–1)

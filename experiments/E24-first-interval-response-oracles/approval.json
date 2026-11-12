@@ -1,0 +1,12 @@
+{
+  "status": "approved_e24",
+  "approved_utc": "2026-11-11",
+  "approval_text": "go aahead",
+  "replicates": [0, 1, 2],
+  "maximum_jobs": 3,
+  "walltime_seconds": 10800,
+  "resources": {"gpus": 1, "nominal_gpu_memory_gb": 48, "gpu_type": "L40S", "cpu_slots": 8, "worker_cores": 4, "mem_per_core_gb": 8, "project": "cs599bg", "email": "dbeeby@bu.edu", "notifications": "bea"},
+  "note": "Stages 0-1 only (dev prompts, no training); Stages 2-4 need separate approval",
+  "within_ceiling_gpu_hours": 4.0,
+  "automatic_retries": false
+}
