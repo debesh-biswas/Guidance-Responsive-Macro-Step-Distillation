@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-12 — E24 merged; A12 KID layout check registered and submitted
+
+- **Merge:** `E24-first-interval-response-oracles` merged into `main` as 8dafaae (`--no-ff`, no conflicts). It had been verified on the branch at 423/423.
+- **A12 (branch `A12-kid-layout-check`):** spec `experiments/A12-kid-layout-check/spec.md`, registered before the job. Does the KID failure of strong-placement methods survive hiding every object region?
+  - **Check 1 (visual, done):** grids `results/A12-kid-layout-check/check1-grid-rep0-rows{0-7,8-15}.png`. B, A and the early-nudged teacher often replace the scene with a flat white or single-colour background. The guided reference and M1 keep their scenes.
+  - **Check 2 (GPU):** object-masked KID on the saved E24 images. The mask covers the box plus confident target detections. The decision rule and the plain/M1 validity control are in the spec.
+- **Code:** `src/guidance_benchmark/pixart/kid_check.py`, `scripts/active/run_a12_scc.sh`; test `tests/pixart/test_kid_check.py` (1 test OK).
+- **Approval:** user: "you run the check 2 on gpu".
+
 ## 2026-11-12 — E24 Stages 0–1 complete: both oracle gates FAIL (registered stop); B is a near miss on KID
 
 - **Jobs:** 8583887, 8583888 and 8583889, all `replicate_completed` (949/889/1033 s, L40S). Aggregate: `results/E24-first-interval-response-oracles/report.json`; committed copy `experiments/E24-first-interval-response-oracles/final-report/aggregate-report.json`.
