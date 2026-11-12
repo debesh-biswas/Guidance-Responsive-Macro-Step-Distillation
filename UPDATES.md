@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-12 — Storage cleanup (user-approved): 481 GB → 217 GB
+
+- **Deleted** at the user's request ("delete all of these"). All of it is git-ignored runtime data that no current code loads.
+  - **E12 preflight checkpoints**, `results/E12-pixart-student-baselines/training/*/*/preflight` (118 GB): trial checkpoints from before the formal student training.
+  - **E12 `checkpoint-slot-0.pt`** × 6 (42 GB). All six `latest.json` pointers were verified to name `checkpoint-slot-1.pt` before deletion, and the slot-1 final students are kept.
+  - **Hugging Face cache:** FLUX.1-dev and FLUX.1-schnell (64 GB); GLIGEN, LCM-LoRA and InstanceAssemble (STUDY1 only); released GAD-PixArt (forbidden by the E12 rules). All are re-downloadable.
+  - **`results/M2-pixart-gad-setup-tracker-fix/attempt-3`** (28 GB).
+  - **`.venv-ia`** (the STUDY1 InstanceAssemble environment).
+  - **STUDY1 generated PNGs** (14,660 files, 5.9 GB). The STUDY1 score and metadata files under `results/` are kept, and its reports are committed under `studies/`.
+- **Kept:**
+  - the PixArt teacher, RT-DETR, CLIP and taesdxl caches;
+  - the E12 slot-1 students and `conditioning.sqlite` (116 GB; needed only to retrain students);
+  - all other results.
+- **Checks:** preflight requires only the teacher, detector and CLIP pins. E27 replicates 0–1 completed during the cleanup; replicate 2 is still queued.
+- **Consequences:** the old E12 and M2 training runs can no longer be resumed or audited from their intermediate checkpoints, and STUDY1 images would need regenerating.
+
 ## 2026-11-12 — E27 implemented; awaiting approval
 
 - **Code:**
