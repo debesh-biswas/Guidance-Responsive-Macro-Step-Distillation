@@ -1,5 +1,54 @@
 # Project Updates
 
+## 2026-11-12 — E25 complete: masked B passes every gate (route "1a_target")
+
+- **Jobs:** 8586167 (Stage 0, 85 s); 8586168, 8586169 and 8586170 (replicates 0–2, about 1,400 s each), L40S.
+- **Committed copies:** aggregate `experiments/E25-.../final-report/aggregate-report.json`, `stage0.json`, and the image grids `grid-rep0-rows{0-7,8-15}.png`.
+- **Stage 0:** the scene score is valid. AUC 0.861; teacher reference mean S 0.616 > B 0.452; M1's dark rows flagged. τ_S = 0.481. The labels were assigned by the assistant, not rated by the owner row by row.
+- **Stage 1 (dev × 3 seeds):**
+  - **b_mask (M ⊙ d) 72.9 ± 4.5:** CLIP 0.988, KID excess 0.0055, masked KID 0.0062, S 0.641. vs the strongest control (ctl_mask_e120, 46.9): +26.0 [+18.7, +33.9]. vs M1 (66.1): +6.8 [+0.5, +13.0]. PASS.
+  - **b_safe 77.1:** passes, +10.9 [+5.2, +17.2] vs M1. It is a selection oracle; mean selected scale ≈ 0.98.
+  - **Unmasked B 71.9:** masked KID 0.0225.
+  - **Anchored-teacher variants 27–65:** clean quality, but none reaches 70. **b_contrast 56.8; mean-removed variants 50–55.**
+  - **Masked student-nudge controls 44–47; M1 at 899 only 46.9.**
+- **Diagnostics:**
+  - 35–38% of ‖d‖² lies outside M.
+  - In b_contrast, the mean over other boxes explains 23–34% of d outside M.
+- **Results sent to fable-driver**, numbers only, at the user's request.
+- **Fix:** `pixart/kid_check.py` now parses `--help`. Without it, `test_every_subcommand_and_module_entrypoint_help` ran the real A12 analysis and stalled the suite.
+- **Verification:** full offline suite 431/431 OK (`e8_cpu_guard.py --cores 2 --tests`, 648 s on a loaded node).
+- **Next:** E26, no-training learnability checks for the masked-B target (requested by fable-driver, approved by the user to prepare). Spec first; jobs only after user approval.
+
+## 2026-11-12 — E25 implemented and approved
+
+- **Code:**
+  - `response_unet/anchored.py`:
+    - pure pieces: `edit_region`, `other_tokens`, `contrast_boxes`, `scene_score`, `auc`;
+    - `AnchoredBackend` on `OracleBackend`: student-attention region M; E24 displacement recomputed; box-specific displacements; unguided twin with clean estimates and other-token attention; anchored teacher loop with stop rule; 1a/control/1b/1c/1d oracles;
+    - `stage0`; `execute` (masked KID via the evaluator's Inception, scene score, diagnostics); `decide` (registered pass rule and routing).
+  - `run.py`: `e25-stage0`, `e25`, `e25-aggregate`.
+  - `scripts/active/run_e25_scc.sh`.
+  - `experiments/E25-.../config.json`.
+- **Verification:**
+  - `tests/pixart/test_anchored.py`: 7 tests OK (naming, edit region, tokens and boxes, scene score, b/mean-removed/contrast arithmetic, control masking, pass rule and routing).
+  - Full offline suite: still running at commit time on a loaded node; the result is recorded below once it finishes.
+  - GPU paths (Capture with two token sets, anchored teacher loop, masked features) are untested on GPU.
+- **Approval:** user: "approved". `approval.json` covers 4 jobs: Stage 0, then replicates 0–2 held on it.
+- **Jobs:** 8586167 (Stage 0); 8586168, 8586169 and 8586170 (replicates 0–2, `-hold_jid 8586167`), from `.worktrees/E25-execution-369d14f`.
+
+## 2026-11-12 — A12 merged; E25 scene-anchored response oracles registered
+
+- **Merge:** `A12-kid-layout-check` merged into `main` as 1012e52 (`--no-ff`, no conflicts).
+- **E25 (branch `E25-scene-anchored-response-oracles`):** spec `experiments/E25-scene-anchored-response-oracles/spec.md`. The plan was sent by the fable-driver session at the user's request. Diagnostics only, no training.
+  - **Stage 0:** validate a scene score (fidelity outside an attention-plus-box edit region M, and a flat/saturated fraction) on existing rep-0 E24 images.
+  - **Stage 1a:** masked and mean-removed B, with a masked student-nudge control and M1 at 899 only.
+  - **Stage 1b:** anchored teacher guidance (λ × τ grid).
+  - **Stage 1c:** box-contrastive displacement.
+  - **Stage 1d:** maximal-safe-strength selection.
+  - **Pass rule:** IoU ≥ 70, both quality limits, masked KID ≤ 0.0073, and a win over the masked control.
+- **Provenance note:** the Stage 0 good/unrealistic labels were assigned by the assistant from the A12 grids. The owner gave only a qualitative judgement.
+- **Next:** implement, test, then ask the user to approve 4 jobs (Stage 0, then 3 replicates held on it).
+
 ## 2026-11-12 — A12 complete: KID failures are damage OUTSIDE the object region
 
 - **Job:** 8584182 (L40S). Report: `results/A12-kid-layout-check/report.json`; committed copy `experiments/A12-kid-layout-check/final-report/report.json`.
