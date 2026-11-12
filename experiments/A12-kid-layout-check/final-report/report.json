@@ -1,0 +1,202 @@
+{
+  "per_replicate": {
+    "0": {
+      "tdm_plain": {
+        "masked_kid_excess": 0.006470452571965879,
+        "mask_area": 0.4019346237182617
+      },
+      "tdm_m1_s899-674-449_n2_e060": {
+        "masked_kid_excess": 0.0035164384396391135,
+        "mask_area": 0.3037876486778259
+      },
+      "b_add674_e060": {
+        "masked_kid_excess": 0.0183883306474093,
+        "mask_area": 0.28191864490509033
+      },
+      "a_swap449_e060_s2": {
+        "masked_kid_excess": 0.0345954461990341,
+        "mask_area": 0.27332860231399536
+      },
+      "s0_teacher_n05": {
+        "masked_kid_excess": 0.05195317943294553,
+        "mask_area": 0.26686906814575195
+      },
+      "s0_teacher_n10": {
+        "masked_kid_excess": 0.06887327804582144,
+        "mask_area": 0.24226593971252441
+      },
+      "s0_teacher_n15": {
+        "masked_kid_excess": 0.07242861897070307,
+        "mask_area": 0.23713380098342896
+      },
+      "original_guided": {
+        "masked_kid_excess": 0.0068713218519977914,
+        "mask_area": 0.32357096672058105
+      }
+    },
+    "1": {
+      "tdm_plain": {
+        "masked_kid_excess": 0.005050229477249868,
+        "mask_area": 0.4178289771080017
+      },
+      "tdm_m1_s899-674-449_n2_e060": {
+        "masked_kid_excess": 0.005594845658265513,
+        "mask_area": 0.32349181175231934
+      },
+      "b_add674_e060": {
+        "masked_kid_excess": 0.022168705328742266,
+        "mask_area": 0.29020434617996216
+      },
+      "a_swap449_e060_s2": {
+        "masked_kid_excess": 0.03665725142461307,
+        "mask_area": 0.28340911865234375
+      },
+      "s0_teacher_n05": {
+        "masked_kid_excess": 0.05452174500263496,
+        "mask_area": 0.27997368574142456
+      },
+      "s0_teacher_n10": {
+        "masked_kid_excess": 0.06607417677780703,
+        "mask_area": 0.252729594707489
+      },
+      "s0_teacher_n15": {
+        "masked_kid_excess": 0.06470212745749748,
+        "mask_area": 0.23885118961334229
+      },
+      "original_guided": {
+        "masked_kid_excess": 0.005791600445418599,
+        "mask_area": 0.3127356767654419
+      }
+    },
+    "2": {
+      "tdm_plain": {
+        "masked_kid_excess": 0.002971260146194865,
+        "mask_area": 0.39055317640304565
+      },
+      "tdm_m1_s899-674-449_n2_e060": {
+        "masked_kid_excess": 0.009470642241392824,
+        "mask_area": 0.31056249141693115
+      },
+      "b_add674_e060": {
+        "masked_kid_excess": 0.02698334032474614,
+        "mask_area": 0.2884635329246521
+      },
+      "a_swap449_e060_s2": {
+        "masked_kid_excess": 0.03201661772451603,
+        "mask_area": 0.30384641885757446
+      },
+      "s0_teacher_n05": {
+        "masked_kid_excess": 0.055031777780294444,
+        "mask_area": 0.29019254446029663
+      },
+      "s0_teacher_n10": {
+        "masked_kid_excess": 0.0795513210657397,
+        "mask_area": 0.2604271173477173
+      },
+      "s0_teacher_n15": {
+        "masked_kid_excess": 0.08221906789509292,
+        "mask_area": 0.2501062750816345
+      },
+      "original_guided": {
+        "masked_kid_excess": 0.00918660800011084,
+        "mask_area": 0.3114916682243347
+      }
+    }
+  },
+  "pipeline_min_cosine": 0.9999998807907104,
+  "summary": {
+    "tdm_plain": {
+      "masked_kid_excess": 0.004830647398470204,
+      "per_replicate": [
+        0.006470452571965879,
+        0.005050229477249868,
+        0.002971260146194865
+      ],
+      "mask_area": 0.403438925743103,
+      "official_kid_excess": 0.002465836894519402,
+      "verdict": null
+    },
+    "tdm_m1_s899-674-449_n2_e060": {
+      "masked_kid_excess": 0.006193975446432483,
+      "per_replicate": [
+        0.0035164384396391135,
+        0.005594845658265513,
+        0.009470642241392824
+      ],
+      "mask_area": 0.31261398394902545,
+      "official_kid_excess": 0.0056727612488085555,
+      "verdict": null
+    },
+    "b_add674_e060": {
+      "masked_kid_excess": 0.022513458766965904,
+      "per_replicate": [
+        0.0183883306474093,
+        0.022168705328742266,
+        0.02698334032474614
+      ],
+      "mask_area": 0.28686217466990155,
+      "official_kid_excess": 0.009790103989851437,
+      "verdict": "damage outside the object region"
+    },
+    "a_swap449_e060_s2": {
+      "masked_kid_excess": 0.0344231051160544,
+      "per_replicate": [
+        0.0345954461990341,
+        0.03665725142461307,
+        0.03201661772451603
+      ],
+      "mask_area": 0.2868613799413045,
+      "official_kid_excess": 0.012817611013251629,
+      "verdict": "damage outside the object region"
+    },
+    "s0_teacher_n05": {
+      "masked_kid_excess": 0.05383556740529164,
+      "per_replicate": [
+        0.05195317943294553,
+        0.05452174500263496,
+        0.055031777780294444
+      ],
+      "mask_area": 0.2790117661158244,
+      "official_kid_excess": 0.017313300799740066,
+      "verdict": "damage outside the object region"
+    },
+    "s0_teacher_n10": {
+      "masked_kid_excess": 0.07149959196312272,
+      "per_replicate": [
+        0.06887327804582144,
+        0.06607417677780703,
+        0.0795513210657397
+      ],
+      "mask_area": 0.2518075505892436,
+      "official_kid_excess": 0.01726809609388195,
+      "verdict": "damage outside the object region"
+    },
+    "s0_teacher_n15": {
+      "masked_kid_excess": 0.07311660477443116,
+      "per_replicate": [
+        0.07242861897070307,
+        0.06470212745749748,
+        0.08221906789509292
+      ],
+      "mask_area": 0.2420304218928019,
+      "official_kid_excess": 0.021284142884331708,
+      "verdict": "damage outside the object region"
+    },
+    "original_guided": {
+      "masked_kid_excess": 0.00728317676584241,
+      "per_replicate": [
+        0.0068713218519977914,
+        0.005791600445418599,
+        0.00918660800011084
+      ],
+      "mask_area": 0.3159327705701192,
+      "official_kid_excess": null,
+      "verdict": null
+    }
+  },
+  "control_valid": true,
+  "pipeline_valid": true,
+  "allowance": 0.006848151475780859,
+  "job_id": "8584182",
+  "gpu": "NVIDIA L40S"
+}
