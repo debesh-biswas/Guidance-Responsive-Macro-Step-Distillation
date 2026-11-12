@@ -9,6 +9,7 @@
   - `run.py`: `e26` and `e26-aggregate`. The E25/E26 dispatch is merged into one if/elif chain, unchanged for E25.
   - `scripts/active/run_e26_scc.sh`; `experiments/E26-.../config.json`.
 - **Verification:** `tests/pixart/test_learnable.py` 7 tests OK (parse, other-noise selection excludes the own noise, diagnostics, colour shift, oracle deltas, reading-rule flags), plus E25 tests and the entrypoint test OK. The full offline suite is running.
+- **Approval (2026-11-12):** user: "Yes".
 - **Next:** user approval of 3 jobs (about 1.5 GPU-h, ceiling 3).
 
 ## 2026-11-12 — E25 merged; E26 masked-B learnability checks registered
