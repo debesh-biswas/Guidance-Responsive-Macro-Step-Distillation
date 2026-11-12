@@ -25,9 +25,9 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8583887|Dev-prompt replicate 0: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8583888|Dev-prompt replicate 1: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8583889|Dev-prompt replicate 2: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8583887|Dev-prompt replicate 0: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T00:44:29Z / 01:00:18Z|L40S / 949 s app; replicate_completed|
+|8583888|Dev-prompt replicate 1: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T00:44:29Z / 00:59:18Z|L40S / 889 s app; replicate_completed|
+|8583889|Dev-prompt replicate 2: Stage 0 (3 teacher schedules) + Stage 1 oracles (12 A, 2 B) + references; commit 14941ab, checkout .worktrees/E24-execution-14941ab|2026-11-11|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12T00:44:40Z / 01:01:53Z|L40S / 1033 s app; replicate_completed|
 
 ## E23 quality wall and repair oracle (branch E23-quality-wall-and-repair-oracle)
 
