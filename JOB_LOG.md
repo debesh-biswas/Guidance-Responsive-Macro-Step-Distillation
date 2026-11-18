@@ -32,9 +32,9 @@ status, and report paths after it leaves the scheduler.
 |8595943|M3 full build shard 3 (student replicate 0); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2487 s app; replicate_completed, exit 0|
 |8595944|M3 full build shard 4 (student replicate 1); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2355 s app; replicate_completed, exit 0|
 |8595945|M3 full build shard 5 (student replicate 2); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2492 s app; replicate_completed, exit 0|
-|8752459|E28 training: net_q_s0 (¼), net_h_s0 (½), net_full_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8752460|E28 training: net_full_s1, net_full_s2; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8752461|E28 training: abl_none_s0, abl_n899_s0, abl_n674_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8752459|E28 training: net_q_s0 (¼), net_h_s0 (½), net_full_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 317 s; exit 0; only net_q_s0 trained (comma bug)|
+|8752460|E28 training: net_full_s1, net_full_s2; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 717 s; exit 0; only net_full_s1 trained (comma bug)|
+|8752461|E28 training: abl_none_s0, abl_n899_s0, abl_n674_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 523 s; exit 0; only abl_none_s0 trained (comma bug)|
 
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 

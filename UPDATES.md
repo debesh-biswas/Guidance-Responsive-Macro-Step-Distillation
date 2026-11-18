@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-18 — E28 training: comma bug truncated run lists; fixed and resubmitted
+
+- **Jobs:** 8752459, 8752460 and 8752461 exited 0 but each trained only its first model (net_q_s0, net_full_s1, abl_none_s0).
+  - **Cause:** SGE `qsub -v` splits on commas, so the comma-separated `PUSH_RUNS` kept only its first entry.
+  - **Fix:** `pushnet.parse_runs` uses '+' and rejects commas. Regression test `RunListTests`.
+  - The three trained models are valid and kept; the CLI skips any model already saved.
+- **Held-out fit so far:**
+  - **net_full_s1:** held-out loss 0.409; cosine 0.620 vs 0.514 for the other-noise d; explained energy 0.155 vs 0.099 for scalar×nudge and −0.029 for other-noise; size ratio 0.95.
+  - **net_q_s0:** cosine 0.570, explained 0.051.
+  - **abl_none_s0:** cosine 0.553, explained 0.003.
+- **Resubmitted:** net_h_s0, net_full_s0, net_full_s2, abl_n899_s0, abl_n674_s0.
+
 ## 2026-11-18 — M3 full build complete (Stage 1); E28 training submitted
 
 - **M3 shards:** 8595940–8595945, all `replicate_completed`, exit 0. Each took 2,355–2,604 s (about 4.2 GPU-h in total, against the pilot's estimate of about 6.4).

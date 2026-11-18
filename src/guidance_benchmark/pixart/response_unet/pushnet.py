@@ -291,6 +291,16 @@ def predict(model: PushNet, scales: dict[str, float], kind: dict[str, Any], vari
     return reconstruct(P, logs.exp(), inputs["M"].float().to(device))
 
 
+def parse_runs(text: str) -> list[tuple[str, str, str, str]]:
+    """'+'-separated name:fraction:seed:variant entries. Commas are rejected: SGE `qsub -v` splits on them."""
+    if "," in text:
+        raise ValueError("use '+' between runs; qsub -v truncates comma lists")
+    runs = [tuple(spec.split(":")) for spec in text.split("+") if spec]
+    if not runs or any(len(r) != 4 or r[3] not in VARIANTS for r in runs):
+        raise ValueError("bad run list: " + text)
+    return runs  # type: ignore[return-value]
+
+
 def main() -> None:
     import argparse
     import os
@@ -298,7 +308,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stage", choices=("first", "second"), required=True)
-    ap.add_argument("--runs", required=True, help="comma list of name:fraction:seed:variant")
+    ap.add_argument("--runs", required=True, help="'+'-separated list of name:fraction:seed:variant (qsub -v splits on commas)")
     ap.add_argument("--expected-commit", required=True)
     args = ap.parse_args()
     from guidance_benchmark.pixart.response_unet import pushdata
@@ -314,8 +324,7 @@ def main() -> None:
     root = pushdata.OUT if args.stage == "first" else pushdata.OUT2
     data = load_examples([root / f"shard-{k}" for k in range(6)], kind)
     out = Path(f"results/{unit.name}/models")
-    for spec in args.runs.split(","):
-        name, fraction, seed, variant = spec.split(":")
+    for name, fraction, seed, variant in parse_runs(args.runs):
         if (out / name / "model.pt").exists():
             continue
         t0 = time.perf_counter()

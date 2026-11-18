@@ -119,6 +119,15 @@ class NetTests(unittest.TestCase):
             self.assertTrue((x[:, 8:16] == 0).all())
 
 
+class RunListTests(unittest.TestCase):
+    def test_parse_runs_rejects_commas(self) -> None:
+        self.assertEqual(pushnet.parse_runs("a:1.0:0:both+b:0.5:1:none"), [("a", "1.0", "0", "both"), ("b", "0.5", "1", "none")])
+        with self.assertRaises(ValueError):
+            pushnet.parse_runs("a:1.0:0:both,b:0.5:1:none")  # qsub -v would truncate this to the first entry
+        with self.assertRaises(ValueError):
+            pushnet.parse_runs("a:1.0:0:other")
+
+
 class DecisionTests(unittest.TestCase):
     def reports(self, methods: tuple[str, ...], rates: dict[str, float]) -> list[dict[str, Any]]:
         out = []
