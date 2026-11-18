@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-18 — M3 full build complete (Stage 1); E28 training submitted
+
+- **M3 shards:** 8595940–8595945, all `replicate_completed`, exit 0. Each took 2,355–2,604 s (about 4.2 GPU-h in total, against the pilot's estimate of about 6.4).
+- **Output:** 683 + 683 + 683 + 683 + 682 + 682 = **4,096 prompt files**, 7.8 GB (`results/M3-first-push-training-data/shard-*`). The nudges are stored in float32.
+- **Next:** E28 training per the spec. Three jobs: curve (¼, ½, full; seed 0); full-size seeds 1–2; ablations none, n899 and n674 (seed 0). These were approved under "start runs".
+
 ## 2026-11-12 — M3 pilot complete; nudges now stored in float32; full build submitted
 
 - **Pilot:** job 8595801, L40S, 495 s (150 s of setup), replicate_completed. Report committed at `experiments/M3-first-push-training-data/pilot-report.json`.
