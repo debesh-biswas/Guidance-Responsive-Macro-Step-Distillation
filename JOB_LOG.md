@@ -35,6 +35,9 @@ status, and report paths after it leaves the scheduler.
 |8752459|E28 training: net_q_s0 (¼), net_h_s0 (½), net_full_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 317 s; exit 0; only net_q_s0 trained (comma bug)|
 |8752460|E28 training: net_full_s1, net_full_s2; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 717 s; exit 0; only net_full_s1 trained (comma bug)|
 |8752461|E28 training: abl_none_s0, abl_n899_s0, abl_n674_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 523 s; exit 0; only abl_none_s0 trained (comma bug)|
+|8753844|E28 training: net_h_s0, net_full_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8753845|E28 training: net_full_s2; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8753846|E28 training: abl_n899_s0, abl_n674_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
 
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
