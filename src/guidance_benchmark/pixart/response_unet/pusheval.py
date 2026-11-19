@@ -51,7 +51,8 @@ class PushEvalBackend(PushDataBackend):
     models: dict[str, Any]
     replicate: int = 0
 
-    def model(self, root: Path, name: str, kind: dict[str, Any]) -> tuple[Any, dict[str, float]]:
+    def push_model(self, root: Path, name: str, kind: dict[str, Any]) -> tuple[Any, dict[str, float]]:
+        # Not `model`: LayoutBackend.model is the frozen teacher transformer.
         k = str(root / name)
         if k not in self.models:
             m, scales, _ = load_model(root / name, kind)
@@ -59,7 +60,7 @@ class PushEvalBackend(PushDataBackend):
         return self.models[k]
 
     def first_push(self, row: dict[str, Any], inp: dict[str, torch.Tensor], name: str, variant: str) -> torch.Tensor:
-        m, scales = self.model(E28_MODELS, name, FIRST)
+        m, scales = self.push_model(E28_MODELS, name, FIRST)
         return predict(m, scales, FIRST, variant, inp, self.text[row["prompt"], row["category"]])
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
@@ -87,7 +88,7 @@ class PushEvalBackend(PushDataBackend):
             d2 = self.teacher_pair(row, xc, WINDOW1, (row["image_id"], seed, "u449"))[0]
             delta2 = i449["M"] * d2
         else:
-            m2, scales2 = self.model(E29_MODELS, f"net2_s{self.replicate}", SECOND)
+            m2, scales2 = self.push_model(E29_MODELS, f"net2_s{self.replicate}", SECOND)
             delta2 = predict(m2, scales2, SECOND, "both", i449, self.text[row["prompt"], row["category"]])
         return self.finish(row, (i449["x449"] + delta2).to(torch.float16), (449, 224), count)
 

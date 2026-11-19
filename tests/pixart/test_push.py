@@ -119,6 +119,20 @@ class NetTests(unittest.TestCase):
             self.assertTrue((x[:, 8:16] == 0).all())
 
 
+class BackendNameTests(unittest.TestCase):
+    def test_push_model_does_not_shadow_teacher(self) -> None:
+        """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.model, b.models = "TEACHER", {}
+        orig = pusheval.load_model
+        pusheval.load_model = lambda path, kind, device="cuda": ("NET", {"x": 1.0}, {})
+        try:
+            self.assertEqual(b.push_model(Path("r"), "n", pushnet.FIRST)[0], "NET")
+        finally:
+            pusheval.load_model = orig
+        self.assertNotIn("model", vars(pusheval.PushEvalBackend))
+
+
 class RunListTests(unittest.TestCase):
     def test_parse_runs_rejects_commas(self) -> None:
         self.assertEqual(pushnet.parse_runs("a:1.0:0:both+b:0.5:1:none"), [("a", "1.0", "0", "both"), ("b", "0.5", "1", "none")])

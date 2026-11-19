@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-18 — E28 dev evaluation: name-clash bug fixed; reruns submitted
+
+- **Job 8754788 (replicate 0)** failed after 463 s with `AttributeError: 'PosixPath' object has no attribute 'shape'`.
+  - **Cause:** `PushEvalBackend.model(...)`, the network loader, was shadowed by the instance attribute `model` (the frozen teacher transformer). So the teacher was called with a path.
+  - **Fix:** renamed to `push_model`. Regression test `BackendNameTests`.
+- **Jobs 8754789 and 8754790** were cancelled because they would hit the same bug.
+- **Partial result folders** were moved aside (`replicate-*-failed/cancelled-*`) so the reruns start from a clean store.
+
 ## 2026-11-18 — E28 training complete (8 models); dev evaluation submitted
 
 - **Held-out fit** (training-pool held-out prompts; cosine = M₃₂-weighted direction cosine; explained = 1 − ‖M(Δ−d)‖²/‖Md‖²; references: other-noise d cosine 0.514 / explained −0.029, scalar×nudge899 explained 0.099):
