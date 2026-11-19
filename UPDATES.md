@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-11-18 — E28 complete: STOP (registered rule). net_full ties M1; fails KID by 0.0006
+
+- **Jobs:** 8755028, 8755029 and 8755030, `replicate_completed` (697/588/591 s). Aggregate committed at `experiments/E28-first-push-network/final-report/aggregate-report.json`.
+- **IoU≥0.5 (dev, 64 × 3), with CLIP / KID / masked KID and paired differences:**
+  - b_mask 72.9; oracle_ds (the exact d through the output form) 72.4, vs b_mask −0.5 [−4.2, +2.6]. So the half-resolution direction plus size form costs nothing.
+  - M1 66.1.
+  - **net_full 65.6 ± 4.1:** CLIP 0.982, **KID 0.0074 (limit 0.0068)**, masked KID 0.0056, S 0.663, **0.28 s/img** (M1 0.48). vs M1 −0.5 [−8.3, +6.8]; vs ctl +18.8 [+11.5, +26.0]; vs oracle_ds −6.8 [−12.0, −2.1].
+  - Ablations: abl_n674 65.1, abl_none 64.6 (KID 0.0077), abl_n899 63.0.
+  - Curve: ¼ 57.8, ½ 63.5, full 65.6.
+  - ctl_mask_e120 46.9; tdm_plain 16.7.
+- **Rule outcome:** the continue rule fails on quality only: it beats the control (lower95 +11.5) and reaches 65.6 ≥ 62, but KID is 0.0074 > 0.0068. The flat-curve rule is false. **Outcome: stop_negative. E29 and E30 are not run.**
+- **Observations:**
+  - The learned push matches M1's placement at about 60% of M1's generation time, with a higher scene score and a lower masked KID, but it does not beat M1.
+  - The nudge inputs make little difference at generation (abl_none 64.6 vs net_full 65.6), even though they mattered for held-out fit.
+  - A13 showed that single-row KID intervals are wide (M1's own interval spans the limit). No limit is changed here.
+- **Next:** user decision.
+
 ## 2026-11-18 — E28 dev evaluation: name-clash bug fixed; reruns submitted
 
 - **Job 8754788 (replicate 0)** failed after 463 s with `AttributeError: 'PosixPath' object has no attribute 'shape'`.

@@ -41,9 +41,9 @@ status, and report paths after it leaves the scheduler.
 |8754788|E28 dev evaluation, replicate 0 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|failed after 463 s: AttributeError (method `model` shadowed by the teacher attribute); moved to replicate-0-failed-8754788|
 |8754789|E28 dev evaluation, replicate 1 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|cancelled (same bug); moved aside|
 |8754790|E28 dev evaluation, replicate 2 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|cancelled before start|
-|8755028|E28 dev evaluation rerun, replicate 0; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8755029|E28 dev evaluation rerun, replicate 1; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
-|8755030|E28 dev evaluation rerun, replicate 2; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8755028|E28 dev evaluation rerun, replicate 0; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 697 s; replicate_completed|
+|8755029|E28 dev evaluation rerun, replicate 1; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 588 s; replicate_completed|
+|8755030|E28 dev evaluation rerun, replicate 2; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 591 s; replicate_completed|
 
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
