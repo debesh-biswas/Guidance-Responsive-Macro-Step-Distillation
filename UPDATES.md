@@ -6,7 +6,7 @@
   - **Deleted (60 git-ignored paths):** old results (MNIST phase, E10, E11, E13, E15–E18, E20, E21, E23–E27, A1–A13, STUDY1, M2, CHORE1, presentation); failed and cancelled run folders; the M3 pilot; E12 `conditioning.sqlite`, `student-images` and `demo`; all old execution worktrees.
   - **Kept:** E12 students, E14, E19, E22, E28, the M3 shards (reused by E31), `hf_cache`, and every committed report.
 - **E31 approval (data only):** "And let's start this data set building thing." Jobs request `h_rt=24:00:00`, the SCC per-GPU-job limit, as the user instructed. `run.py` still soft-stops at 10,200 s and resumes. Training and evaluation need a separate approval.
-- **Full test suite:** the run before the cleanup was killed by its own 25-minute timeout. The login node's load average was about 17 and tests are capped at 2 cores. `tests/pixart/test_push.py` 18/18 OK. A rerun with a longer timeout is in progress.
+- **Full test suite:** the run before the cleanup was killed by its own 25-minute timeout. The login node's load average was about 17 and tests are capped at 2 cores. `tests/pixart/test_push.py` 18/18 OK. The rerun with a longer timeout passed: OK, 1 skipped (STUDY1 GLIGEN cache, deleted earlier).
 
 ## 2026-11-18 — E31 implemented; awaiting compute approval
 
