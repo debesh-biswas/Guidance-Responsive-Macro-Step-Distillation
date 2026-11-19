@@ -1,5 +1,11 @@
 # Project Updates
 
+## 2026-11-19 — E31 extension data complete; training awaits approval
+
+- **Jobs:** the 12 extension shards (8755641–8755652) are all `replicate_completed`, at 2,432–2,798 s each, about 8.6 GPU-h in total.
+- **Output:** 4 × 682 + 8 × 683 = **8,192 new prompt files**. With M3 that makes **12,288 prompts**, 23 GB total under `results/M3-first-push-training-data`.
+- **Next:** E31 training. 5 models, one per job, `h_rt=24:00:00`, with more memory requested because the data load is about 3× E28's. Needs user approval.
+
 ## 2026-11-18 — Artifact cleanup (226 GB → 91 GB); E31 data build approved and submitted
 
 - **Cleanup:** user-requested. Record and recreation guide: `docs/operations/artifact-cleanup-2026-11-18.md`.
