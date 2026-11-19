@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-19 — E31 training resubmitted: the memory request had made the jobs unschedulable
+
+- **Problem:** jobs 8760589–8760594 sat in the queue for about 6.5 h.
+  - On SCC, `-l mem_per_core=16G` selects nodes whose memory per core is at least 16 GB; it does not reserve memory.
+  - L40S nodes have 251 GB over 32 cores, about 7.8 GB/core, so no node matched.
+- **Fix:** cancelled, and resubmitted with `-pe omp 16` at the default 8 GB/core, which gives 128 GB. Same commit (7712fae), runs and 24 h walltime.
+- **Lesson:** request memory on SCC through the slot count, not `mem_per_core`.
+
 ## 2026-11-19 — E31 extension data complete; training awaits approval
 
 - **Jobs:** the 12 extension shards (8755641–8755652) are all `replicate_completed`, at 2,432–2,798 s each, about 8.6 GPU-h in total.
