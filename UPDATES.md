@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-11-18 — E31 registered: more prompts (12,288) and a larger PushNet
+
+- **Merge:** `M3-learned-push-pipeline` merged into `main` as 5508aaf.
+- **E31** (branch `E31-larger-push-network`): spec `experiments/E31-larger-push-network/spec.md`.
+  - **Data:** 8,192 new train2017 prompts. The pool prefix equals M3's (verified on CPU). Built in 12 extension shards.
+  - **Models:** base vs big width, and 4k vs all data. The primary is `big_all` (3 seeds).
+  - **Rule:** `net_big_all` must beat M1 (lower95 > 0) and pass quality. If it does, E29 continues with it; if not, stop and attribute the effect to data or capacity.
+- **Estimate:** about 16–19 GPU-h (ceiling 25) and about 16 GB of disk.
+- **Next:** implement, then ask for user approval of the compute.
+
 ## 2026-11-18 — Merging M3-learned-push-pipeline; next: E31 (more data and a bigger network)
 
 - **Merge:** `M3-learned-push-pipeline` goes into `main`. M3 and E28 are complete. E29 and E30 are registered but not run: E28's rule stopped the line.
