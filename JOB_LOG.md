@@ -21,6 +21,30 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8595801|M3 pilot: 64 train2017 prompts × 2 noises × 2 boxes, replicate-0 student; commit 6ecf2b7, checkout .worktrees/PUSH-execution-6ecf2b7|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12 14:54–15:03 (local)|L40S / 495 s app (setup 150 s); replicate_completed|
+|8595940|M3 full build shard 0 (student replicate 0); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2459 s app; replicate_completed, exit 0|
+|8595941|M3 full build shard 1 (student replicate 1); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2604 s app; replicate_completed, exit 0|
+|8595942|M3 full build shard 2 (student replicate 2); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2518 s app; replicate_completed, exit 0|
+|8595943|M3 full build shard 3 (student replicate 0); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2487 s app; replicate_completed, exit 0|
+|8595944|M3 full build shard 4 (student replicate 1); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2355 s app; replicate_completed, exit 0|
+|8595945|M3 full build shard 5 (student replicate 2); commit de951df, checkout .worktrees/PUSH-execution-de951df|2026-11-12|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-12|L40S / 2492 s app; replicate_completed, exit 0|
+|8752459|E28 training: net_q_s0 (¼), net_h_s0 (½), net_full_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 317 s; exit 0; only net_q_s0 trained (comma bug)|
+|8752460|E28 training: net_full_s1, net_full_s2; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 717 s; exit 0; only net_full_s1 trained (comma bug)|
+|8752461|E28 training: abl_none_s0, abl_n899_s0, abl_n674_s0; commit 9cf0f58, checkout .worktrees/PUSH-execution-9cf0f58|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 523 s; exit 0; only abl_none_s0 trained (comma bug)|
+|8753844|E28 training: net_h_s0, net_full_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 809 s; exit 0|
+|8753845|E28 training: net_full_s2; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 596 s; exit 0|
+|8753846|E28 training: abl_n899_s0, abl_n674_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 1140 s; exit 0|
+|8754788|E28 dev evaluation, replicate 0 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|failed after 463 s: AttributeError (method `model` shadowed by the teacher attribute); moved to replicate-0-failed-8754788|
+|8754789|E28 dev evaluation, replicate 1 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|cancelled (same bug); moved aside|
+|8754790|E28 dev evaluation, replicate 2 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|cancelled before start|
+|8755028|E28 dev evaluation rerun, replicate 0; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 697 s; replicate_completed|
+|8755029|E28 dev evaluation rerun, replicate 1; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 588 s; replicate_completed|
+|8755030|E28 dev evaluation rerun, replicate 2; commit 244fc71, checkout .worktrees/PUSH-execution-244fc71|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 591 s; replicate_completed|
+
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

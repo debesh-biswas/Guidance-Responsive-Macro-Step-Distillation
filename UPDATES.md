@@ -1,5 +1,122 @@
 # Project Updates
 
+## 2026-11-18 — Merging M3-learned-push-pipeline; next: E31 (more data and a bigger network)
+
+- **Merge:** `M3-learned-push-pipeline` goes into `main`. M3 and E28 are complete. E29 and E30 are registered but not run: E28's rule stopped the line.
+- **User decision:** "try 2", meaning improve how well the network copies the push, through more prompts and a larger network. This is registered as E31 on a new branch.
+
+## 2026-11-18 — E28 complete: STOP (registered rule). net_full ties M1; fails KID by 0.0006
+
+- **Jobs:** 8755028, 8755029 and 8755030, `replicate_completed` (697/588/591 s). Aggregate committed at `experiments/E28-first-push-network/final-report/aggregate-report.json`.
+- **IoU≥0.5 (dev, 64 × 3), with CLIP / KID / masked KID and paired differences:**
+  - b_mask 72.9; oracle_ds (the exact d through the output form) 72.4, vs b_mask −0.5 [−4.2, +2.6]. So the half-resolution direction plus size form costs nothing.
+  - M1 66.1.
+  - **net_full 65.6 ± 4.1:** CLIP 0.982, **KID 0.0074 (limit 0.0068)**, masked KID 0.0056, S 0.663, **0.28 s/img** (M1 0.48). vs M1 −0.5 [−8.3, +6.8]; vs ctl +18.8 [+11.5, +26.0]; vs oracle_ds −6.8 [−12.0, −2.1].
+  - Ablations: abl_n674 65.1, abl_none 64.6 (KID 0.0077), abl_n899 63.0.
+  - Curve: ¼ 57.8, ½ 63.5, full 65.6.
+  - ctl_mask_e120 46.9; tdm_plain 16.7.
+- **Rule outcome:** the continue rule fails on quality only: it beats the control (lower95 +11.5) and reaches 65.6 ≥ 62, but KID is 0.0074 > 0.0068. The flat-curve rule is false. **Outcome: stop_negative. E29 and E30 are not run.**
+- **Observations:**
+  - The learned push matches M1's placement at about 60% of M1's generation time, with a higher scene score and a lower masked KID, but it does not beat M1.
+  - The nudge inputs make little difference at generation (abl_none 64.6 vs net_full 65.6), even though they mattered for held-out fit.
+  - A13 showed that single-row KID intervals are wide (M1's own interval spans the limit). No limit is changed here.
+- **Next:** user decision.
+
+## 2026-11-18 — E28 dev evaluation: name-clash bug fixed; reruns submitted
+
+- **Job 8754788 (replicate 0)** failed after 463 s with `AttributeError: 'PosixPath' object has no attribute 'shape'`.
+  - **Cause:** `PushEvalBackend.model(...)`, the network loader, was shadowed by the instance attribute `model` (the frozen teacher transformer). So the teacher was called with a path.
+  - **Fix:** renamed to `push_model`. Regression test `BackendNameTests`.
+- **Jobs 8754789 and 8754790** were cancelled because they would hit the same bug.
+- **Partial result folders** were moved aside (`replicate-*-failed/cancelled-*`) so the reruns start from a clean store.
+
+## 2026-11-18 — E28 training complete (8 models); dev evaluation submitted
+
+- **Held-out fit** (training-pool held-out prompts; cosine = M₃₂-weighted direction cosine; explained = 1 − ‖M(Δ−d)‖²/‖Md‖²; references: other-noise d cosine 0.514 / explained −0.029, scalar×nudge899 explained 0.099):
+
+| Model | Held-out loss | Best epoch | Cosine | Explained | Size ratio |
+|---|---|---|---|---|---|
+| net_q_s0 (¼) | 0.463 | 9 | 0.570 | 0.051 | 0.95 |
+| net_h_s0 (½) | 0.437 | 16 | 0.593 | 0.076 | 0.98 |
+| net_full_s0 | 0.413 | 5 | 0.618 | 0.112 | 0.99 |
+| net_full_s1 | 0.409 | 14 | 0.620 | 0.155 | 0.95 |
+| net_full_s2 | 0.407 | 9 | 0.623 | 0.171 | 0.94 |
+| abl_none_s0 | 0.478 | 12 | 0.553 | 0.003 | 0.97 |
+| abl_n899_s0 | 0.412 | 5 | 0.620 | 0.108 | 1.00 |
+| abl_n674_s0 | 0.473 | 18 | 0.558 | 0.038 | 0.94 |
+
+- **Reading of the fit numbers:**
+  - The fit improves with more data.
+  - The 899 nudge carries most of the nudge information; the 674 nudge alone is close to no nudge.
+- **Next:** E28 dev generation (`push --part e28`), one job per replicate.
+
+## 2026-11-18 — E28 training: comma bug truncated run lists; fixed and resubmitted
+
+- **Jobs:** 8752459, 8752460 and 8752461 exited 0 but each trained only its first model (net_q_s0, net_full_s1, abl_none_s0).
+  - **Cause:** SGE `qsub -v` splits on commas, so the comma-separated `PUSH_RUNS` kept only its first entry.
+  - **Fix:** `pushnet.parse_runs` uses '+' and rejects commas. Regression test `RunListTests`.
+  - The three trained models are valid and kept; the CLI skips any model already saved.
+- **Held-out fit so far:**
+  - **net_full_s1:** held-out loss 0.409; cosine 0.620 vs 0.514 for the other-noise d; explained energy 0.155 vs 0.099 for scalar×nudge and −0.029 for other-noise; size ratio 0.95.
+  - **net_q_s0:** cosine 0.570, explained 0.051.
+  - **abl_none_s0:** cosine 0.553, explained 0.003.
+- **Resubmitted:** net_h_s0, net_full_s0, net_full_s2, abl_n899_s0, abl_n674_s0.
+
+## 2026-11-18 — M3 full build complete (Stage 1); E28 training submitted
+
+- **M3 shards:** 8595940–8595945, all `replicate_completed`, exit 0. Each took 2,355–2,604 s (about 4.2 GPU-h in total, against the pilot's estimate of about 6.4).
+- **Output:** 683 + 683 + 683 + 683 + 682 + 682 = **4,096 prompt files**, 7.8 GB (`results/M3-first-push-training-data/shard-*`). The nudges are stored in float32.
+- **Next:** E28 training per the spec. Three jobs: curve (¼, ½, full; seed 0); full-size seeds 1–2; ablations none, n899 and n674 (seed 0). These were approved under "start runs".
+
+## 2026-11-12 — M3 pilot complete; nudges now stored in float32; full build submitted
+
+- **Pilot:** job 8595801, L40S, 495 s (150 s of setup), replicate_completed. Report committed at `experiments/M3-first-push-training-data/pilot-report.json`.
+  - **Cost:** 64 prompts in about 345 s, so **5.4 s/prompt**. Disk is 1.73 MB/prompt.
+  - **Extrapolation to 4,096 prompts:** about 6.1 GPU-h plus setup, so **about 6.4 GPU-h** (under the 12 GPU-h report-first limit) and about 7.1 GB.
+  - **Alternative box present:** 96.9% of prompts.
+  - **Teacher box-energy drop** (unguided − guided at 674):
+    - real box: mean 0.258, median 0.256, 10–90% range 0.109–0.383; none ≤ 0 (n = 128);
+    - alternative box: mean 0.257, median 0.264, range 0.113–0.378; none ≤ 0 (n = 124).
+    - So the teacher moves attention toward the box in every pilot example, for both box types.
+- **Fix before the full build:** the student nudges have magnitudes around 1e-4 and lose precision in fp16, so they are now stored as float32. This adds about 15% to disk. Test `test_nudges_keep_precision` covers it. The pilot directory kept its fp16 nudges; it is not used for training.
+- **Next:** the 6 shard jobs (shard k uses the replicate k mod 3 student), about 65 min each.
+
+## 2026-11-12 — Learned-push pipeline implemented (M3, E28, E29, E30); approved; runs start with the M3 pilot
+
+- **Code:**
+  - `response_unet/pushdata.py`:
+    - train2017 pool through `annotations.records`, with val2017 disjointness asserted;
+    - alternative-box rule; shards; held-out split;
+    - `PushDataBackend`: `inputs674` and `inputs449`, which are the same student-input functions used at generation; `teacher_pair` (guided − unguided plus teacher box energies); `example`; `example449`;
+    - resumable per-prompt `build`; `pilot_report`.
+  - `response_unet/pushnet.py`:
+    - targets (size and half-resolution direction) and reconstruction;
+    - `PushNet` (conv U-Net, T5 cross-attention at the 8×8 bottleneck, object-token FiLM, direction and size heads);
+    - data loading; nudge-variant masking; training with held-out selection; fit check against the zero, scalar×nudge and other-noise references;
+    - save/load; generation-time `predict`; training CLI.
+  - `response_unet/pusheval.py`:
+    - `PushEvalBackend` (oracle_ds, network methods, net1_exact2, net12, plus references);
+    - generic `execute` (scores, masked KID, S);
+    - `decide28`, `decide29`, `decide30` (the registered rules); `frozen_first` (held-out loss only).
+  - `run.py`: `push --part {m3-pilot, m3-shard-K, e28, e29-data-shard-K, e29, e30}` and `push-aggregate --unit`.
+  - `scripts/active/run_push_scc.sh` (PUSH_MODE=generate|train).
+  - Configs and approvals for all four units.
+- **Real-data check (CPU):** `train_pool(4096)` returns 4,096 rows in 23 s. 3,972 (97%) have a valid alternative box. Pool id-list SHA-256 prefix 0765193d06dc. Disjointness from val2017 is asserted.
+- **Verification:**
+  - `tests/pixart/test_push.py`, 9 tests OK: pool and box rules, splits and shards, push-part parsing (which caught a real `m3` parsing bug), reconstruction size and mask, PushNet training/fit/save/load/predict on CPU, variant zeroing, and the E28/E29/E30 decisions plus `frozen_first`.
+  - Full offline suite 452 OK, 1 skipped (the GLIGEN cache was removed in the cleanup).
+- **Approval:** user: "yes yes build all stages theen start runs". Runs proceed stage by stage under each unit's registered rule. The M3 full build is reported to the user first if the pilot extrapolation exceeds 12 GPU-h.
+
+## 2026-11-12 — M3/E28/E29/E30 registered (learned-push pipeline, Stages 1–4)
+
+- **Branch** `M3-learned-push-pipeline`, from `main` fb9a7d1.
+- **Specs, committed before any code:**
+  - `experiments/M3-first-push-training-data/spec.md`: train2017 data for prompt variety; pilot, then 6 shards.
+  - `experiments/E28-first-push-network/spec.md`: PushNet with text cross-attention and object-token FiLM, a direction field plus a size head; learning curve; nudge ablations; output-form oracle; continue and flat-curve rules.
+  - `experiments/E29-second-push-network/spec.md`: second push trained on targets from the network-corrected state, with M recomputed at 449; `net1_exact2` separation row.
+  - `experiments/E30-learned-push-fresh-confirmation/spec.md`: fresh rows, compared against E22 M1.
+- **Deviation:** four units on one branch. The user asked for all stages to be built before running ("build all stages then start runs"). Runs still stop at each unit's registered rule.
+
 ## 2026-11-12 — A13 complete: mask2's KID failure is real; other rows' intervals straddle the limits
 
 - **Job:** 8595587 (L40S, 122 s, exit 0). The pipeline check is valid: recomputed features match the stored ones (max cosine gap 1e-7). Report: `experiments/A13-kid-uncertainty/final-report/report.json`.

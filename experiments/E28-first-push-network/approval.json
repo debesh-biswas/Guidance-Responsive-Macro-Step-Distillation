@@ -1,0 +1,11 @@
+{
+  "status": "approved_e28",
+  "approved_utc": "2026-11-12",
+  "approval_text": "yes yes build all stages theen start runs",
+  "modes": ["train", "eval"],
+  "replicates": [0, 1, 2],
+  "walltime_seconds": 10800,
+  "resources": {"gpus": 1, "nominal_gpu_memory_gb": 48, "gpu_type": "L40S", "cpu_slots": 8, "worker_cores": 4, "mem_per_core_gb": 8, "project": "cs599bg", "email": "dbeeby@bu.edu", "notifications": "bea"},
+  "note": "runs proceed stage by stage and stop at each unit's registered rule; M3 full build reports to the user first if the pilot extrapolation exceeds 12 GPU-h",
+  "automatic_retries": false
+}

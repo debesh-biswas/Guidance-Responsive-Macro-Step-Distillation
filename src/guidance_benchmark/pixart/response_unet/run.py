@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import fcntl
+import hashlib
 import json
 import logging
 import os
@@ -33,12 +34,39 @@ BASE24 = Path("results/E24-first-interval-response-oracles")
 BASE25 = Path("results/E25-scene-anchored-response-oracles")
 BASE26 = Path("results/E26-masked-b-learnability-checks")
 BASE27 = Path("results/E27-stronger-masked-target-headroom")
+PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path("experiments/E28-first-push-network"),
+              "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation")}
+
+
+def push_parts(push: str) -> tuple[str, str, int]:
+    """'m3-pilot' | 'm3-shard-K' | 'e28' | 'e29-data-shard-K' | 'e29' | 'e30' -> (unit, approval mode, shard or -1)."""
+    unit = push.split("-")[0]
+    if push == "m3-pilot":
+        return unit, "pilot", -1
+    if push.startswith("m3-shard-"):
+        return unit, "full", int(push.rsplit("-", 1)[1])
+    if push.startswith("e29-data-shard-"):
+        return unit, "data", int(push.rsplit("-", 1)[1])
+    if push in ("e28", "e29", "e30"):
+        return unit, "eval", -1
+    raise ValueError("unregistered push command: " + push)
+
+
+def push_root(push: str, index: int) -> Path:
+    from guidance_benchmark.pixart.response_unet import pushdata
+
+    unit, mode, shard = push_parts(push)
+    if unit == "m3":
+        return pushdata.OUT / ("pilot" if mode == "pilot" else f"shard-{shard}")
+    if mode == "data":
+        return pushdata.OUT2 / f"shard-{shard}"
+    return Path("results") / PUSH_UNITS[unit].name / f"replicate-{index}"
 _STOP = False
 EXTENSION_WALLTIME = 3600
 
 
 def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
-    path = ({"e20": Path("experiments/E20-gad-trained-response-adapter"), "e21": Path("experiments/E21-teacher-free-response-inputs"), "e22": Path("experiments/E22-fresh-prompts-and-student-optimization"), "e23": Path("experiments/E23-quality-wall-and-repair-oracle"), "e24": Path("experiments/E24-first-interval-response-oracles"), "e25": Path("experiments/E25-scene-anchored-response-oracles"), "e26": Path("experiments/E26-masked-b-learnability-checks"), "e27": Path("experiments/E27-stronger-masked-target-headroom")}.get(unit, core.UNIT)) / "approval.json"
+    path = ({"e20": Path("experiments/E20-gad-trained-response-adapter"), "e21": Path("experiments/E21-teacher-free-response-inputs"), "e22": Path("experiments/E22-fresh-prompts-and-student-optimization"), "e23": Path("experiments/E23-quality-wall-and-repair-oracle"), "e24": Path("experiments/E24-first-interval-response-oracles"), "e25": Path("experiments/E25-scene-anchored-response-oracles"), "e26": Path("experiments/E26-masked-b-learnability-checks"), "e27": Path("experiments/E27-stronger-masked-target-headroom"), **PUSH_UNITS}.get(unit, core.UNIT)) / "approval.json"
     if not path.exists():
         raise PermissionError(f"explicit user approval of the exact {unit.upper()} resources required")
     plan = load(path)
@@ -82,12 +110,14 @@ def source_hashes() -> dict[str, str]:
         Path("experiments/E27-stronger-masked-target-headroom/spec.md"),
         Path("experiments/E27-stronger-masked-target-headroom/config.json"),
         Path("scripts/active/run_e27_scc.sh"),
+        *[u / n for u in PUSH_UNITS.values() for n in ("spec.md", "config.json")],
+        Path("scripts/active/run_push_scc.sh"),
         Path("scripts/e8_cpu_guard.py"),
     ]
     return {str(p): digest(p) for p in sorted(paths)}
 
 
-def run(index: int, expected_commit: str, extension: bool = False, e20: bool = False, free: bool = False, e22: str = "", e23: bool = False, e24: bool = False, e25: str = "", e26: bool = False, e27: bool = False) -> None:
+def run(index: int, expected_commit: str, extension: bool = False, e20: bool = False, free: bool = False, e22: str = "", e23: bool = False, e24: bool = False, e25: str = "", e26: bool = False, e27: bool = False, push: str = "") -> None:
     """Primary E19 replicate, (extension=True) the TDM/GAD grid addendum, (e20=True) E20, (free=True) E21, E22 (e22="tune"/"fresh"), (e23=True) E23, (e24=True) E24, E25 (e25="stage0"/"oracles"), (e26=True) E26, or (e27=True) E27."""
     import numpy as np
     import torch
@@ -99,7 +129,9 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
     from guidance_benchmark.pixart.response_unet import anchored, headroom, learnable, oracle, wall
 
     cfg = core.config()
-    plan = check_approval(index, cfg, "e20" if e20 else "e21" if free else "e22" if e22 else "e23" if e23 else "e24" if e24 else "e25" if e25 else "e26" if e26 else "e27" if e27 else "e19")
+    plan = check_approval(index, cfg, "e20" if e20 else "e21" if free else "e22" if e22 else "e23" if e23 else "e24" if e24 else "e25" if e25 else "e26" if e26 else "e27" if e27 else push_parts(push)[0] if push else "e19")
+    if push and push_parts(push)[1] not in plan.get("modes", []):
+        raise PermissionError(f"approval does not cover {push!r}")
     if e22 and e22 not in plan.get("modes", []):
         raise PermissionError(f"E22 approval does not cover mode {e22!r}")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
@@ -112,7 +144,9 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
     env = metadata_environment()
     if int(os.environ.get("NSLOTS", "0")) != 8 or not 1 <= len(env["affinity"]) <= 4:
         raise ValueError("E19 allocated/worker CPU budget mismatch")
-    if e27:
+    if push:
+        root = push_root(push, index)
+    elif e27:
         root = BASE27 / f"replicate-{index}"
     elif e26:
         root = BASE26 / f"replicate-{index}"
@@ -143,7 +177,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
             host=platform.node(),
             environment=env,
             walltime_seconds_requested=EXTENSION_WALLTIME if extension else cfg["walltime_seconds"],
-            mode="e20" if e20 else "e21" if free else f"e22-{e22}" if e22 else "e23" if e23 else "e24" if e24 else f"e25-{e25}" if e25 else "e26" if e26 else "e27" if e27 else "extension" if extension else "primary",
+            mode="e20" if e20 else "e21" if free else f"e22-{e22}" if e22 else "e23" if e23 else "e24" if e24 else f"e25-{e25}" if e25 else "e26" if e26 else "e27" if e27 else push if push else "extension" if extension else "primary",
         )
         _atomic_json(meta, root / "run.json")
 
@@ -162,7 +196,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                 raise ValueError("E19 requires the approved SCC GPU allocation")
             meta["gpu"] = torch.cuda.get_device_name()
             meta["gpu_capacity_check"] = validate_gpu_capacity(torch.cuda.get_device_properties(0).total_memory)
-            if extension or e20 or free or e22 or e23 or e24 or e25 or e26 or e27:
+            if extension or e20 or free or e22 or e23 or e24 or e25 or e26 or e27 or push:
                 # Paired contrasts with the primary run need identical FP16 kernels.
                 primary_gpu = load(BASE / f"replicate-{index}" / "run.json").get("gpu")
                 if meta["gpu"] != primary_gpu:
@@ -191,6 +225,29 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                 raise ValueError("frozen students/teacher differ from the E14 replicate")
             e19_root = BASE / f"replicate-{index}"
             e19_fingerprint = load(e19_root / "resolved.json")["fingerprint"] if extension or e20 or free or e22 else None
+            push_rows: list[dict[str, Any]] = []
+            if push:
+                from guidance_benchmark.pixart.response_unet import pushdata
+
+                unit_p, mode_p, shard_p = push_parts(push)
+                if unit_p == "m3" or mode_p == "data":
+                    pool = pushdata.train_pool(load(PUSH_UNITS["m3"] / "config.json")["n_prompts"])
+                    if mode_p == "pilot":
+                        if index != 0:
+                            raise ValueError("M3 pilot runs on replicate 0")
+                        push_indices = list(range(load(PUSH_UNITS["m3"] / "config.json")["pilot_prompts"]))
+                    else:
+                        if index != shard_p % 3:
+                            raise ValueError("shard k must run with the replicate k mod 3 student")
+                        push_indices = pushdata.shard_indices(len(pool), shard_p)
+                    push_rows = [pool[i] for i in push_indices]
+                elif unit_p == "e30":
+                    from guidance_benchmark.pixart.response_unet import fresh as fresh30
+                    from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
+
+                    push_rows = study_rows(eligible())[: fresh30.config()["fresh_rows"]]
+                    fresh30.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
+                    check_confirmation(push_rows)
             if e22:
                 from guidance_benchmark.pixart.response_unet import fresh
                 from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
@@ -207,7 +264,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         raise ValueError("E22 tuning runs on replicate 0 only")
                     methods22 = fresh.tuning_methods(cfg22)
             fingerprint = dict(
-                unit="E20" if e20 else "E21" if free else f"E22-{e22}" if e22 else "E23" if e23 else "E24" if e24 else f"E25-{e25}" if e25 else "E26" if e26 else "E27" if e27 else "E19-extension" if extension else "E19",
+                unit="E20" if e20 else "E21" if free else f"E22-{e22}" if e22 else "E23" if e23 else "E24" if e24 else f"E25-{e25}" if e25 else "E26" if e26 else "E27" if e27 else push if push else "E19-extension" if extension else "E19",
                 e22_config=cfg22 if e22 else None,
                 e22_methods=list(methods22) if e22 else None,
                 e23_config=wall.config() if e23 else None,
@@ -215,6 +272,8 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                 e25_config=anchored.config() if e25 else None,
                 e26_config=learnable.config() if e26 else None,
                 e27_config=headroom.config() if e27 else None,
+                push_config=load(PUSH_UNITS[push_parts(push)[0]] / "config.json") if push else None,
+                push_rows_sha256=hashlib.sha256(json.dumps([r["image_id"] for r in push_rows]).encode()).hexdigest() if push else None,
                 e25_stage0_sha256=digest(BASE25 / "stage0" / "stage0.json") if e25 == "oracles" else None,
                 e19_fingerprint=e19_fingerprint,
                 replicate=index,
@@ -239,14 +298,17 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
             setup = time.perf_counter()
             rows = source["rows"]
-            backend = (HeadroomBackend if e27 else LearnBackend if e26 else AnchoredBackend if e25 else OracleBackend if e24 else WallBackend if e23 else FreshBackend if e22 else StudentInputs if free else LayoutBackend)(
-                checked["models"]["teacher"], rows["train"] + rows["development"] + (fresh_rows if e22 else []), tdm["models"]["unet"], gad["models"]["unet"]
+            from guidance_benchmark.pixart.response_unet.pushdata import PushDataBackend
+            from guidance_benchmark.pixart.response_unet.pusheval import PushEvalBackend
+
+            backend = ((PushDataBackend if push.startswith("m3") or "-data-" in push else PushEvalBackend) if push else HeadroomBackend if e27 else LearnBackend if e26 else AnchoredBackend if e25 else OracleBackend if e24 else WallBackend if e23 else FreshBackend if e22 else StudentInputs if free else LayoutBackend)(
+                checked["models"]["teacher"], rows["train"] + rows["development"] + (fresh_rows if e22 else []) + push_rows, tdm["models"]["unet"], gad["models"]["unet"]
             )
             del tdm, gad
             evaluator = PlacementEvaluator(checked)
             torch.cuda.synchronize()
             meta["setup_seconds"] = time.perf_counter() - setup
-            if e25 or e26 or e27:
+            if e25 or e26 or e27 or push:
                 from PIL import Image
 
                 def featurize(image: Any) -> Any:
@@ -254,7 +316,38 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         evaluator.inception(evaluator.transforms(Image.fromarray(image)).unsqueeze(0).to("cuda"))
                     return evaluator.feature.flatten().cpu().numpy().astype(np.float32)
 
-            if e25 == "stage0":
+            if push:
+                from guidance_benchmark.pixart.response_unet import pushdata, pusheval, pushnet
+
+                unit_p, mode_p, shard_p = push_parts(push)
+                dev_bases = [r["development_noise_seed"] for r in cfg["replicates"]]
+                if unit_p == "m3":
+                    result = pushdata.build(root, push_indices, pool, backend, stop)
+                    if mode_p == "pilot":
+                        result["pilot"] = pushdata.pilot_report(root)
+                        _atomic_json(result["pilot"], root / "pilot-report.json")
+                elif mode_p == "data":
+                    m1_net, scales1, _ = pushnet.load_model(pusheval.E28_MODELS / pusheval.frozen_first(), pushnet.FIRST)
+                    first = lambda row, inp: pushnet.predict(m1_net, scales1, pushnet.FIRST, "both", inp, backend.text[row["prompt"], row["category"]])
+                    result = pushdata.build(root, push_indices, pool, backend, stop, second=first, noises=(0,))
+                elif unit_p in ("e28", "e29"):
+                    result = pusheval.execute(
+                        root, load(PUSH_UNITS[unit_p] / "config.json"), index, rows["development"], fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, source["teacher"], featurize,
+                        pusheval.E28_METHODS if unit_p == "e28" else pusheval.E29_METHODS,
+                    )
+                else:
+                    selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
+                    if not selected:
+                        raise ValueError("E29 selected no method; E30 does not run")
+                    e22_root = BASE22 / f"replicate-{index}"
+                    e22_teacher = Store(e22_root / "teacher", dict(load(e22_root / "resolved.json")["fingerprint"], scope="teacher"))
+                    result = pusheval.execute(
+                        root, load(PUSH_UNITS["e30"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, e22_teacher, featurize,
+                        (selected,), scene=False,
+                    )
+            elif e25 == "stage0":
                 result = anchored.stage0(
                     root, backend, rows["development"], rep["development_noise_seed"],
                     BASE24 / "replicate-0" / "student" / "units" / str(rep["development_noise_seed"]),
@@ -503,6 +596,35 @@ def aggregate27(output: Path) -> dict[str, Any]:
     return result
 
 
+def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
+    """CPU-only: M3 pilot report, or the registered E28/E29/E30 decisions."""
+    from guidance_benchmark.pixart.response_unet import pushdata, pusheval
+
+    if unit == "m3":
+        result = pushdata.pilot_report(pushdata.OUT / "pilot")
+        _atomic_json(result, output or pushdata.OUT / "pilot" / "pilot-report.json")
+        return result
+    reports, missing = [], []
+    for i in (0, 1, 2):
+        try:
+            reports.append(frozen_report(Path("results") / PUSH_UNITS[unit].name / f"replicate-{i}"))
+        except (OSError, ValueError, KeyError) as exc:
+            missing.append(dict(replicate=i, error=str(exc)))
+    cfg = load(PUSH_UNITS[unit] / "config.json")
+    models = pusheval.E28_MODELS if unit == "e28" else pusheval.E29_MODELS
+    fits = {p.name: json.loads((p / "train.json").read_text()) for p in sorted(models.glob("*")) if (p / "train.json").exists()} if unit != "e30" else {}
+    if unit == "e28":
+        result = pusheval.decide28(reports, cfg, fits)
+    elif unit == "e29":
+        result = pusheval.decide29(reports, cfg, fits)
+    else:
+        selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
+        result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
+    result.update(missing=missing, replicates_reported=len(reports))
+    _atomic_json(result, output or Path("results") / PUSH_UNITS[unit].name / "report.json")
+    return result
+
+
 def select22() -> dict[str, Any]:
     """CPU-only: apply the registered tuning rule; writes the committed selection file."""
     from guidance_benchmark.pixart.response_unet import fresh
@@ -593,6 +715,12 @@ def main() -> None:
     e27p.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     e27p.add_argument("--expected-commit", required=True)
     a27 = sub.add_parser("e27-aggregate")
+    pp = sub.add_parser("push")
+    pp.add_argument("--part", required=True, help="m3-pilot | m3-shard-K | e28 | e29-data-shard-K | e29 | e30")
+    pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
+    pp.add_argument("--expected-commit", required=True)
+    pa = sub.add_parser("push-aggregate")
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")
@@ -622,6 +750,10 @@ def main() -> None:
         run(0, args.expected_commit, e22="tune")
     elif args.command == "e22":
         run(args.replicate, args.expected_commit, e22="fresh")
+    elif args.command == "push":
+        run(args.replicate, args.expected_commit, push=args.part)
+    elif args.command == "push-aggregate":
+        aggregate_push(args.unit)
     elif args.command == "e27":
         run(args.replicate, args.expected_commit, e27=True)
     elif args.command == "e27-aggregate":
