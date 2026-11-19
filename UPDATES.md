@@ -1,5 +1,25 @@
 # Project Updates
 
+## 2026-11-18 — E28 training complete (8 models); dev evaluation submitted
+
+- **Held-out fit** (training-pool held-out prompts; cosine = M₃₂-weighted direction cosine; explained = 1 − ‖M(Δ−d)‖²/‖Md‖²; references: other-noise d cosine 0.514 / explained −0.029, scalar×nudge899 explained 0.099):
+
+| Model | Held-out loss | Best epoch | Cosine | Explained | Size ratio |
+|---|---|---|---|---|---|
+| net_q_s0 (¼) | 0.463 | 9 | 0.570 | 0.051 | 0.95 |
+| net_h_s0 (½) | 0.437 | 16 | 0.593 | 0.076 | 0.98 |
+| net_full_s0 | 0.413 | 5 | 0.618 | 0.112 | 0.99 |
+| net_full_s1 | 0.409 | 14 | 0.620 | 0.155 | 0.95 |
+| net_full_s2 | 0.407 | 9 | 0.623 | 0.171 | 0.94 |
+| abl_none_s0 | 0.478 | 12 | 0.553 | 0.003 | 0.97 |
+| abl_n899_s0 | 0.412 | 5 | 0.620 | 0.108 | 1.00 |
+| abl_n674_s0 | 0.473 | 18 | 0.558 | 0.038 | 0.94 |
+
+- **Reading of the fit numbers:**
+  - The fit improves with more data.
+  - The 899 nudge carries most of the nudge information; the 674 nudge alone is close to no nudge.
+- **Next:** E28 dev generation (`push --part e28`), one job per replicate.
+
 ## 2026-11-18 — E28 training: comma bug truncated run lists; fixed and resubmitted
 
 - **Jobs:** 8752459, 8752460 and 8752461 exited 0 but each trained only its first model (net_q_s0, net_full_s1, abl_none_s0).
