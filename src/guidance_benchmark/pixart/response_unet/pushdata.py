@@ -91,6 +91,15 @@ def student_replicate(index: int, shards: int = 6) -> int:
     return (index % shards) % 3
 
 
+def ext_shard_indices(shard: int, start: int = 4096, end: int = 12288, shards: int = 12) -> list[int]:
+    """E31 extension: prompt i in [start, end) with i mod 12 = shard (all share student (shard mod 6) mod 3)."""
+    return [i for i in range(start, end) if i % shards == shard]
+
+
+def ext_shard_replicate(shard: int) -> int:
+    return (shard % 6) % 3
+
+
 # ---------- GPU backend ----------
 
 class PushDataBackend(HeadroomBackend):

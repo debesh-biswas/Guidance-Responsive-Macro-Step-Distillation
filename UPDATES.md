@@ -1,5 +1,24 @@
 # Project Updates
 
+## 2026-11-18 — E31 implemented; awaiting compute approval
+
+- **Code:**
+  - `pushdata`: `ext_shard_indices` and `ext_shard_replicate` (12 extension shards over prompts 4,096–12,287, one student per job).
+  - `pushnet`:
+    - `WIDTHS` (base, and big = (128, 256, 512, 512) with 4 cross-attention blocks);
+    - `split` with a fixed held-out range and a `train_max` (4k) scope;
+    - `parse_runs` with optional width and data fields; the `--unit e31` training CLI;
+    - `load_model` reads the width from the saved metadata.
+  - `pusheval`: `E31_METHODS` (net_e28 re-evaluation, net_base_all, net_big_4k, net_big_all) and `decide31` (primary vs M1 plus quality; lever bootstraps vs net_e28).
+  - `run.py`: `e31-data-shard-K` (verifies that the pool prefix equals M3's) and `e31` evaluation; `push-aggregate --unit e31`.
+  - `run_push_scc.sh`: `PUSH_UNIT` passthrough.
+  - `experiments/E31-.../config.json`: n_pool 12288; held-out 3687–4095; max_epochs 60; patience 8.
+- **Verification:** `tests/pixart/test_push.py` 18 tests OK (adds extension shards, fixed held-out and 4k scope, big-width forward, `decide31`, the 6-field run list). The full suite is running.
+- **Plan for runs:**
+  - 12 data jobs (about 45 min each);
+  - then 5 training jobs, one model each, with an 8 h walltime because the big model on 3× the data may exceed 3 h;
+  - then 3 evaluation jobs.
+
 ## 2026-11-18 — E31 registered: more prompts (12,288) and a larger PushNet
 
 - **Merge:** `M3-learned-push-pipeline` merged into `main` as 5508aaf.

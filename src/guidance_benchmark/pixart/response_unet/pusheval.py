@@ -29,6 +29,8 @@ M1 = "tdm_m1_s899-674-449_n2_e060"
 CTL = "ctl_mask_e120"
 E28_UNIT, E29_UNIT, E30_UNIT = (Path(f"experiments/{n}") for n in ("E28-first-push-network", "E29-second-push-network", "E30-learned-push-fresh-confirmation"))
 E28_MODELS, E29_MODELS = Path("results/E28-first-push-network/models"), Path("results/E29-second-push-network/models")
+E31_MODELS = Path("results/E31-larger-push-network/models")
+E31_METHODS = ("tdm_plain", M1, "b_mask", CTL, "net_e28", "net_base_all", "net_big_4k", "net_big_all")
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
 NET = {"net_q": ("net_q", "both"), "net_h": ("net_h", "both"), "abl_none": ("abl_none", "none"), "abl_n899": ("abl_n899", "n899"), "abl_n674": ("abl_n674", "n674")}
@@ -74,6 +76,12 @@ class PushEvalBackend(PushDataBackend):
             delta = self.first_push(row, inp, f"net_full_s{self.replicate}", "both")
         elif method in NET:
             delta = self.first_push(row, inp, NET[method][0] + "_s0", NET[method][1])
+        elif method == "net_e28":
+            delta = self.first_push(row, inp, f"net_full_s{self.replicate}", "both")
+        elif method in ("net_base_all", "net_big_4k", "net_big_all"):
+            name = {"net_base_all": "base_all_s0", "net_big_4k": "big_4k_s0", "net_big_all": f"big_all_s{self.replicate}"}[method]
+            m, scales = self.push_model(E31_MODELS, name, FIRST)
+            delta = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         elif method in ("net1", "net1_exact2", "net12"):
             delta = self.first_push(row, inp, frozen_first(), "both")
         else:
@@ -195,6 +203,21 @@ def decide29(reports: list[dict[str, Any]], cfg: dict[str, Any], fits: dict[str,
                    for m in E29_METHODS if m not in ("tdm_plain", M1)}
     return dict(outcome=f"proceed_with_{selected}" if selected else "stop_negative", selected=selected, comparisons=comparisons,
                 first_network=frozen_first(), fits=fits, summary=summary)
+
+
+def decide31(reports: list[dict[str, Any]], cfg: dict[str, Any], fits: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, E31_METHODS):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, E31_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    q = {m: quality(summary[m], cfg) for m in E31_METHODS}
+    vs_m1 = boot("net_big_all", M1)
+    ok = vs_m1["lower95"] > 0 and all(q["net_big_all"].values())
+    comparisons = {m: dict(vs_m1=boot(m, M1), vs_b_mask=boot(m, "b_mask"), vs_control=boot(m, CTL), vs_e28=boot(m, "net_e28"), quality=q[m])
+                   for m in E31_METHODS if m not in ("tdm_plain", M1)}
+    return dict(outcome="success_continue_e29" if ok else "stop_negative", primary_vs_m1=vs_m1, primary_quality=q["net_big_all"],
+                levers=dict(data=boot("net_base_all", "net_e28"), capacity=boot("net_big_4k", "net_e28"), both=boot("net_big_all", "net_e28")),
+                comparisons=comparisons, fits=fits, summary=summary)
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:

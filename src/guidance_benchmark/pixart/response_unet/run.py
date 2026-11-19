@@ -35,7 +35,8 @@ BASE25 = Path("results/E25-scene-anchored-response-oracles")
 BASE26 = Path("results/E26-masked-b-learnability-checks")
 BASE27 = Path("results/E27-stronger-masked-target-headroom")
 PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path("experiments/E28-first-push-network"),
-              "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation")}
+              "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation"),
+              "e31": Path("experiments/E31-larger-push-network")}
 
 
 def push_parts(push: str) -> tuple[str, str, int]:
@@ -45,9 +46,9 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "pilot", -1
     if push.startswith("m3-shard-"):
         return unit, "full", int(push.rsplit("-", 1)[1])
-    if push.startswith("e29-data-shard-"):
+    if push.startswith("e29-data-shard-") or push.startswith("e31-data-shard-"):
         return unit, "data", int(push.rsplit("-", 1)[1])
-    if push in ("e28", "e29", "e30"):
+    if push in ("e28", "e29", "e30", "e31"):
         return unit, "eval", -1
     raise ValueError("unregistered push command: " + push)
 
@@ -59,7 +60,7 @@ def push_root(push: str, index: int) -> Path:
     if unit == "m3":
         return pushdata.OUT / ("pilot" if mode == "pilot" else f"shard-{shard}")
     if mode == "data":
-        return pushdata.OUT2 / f"shard-{shard}"
+        return pushdata.OUT / f"ext-shard-{shard}" if unit == "e31" else pushdata.OUT2 / f"shard-{shard}"
     return Path("results") / PUSH_UNITS[unit].name / f"replicate-{index}"
 _STOP = False
 EXTENSION_WALLTIME = 3600
@@ -231,8 +232,15 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                 unit_p, mode_p, shard_p = push_parts(push)
                 if unit_p == "m3" or mode_p == "data":
-                    pool = pushdata.train_pool(load(PUSH_UNITS["m3"] / "config.json")["n_prompts"])
-                    if mode_p == "pilot":
+                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p == "e31" else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
+                    pool = pushdata.train_pool(n_pool)
+                    if unit_p == "e31":
+                        if [r["image_id"] for r in pool[:4096]] != [r["image_id"] for r in pushdata.train_pool(4096)]:
+                            raise ValueError("E31 pool prefix differs from M3")
+                        if index != pushdata.ext_shard_replicate(shard_p):
+                            raise ValueError("extension shard K must run with the replicate (K mod 6) mod 3 student")
+                        push_indices = pushdata.ext_shard_indices(shard_p)
+                    elif mode_p == "pilot":
                         if index != 0:
                             raise ValueError("M3 pilot runs on replicate 0")
                         push_indices = list(range(load(PUSH_UNITS["m3"] / "config.json")["pilot_prompts"]))
@@ -326,15 +334,17 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                     if mode_p == "pilot":
                         result["pilot"] = pushdata.pilot_report(root)
                         _atomic_json(result["pilot"], root / "pilot-report.json")
+                elif mode_p == "data" and unit_p == "e31":
+                    result = pushdata.build(root, push_indices, pool, backend, stop)
                 elif mode_p == "data":
                     m1_net, scales1, _ = pushnet.load_model(pusheval.E28_MODELS / pusheval.frozen_first(), pushnet.FIRST)
                     first = lambda row, inp: pushnet.predict(m1_net, scales1, pushnet.FIRST, "both", inp, backend.text[row["prompt"], row["category"]])
                     result = pushdata.build(root, push_indices, pool, backend, stop, second=first, noises=(0,))
-                elif unit_p in ("e28", "e29"):
+                elif unit_p in ("e28", "e29", "e31"):
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, rows["development"], fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, source["teacher"], featurize,
-                        pusheval.E28_METHODS if unit_p == "e28" else pusheval.E29_METHODS,
+                        {"e28": pusheval.E28_METHODS, "e29": pusheval.E29_METHODS, "e31": pusheval.E31_METHODS}[unit_p],
                     )
                 else:
                     selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
@@ -611,12 +621,14 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         except (OSError, ValueError, KeyError) as exc:
             missing.append(dict(replicate=i, error=str(exc)))
     cfg = load(PUSH_UNITS[unit] / "config.json")
-    models = pusheval.E28_MODELS if unit == "e28" else pusheval.E29_MODELS
+    models = {"e28": pusheval.E28_MODELS, "e29": pusheval.E29_MODELS, "e31": pusheval.E31_MODELS}.get(unit, pusheval.E29_MODELS)
     fits = {p.name: json.loads((p / "train.json").read_text()) for p in sorted(models.glob("*")) if (p / "train.json").exists()} if unit != "e30" else {}
     if unit == "e28":
         result = pusheval.decide28(reports, cfg, fits)
     elif unit == "e29":
         result = pusheval.decide29(reports, cfg, fits)
+    elif unit == "e31":
+        result = pusheval.decide31(reports, cfg, fits)
     else:
         selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
@@ -720,7 +732,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")

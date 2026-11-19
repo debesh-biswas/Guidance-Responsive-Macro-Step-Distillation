@@ -47,7 +47,7 @@ class PoolTests(unittest.TestCase):
         self.assertEqual(push_parts("e28"), ("e28", "eval", -1))
         self.assertEqual(push_root("e30", 1), Path("results/E30-learned-push-fresh-confirmation/replicate-1"))
         with self.assertRaises(ValueError):
-            push_parts("e31")
+            push_parts("e99")
 
 
 class TargetTests(unittest.TestCase):
@@ -119,6 +119,41 @@ class NetTests(unittest.TestCase):
             self.assertTrue((x[:, 8:16] == 0).all())
 
 
+class E31Tests(unittest.TestCase):
+    def test_extension_shards(self) -> None:
+        all_ext = sorted(sum((pushdata.ext_shard_indices(k) for k in range(12)), []))
+        self.assertEqual(all_ext, list(range(4096, 12288)))
+        for k in range(12):
+            reps = {pushdata.student_replicate(i) for i in pushdata.ext_shard_indices(k)}
+            self.assertEqual(reps, {pushdata.ext_shard_replicate(k)})  # one student per job, same rule as M3
+        self.assertEqual(push_parts("e31-data-shard-11"), ("e31", "data", 11))
+        self.assertEqual(push_root("e31-data-shard-3", 0), pushdata.OUT / "ext-shard-3")
+        self.assertEqual(push_parts("e31"), ("e31", "eval", -1))
+
+    def test_fixed_heldout_and_4k_scope(self) -> None:
+        data = dict(index=np.array([0, 0, 3700, 3700, 5000, 5000]))
+        tr, ho = pushnet.split(data, 12288, 1.0, [3687, 4095])
+        self.assertEqual((list(tr), list(ho)), ([0, 1, 4, 5], [2, 3]))
+        tr4, _ = pushnet.split(data, 12288, 1.0, [3687, 4095], train_max=4096)
+        self.assertEqual(list(tr4), [0, 1])
+
+    def test_big_width_forward(self) -> None:
+        m = pushnet.PushNet(19, **pushnet.WIDTHS["big"])
+        P, s = m(torch.randn(1, 19, 64, 64), torch.randn(1, 120, 4096), torch.ones(1, 120), torch.randn(1, 4096))
+        self.assertEqual((tuple(P.shape), tuple(s.shape)), ((1, 4, 32, 32), (1,)))
+        self.assertEqual(len(m.attn), 4)
+
+    def test_decide31(self) -> None:
+        cfg = json.loads(Path("experiments/E31-larger-push-network/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        mk = lambda rates: [DecisionTests.reports(DecisionTests(), pusheval.E31_METHODS, rates) for _ in range(1)][0]
+        d = pusheval.decide31(mk({pusheval.M1: 0.5, "net_big_all": 0.9}), cfg, {})
+        self.assertEqual(d["outcome"], "success_continue_e29")
+        d = pusheval.decide31(mk({pusheval.M1: 0.6, "net_big_all": 0.6}), cfg, {})
+        self.assertEqual(d["outcome"], "stop_negative")
+        self.assertIn("capacity", d["levers"])
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
@@ -135,7 +170,9 @@ class BackendNameTests(unittest.TestCase):
 
 class RunListTests(unittest.TestCase):
     def test_parse_runs_rejects_commas(self) -> None:
-        self.assertEqual(pushnet.parse_runs("a:1.0:0:both+b:0.5:1:none"), [("a", "1.0", "0", "both"), ("b", "0.5", "1", "none")])
+        self.assertEqual(pushnet.parse_runs("a:1.0:0:both+b:0.5:1:none:big:4k"), [("a", "1.0", "0", "both", "base", "all"), ("b", "0.5", "1", "none", "big", "4k")])
+        with self.assertRaises(ValueError):
+            pushnet.parse_runs("a:1.0:0:both:huge:all")
         with self.assertRaises(ValueError):
             pushnet.parse_runs("a:1.0:0:both,b:0.5:1:none")  # qsub -v would truncate this to the first entry
         with self.assertRaises(ValueError):
