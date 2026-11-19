@@ -1,5 +1,10 @@
 # Project Updates
 
+## 2026-11-18 — Merging M3-learned-push-pipeline; next: E31 (more data and a bigger network)
+
+- **Merge:** `M3-learned-push-pipeline` goes into `main`. M3 and E28 are complete. E29 and E30 are registered but not run: E28's rule stopped the line.
+- **User decision:** "try 2", meaning improve how well the network copies the push, through more prompts and a larger network. This is registered as E31 on a new branch.
+
 ## 2026-11-18 — E28 complete: STOP (registered rule). net_full ties M1; fails KID by 0.0006
 
 - **Jobs:** 8755028, 8755029 and 8755030, `replicate_completed` (697/588/591 s). Aggregate committed at `experiments/E28-first-push-network/final-report/aggregate-report.json`.
