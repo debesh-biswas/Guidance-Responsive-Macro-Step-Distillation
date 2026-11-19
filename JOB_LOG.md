@@ -21,6 +21,23 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E31 larger push network (branch E31-larger-push-network)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8755641|E31 extension data shard 0 (prompts 4096–12287 with i mod 12 = 0; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755642|E31 extension data shard 1 (prompts 4096–12287 with i mod 12 = 1; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755643|E31 extension data shard 2 (prompts 4096–12287 with i mod 12 = 2; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755644|E31 extension data shard 3 (prompts 4096–12287 with i mod 12 = 3; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755645|E31 extension data shard 4 (prompts 4096–12287 with i mod 12 = 4; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755646|E31 extension data shard 5 (prompts 4096–12287 with i mod 12 = 5; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755647|E31 extension data shard 6 (prompts 4096–12287 with i mod 12 = 6; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755648|E31 extension data shard 7 (prompts 4096–12287 with i mod 12 = 7; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755649|E31 extension data shard 8 (prompts 4096–12287 with i mod 12 = 8; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755650|E31 extension data shard 9 (prompts 4096–12287 with i mod 12 = 9; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755651|E31 extension data shard 10 (prompts 4096–12287 with i mod 12 = 10; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8755652|E31 extension data shard 11 (prompts 4096–12287 with i mod 12 = 11; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+
 ## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
