@@ -38,6 +38,9 @@ status, and report paths after it leaves the scheduler.
 |8753844|E28 training: net_h_s0, net_full_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 809 s; exit 0|
 |8753845|E28 training: net_full_s2; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 596 s; exit 0|
 |8753846|E28 training: abl_n899_s0, abl_n674_s0; commit 7625062, checkout .worktrees/PUSH-execution-7625062|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|2026-11-18|L40S / 1140 s; exit 0|
+|8754788|E28 dev evaluation, replicate 0 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8754789|E28 dev evaluation, replicate 1 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
+|8754790|E28 dev evaluation, replicate 2 (11 methods); commit 8598e10, checkout .worktrees/PUSH-execution-8598e10|2026-11-18|1 L40S /8 slots /4 workers /64GiB /3h; mail abe|pending|pending|
 
 ## A13 KID uncertainty (branch A13-kid-uncertainty)
 
