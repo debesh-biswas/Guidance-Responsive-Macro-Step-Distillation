@@ -14,7 +14,7 @@
   - `pusheval`: `parse_combo` region suffix, `run_combo` region options, `E35_GRID`, `select35`, `decide35`;
   - `run.py`: `push --part e35|e35-confirm`, `confirm_rows`, `push-aggregate --unit e35|e35-confirm`.
 - **Verification:** `E35Tests` (names/stages/rows, region mechanics, selection margins, decision); full suite 472 OK, 1 skipped.
-- **Jobs:** 8999647–8999649 (commit ccfca12).
+- **Jobs:** 8999647–8999649 failed at startup (short commit hash passed to the immutability check; nothing ran). Resubmitted as 8999688–8999690 (commit ccfca12, full hash).
 - **Next:** `push-aggregate --unit e35` from the E35 worktree; commit `selection.json`; submit Stage 2.
 
 ## 2026-11-28 — A14 complete: E34's realism cost vs M1 is real but small; the guided teacher also misses the masked limit
