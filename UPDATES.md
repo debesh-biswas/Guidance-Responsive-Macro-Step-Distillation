@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-27 — E32 failed at startup; rerun from db5b48a
+
+- **Jobs 8992440–8992442** failed after about 60 s with `FileNotFoundError` on `experiments/E33-outcome-trained-push/config.json`.
+  - **Cause:** `run.source_hashes` fingerprints the spec and config of every registered push unit, and E33's config did not exist yet at commit 3d95ffd.
+  - No GPU work was done.
+- **Fix:** the failed folders were moved to `replicate-*-failed-startup`, and the jobs were resubmitted from db5b48a, which has the E33 config and unchanged E32 code.
+- **Follow-up:** `source_hashes` should tolerate registered units whose config is not written yet.
+
 ## 2026-11-27 — E33 implemented; pilot submitted
 
 - **Code:**
