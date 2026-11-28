@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-28 — A14 registered and submitted (fresh masked KID check)
+
+- **Branch:** `A14-fresh-masked-kid`; E34 merged into `main` as 9ea7435. Spec: `experiments/A14-fresh-masked-kid/spec.md` (def7c05). User: "yes run the check".
+- **Code:** `pixart/kid_ci.py` gains `--unit a14` (`layout`, `fresh_rows`): the A13 bootstrap on the E22 fresh rows, comparing E34 `combo_late_n2_e030_p100` with M1, `tdm_plain` and the guided teacher. A13 behaviour is unchanged. The pipeline check must reproduce the E34 masked KID 0.009022. Job script: `scripts/active/run_a14_scc.sh`.
+- **Verification:** `tests.pixart.test_kid_ci` 5 OK; the real fresh-row layout loads 256 rows per replicate, with boxes consistent across stores.
+- **Job:** 8998582 (commit a97760c).
+- **Next:** read `results/A14-fresh-masked-kid/report.json` and record it.
+
 ## 2026-11-28 — E34 Stage 2 complete: NOT CONFIRMED (placement clearly beats M1; masked KID fails)
 
 - **Jobs:** 8995948, 8995949 and 8995950, `replicate_completed` (347/322/386 s), commit 27665a5. The report is at `experiments/E34-softened-combination/final-report/fresh-report.json` (`push-aggregate --unit e34-fresh`).

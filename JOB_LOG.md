@@ -735,3 +735,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 - **Generated reports:** `reports/e1-teacher-training.json`, `reports/e1-response-training.json`, `reports/e1-oracle-response.json`, and `reports/e1-oracle-response.png`.
 - **Result:** The learned response beat the scalar baseline on response MSE (`0.005005 < 0.015315`) and constraint satisfaction (`0.03292 > 0.02250`) but failed the validity criterion (`0.72958` versus `0.84833`; maximum permitted deficit `0.02`). E1 therefore failed its registered gate.
 - **Provenance note:** The teacher-training report records `git_dirty=true` because Grid Engine created its untracked scheduler-output file in the repository root before that report captured provenance. The response-training and evaluation reports record clean commit `3a1e4e0`; no tracked source file differed from that commit.
+
+## A14 fresh masked KID check (branch A14-fresh-masked-kid)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8998582|A14 masked/unmasked KID intervals on 256 E22 fresh rows × 3 (E34 selected, M1, tdm_plain, guided teacher); commit a97760c, checkout .worktrees/A14-execution-a97760c|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|pending|pending|
