@@ -154,6 +154,42 @@ class E31Tests(unittest.TestCase):
         self.assertIn("capacity", d["levers"])
 
 
+class E32Tests(unittest.TestCase):
+    def backend(self) -> Any:
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.replicate, b.models, b.student, b.text, calls = 1, {}, "TDM", {("p", "c"): {}}, []
+        b.calls = calls
+        b.noise = lambda seed: torch.zeros((1, 4, 2, 2))
+        b.nudged = lambda row, x, t, p, model, count: (calls.append(("nudge", t, tuple(p["steps"]))), x + (1.0 if t in p["steps"] else 0.0))[1]
+        b.inputs674 = lambda row, z: (calls.append(("inputs", float(z.mean()))), dict(x674=z.float()))[1]
+        b.push_model = lambda root, name, kind: (calls.append(("model", name)), ("NET", {}))[1]
+        b.student_step = lambda row, x, t, model, count: (calls.append(("step", t)), x)[1]
+        return b
+
+    def test_combo_order(self) -> None:
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            b = self.backend()
+            x = b.run_combo(dict(prompt="p", category="c"), 0, "combo_late", {})
+            self.assertEqual([c for c in b.calls if c[0] != "nudge" or c[1] in (674, 449)][:2], [("inputs", 0.0), ("model", "big_all_s1")])
+            self.assertEqual([c[1] for c in b.calls if c[0] == "step"], [674, 449, 224])
+            self.assertAlmostEqual(float(x.float().mean()), 12.0)  # push 10 + one late nudge at 674 and 449 each (fake +1)
+            b = self.backend()
+            b.run_combo(dict(prompt="p", category="c"), 0, "combo_full", {})
+            self.assertEqual(b.calls[0][:2], ("nudge", 899))
+            self.assertEqual(b.calls[1], ("inputs", 1.0))  # the network sees the M1-nudged start
+        finally:
+            pusheval.predict = orig
+
+    def test_decide32(self) -> None:
+        cfg = json.loads(Path("experiments/E32-network-plus-m1/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        reps = DecisionTests.reports(DecisionTests(), pusheval.E32_METHODS, {pusheval.M1: 0.5, "combo_late": 0.9, "combo_full": 0.5})
+        d = pusheval.decide32(reps, cfg)
+        self.assertEqual(d["outcome"], {"combo_late": True, "combo_full": False})
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

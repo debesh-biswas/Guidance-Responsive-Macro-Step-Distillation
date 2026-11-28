@@ -36,7 +36,8 @@ BASE26 = Path("results/E26-masked-b-learnability-checks")
 BASE27 = Path("results/E27-stronger-masked-target-headroom")
 PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path("experiments/E28-first-push-network"),
               "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation"),
-              "e31": Path("experiments/E31-larger-push-network")}
+              "e31": Path("experiments/E31-larger-push-network"), "e32": Path("experiments/E32-network-plus-m1"),
+              "e33": Path("experiments/E33-outcome-trained-push")}
 
 
 def push_parts(push: str) -> tuple[str, str, int]:
@@ -48,7 +49,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "full", int(push.rsplit("-", 1)[1])
     if push.startswith("e29-data-shard-") or push.startswith("e31-data-shard-"):
         return unit, "data", int(push.rsplit("-", 1)[1])
-    if push in ("e28", "e29", "e30", "e31"):
+    if push in ("e28", "e29", "e30", "e31", "e32", "e33"):
         return unit, "eval", -1
     raise ValueError("unregistered push command: " + push)
 
@@ -340,11 +341,11 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                     m1_net, scales1, _ = pushnet.load_model(pusheval.E28_MODELS / pusheval.frozen_first(), pushnet.FIRST)
                     first = lambda row, inp: pushnet.predict(m1_net, scales1, pushnet.FIRST, "both", inp, backend.text[row["prompt"], row["category"]])
                     result = pushdata.build(root, push_indices, pool, backend, stop, second=first, noises=(0,))
-                elif unit_p in ("e28", "e29", "e31"):
+                elif unit_p in ("e28", "e29", "e31", "e32"):
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, rows["development"], fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, source["teacher"], featurize,
-                        {"e28": pusheval.E28_METHODS, "e29": pusheval.E29_METHODS, "e31": pusheval.E31_METHODS}[unit_p],
+                        {"e28": pusheval.E28_METHODS, "e29": pusheval.E29_METHODS, "e31": pusheval.E31_METHODS, "e32": pusheval.E32_METHODS}[unit_p],
                     )
                 else:
                     selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
@@ -629,6 +630,8 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         result = pusheval.decide29(reports, cfg, fits)
     elif unit == "e31":
         result = pusheval.decide31(reports, cfg, fits)
+    elif unit == "e32":
+        result = pusheval.decide32(reports, cfg)
     else:
         selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
@@ -732,7 +735,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")

@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-11-27 — E32 implemented and submitted
+
+- **Code:**
+  - `pusheval.run_combo`: `combo_late` and `combo_full`, built from the existing `nudged`, `student_step`, `inputs674` and `predict`.
+  - `E32_METHODS` and `decide32`.
+  - `run.py`: `push --part e32` and `push-aggregate --unit e32`.
+  - `experiments/E32-network-plus-m1/config.json` and `approval.json`.
+- **Verification:** `E32Tests`: the call order, the fact that the network sees the M1-nudged start in `combo_full`, and `decide32`.
+
 ## 2026-11-27 — E31 merged; E32 (network + M1) and E33 (outcome-trained push) registered
 
 - **Merge:** `E31-larger-push-network` merged into `main` as 6894945.
