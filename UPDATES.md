@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-27 — E31 complete: STOP (registered rule). More data improved fit, not placement
+
+- **Jobs:** 8991849, 8991850 and 8991851, `replicate_completed` (493/491/415 s). Aggregate committed at `experiments/E31-larger-push-network/final-report/aggregate-report.json`.
+- **IoU≥0.5 (dev, 64 × 3):**
+  - b_mask 72.9; M1 66.1.
+  - **net_big_all 66.7 ± 3.6:** CLIP 0.985, **KID 0.0080 (limit 0.0068)**, masked KID 0.0062, S 0.666, 0.29 s/img. vs M1 **+0.5 [−6.8, +7.8]**; vs net_e28 +1.0 [−3.6, +5.7].
+  - net_e28 65.6 (KID 0.0074).
+  - net_base_all 62.5 (KID 0.0072, masked KID 0.0043).
+  - net_big_4k 61.5 (KID 0.0071).
+  - ctl 46.9; plain 16.7.
+- **Levers vs net_e28:** data (net_base_all) −3.1 [−7.8, +1.6]; capacity (net_big_4k) −4.2 [−9.9, +1.6]; both +1.0 [−3.6, +5.7]. None is significant.
+- **Rule outcome:** net_big_all does not beat M1 (lower95 −6.8) and fails KID. **Outcome: stop_negative.** E29 and E30 are not run.
+- **Observation:** the held-out fit improved clearly with 3× the prompts (loss 0.41 → 0.375, explained energy 0.11–0.17 → 0.18–0.22), but dev placement did not move, and every learned variant sits at KID 0.0071–0.0080. Better regression fit of the push does not turn into placement above M1 here.
+- **Next:** user decision.
+
 ## 2026-11-27 — E31 training complete (5 models); dev evaluation submitted
 
 - **Jobs:** 8768960–8768964, all exit 0, 1,438–2,533 s. Peak memory about 93 GB, so the 128 GB request (16 slots) was needed.

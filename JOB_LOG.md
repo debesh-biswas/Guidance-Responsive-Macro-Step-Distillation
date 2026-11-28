@@ -47,9 +47,9 @@ status, and report paths after it leaves the scheduler.
 |8768962|E31 training big_all_s2 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2394 s; exit 0; maxvmem ~93 GB|
 |8768963|E31 training base_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1541 s; exit 0; maxvmem ~93 GB|
 |8768964|E31 training big_4k_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1438 s; exit 0; maxvmem ~93 GB|
-|8991849|E31 dev evaluation, replicate 0 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8991850|E31 dev evaluation, replicate 1 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8991851|E31 dev evaluation, replicate 2 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8991849|E31 dev evaluation, replicate 0 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 493 s; replicate_completed|
+|8991850|E31 dev evaluation, replicate 1 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 491 s; replicate_completed|
+|8991851|E31 dev evaluation, replicate 2 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 415 s; replicate_completed|
 
 ## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
 
