@@ -21,6 +21,36 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E31 larger push network (branch E31-larger-push-network)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8755641|E31 extension data shard 0 (prompts 4096–12287 with i mod 12 = 0; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2783 s; replicate_completed|
+|8755642|E31 extension data shard 1 (prompts 4096–12287 with i mod 12 = 1; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2448 s; replicate_completed|
+|8755643|E31 extension data shard 2 (prompts 4096–12287 with i mod 12 = 2; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2598 s; replicate_completed|
+|8755644|E31 extension data shard 3 (prompts 4096–12287 with i mod 12 = 3; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2596 s; replicate_completed|
+|8755645|E31 extension data shard 4 (prompts 4096–12287 with i mod 12 = 4; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2564 s; replicate_completed|
+|8755646|E31 extension data shard 5 (prompts 4096–12287 with i mod 12 = 5; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2519 s; replicate_completed|
+|8755647|E31 extension data shard 6 (prompts 4096–12287 with i mod 12 = 6; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2432 s; replicate_completed|
+|8755648|E31 extension data shard 7 (prompts 4096–12287 with i mod 12 = 7; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2433 s; replicate_completed|
+|8755649|E31 extension data shard 8 (prompts 4096–12287 with i mod 12 = 8; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2784 s; replicate_completed|
+|8755650|E31 extension data shard 9 (prompts 4096–12287 with i mod 12 = 9; student replicate 0); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2647 s; replicate_completed|
+|8755651|E31 extension data shard 10 (prompts 4096–12287 with i mod 12 = 10; student replicate 1); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2798 s; replicate_completed|
+|8755652|E31 extension data shard 11 (prompts 4096–12287 with i mod 12 = 11; student replicate 2); commit a61b25f, checkout .worktrees/E31-execution-a61b25f|2026-11-18|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-18/19|L40S / 2473 s; replicate_completed|
+|8760589|E31 training big_all_s0; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
+|8760590|E31 training big_all_s1; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
+|8760591|E31 training big_all_s2; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
+|8760592|E31 training base_all_s0; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
+|8760594|E31 training big_4k_s0; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
+|8768960|E31 training big_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2533 s; exit 0; maxvmem ~93 GB|
+|8768961|E31 training big_all_s1 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2307 s; exit 0; maxvmem ~93 GB|
+|8768962|E31 training big_all_s2 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2394 s; exit 0; maxvmem ~93 GB|
+|8768963|E31 training base_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1541 s; exit 0; maxvmem ~93 GB|
+|8768964|E31 training big_4k_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1438 s; exit 0; maxvmem ~93 GB|
+|8991849|E31 dev evaluation, replicate 0 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 493 s; replicate_completed|
+|8991850|E31 dev evaluation, replicate 1 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 491 s; replicate_completed|
+|8991851|E31 dev evaluation, replicate 2 (8 methods); commit 0a8aa9c, checkout .worktrees/E31-execution-0a8aa9c|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 415 s; replicate_completed|
+
 ## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|

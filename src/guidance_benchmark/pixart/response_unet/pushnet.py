@@ -20,6 +20,7 @@ FIRST = dict(fields=("x674", "clean", "nudge899", "nudge674", "attention", "box"
 SECOND = dict(fields=("x449", "clean", "nudge449", "attention", "box", "M"), nudges=("nudge449",))
 CHANNELS = {"x674": 4, "x449": 4, "clean": 4, "nudge899": 4, "nudge674": 4, "nudge449": 4, "attention": 1, "box": 1, "M": 1}
 VARIANTS = {"both": None, "none": (), "n899": ("nudge899",), "n674": ("nudge674",)}
+WIDTHS = {"base": dict(width=(64, 128, 256, 256), attn_blocks=2), "big": dict(width=(128, 256, 512, 512), attn_blocks=4)}
 
 
 # ---------- targets and reconstruction (pure) ----------
@@ -66,15 +67,15 @@ class Block(nn.Module):
 
 
 class PushNet(nn.Module):
-    def __init__(self, in_channels: int, text_dim: int = 4096, width: tuple[int, ...] = (64, 128, 256, 256), heads: int = 8) -> None:
+    def __init__(self, in_channels: int, text_dim: int = 4096, width: tuple[int, ...] = (64, 128, 256, 256), heads: int = 8, attn_blocks: int = 2) -> None:
         super().__init__()
         w = width
         self.inp = nn.Conv2d(in_channels, w[0], 3, padding=1)
         self.enc = nn.ModuleList([Block(w[0], w[0], text_dim), Block(w[0], w[1], text_dim), Block(w[1], w[2], text_dim), Block(w[2], w[3], text_dim)])
         self.down = nn.ModuleList([nn.Conv2d(w[i], w[i], 3, stride=2, padding=1) for i in range(3)])
         self.tproj = nn.Linear(text_dim, w[3])
-        self.attn = nn.ModuleList([nn.MultiheadAttention(w[3], heads, batch_first=True) for _ in range(2)])
-        self.anorm = nn.ModuleList([nn.LayerNorm(w[3]) for _ in range(2)])
+        self.attn = nn.ModuleList([nn.MultiheadAttention(w[3], heads, batch_first=True) for _ in range(attn_blocks)])
+        self.anorm = nn.ModuleList([nn.LayerNorm(w[3]) for _ in range(attn_blocks)])
         self.up = nn.ModuleList([nn.ConvTranspose2d(w[3], w[2], 2, stride=2), nn.ConvTranspose2d(w[2], w[1], 2, stride=2)])
         self.dec = nn.ModuleList([Block(2 * w[2], w[2], text_dim), Block(2 * w[1], w[1], text_dim)])
         self.head = nn.Conv2d(w[1], 4, 3, padding=1)
@@ -162,22 +163,27 @@ def loss_terms(model: PushNet, batch: tuple[torch.Tensor, ...]) -> tuple[torch.T
 
 # ---------- training ----------
 
-def split(data: dict[str, Any], n_pool: int, fraction: float) -> tuple[np.ndarray, np.ndarray]:
+def split(data: dict[str, Any], n_pool: int, fraction: float, heldout_range: list[int] | None = None, train_max: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Held-out = last 10% of the pool (E28) or a fixed index range (E31); `train_max` limits training prompts to index < train_max."""
     from guidance_benchmark.pixart.response_unet.pushdata import held_out
 
-    held = np.array([held_out(int(i), n_pool) for i in data["index"]])
-    train_prompts = sorted({int(i) for i, h in zip(data["index"], held) if not h})
+    if heldout_range:
+        held = np.array([heldout_range[0] <= int(i) <= heldout_range[1] for i in data["index"]])
+    else:
+        held = np.array([held_out(int(i), n_pool) for i in data["index"]])
+    train_prompts = sorted({int(i) for i, h in zip(data["index"], held) if not h and (train_max is None or int(i) < train_max)})
     keep = set(train_prompts[: int(round(len(train_prompts) * fraction))])
     train = np.array([i for i, (pi, h) in enumerate(zip(data["index"], held)) if not h and int(pi) in keep])
     return train, np.where(held)[0]
 
 
-def train(data: dict[str, Any], kind: dict[str, Any], variant: str, fraction: float, seed: int, n_pool: int, cfg: dict[str, Any], device: str = "cuda") -> dict[str, Any]:
+def train(data: dict[str, Any], kind: dict[str, Any], variant: str, fraction: float, seed: int, n_pool: int, cfg: dict[str, Any], device: str = "cuda",
+          width: str = "base", train_max: int | None = None) -> dict[str, Any]:
     torch.manual_seed(seed)
     np.random.seed(seed)
-    tr, ho = split(data, n_pool, fraction)
+    tr, ho = split(data, n_pool, fraction, cfg.get("heldout_range"), train_max)
     scales = channel_scales(data, tr, kind)
-    model = PushNet(sum(CHANNELS[f] for f in kind["fields"])).to(device)
+    model = PushNet(sum(CHANNELS[f] for f in kind["fields"]), **WIDTHS[width]).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     rng = np.random.default_rng(seed)
     best, best_state, history, bad = float("inf"), None, [], 0
@@ -214,9 +220,10 @@ def evaluate_loss(model: PushNet, data: dict[str, Any], rows: np.ndarray, kind: 
 
 
 @torch.no_grad()
-def fit_check(model: PushNet, data: dict[str, Any], kind: dict[str, Any], variant: str, scales: dict[str, float], n_pool: int, alpha: float, batch: int = 64, device: str = "cuda") -> dict[str, Any]:
+def fit_check(model: PushNet, data: dict[str, Any], kind: dict[str, Any], variant: str, scales: dict[str, float], n_pool: int, alpha: float, batch: int = 64, device: str = "cuda",
+              heldout_range: list[int] | None = None) -> dict[str, Any]:
     """Held-out cosine / explained energy / size ratio for the network and reference predictors."""
-    _, ho = split(data, n_pool, 1.0)
+    _, ho = split(data, n_pool, 1.0, heldout_range)
     model.eval()
     out: dict[str, list[float]] = {f"{p}_{m}": [] for p in ("net", "zero", "scalar_nudge", "other_noise") for m in ("cosine", "explained", "size_ratio")}
     partner = other_noise_partner(data)
@@ -268,7 +275,7 @@ def save(path: Path, result: dict[str, Any], meta: dict[str, Any]) -> None:
 
 def load_model(path: Path, kind: dict[str, Any], device: str = "cuda") -> tuple[PushNet, dict[str, float], dict[str, Any]]:
     blob = torch.load(path / "model.pt", map_location="cpu", weights_only=False)
-    model = PushNet(sum(CHANNELS[f] for f in kind["fields"]))
+    model = PushNet(sum(CHANNELS[f] for f in kind["fields"]), **WIDTHS[blob["meta"].get("width", "base")])
     model.load_state_dict(blob["state"])
     return model.to(device).eval(), blob["scales"], blob["meta"]
 
@@ -291,14 +298,22 @@ def predict(model: PushNet, scales: dict[str, float], kind: dict[str, Any], vari
     return reconstruct(P, logs.exp(), inputs["M"].float().to(device))
 
 
-def parse_runs(text: str) -> list[tuple[str, str, str, str]]:
-    """'+'-separated name:fraction:seed:variant entries. Commas are rejected: SGE `qsub -v` splits on them."""
+def parse_runs(text: str) -> list[tuple[str, ...]]:
+    """'+'-separated name:fraction:seed:variant[:width:data] entries (width base|big, data all|4k; default base, all).
+    Commas are rejected: SGE `qsub -v` splits on them."""
     if "," in text:
         raise ValueError("use '+' between runs; qsub -v truncates comma lists")
-    runs = [tuple(spec.split(":")) for spec in text.split("+") if spec]
-    if not runs or any(len(r) != 4 or r[3] not in VARIANTS for r in runs):
+    runs = []
+    for spec in (x for x in text.split("+") if x):
+        r = spec.split(":")
+        if len(r) == 4:
+            r += ["base", "all"]
+        if len(r) != 6 or r[3] not in VARIANTS or r[4] not in WIDTHS or r[5] not in ("all", "4k"):
+            raise ValueError("bad run list: " + text)
+        runs.append(tuple(r))
+    if not runs:
         raise ValueError("bad run list: " + text)
-    return runs  # type: ignore[return-value]
+    return runs
 
 
 def main() -> None:
@@ -310,11 +325,13 @@ def main() -> None:
     ap.add_argument("--stage", choices=("first", "second"), required=True)
     ap.add_argument("--runs", required=True, help="'+'-separated list of name:fraction:seed:variant (qsub -v splits on commas)")
     ap.add_argument("--expected-commit", required=True)
+    ap.add_argument("--unit", choices=("e28", "e29", "e31"), default=None, help="default: e28 for first, e29 for second")
     args = ap.parse_args()
     from guidance_benchmark.pixart.response_unet import pushdata
     from guidance_benchmark.pixart.student_response.formal import load
 
-    unit = Path("experiments/E28-first-push-network" if args.stage == "first" else "experiments/E29-second-push-network")
+    unit_tag = args.unit or ("e28" if args.stage == "first" else "e29")
+    unit = Path({"e28": "experiments/E28-first-push-network", "e29": "experiments/E29-second-push-network", "e31": "experiments/E31-larger-push-network"}[unit_tag])
     approval = load(unit / "approval.json")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if commit != args.expected_commit or approval.get("status") != f"approved_{unit.name[:3].lower()}" or "train" not in approval.get("modes", []):
@@ -322,18 +339,22 @@ def main() -> None:
     cfg = load(unit / "config.json")
     kind = FIRST if args.stage == "first" else SECOND
     root = pushdata.OUT if args.stage == "first" else pushdata.OUT2
-    data = load_examples([root / f"shard-{k}" for k in range(6)], kind)
+    roots = [root / f"shard-{k}" for k in range(6)]
+    if unit_tag == "e31":
+        roots += [pushdata.OUT / f"ext-shard-{k}" for k in range(cfg["ext_shards"])]
+    data = load_examples(roots, kind)
     out = Path(f"results/{unit.name}/models")
-    for name, fraction, seed, variant in parse_runs(args.runs):
+    for name, fraction, seed, variant, width, scope in parse_runs(args.runs):
         if (out / name / "model.pt").exists():
             continue
         t0 = time.perf_counter()
-        result = train(data, kind, variant, float(fraction), int(seed), cfg["n_pool"], cfg)
-        tr, _ = split(data, cfg["n_pool"], float(fraction))
+        train_max = cfg.get("m3_prompts") if scope == "4k" else None
+        result = train(data, kind, variant, float(fraction), int(seed), cfg["n_pool"], cfg, width=width, train_max=train_max)
+        tr, _ = split(data, cfg["n_pool"], float(fraction), cfg.get("heldout_range"), train_max)
         alpha = fit_alpha(data, tr, kind)
-        meta = dict(name=name, fraction=float(fraction), seed=int(seed), variant=variant, stage=args.stage, commit=commit,
-                    job_id=os.environ.get("JOB_ID"), seconds=time.perf_counter() - t0, alpha=alpha)
-        meta["fit"] = fit_check(result["model"], data, kind, variant, result["scales"], cfg["n_pool"], alpha)
+        meta = dict(name=name, fraction=float(fraction), seed=int(seed), variant=variant, width=width, data=scope, stage=args.stage, unit=unit_tag,
+                    commit=commit, job_id=os.environ.get("JOB_ID"), seconds=time.perf_counter() - t0, alpha=alpha)
+        meta["fit"] = fit_check(result["model"], data, kind, variant, result["scales"], cfg["n_pool"], alpha, heldout_range=cfg.get("heldout_range"))
         save(out / name, result, meta)
 
 

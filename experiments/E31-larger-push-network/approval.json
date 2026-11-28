@@ -1,0 +1,30 @@
+{
+  "status": "approved_e31",
+  "approved_utc": "2026-11-18",
+  "approval_text": "And let's start this data set building thing. | training (and the dev evaluation that follows): 'yes' (2026-11-19)",
+  "modes": [
+    "data",
+    "train",
+    "eval"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "data built; training = 5 models, one per job, h_rt 24:00:00, mem_per_core 16G (data load ~3x E28); then 3 dev-evaluation jobs.",
+  "automatic_retries": false
+}

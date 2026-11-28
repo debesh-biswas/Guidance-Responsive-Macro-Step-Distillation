@@ -1,5 +1,91 @@
 # Project Updates
 
+## 2026-11-27 — E31 complete: STOP (registered rule). More data improved fit, not placement
+
+- **Jobs:** 8991849, 8991850 and 8991851, `replicate_completed` (493/491/415 s). Aggregate committed at `experiments/E31-larger-push-network/final-report/aggregate-report.json`.
+- **IoU≥0.5 (dev, 64 × 3):**
+  - b_mask 72.9; M1 66.1.
+  - **net_big_all 66.7 ± 3.6:** CLIP 0.985, **KID 0.0080 (limit 0.0068)**, masked KID 0.0062, S 0.666, 0.29 s/img. vs M1 **+0.5 [−6.8, +7.8]**; vs net_e28 +1.0 [−3.6, +5.7].
+  - net_e28 65.6 (KID 0.0074).
+  - net_base_all 62.5 (KID 0.0072, masked KID 0.0043).
+  - net_big_4k 61.5 (KID 0.0071).
+  - ctl 46.9; plain 16.7.
+- **Levers vs net_e28:** data (net_base_all) −3.1 [−7.8, +1.6]; capacity (net_big_4k) −4.2 [−9.9, +1.6]; both +1.0 [−3.6, +5.7]. None is significant.
+- **Rule outcome:** net_big_all does not beat M1 (lower95 −6.8) and fails KID. **Outcome: stop_negative.** E29 and E30 are not run.
+- **Observation:** the held-out fit improved clearly with 3× the prompts (loss 0.41 → 0.375, explained energy 0.11–0.17 → 0.18–0.22), but dev placement did not move, and every learned variant sits at KID 0.0071–0.0080. Better regression fit of the push does not turn into placement above M1 here.
+- **Next:** user decision.
+
+## 2026-11-27 — E31 training complete (5 models); dev evaluation submitted
+
+- **Jobs:** 8768960–8768964, all exit 0, 1,438–2,533 s. Peak memory about 93 GB, so the 128 GB request (16 slots) was needed.
+- **Held-out fit** (the same held-out prompts as E28, 3,687–4,095; E28 net_full_s0–s2 had loss 0.407–0.413, cosine 0.618–0.623, explained 0.112–0.171):
+
+| Model | Held-out loss | Best epoch | Cosine | Explained | Size ratio |
+|---|---|---|---|---|---|
+| big_all_s0 | 0.3756 | 8 | 0.651 | 0.216 | 0.94 |
+| big_all_s1 | 0.3761 | 6 | 0.652 | 0.185 | 0.99 |
+| big_all_s2 | 0.3757 | 7 | 0.652 | 0.175 | 1.00 |
+| base_all_s0 | 0.3746 | 6 | 0.653 | 0.202 | 0.96 |
+| big_4k_s0 | 0.4097 | 25 | 0.621 | 0.138 | 0.96 |
+
+- **Reading:**
+  - Three times as many prompts improves held-out fit for both widths: loss −0.035, cosine +0.03, explained energy about +0.06.
+  - Width alone does not (big_4k ≈ E28's net_full).
+  - The big network on all data is no better than the base one on all data.
+- **Next:** E31 dev evaluation (3 jobs), under the existing approval.
+
+## 2026-11-19 — E31 training resubmitted: the memory request had made the jobs unschedulable
+
+- **Problem:** jobs 8760589–8760594 sat in the queue for about 6.5 h.
+  - On SCC, `-l mem_per_core=16G` selects nodes whose memory per core is at least 16 GB; it does not reserve memory.
+  - L40S nodes have 251 GB over 32 cores, about 7.8 GB/core, so no node matched.
+- **Fix:** cancelled, and resubmitted with `-pe omp 16` at the default 8 GB/core, which gives 128 GB. Same commit (7712fae), runs and 24 h walltime.
+- **Lesson:** request memory on SCC through the slot count, not `mem_per_core`.
+
+## 2026-11-19 — E31 extension data complete; training awaits approval
+
+- **Jobs:** the 12 extension shards (8755641–8755652) are all `replicate_completed`, at 2,432–2,798 s each, about 8.6 GPU-h in total.
+- **Output:** 4 × 682 + 8 × 683 = **8,192 new prompt files**. With M3 that makes **12,288 prompts**, 23 GB total under `results/M3-first-push-training-data`.
+- **Next:** E31 training. 5 models, one per job, `h_rt=24:00:00`, with more memory requested because the data load is about 3× E28's. Needs user approval.
+- **Approval (2026-11-19):** user: "yes" (training and the dev evaluation that follows).
+
+## 2026-11-18 — Artifact cleanup (226 GB → 91 GB); E31 data build approved and submitted
+
+- **Cleanup:** user-requested. Record and recreation guide: `docs/operations/artifact-cleanup-2026-11-18.md`.
+  - **Deleted (60 git-ignored paths):** old results (MNIST phase, E10, E11, E13, E15–E18, E20, E21, E23–E27, A1–A13, STUDY1, M2, CHORE1, presentation); failed and cancelled run folders; the M3 pilot; E12 `conditioning.sqlite`, `student-images` and `demo`; all old execution worktrees.
+  - **Kept:** E12 students, E14, E19, E22, E28, the M3 shards (reused by E31), `hf_cache`, and every committed report.
+- **E31 approval (data only):** "And let's start this data set building thing." Jobs request `h_rt=24:00:00`, the SCC per-GPU-job limit, as the user instructed. `run.py` still soft-stops at 10,200 s and resumes. Training and evaluation need a separate approval.
+- **Full test suite:** the run before the cleanup was killed by its own 25-minute timeout. The login node's load average was about 17 and tests are capped at 2 cores. `tests/pixart/test_push.py` 18/18 OK. The rerun with a longer timeout passed: OK, 1 skipped (STUDY1 GLIGEN cache, deleted earlier).
+
+## 2026-11-18 — E31 implemented; awaiting compute approval
+
+- **Code:**
+  - `pushdata`: `ext_shard_indices` and `ext_shard_replicate` (12 extension shards over prompts 4,096–12,287, one student per job).
+  - `pushnet`:
+    - `WIDTHS` (base, and big = (128, 256, 512, 512) with 4 cross-attention blocks);
+    - `split` with a fixed held-out range and a `train_max` (4k) scope;
+    - `parse_runs` with optional width and data fields; the `--unit e31` training CLI;
+    - `load_model` reads the width from the saved metadata.
+  - `pusheval`: `E31_METHODS` (net_e28 re-evaluation, net_base_all, net_big_4k, net_big_all) and `decide31` (primary vs M1 plus quality; lever bootstraps vs net_e28).
+  - `run.py`: `e31-data-shard-K` (verifies that the pool prefix equals M3's) and `e31` evaluation; `push-aggregate --unit e31`.
+  - `run_push_scc.sh`: `PUSH_UNIT` passthrough.
+  - `experiments/E31-.../config.json`: n_pool 12288; held-out 3687–4095; max_epochs 60; patience 8.
+- **Verification:** `tests/pixart/test_push.py` 18 tests OK (adds extension shards, fixed held-out and 4k scope, big-width forward, `decide31`, the 6-field run list). The full suite is running.
+- **Plan for runs:**
+  - 12 data jobs (about 45 min each);
+  - then 5 training jobs, one model each, with an 8 h walltime because the big model on 3× the data may exceed 3 h;
+  - then 3 evaluation jobs.
+
+## 2026-11-18 — E31 registered: more prompts (12,288) and a larger PushNet
+
+- **Merge:** `M3-learned-push-pipeline` merged into `main` as 5508aaf.
+- **E31** (branch `E31-larger-push-network`): spec `experiments/E31-larger-push-network/spec.md`.
+  - **Data:** 8,192 new train2017 prompts. The pool prefix equals M3's (verified on CPU). Built in 12 extension shards.
+  - **Models:** base vs big width, and 4k vs all data. The primary is `big_all` (3 seeds).
+  - **Rule:** `net_big_all` must beat M1 (lower95 > 0) and pass quality. If it does, E29 continues with it; if not, stop and attribute the effect to data or capacity.
+- **Estimate:** about 16–19 GPU-h (ceiling 25) and about 16 GB of disk.
+- **Next:** implement, then ask for user approval of the compute.
+
 ## 2026-11-18 — Merging M3-learned-push-pipeline; next: E31 (more data and a bigger network)
 
 - **Merge:** `M3-learned-push-pipeline` goes into `main`. M3 and E28 are complete. E29 and E30 are registered but not run: E28's rule stopped the line.

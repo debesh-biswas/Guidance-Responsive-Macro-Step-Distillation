@@ -27,13 +27,13 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 TOKENIZERS_PARALLELISM=false MALLOC_ARENA_MAX=2
 case "$PUSH_MODE" in
   generate)
-    : "${PUSH_PART:?m3-pilot | m3-shard-K | e28 | e29-data-shard-K | e29 | e30}"
+    : "${PUSH_PART:?m3-pilot | m3-shard-K | e28 | e29-data-shard-K | e29 | e30 | e31-data-shard-K | e31}"
     : "${E19_REPLICATE:?replicate index required}"
     : "${E19_APPROVED:?explicit approval required}"
     exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.response_unet.run -- push --part "$PUSH_PART" --replicate "$E19_REPLICATE" --expected-commit "$E19_COMMIT" ;;
   train)
     : "${PUSH_STAGE:?first or second}"
     : "${PUSH_RUNS:?name:fraction:seed:variant list}"
-    exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.response_unet.pushnet -- --stage "$PUSH_STAGE" --runs "$PUSH_RUNS" --expected-commit "$E19_COMMIT" ;;
+    exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.response_unet.pushnet -- --stage "$PUSH_STAGE" --runs "$PUSH_RUNS" --expected-commit "$E19_COMMIT" ${PUSH_UNIT:+--unit "$PUSH_UNIT"} ;;
   *) echo "bad PUSH_MODE" >&2; exit 2 ;;
 esac
