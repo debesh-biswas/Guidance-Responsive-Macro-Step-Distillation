@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-28 — E33 complete: NEGATIVE at the training stage (no held-out improvement; 2 of 3 runs diverged)
+
+- **Jobs:**
+  - 8992836 (student 2) completed 12,000 examples.
+  - 8992834 (s0) and 8992835 (s1) stopped with `nonfinite_outcome_loss` at about 10,500 and about 6,000 examples.
+- **Training report:** `experiments/E33-outcome-trained-push/final-report/training-report.json`.
+- **Held-out outcome loss** (300 held-out examples per student): for **all three students the best checkpoint is the initial one (seen = 0)**, i.e. identical to E31 big_all. The fine-tuning never lowered the held-out total.
+  - **s2:** total 3.543 → 3.547 at the end; energy 1.88 → 2.20 (placement worse); scene 0.147 → 0.053; teacher term 0.38 → 1.63.
+  - **s0 and s1:** the same direction before diverging.
+- **Reading:**
+  - Under the registered weights (λ_s = 10, λ_a = 0.5), training mainly shrank or reshaped the push to cut the scene change outside M. Meanwhile the student's box energy rose, and the network drifted from the teacher push.
+  - The energy gradient through the 3 student passes did not improve placement on held-out examples.
+  - Training was also numerically unstable (2/3 NaN).
+- **Dev evaluation not run:** the selected checkpoints are the unchanged E31 networks, so `net_outcome` would equal `net_big_all` (66.7). The registered selection rule makes the outcome stop_negative.
+- **Next:** user decision.
+
 ## 2026-11-27 — E32 complete (placement up strongly, quality fails); E33 pilot measured
 
 - **E32** (jobs 8992486–8992488; aggregate committed at `experiments/E32-network-plus-m1/final-report/aggregate-report.json`).

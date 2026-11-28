@@ -32,9 +32,9 @@ status, and report paths after it leaves the scheduler.
 |8992486|E32 dev evaluation rerun, replicate 0; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 305 s; replicate_completed|
 |8992487|E32 dev evaluation rerun, replicate 1; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 387 s; replicate_completed|
 |8992488|E32 dev evaluation rerun, replicate 2; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 299 s; replicate_completed|
-|8992834|E33 training: outcome fine-tuning of big_all_s0 on student 0 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8992835|E33 training: outcome fine-tuning of big_all_s1 on student 1 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8992836|E33 training: outcome fine-tuning of big_all_s2 on student 2 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8992834|E33 training: outcome fine-tuning of big_all_s0 on student 0 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27/28|L40S; failed after 3816 s: nonfinite_outcome_loss at about 10,500 examples|
+|8992835|E33 training: outcome fine-tuning of big_all_s1 on student 1 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27/28|L40S; failed after 2260 s: nonfinite_outcome_loss at about 6,000 examples|
+|8992836|E33 training: outcome fine-tuning of big_all_s2 on student 2 (≤12,000 examples); commit 6a24fe8, checkout .worktrees/E33-execution-6a24fe8|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27/28|L40S; replicate_completed, 3622 s, 12,000 examples|
 
 ## E31 larger push network (branch E31-larger-push-network)
 
