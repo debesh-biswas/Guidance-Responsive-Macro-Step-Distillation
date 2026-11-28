@@ -1,5 +1,33 @@
 # Project Updates
 
+## 2026-11-28 — A14 complete: E34's realism cost vs M1 is real but small; the guided teacher also misses the masked limit
+
+- **Job:** 8998582, scc-503 L40S, 475 s, exit 0. The report is at `experiments/A14-fresh-masked-kid/final-report/report.json`.
+- **Pipeline:** valid. The cosine gap is 1.2e-7, and the E34 masked KID is reproduced (gap 3e-16). 256 rows × 3 replicates.
+- **Results (fresh rows; point [95%]; vs M1 [95%]):**
+
+  | Row | KID excess (limit 0.006848) | vs M1 | Masked KID (limit 0.0073) | vs M1 |
+  |---|---|---|---|---|
+  | tdm_plain | 0.00266 [0.00215, 0.00345] | −0.00056 [−0.00179, −0.00021] | 0.00583 [0.00495, 0.00700] | −0.00060 [−0.00309, +0.00096] |
+  | M1 | 0.00322 [0.00291, 0.00464] | — | 0.00643 [0.00507, 0.00906] | — |
+  | E34 combo_late_n2_e030_p100 | 0.00500 [0.00458, 0.00686] | **+0.00177 [+0.00115, +0.00280]** | 0.00902 [0.00722, 0.01238] | **+0.00259 [+0.00069, +0.00487]** |
+  | guided teacher | 0.00192 [0.00168, 0.00306] | −0.00130 [−0.00200, −0.00080] | 0.00735 [0.00583, 0.00994] | +0.00092 [−0.00085, +0.00262] |
+
+- **Reading (registered):** E34 − M1 masked KID has lower95 > 0, so E34 really is worse than M1 at the edit area on fresh rows. It is also worse on unmasked KID, while still within that limit.
+- **Context:**
+  - The E34 masked-KID interval crosses its limit; it is not entirely above it.
+  - The guided teacher itself, the target behaviour, has masked KID 0.00735, above the 0.0073 limit, with an interval that also crosses it. So the dev-derived masked limit is about at the teacher's own level on fresh rows.
+  - This is a report only: the E34 `not_confirmed` decision stands.
+- **Next:** the user decides.
+
+## 2026-11-28 — A14 registered and submitted (fresh masked KID check)
+
+- **Branch:** `A14-fresh-masked-kid`; E34 merged into `main` as 9ea7435. Spec: `experiments/A14-fresh-masked-kid/spec.md` (def7c05). User: "yes run the check".
+- **Code:** `pixart/kid_ci.py` gains `--unit a14` (`layout`, `fresh_rows`): the A13 bootstrap on the E22 fresh rows, comparing E34 `combo_late_n2_e030_p100` with M1, `tdm_plain` and the guided teacher. A13 behaviour is unchanged. The pipeline check must reproduce the E34 masked KID 0.009022. Job script: `scripts/active/run_a14_scc.sh`.
+- **Verification:** `tests.pixart.test_kid_ci` 5 OK; the real fresh-row layout loads 256 rows per replicate, with boxes consistent across stores.
+- **Job:** 8998582 (commit a97760c).
+- **Next:** read `results/A14-fresh-masked-kid/report.json` and record it.
+
 ## 2026-11-28 — E34 Stage 2 complete: NOT CONFIRMED (placement clearly beats M1; masked KID fails)
 
 - **Jobs:** 8995948, 8995949 and 8995950, `replicate_completed` (347/322/386 s), commit 27665a5. The report is at `experiments/E34-softened-combination/final-report/fresh-report.json` (`push-aggregate --unit e34-fresh`).
