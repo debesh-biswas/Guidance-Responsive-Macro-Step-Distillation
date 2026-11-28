@@ -16,7 +16,7 @@
 - **Selected (registered rule):** `combo_full_n2_e030_p075`, the E34 dev tie, **without** protection. On the tuning rows: 76.7, +15.8 [+11.6, ...] vs M1; CLIP 0.973, KID 0.0036, masked KID 0.0064.
   - The background protections lower masked KID but cost some IoU. For the already-clean bases they do not win under the rule.
   - These are tuning numbers, the best of 12 configurations.
-- **Next:** Stage 2 on STUDY1 rows 256–511.
+- **Next:** Stage 2 on STUDY1 rows 256–511: jobs 8999885–8999887 (commit 372876b).
 
 ## 2026-11-28 — E35 registered, implemented, Stage 1 submitted
 
