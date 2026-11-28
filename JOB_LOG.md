@@ -28,6 +28,7 @@ status, and report paths after it leaves the scheduler.
 |8992440|E32 dev evaluation, replicate 0 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
 |8992441|E32 dev evaluation, replicate 1 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
 |8992442|E32 dev evaluation, replicate 2 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8992451|E33 pilot: outcome fine-tuning, student 0, 200 examples + 20 held-out; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
 
 ## E31 larger push network (branch E31-larger-push-network)
 
