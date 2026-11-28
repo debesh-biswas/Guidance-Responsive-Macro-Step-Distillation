@@ -42,11 +42,11 @@ status, and report paths after it leaves the scheduler.
 |8760591|E31 training big_all_s2; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
 |8760592|E31 training base_all_s0; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
 |8760594|E31 training big_4k_s0; commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /8 slots /4 workers /128GiB /h_rt 24h; mail abe|never started|cancelled: mem_per_core=16G selects nodes with ≥16 GB/core; L40S nodes have ~7.8 GB/core, so no node qualified|
-|8768960|E31 training big_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|pending|pending|
-|8768961|E31 training big_all_s1 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|pending|pending|
-|8768962|E31 training big_all_s2 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|pending|pending|
-|8768963|E31 training base_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|pending|pending|
-|8768964|E31 training big_4k_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|pending|pending|
+|8768960|E31 training big_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2533 s; exit 0; maxvmem ~93 GB|
+|8768961|E31 training big_all_s1 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2307 s; exit 0; maxvmem ~93 GB|
+|8768962|E31 training big_all_s2 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 2394 s; exit 0; maxvmem ~93 GB|
+|8768963|E31 training base_all_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1541 s; exit 0; maxvmem ~93 GB|
+|8768964|E31 training big_4k_s0 (resubmit: -pe omp 16 × 8 GB = 128 GB); commit 7712fae, checkout .worktrees/E31-execution-7712fae|2026-11-19|1 L40S /16 slots /4 workers /128GiB /h_rt 24h; mail abe|2026-11-19|L40S / 1438 s; exit 0; maxvmem ~93 GB|
 
 ## M3/E28/E29/E30 learned-push pipeline (branch M3-learned-push-pipeline)
 

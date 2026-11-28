@@ -1,5 +1,24 @@
 # Project Updates
 
+## 2026-11-27 — E31 training complete (5 models); dev evaluation submitted
+
+- **Jobs:** 8768960–8768964, all exit 0, 1,438–2,533 s. Peak memory about 93 GB, so the 128 GB request (16 slots) was needed.
+- **Held-out fit** (the same held-out prompts as E28, 3,687–4,095; E28 net_full_s0–s2 had loss 0.407–0.413, cosine 0.618–0.623, explained 0.112–0.171):
+
+| Model | Held-out loss | Best epoch | Cosine | Explained | Size ratio |
+|---|---|---|---|---|---|
+| big_all_s0 | 0.3756 | 8 | 0.651 | 0.216 | 0.94 |
+| big_all_s1 | 0.3761 | 6 | 0.652 | 0.185 | 0.99 |
+| big_all_s2 | 0.3757 | 7 | 0.652 | 0.175 | 1.00 |
+| base_all_s0 | 0.3746 | 6 | 0.653 | 0.202 | 0.96 |
+| big_4k_s0 | 0.4097 | 25 | 0.621 | 0.138 | 0.96 |
+
+- **Reading:**
+  - Three times as many prompts improves held-out fit for both widths: loss −0.035, cosine +0.03, explained energy about +0.06.
+  - Width alone does not (big_4k ≈ E28's net_full).
+  - The big network on all data is no better than the base one on all data.
+- **Next:** E31 dev evaluation (3 jobs), under the existing approval.
+
 ## 2026-11-19 — E31 training resubmitted: the memory request had made the jobs unschedulable
 
 - **Problem:** jobs 8760589–8760594 sat in the queue for about 6.5 h.
