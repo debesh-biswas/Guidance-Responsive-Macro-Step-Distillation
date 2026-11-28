@@ -21,6 +21,14 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E32/E33 (branch E32-combined-and-outcome-push)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8992440|E32 dev evaluation, replicate 0 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8992441|E32 dev evaluation, replicate 1 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8992442|E32 dev evaluation, replicate 2 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+
 ## E31 larger push network (branch E31-larger-push-network)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
