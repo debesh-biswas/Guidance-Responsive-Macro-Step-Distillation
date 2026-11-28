@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-28 — E34 Stage 2 complete: NOT CONFIRMED (placement clearly beats M1; masked KID fails)
+
+- **Jobs:** 8995948, 8995949 and 8995950, `replicate_completed` (347/322/386 s), commit 27665a5. The report is at `experiments/E34-softened-combination/final-report/fresh-report.json` (`push-aggregate --unit e34-fresh`).
+- **Fresh rows (256 E22 rows × 3 replicates), combo_late_n2_e030_p100 vs E22 M1:**
+  - pooled IoU≥0.5: **76.3** vs M1 60.9, a difference of **+15.4 [+11.2, +19.8]** (paired prompt-cluster bootstrap, 10k resamples, seed 19). Per-replicate 76.3 ± 4.1.
+  - CLIP ratio 0.954 (passes ≥ 0.95, narrowly); KID excess 0.0050 ± 0.0010 (passes ≤ 0.006848).
+  - **masked KID 0.0090 (fails ≤ 0.0073).**
+  - Generation 0.52 s per image.
+- **Outcome under the registered rule: `not_confirmed`.** The placement condition holds by a wide margin, but one of the three quality conditions fails. Per the spec, there is no further tuning on these rows.
+- **Not reported:** the A13-style KID difference vs M1, which the spec lists, is not in the aggregate output. M1's own masked KID on the fresh rows was not computed, so whether M1 itself meets the dev-derived 0.0073 limit on fresh rows is unknown.
+- **Next:** the user decides. Options: an analysis unit that computes M1's fresh masked KID with an interval, or a new configuration, which would need a new unseen prompt set.
+
 ## 2026-11-28 — E34 Stage 1 complete: selected combo_late_n2_e030_p100 (dev 77.6, passes quality)
 
 - **Jobs:** 8995786, 8995787 and 8995788, `replicate_completed` (1085/886/1027 s). The Stage 1 report is committed at `experiments/E34-softened-combination/final-report/stage1-report.json`, and `selection.json` is committed **before Stage 2**.
