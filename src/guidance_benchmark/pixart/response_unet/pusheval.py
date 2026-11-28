@@ -31,6 +31,10 @@ E28_UNIT, E29_UNIT, E30_UNIT = (Path(f"experiments/{n}") for n in ("E28-first-pu
 E28_MODELS, E29_MODELS = Path("results/E28-first-push-network/models"), Path("results/E29-second-push-network/models")
 E31_MODELS = Path("results/E31-larger-push-network/models")
 E31_METHODS = ("tdm_plain", M1, "b_mask", CTL, "net_e28", "net_base_all", "net_big_4k", "net_big_all")
+E32_METHODS = ("tdm_plain", M1, "net_big_all", "combo_late", "combo_full")
+E33_MODELS = Path("results/E33-outcome-trained-push/models")
+E33_METHODS = ("tdm_plain", M1, "net_big_all", "net_outcome")
+M1_LATE = dict(steps=(674, 449), eta=0.06, variant="none")  # M1's nudges (2 per step) at 674 and 449
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
 NET = {"net_q": ("net_q", "both"), "net_h": ("net_h", "both"), "abl_none": ("abl_none", "none"), "abl_n899": ("abl_n899", "n899"), "abl_n674": ("abl_n674", "n674")}
@@ -65,7 +69,21 @@ class PushEvalBackend(PushDataBackend):
         m, scales = self.push_model(E28_MODELS, name, FIRST)
         return predict(m, scales, FIRST, variant, inp, self.text[row["prompt"], row["category"]])
 
+    def run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        """E32: E31 push at 674 plus M1 nudges at 674 and 449; `combo_full` also applies M1's 899 nudges first."""
+        z = self.noise(seed)
+        if method == "combo_full":
+            z = self.nudged(row, z, 899, dict(steps=(899,), eta=0.06, variant="none"), self.student, count)
+        inp = self.inputs674(row, z)
+        m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
+        x = (inp["x674"] + predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])).to(torch.float16)
+        for t in (674, 449, 224):
+            x = self.student_step(row, self.nudged(row, x, t, M1_LATE, self.student, count), t, self.student, count)
+        return x
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method in ("combo_late", "combo_full"):
+            return self.run_combo(row, seed, method, count)
         z = self.noise(seed)
         inp = self.inputs674(row, z)
         count["student_backwards"] += 2
@@ -78,6 +96,9 @@ class PushEvalBackend(PushDataBackend):
             delta = self.first_push(row, inp, NET[method][0] + "_s0", NET[method][1])
         elif method == "net_e28":
             delta = self.first_push(row, inp, f"net_full_s{self.replicate}", "both")
+        elif method == "net_outcome":
+            m, scales = self.push_model(E33_MODELS / f"outcome_s{self.replicate}", "best", FIRST)
+            delta = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         elif method in ("net_base_all", "net_big_4k", "net_big_all"):
             name = {"net_base_all": "base_all_s0", "net_big_4k": "big_4k_s0", "net_big_all": f"big_all_s{self.replicate}"}[method]
             m, scales = self.push_model(E31_MODELS, name, FIRST)
@@ -218,6 +239,32 @@ def decide31(reports: list[dict[str, Any]], cfg: dict[str, Any], fits: dict[str,
     return dict(outcome="success_continue_e29" if ok else "stop_negative", primary_vs_m1=vs_m1, primary_quality=q["net_big_all"],
                 levers=dict(data=boot("net_base_all", "net_e28"), capacity=boot("net_big_4k", "net_e28"), both=boot("net_big_all", "net_e28")),
                 comparisons=comparisons, fits=fits, summary=summary)
+
+
+def decide32(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, E32_METHODS):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, E32_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    rows = {}
+    for m in ("combo_late", "combo_full", "net_big_all"):
+        q = quality(summary[m], cfg)
+        vs = boot(m, M1)
+        rows[m] = dict(beats_m1=bool(vs["lower95"] > 0 and all(q.values())), vs_m1=vs, vs_net=boot(m, "net_big_all"), quality=q)
+    return dict(outcome={m: v["beats_m1"] for m, v in rows.items() if m != "net_big_all"}, methods=rows, summary=summary,
+                scope="dev 64 × 3; two combinations, no multiplicity correction")
+
+
+def decide33(reports: list[dict[str, Any]], cfg: dict[str, Any], train_reports: dict[str, Any]) -> dict[str, Any]:
+    if not _complete(reports, E33_METHODS):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, E33_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    q = quality(summary["net_outcome"], cfg)
+    vs = boot("net_outcome", M1)
+    return dict(outcome="success" if vs["lower95"] > 0 and all(q.values()) else "stop_negative", vs_m1=vs, quality=q,
+                vs_net_big_all=boot("net_outcome", "net_big_all"), net_big_all_vs_m1=boot("net_big_all", M1),
+                training=train_reports, summary=summary)
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:

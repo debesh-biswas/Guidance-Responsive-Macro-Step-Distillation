@@ -1,5 +1,85 @@
 # Project Updates
 
+## 2026-11-28 — E33 complete: NEGATIVE at the training stage (no held-out improvement; 2 of 3 runs diverged)
+
+- **Jobs:**
+  - 8992836 (student 2) completed 12,000 examples.
+  - 8992834 (s0) and 8992835 (s1) stopped with `nonfinite_outcome_loss` at about 10,500 and about 6,000 examples.
+- **Training report:** `experiments/E33-outcome-trained-push/final-report/training-report.json`.
+- **Held-out outcome loss** (300 held-out examples per student): for **all three students the best checkpoint is the initial one (seen = 0)**, i.e. identical to E31 big_all. The fine-tuning never lowered the held-out total.
+  - **s2:** total 3.543 → 3.547 at the end; energy 1.88 → 2.20 (placement worse); scene 0.147 → 0.053; teacher term 0.38 → 1.63.
+  - **s0 and s1:** the same direction before diverging.
+- **Reading:**
+  - Under the registered weights (λ_s = 10, λ_a = 0.5), training mainly shrank or reshaped the push to cut the scene change outside M. Meanwhile the student's box energy rose, and the network drifted from the teacher push.
+  - The energy gradient through the 3 student passes did not improve placement on held-out examples.
+  - Training was also numerically unstable (2/3 NaN).
+- **Dev evaluation not run:** the selected checkpoints are the unchanged E31 networks, so `net_outcome` would equal `net_big_all` (66.7). The registered selection rule makes the outcome stop_negative.
+- **Next:** user decision.
+
+## 2026-11-27 — E32 complete (placement up strongly, quality fails); E33 pilot measured
+
+- **E32** (jobs 8992486–8992488; aggregate committed at `experiments/E32-network-plus-m1/final-report/aggregate-report.json`).
+  - IoU≥0.5 (dev 64 × 3), with CLIP / KID / masked KID / S / s per image:
+
+| Method | IoU≥0.5 | CLIP | KID | Masked KID | S | s/img |
+|---|---|---|---|---|---|---|
+| combo_full | **81.2 ± 1.6** | 0.920 | 0.0118 | 0.0212 | 0.454 | 0.64 |
+| combo_late | **75.5 ± 3.9** | 0.942 | 0.0091 | 0.0085 | 0.561 | 0.51 |
+| net_big_all | 66.7 | 0.985 | 0.0080 | 0.0062 | 0.666 | 0.29 |
+| M1 | 66.1 | 0.980 | 0.0057 | 0.0062 | 0.540 | 0.49 |
+| tdm_plain | 16.7 | — | — | — | — | — |
+
+  - **vs M1:** combo_full **+15.1 [+8.3, +22.4]**; combo_late **+9.4 [+3.1, +16.1]**.
+  - **Rule:** neither "beats M1", because both fail every quality limit.
+  - **Reading:** the learned push and M1's nudges are complementary for placement, but stacking them adds too much guidance and crosses the quality wall. This is the same pattern as stronger nudges in E23, and as the two-push oracle mask2 at 82.3 in E27.
+- **E33 pilot** (job 8992451, student 0, 200 examples, 20 held-out):
+  - 0.31 s/example including held-out evaluations; peak GPU 11.6 GB; setup 97 s.
+  - Held-out outcome loss 3.710 → 3.768 after 200 examples: no change expected at this size. Components: energy about 2.07, scene about 0.14 (×10), teacher about 0.47 (×0.5).
+  - **Extrapolation:** 12,000 examples plus 8 held-out evaluations of 300 examples is about 1.2 GPU-h per student, about **3.6 GPU-h for 3 students**. That is below the 15 GPU-h limit.
+- **Next:** the user's go for the E33 full training (3 jobs), then the E33 dev evaluation.
+- **Approval (2026-11-27):** user: "yes" (full training and dev evaluation).
+
+## 2026-11-27 — E32 failed at startup; rerun from db5b48a
+
+- **Jobs 8992440–8992442** failed after about 60 s with `FileNotFoundError` on `experiments/E33-outcome-trained-push/config.json`.
+  - **Cause:** `run.source_hashes` fingerprints the spec and config of every registered push unit, and E33's config did not exist yet at commit 3d95ffd.
+  - No GPU work was done.
+- **Fix:** the failed folders were moved to `replicate-*-failed-startup`, and the jobs were resubmitted from db5b48a, which has the E33 config and unchanged E32 code.
+- **Follow-up:** `source_hashes` should tolerate registered units whose config is not written yet.
+
+## 2026-11-27 — E33 implemented; pilot submitted
+
+- **Code:**
+  - `response_unet/outcome.py`:
+    - lazy per-file examples for student r; held-out 3,687–4,095;
+    - `StudentPath` (differentiable frozen-student passes 674/449/224, with box energy from the student's cross-attention);
+    - `outcome_loss` (energies + λ_s × scene term outside M + λ_a × the E28 teacher regression loss);
+    - resumable `train`, which keeps the best held-out checkpoint.
+  - `pusheval`: `net_outcome` and `decide33`.
+  - `run.py`: `push --part e33-pilot | e33-train | e33`. E33 training uses its own soft stop (82,800 s) under h_rt 24 h.
+- **Verification:** `E33Tests` (student file mapping, train/held-out split, scene term, gradient reaching the network through a stand-in path, part parsing). `tests/pixart/test_push.py` 23 OK.
+- **Pilot:** student 0, 200 examples, 20 held-out. It measures s/example and memory. The full training (3 students) is confirmed with the user after the pilot.
+
+## 2026-11-27 — E32 implemented and submitted
+
+- **Code:**
+  - `pusheval.run_combo`: `combo_late` and `combo_full`, built from the existing `nudged`, `student_step`, `inputs674` and `predict`.
+  - `E32_METHODS` and `decide32`.
+  - `run.py`: `push --part e32` and `push-aggregate --unit e32`.
+  - `experiments/E32-network-plus-m1/config.json` and `approval.json`.
+- **Verification:** `E32Tests`: the call order, the fact that the network sees the M1-nudged start in `combo_full`, and `decide32`.
+
+## 2026-11-27 — E31 merged; E32 (network + M1) and E33 (outcome-trained push) registered
+
+- **Merge:** `E31-larger-push-network` merged into `main` as 6894945.
+- **User:** "no more fable"; "ok try a and b".
+- **E32** (`experiments/E32-network-plus-m1/spec.md`): two combinations of the E31 push with M1 nudges, `combo_late` and `combo_full`. No training. The rule: beat M1 with quality.
+- **E33** (`experiments/E33-outcome-trained-push/spec.md`):
+  - fine-tune E31 big_all per student on the student's own outcome: box energy over its 3 passes, plus a scene-preservation term, plus an anchor to the teacher push;
+  - pilot first;
+  - the rule: beat M1 with quality.
+- **Deviation:** two units on one branch, so that E32 can run while E33 is being built.
+
 ## 2026-11-27 — E31 complete: STOP (registered rule). More data improved fit, not placement
 
 - **Jobs:** 8991849, 8991850 and 8991851, `replicate_completed` (493/491/415 s). Aggregate committed at `experiments/E31-larger-push-network/final-report/aggregate-report.json`.
