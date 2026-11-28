@@ -28,10 +28,10 @@ status, and report paths after it leaves the scheduler.
 |8992440|E32 dev evaluation, replicate 0 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|failed at startup (~60 s): source fingerprint needed E33 config absent at that commit; moved to replicate-*-failed-startup|
 |8992441|E32 dev evaluation, replicate 1 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|failed at startup (~60 s): source fingerprint needed E33 config absent at that commit; moved to replicate-*-failed-startup|
 |8992442|E32 dev evaluation, replicate 2 (5 methods); commit 4069d3f, checkout .worktrees/E32-execution-4069d3f|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|failed at startup (~60 s): source fingerprint needed E33 config absent at that commit; moved to replicate-*-failed-startup|
-|8992451|E33 pilot: outcome fine-tuning, student 0, 200 examples + 20 held-out; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8992486|E32 dev evaluation rerun, replicate 0; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8992487|E32 dev evaluation rerun, replicate 1; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8992488|E32 dev evaluation rerun, replicate 2; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8992451|E33 pilot: outcome fine-tuning, student 0, 200 examples + 20 held-out; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 347 s; replicate_completed|
+|8992486|E32 dev evaluation rerun, replicate 0; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 305 s; replicate_completed|
+|8992487|E32 dev evaluation rerun, replicate 1; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 387 s; replicate_completed|
+|8992488|E32 dev evaluation rerun, replicate 2; commit db5b48a, checkout .worktrees/E33-execution-db5b48a|2026-11-27|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-27|L40S / 299 s; replicate_completed|
 
 ## E31 larger push network (branch E31-larger-push-network)
 

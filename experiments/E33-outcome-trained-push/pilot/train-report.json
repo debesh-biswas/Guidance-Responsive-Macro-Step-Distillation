@@ -1,0 +1,27 @@
+{
+  "status": "replicate_completed",
+  "replicate": 0,
+  "pilot": true,
+  "examples": 200,
+  "heldout_examples": 20,
+  "seconds": 62.546106081979815,
+  "seconds_per_example": 0.31273053040989907,
+  "history": [
+    {
+      "seen": 0,
+      "total": 3.709763205051422,
+      "energy": 2.0738143980503083,
+      "scene": 0.1399791719391942,
+      "teacher": 0.4723142571747303
+    },
+    {
+      "seen": 200,
+      "total": 3.768396270275116,
+      "energy": 2.0684446811676027,
+      "scene": 0.1465575385838747,
+      "teacher": 0.4687524203211069
+    }
+  ],
+  "best_total": 3.709763205051422,
+  "peak_gpu_bytes": 11594202624
+}

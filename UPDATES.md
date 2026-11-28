@@ -1,5 +1,27 @@
 # Project Updates
 
+## 2026-11-27 — E32 complete (placement up strongly, quality fails); E33 pilot measured
+
+- **E32** (jobs 8992486–8992488; aggregate committed at `experiments/E32-network-plus-m1/final-report/aggregate-report.json`).
+  - IoU≥0.5 (dev 64 × 3), with CLIP / KID / masked KID / S / s per image:
+
+| Method | IoU≥0.5 | CLIP | KID | Masked KID | S | s/img |
+|---|---|---|---|---|---|---|
+| combo_full | **81.2 ± 1.6** | 0.920 | 0.0118 | 0.0212 | 0.454 | 0.64 |
+| combo_late | **75.5 ± 3.9** | 0.942 | 0.0091 | 0.0085 | 0.561 | 0.51 |
+| net_big_all | 66.7 | 0.985 | 0.0080 | 0.0062 | 0.666 | 0.29 |
+| M1 | 66.1 | 0.980 | 0.0057 | 0.0062 | 0.540 | 0.49 |
+| tdm_plain | 16.7 | — | — | — | — | — |
+
+  - **vs M1:** combo_full **+15.1 [+8.3, +22.4]**; combo_late **+9.4 [+3.1, +16.1]**.
+  - **Rule:** neither "beats M1", because both fail every quality limit.
+  - **Reading:** the learned push and M1's nudges are complementary for placement, but stacking them adds too much guidance and crosses the quality wall. This is the same pattern as stronger nudges in E23, and as the two-push oracle mask2 at 82.3 in E27.
+- **E33 pilot** (job 8992451, student 0, 200 examples, 20 held-out):
+  - 0.31 s/example including held-out evaluations; peak GPU 11.6 GB; setup 97 s.
+  - Held-out outcome loss 3.710 → 3.768 after 200 examples: no change expected at this size. Components: energy about 2.07, scene about 0.14 (×10), teacher about 0.47 (×0.5).
+  - **Extrapolation:** 12,000 examples plus 8 held-out evaluations of 300 examples is about 1.2 GPU-h per student, about **3.6 GPU-h for 3 students**. That is below the 15 GPU-h limit.
+- **Next:** the user's go for the E33 full training (3 jobs), then the E33 dev evaluation.
+
 ## 2026-11-27 — E32 failed at startup; rerun from db5b48a
 
 - **Jobs 8992440–8992442** failed after about 60 s with `FileNotFoundError` on `experiments/E33-outcome-trained-push/config.json`.
