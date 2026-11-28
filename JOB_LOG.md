@@ -740,4 +740,4 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8998582|A14 masked/unmasked KID intervals on 256 E22 fresh rows × 3 (E34 selected, M1, tdm_plain, guided teacher); commit a97760c, checkout .worktrees/A14-execution-a97760c|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|pending|pending|
+|8998582|A14 masked/unmasked KID intervals on 256 E22 fresh rows × 3 (E34 selected, M1, tdm_plain, guided teacher); commit a97760c, checkout .worktrees/A14-execution-a97760c|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-28 12:19–12:27 UTC-local|scc-503 L40S / 475 s; exit 0; results/A14-fresh-masked-kid/report.json|
