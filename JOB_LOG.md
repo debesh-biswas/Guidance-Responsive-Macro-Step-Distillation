@@ -21,6 +21,14 @@ status, and report paths after it leaves the scheduler.
 |8551460|Replicate 1; same commit/checkout|2026-11-10|same|ran 1393 s|NVIDIA L40S / replicate_completed|
 |8551462|Replicate 2; same commit/checkout|2026-11-10|same|ran 1296 s|NVIDIA L40S / replicate_completed|
 
+## E34 softened combination (branch E34-softened-combination)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|8995786|E34 Stage 1 dev grid, replicate 0 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8995787|E34 Stage 1 dev grid, replicate 1 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8995788|E34 Stage 1 dev grid, replicate 2 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+
 ## E32/E33 (branch E32-combined-and-outcome-push)
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
