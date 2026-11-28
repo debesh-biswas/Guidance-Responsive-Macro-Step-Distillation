@@ -22,6 +22,38 @@ STUDENT = ("tdm_plain", M1, "b_mask", "mask2", "mask_k2_s075")
 TEACHER = ("original_guided",)
 REFS = ("reference", "original")
 LIMITS = dict(kid=0.006848151475780859, masked_kid=0.0073)
+OUT14 = Path("results/A14-fresh-masked-kid")
+E22 = Path("results/E22-fresh-prompts-and-student-optimization")
+E34 = Path("results/E34-softened-combination")
+E34_SELECTED = "combo_late_n2_e030_p100"
+E34_MASKED_KID = 0.009022051196053779
+STUDENT14 = ("tdm_plain", M1, E34_SELECTED)
+
+
+def layout(unit: str, rep: int, seed: int) -> tuple[list[dict[str, Any]], dict[str, Path], tuple[str, ...]]:
+    """Rows and the unit-root directory for every listed method of one replicate."""
+    if unit == "a13":
+        rows = [json.loads(l) for l in (E14 / f"replicate-{rep}/data/development.jsonl").read_text().splitlines()]
+        roots = {m: E27 / f"replicate-{rep}/student/units/{seed}" for m in STUDENT}
+        roots.update({m: E14 / f"replicate-{rep}/teacher/units/{seed}" for m in (*TEACHER, *REFS)})
+        return rows, roots, STUDENT
+    roots = {m: E22 / f"replicate-{rep}/student/units/{seed}" for m in ("tdm_plain", M1)}
+    roots[E34_SELECTED] = E34 / f"fresh-replicate-{rep}/student/units/{seed}"
+    roots.update({m: E22 / f"replicate-{rep}/teacher/units/{seed}" for m in (*TEACHER, *REFS)})
+    return fresh_rows(roots), roots, STUDENT14
+
+
+def fresh_rows(roots: dict[str, Path]) -> list[dict[str, Any]]:
+    """Rows from each unit's stored generated.json; ids and boxes must agree across every store."""
+    ids = sorted(int(p.name) for p in roots[E34_SELECTED].iterdir() if p.is_dir())
+    rows = []
+    for i in ids:
+        boxes = {m: json.loads((root / str(i) / f"{m}.generated.json").read_text())["row"]["box_xyxy_512"] for m, root in roots.items()}
+        first = next(iter(boxes.values()))
+        if any(b != first for b in boxes.values()):
+            raise ValueError(f"row {i}: boxes differ across stores")
+        rows.append(dict(image_id=i, box_xyxy_512=first))
+    return rows
 
 
 def poly_kernel(x: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -85,6 +117,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--resamples", type=int, default=10000)
+    ap.add_argument("--unit", choices=("a13", "a14"), default="a13")
     args = ap.parse_args()
     import torch
     from PIL import Image
@@ -105,17 +138,18 @@ def main() -> None:
             net(transforms(Image.fromarray(image)).unsqueeze(0).cuda())
         return grabbed["f"].flatten().cpu().numpy().astype(np.float32)
 
-    names = (*STUDENT, *TEACHER, *REFS)
+    student = STUDENT if args.unit == "a13" else STUDENT14
+    names = (*student, *TEACHER, *REFS)
     plain: dict[str, list[np.ndarray]] = {m: [] for m in names}
     masked: dict[str, list[np.ndarray]] = {m: [] for m in names}
-    max_dev = 0.0
+    max_dev, n_rows = 0.0, []
     for rep, seed in enumerate(SEEDS):
-        rows = [json.loads(l) for l in (E14 / f"replicate-{rep}/data/development.jsonl").read_text().splitlines()]
+        rows, roots, _ = layout(args.unit, rep, seed)
+        n_rows.append(len(rows))
         for m in names:
-            root = (E27 / f"replicate-{rep}/student/units/{seed}") if m in STUDENT else (E14 / f"replicate-{rep}/teacher/units/{seed}")
             p, q = [], []
             for r in rows:
-                unit = root / str(r["image_id"])
+                unit = roots[m] / str(r["image_id"])
                 image = np.asarray(Image.open(unit / f"{m}.png").convert("RGB"))
                 stored = np.load(unit / f"{m}.features.npz")["feature"]
                 fresh = feature(image)
@@ -125,15 +159,20 @@ def main() -> None:
                 p.append(stored)
             plain[m].append(np.stack(p))
             masked[m].append(np.stack(q))
-    methods = (*STUDENT, *TEACHER)
+    methods = (*student, *TEACHER)
     out = dict(
+        unit=args.unit, rows_per_replicate=n_rows,
         kid=summarize(excess_draws(plain, methods, args.resamples, 19), methods, LIMITS["kid"], M1),
         masked_kid=summarize(excess_draws(masked, methods, args.resamples, 19), methods, LIMITS["masked_kid"], M1),
         limits=LIMITS, resamples=args.resamples, pipeline_max_cosine_gap=max_dev, pipeline_valid=max_dev <= 0.001,
         job_id=os.environ.get("JOB_ID"), gpu=torch.cuda.get_device_name(),
     )
-    OUT.mkdir(parents=True, exist_ok=True)
-    _atomic_json(out, OUT / "report.json")
+    if args.unit == "a14":
+        gap = abs(out["masked_kid"][E34_SELECTED]["point"] - E34_MASKED_KID)
+        out.update(e34_masked_kid_reproduction_gap=gap, pipeline_valid=out["pipeline_valid"] and gap <= 1e-6)
+    dest = OUT if args.unit == "a13" else OUT14
+    dest.mkdir(parents=True, exist_ok=True)
+    _atomic_json(out, dest / "report.json")
 
 
 if __name__ == "__main__":

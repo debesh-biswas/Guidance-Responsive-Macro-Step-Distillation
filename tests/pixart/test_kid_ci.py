@@ -37,5 +37,30 @@ class KidCiTests(unittest.TestCase):
         self.assertEqual(kid_ci.position(0.005, 0.009, 0.0068), "across_limit")
 
 
+class FreshRowsTests(unittest.TestCase):
+    """A14: rows come from stored generated.json rows and must agree across stores."""
+
+    def make(self, root, boxes):
+        import json
+        from pathlib import Path
+        roots = {}
+        for m, box in boxes.items():
+            r = Path(root) / m
+            (r / "7").mkdir(parents=True)
+            (r / "7" / f"{m}.generated.json").write_text(json.dumps(dict(row=dict(box_xyxy_512=box))))
+            roots[m] = r
+        return roots
+
+    def test_rows_and_mismatch(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            roots = self.make(d, {kid_ci.E34_SELECTED: [1, 2, 3, 4], kid_ci.M1: [1, 2, 3, 4]})
+            self.assertEqual(kid_ci.fresh_rows(roots), [dict(image_id=7, box_xyxy_512=[1, 2, 3, 4])])
+        with tempfile.TemporaryDirectory() as d:
+            roots = self.make(d, {kid_ci.E34_SELECTED: [1, 2, 3, 4], kid_ci.M1: [1, 2, 3, 5]})
+            with self.assertRaises(ValueError):
+                kid_ci.fresh_rows(roots)
+
+
 if __name__ == "__main__":
     unittest.main()
