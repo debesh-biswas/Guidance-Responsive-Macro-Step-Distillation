@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-27 — E33 implemented; pilot submitted
+
+- **Code:**
+  - `response_unet/outcome.py`:
+    - lazy per-file examples for student r; held-out 3,687–4,095;
+    - `StudentPath` (differentiable frozen-student passes 674/449/224, with box energy from the student's cross-attention);
+    - `outcome_loss` (energies + λ_s × scene term outside M + λ_a × the E28 teacher regression loss);
+    - resumable `train`, which keeps the best held-out checkpoint.
+  - `pusheval`: `net_outcome` and `decide33`.
+  - `run.py`: `push --part e33-pilot | e33-train | e33`. E33 training uses its own soft stop (82,800 s) under h_rt 24 h.
+- **Verification:** `E33Tests` (student file mapping, train/held-out split, scene term, gradient reaching the network through a stand-in path, part parsing). `tests/pixart/test_push.py` 23 OK.
+- **Pilot:** student 0, 200 examples, 20 held-out. It measures s/example and memory. The full training (3 students) is confirmed with the user after the pilot.
+
 ## 2026-11-27 — E32 implemented and submitted
 
 - **Code:**

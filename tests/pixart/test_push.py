@@ -190,6 +190,53 @@ class E32Tests(unittest.TestCase):
         self.assertEqual(d["outcome"], {"combo_late": True, "combo_full": False})
 
 
+class E33Tests(unittest.TestCase):
+    def test_student_files_and_split(self) -> None:
+        from guidance_benchmark.pixart.response_unet import outcome
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = pushdata.OUT
+            pushdata.OUT = Path(tmp)
+            try:
+                for shard, idx in (("shard-0", 0), ("shard-1", 1), ("shard-3", 3700), ("ext-shard-6", 4102), ("ext-shard-1", 4097)):
+                    d = Path(tmp) / shard / "prompts"
+                    d.mkdir(parents=True, exist_ok=True)
+                    np.savez(d / f"{idx:05d}.npz", d=np.zeros((2, 4, 2, 2)))
+                files = outcome.student_files(0)
+                self.assertEqual(sorted(int(f.stem) for f in files), [0, 3700, 4102])  # shard 0, shard 3, ext-shard 6 → student 0
+                tr, ho = outcome.items(files, [3687, 4095])
+                self.assertEqual((len(tr), len(ho)), (4, 2))
+            finally:
+                pushdata.OUT = orig
+
+    def test_scene_term_and_gradient_reaches_network(self) -> None:
+        from guidance_benchmark.pixart.response_unet import outcome
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1
+        a = torch.ones((1, 4, 64, 64))
+        b = a.clone()
+        b[..., :32, :] += 5          # change only inside M
+        self.assertAlmostEqual(float(outcome.scene_term(b, a, M)), 0.0)
+        b[..., 40:, :] += 1          # change outside M
+        self.assertGreater(float(outcome.scene_term(b, a, M)), 0.0)
+        model = pushnet.PushNet(19)
+        ex = dict(x=torch.randn(1, 19, 64, 64), text=torch.randn(1, 120, 4096), tmask=torch.ones(1, 120, dtype=torch.long),
+                  obj=torch.randn(1, 4096), x674=torch.randn(1, 4, 64, 64), M=M, d=torch.randn(1, 4, 64, 64))
+
+        class FakePath:
+            def run(self, x: torch.Tensor, ex: Any, with_energy: bool) -> Any:
+                return x.float() * 2, ([x.float().mean().abs()] if with_energy else [])
+
+        out = outcome.outcome_loss(model, FakePath(), ex, dict(lambda_scene=10.0, lambda_anchor=0.5))
+        out["total"].backward()
+        self.assertTrue(any(p.grad is not None and float(p.grad.abs().sum()) > 0 for p in model.parameters()))
+        self.assertEqual(set(out), {"total", "energy", "scene", "teacher"})
+
+    def test_e33_parts(self) -> None:
+        self.assertEqual(push_parts("e33-pilot"), ("e33", "pilot", -1))
+        self.assertEqual(push_parts("e33-train"), ("e33", "train", -1))
+        self.assertEqual(push_root("e33-train", 2), Path("results/E33-outcome-trained-push/train-replicate-2"))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
