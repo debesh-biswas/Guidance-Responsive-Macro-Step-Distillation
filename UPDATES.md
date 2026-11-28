@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-11-28 — E32/E33 merged; E34 softened combination registered
+
+- **Merge:** `E32-combined-and-outcome-push` merged into `main` as 32773de.
+- **E34** (branch `E34-softened-combination`; spec `experiments/E34-softened-combination/spec.md`). User: "try 1".
+  - **Stage 1:** a 16-configuration dev grid (structure × nudges per step × η × push scale), selecting the best quality-passing configuration.
+  - **Stage 2:** that configuration is run once on the 256 E22 fresh rows against E22's M1.
+- **Next:** implement and test, then run Stage 1.
+
 ## 2026-11-28 — E33 complete: NEGATIVE at the training stage (no held-out improvement; 2 of 3 runs diverged)
 
 - **Jobs:**
