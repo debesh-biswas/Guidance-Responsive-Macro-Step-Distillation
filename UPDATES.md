@@ -1,5 +1,25 @@
 # Project Updates
 
+## 2026-11-28 — E35 Stage 2 complete: NOT CONFIRMED (masked KID 0.00751 vs limit 0.0073; M1 itself 0.00811)
+
+- **Jobs:** 8999885, 8999886 and 8999887, `replicate_completed` (1499/1537/1481 s), commit 372876b. The report is at `experiments/E35-background-protected-combination/final-report/confirm-report.json`.
+- **New rows:** STUDY1 rows 256–511 × 3 replicates. The teacher stores, `tdm_plain`, M1 and the selected configuration were generated in the same jobs.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess | Masked KID | S | s/img |
+  |---|---|---|---|---|---|---|
+  | tdm_plain | 17.2 | 1.004 | 0.00241 | 0.00511 | 0.863 | 0.12 |
+  | M1 | 66.9 ± 0.5 | 0.971 | 0.00337 | **0.00811** | 0.554 | 0.46 |
+  | combo_full_n2_e030_p075 | **80.5 ± 1.2** | 0.965 | 0.00377 | **0.00751** | 0.582 | 0.61 |
+
+- **vs M1:** +13.5 [+9.9, +17.2] (paired prompt-cluster bootstrap, 10k resamples, seed 19).
+- **Outcome under the registered rule: `not_confirmed`.** Placement, CLIP and KID pass. Masked KID misses the 0.0073 limit by 0.0002.
+- **Context:**
+  - **M1 also fails masked KID on these rows (0.00811).** The selected method's masked KID is lower than M1's; no interval was computed.
+  - The selected method beats M1 on placement and is at least as clean as M1 on the background, but the absolute masked-KID limit is not met on this row set.
+  - The 0.0073 limit was derived on dev. On two fresh row sets, the guided teacher (A14: 0.00735) and M1 (here: 0.00811) are at or above it.
+- **Not done:** the spec's follow-up KID intervals vs M1 (a `kid_ci`-style A-unit) were not run.
+- **Next:** the user decides.
+
 ## 2026-11-28 — E35 Stage 1 complete: selected combo_full_n2_e030_p075 (tuning on the E22 fresh rows)
 
 - **Jobs:** 8999688, 8999689 and 8999690, `replicate_completed` (2525/2751/2552 s). The report is at `experiments/E35-background-protected-combination/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
