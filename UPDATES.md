@@ -21,6 +21,7 @@
   - Held-out outcome loss 3.710 → 3.768 after 200 examples: no change expected at this size. Components: energy about 2.07, scene about 0.14 (×10), teacher about 0.47 (×0.5).
   - **Extrapolation:** 12,000 examples plus 8 held-out evaluations of 300 examples is about 1.2 GPU-h per student, about **3.6 GPU-h for 3 students**. That is below the 15 GPU-h limit.
 - **Next:** the user's go for the E33 full training (3 jobs), then the E33 dev evaluation.
+- **Approval (2026-11-27):** user: "yes" (full training and dev evaluation).
 
 ## 2026-11-27 — E32 failed at startup; rerun from db5b48a
 
