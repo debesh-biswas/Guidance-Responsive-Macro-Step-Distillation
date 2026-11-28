@@ -1,0 +1,12 @@
+{
+  "status": "approved_e34",
+  "approved_utc": "2026-11-27",
+  "approval_text": "try 1",
+  "modes": ["eval", "fresh"],
+  "replicates": [0, 1, 2],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {"gpus": 1, "nominal_gpu_memory_gb": 48, "gpu_type": "L40S", "cpu_slots": 8, "worker_cores": 4, "mem_per_core_gb": 8, "project": "cs599bg", "email": "dbeeby@bu.edu", "notifications": "bea"},
+  "note": "Stage 1 dev tuning grid (16 configs), then Stage 2 single fresh confirmation of the selected config (~3.5 GPU-h total)",
+  "automatic_retries": false
+}

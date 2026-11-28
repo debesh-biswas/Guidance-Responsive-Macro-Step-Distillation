@@ -160,7 +160,7 @@ class E32Tests(unittest.TestCase):
         b.replicate, b.models, b.student, b.text, calls = 1, {}, "TDM", {("p", "c"): {}}, []
         b.calls = calls
         b.noise = lambda seed: torch.zeros((1, 4, 2, 2))
-        b.nudged = lambda row, x, t, p, model, count: (calls.append(("nudge", t, tuple(p["steps"]))), x + (1.0 if t in p["steps"] else 0.0))[1]
+        b.nudge_n = lambda row, x, t, n, eta, count: (calls.append(("nudge", t, n)), x + 1.0)[1]
         b.inputs674 = lambda row, z: (calls.append(("inputs", float(z.mean()))), dict(x674=z.float()))[1]
         b.push_model = lambda root, name, kind: (calls.append(("model", name)), ("NET", {}))[1]
         b.student_step = lambda row, x, t, model, count: (calls.append(("step", t)), x)[1]
@@ -235,6 +235,55 @@ class E33Tests(unittest.TestCase):
         self.assertEqual(push_parts("e33-pilot"), ("e33", "pilot", -1))
         self.assertEqual(push_parts("e33-train"), ("e33", "train", -1))
         self.assertEqual(push_root("e33-train", 2), Path("results/E33-outcome-trained-push/train-replicate-2"))
+
+
+class E34Tests(unittest.TestCase):
+    def test_grid_and_names(self) -> None:
+        self.assertEqual(len(pusheval.E34_GRID), 16)
+        self.assertEqual(len(set(pusheval.E34_GRID)), 16)
+        self.assertEqual(pusheval.parse_combo("combo_full_n1_e030_p075"), dict(structure="full", n=1, eta=0.03, scale=0.75))
+        self.assertEqual(pusheval.parse_combo("combo_late"), dict(structure="late", n=2, eta=0.06, scale=1.0))
+        self.assertIn(pusheval.combo_name("full", 2, 0.06, 1.0), pusheval.E34_GRID)
+        self.assertEqual(push_parts("e34-fresh"), ("e34", "fresh", -1))
+        self.assertEqual(push_root("e34-fresh", 1), Path("results/E34-softened-combination/fresh-replicate-1"))
+
+    def test_run_combo_factors(self) -> None:
+        b = E32Tests.backend(E32Tests())
+        del b.nudge_n  # use the real PushEvalBackend.nudge_n (with constrained_update stubbed below)
+        b.grad = lambda row, x, t, model: (None, -torch.ones_like(x))
+        orig, origu = pusheval.predict, None
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            from guidance_benchmark.pixart.response_unet import wall
+            origu = wall.constrained_update
+            wall.constrained_update = lambda x, g, eta, variant: x + eta
+            count = dict(student_forwards=0, student_backwards=0)
+            x = b.run_combo(dict(prompt="p", category="c"), 0, "combo_late_n1_e030_p075", count)
+            self.assertAlmostEqual(float(x.float().mean()), 7.5 + 2 * 0.03, places=2)  # scaled push + 1 nudge at 674 and 449 (fp16 latent)
+            self.assertEqual(count["student_backwards"], 2)
+            count = dict(student_forwards=0, student_backwards=0)
+            b.run_combo(dict(prompt="p", category="c"), 0, "combo_full_n2_e060_p100", count)
+            self.assertEqual(count["student_backwards"], 6)  # 2 at 899, 674 and 449
+        finally:
+            pusheval.predict = orig
+            if origu:
+                wall.constrained_update = origu
+
+    def test_select34(self) -> None:
+        cfg = json.loads(Path("experiments/E34-softened-combination/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        good, better_but_bad = pusheval.combo_name("late", 1, 0.03, 0.75), pusheval.combo_name("full", 2, 0.06, 1.0)
+        rates = {m: 0.3 for m in pusheval.E34_GRID}
+        rates.update({pusheval.M1: 0.6, good: 0.8, better_but_bad: 0.95})
+        reps = DecisionTests.reports(DecisionTests(), pusheval.E34_METHODS, rates)
+        for r in reps:
+            r["methods"][better_but_bad]["per_seed"][0]["kid_excess"] = 0.02
+        d = pusheval.select34(reps, cfg)
+        self.assertEqual(d["selected"], good)
+        for r in reps:
+            for m in pusheval.E34_GRID:
+                r["methods"][m]["per_seed"][0]["kid_excess"] = 0.02
+        self.assertIsNone(pusheval.select34(reps, cfg)["selected"])
 
 
 class BackendNameTests(unittest.TestCase):

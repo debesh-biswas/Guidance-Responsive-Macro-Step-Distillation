@@ -1,5 +1,50 @@
 # Project Updates
 
+## 2026-11-28 — E34 Stage 2 complete: NOT CONFIRMED (placement clearly beats M1; masked KID fails)
+
+- **Jobs:** 8995948, 8995949 and 8995950, `replicate_completed` (347/322/386 s), commit 27665a5. The report is at `experiments/E34-softened-combination/final-report/fresh-report.json` (`push-aggregate --unit e34-fresh`).
+- **Fresh rows (256 E22 rows × 3 replicates), combo_late_n2_e030_p100 vs E22 M1:**
+  - pooled IoU≥0.5: **76.3** vs M1 60.9, a difference of **+15.4 [+11.2, +19.8]** (paired prompt-cluster bootstrap, 10k resamples, seed 19). Per-replicate 76.3 ± 4.1.
+  - CLIP ratio 0.954 (passes ≥ 0.95, narrowly); KID excess 0.0050 ± 0.0010 (passes ≤ 0.006848).
+  - **masked KID 0.0090 (fails ≤ 0.0073).**
+  - Generation 0.52 s per image.
+- **Outcome under the registered rule: `not_confirmed`.** The placement condition holds by a wide margin, but one of the three quality conditions fails. Per the spec, there is no further tuning on these rows.
+- **Not reported:** the A13-style KID difference vs M1, which the spec lists, is not in the aggregate output. M1's own masked KID on the fresh rows was not computed, so whether M1 itself meets the dev-derived 0.0073 limit on fresh rows is unknown.
+- **Next:** the user decides. Options: an analysis unit that computes M1's fresh masked KID with an interval, or a new configuration, which would need a new unseen prompt set.
+
+## 2026-11-28 — E34 Stage 1 complete: selected combo_late_n2_e030_p100 (dev 77.6, passes quality)
+
+- **Jobs:** 8995786, 8995787 and 8995788, `replicate_completed` (1085/886/1027 s). The Stage 1 report is committed at `experiments/E34-softened-combination/final-report/stage1-report.json`, and `selection.json` is committed **before Stage 2**.
+- **Dev grid (pooled IoU≥0.5; M1 = 66.1):** 10 of 16 configurations pass quality.
+  - The best passing configurations, both at 77.6 (+11.5 vs M1):
+    - **combo_late_n2_e030_p100:** CLIP 0.971, KID **0.0068** (limit 0.006848), masked KID 0.0056, vs M1 [+5.7, +17.7];
+    - **combo_full_n2_e030_p075:** CLIP 0.976, KID 0.0054, masked KID 0.0053, vs M1 [+6.2, +17.2].
+  - Other passing configurations range from 69.8 to 76.0.
+  - The highest-placing configurations (81.2 and 78.6) fail quality.
+- **Selection (registered rule):** highest IoU among quality-passing configurations; ties go to fewer nudges, then `late`. This selects **combo_late_n2_e030_p100**.
+  - **Caveat:** its dev KID sits just under the limit (0.00682 vs 0.00685). The tied `full_p075` is cleaner on KID, but the rule chooses `late`.
+  - These are dev tuning numbers, the best of 16 configurations, so they are optimistic.
+- **Next:** Stage 2, the selected configuration once on the 256 E22 fresh rows × 3 replicates, compared with E22 M1.
+
+## 2026-11-28 — E34 implemented; Stage 1 submitted
+
+- **Code:**
+  - `pusheval`: `combo_name` and `parse_combo` (E32 names map to n = 2, η = 0.06, scale = 1.0); `nudge_n`; a generalised `run_combo` (n, η, push scale, late or full); `E34_GRID` (16 configurations) and `E34_METHODS`; `select34`, the registered selection rule.
+  - `run.py`:
+    - `push --part e34` (dev grid) and `e34-fresh` (the fresh stage, on the E22 rows and teacher stores);
+    - `push-aggregate --unit e34`, which writes `experiments/E34-.../selection.json`, and `--unit e34-fresh`.
+  - `source_hashes` now skips registered unit files that do not exist yet. This fixes the cause of the E32 startup failure.
+- **Verification:** `E34Tests` (grid and names, combination factors, selection with a quality-failing best configuration and with none passing). `tests/pixart/test_push.py` 26 OK. Full suite 467 OK, 1 skipped.
+- **Approval:** user: "try 1". It covers Stage 1 and the single Stage 2 confirmation.
+
+## 2026-11-28 — E32/E33 merged; E34 softened combination registered
+
+- **Merge:** `E32-combined-and-outcome-push` merged into `main` as 32773de.
+- **E34** (branch `E34-softened-combination`; spec `experiments/E34-softened-combination/spec.md`). User: "try 1".
+  - **Stage 1:** a 16-configuration dev grid (structure × nudges per step × η × push scale), selecting the best quality-passing configuration.
+  - **Stage 2:** that configuration is run once on the 256 E22 fresh rows against E22's M1.
+- **Next:** implement and test, then run Stage 1.
+
 ## 2026-11-28 — E33 complete: NEGATIVE at the training stage (no held-out improvement; 2 of 3 runs diverged)
 
 - **Jobs:**

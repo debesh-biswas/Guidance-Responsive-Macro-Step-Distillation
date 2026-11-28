@@ -35,6 +35,27 @@ E32_METHODS = ("tdm_plain", M1, "net_big_all", "combo_late", "combo_full")
 E33_MODELS = Path("results/E33-outcome-trained-push/models")
 E33_METHODS = ("tdm_plain", M1, "net_big_all", "net_outcome")
 M1_LATE = dict(steps=(674, 449), eta=0.06, variant="none")  # M1's nudges (2 per step) at 674 and 449
+E34_UNIT = Path("experiments/E34-softened-combination")
+
+
+def combo_name(structure: str, n: int, eta: float, scale: float) -> str:
+    return f"combo_{structure}_n{n}_e{round(eta * 1000):03d}_p{round(scale * 100):03d}"
+
+
+def parse_combo(method: str) -> dict[str, Any]:
+    """E32 names map to (structure, n=2, η=0.06, scale=1.0); E34 names carry all four factors."""
+    import re
+
+    if method in ("combo_late", "combo_full"):
+        return dict(structure=method[6:], n=2, eta=0.06, scale=1.0)
+    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)", method)
+    if not m:
+        raise ValueError("unregistered combination: " + method)
+    return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100)
+
+
+E34_GRID = tuple(combo_name(st, n, e, sc) for st in ("late", "full") for n in (1, 2) for e in (0.03, 0.06) for sc in (0.75, 1.0))
+E34_METHODS = ("tdm_plain", M1, *E34_GRID)
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
 NET = {"net_q": ("net_q", "both"), "net_h": ("net_h", "both"), "abl_none": ("abl_none", "none"), "abl_n899": ("abl_n899", "n899"), "abl_n674": ("abl_n674", "n674")}
@@ -69,20 +90,31 @@ class PushEvalBackend(PushDataBackend):
         m, scales = self.push_model(E28_MODELS, name, FIRST)
         return predict(m, scales, FIRST, variant, inp, self.text[row["prompt"], row["category"]])
 
-    def run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
-        """E32: E31 push at 674 plus M1 nudges at 674 and 449; `combo_full` also applies M1's 899 nudges first."""
-        z = self.noise(seed)
-        if method == "combo_full":
-            z = self.nudged(row, z, 899, dict(steps=(899,), eta=0.06, variant="none"), self.student, count)
-        inp = self.inputs674(row, z)
-        m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
-        x = (inp["x674"] + predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])).to(torch.float16)
-        for t in (674, 449, 224):
-            x = self.student_step(row, self.nudged(row, x, t, M1_LATE, self.student, count), t, self.student, count)
+    def nudge_n(self, row: dict[str, Any], x: torch.Tensor, t: int, n: int, eta: float, count: dict[str, int]) -> torch.Tensor:
+        from guidance_benchmark.pixart.response_unet.wall import constrained_update
+
+        for _ in range(n):
+            x = constrained_update(x, self.grad(row, x, t, self.student)[1], eta, "none")
+            count["student_forwards"] += 1
+            count["student_backwards"] += 1
         return x
 
+    def run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        """E32/E34: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first."""
+        p = parse_combo(method)
+        z = self.noise(seed)
+        if p["structure"] == "full":
+            z = self.nudge_n(row, z, 899, p["n"], p["eta"], count)
+        inp = self.inputs674(row, z)
+        m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
+        push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
+        x = (inp["x674"] + p["scale"] * push).to(torch.float16)
+        for t in (674, 449):
+            x = self.student_step(row, self.nudge_n(row, x, t, p["n"], p["eta"], count), t, self.student, count)
+        return self.student_step(row, x, 224, self.student, count)
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
-        if method in ("combo_late", "combo_full"):
+        if method.startswith("combo_"):
             return self.run_combo(row, seed, method, count)
         z = self.noise(seed)
         inp = self.inputs674(row, z)
@@ -265,6 +297,24 @@ def decide33(reports: list[dict[str, Any]], cfg: dict[str, Any], train_reports: 
     return dict(outcome="success" if vs["lower95"] > 0 and all(q.values()) else "stop_negative", vs_m1=vs, quality=q,
                 vs_net_big_all=boot("net_outcome", "net_big_all"), net_big_all_vs_m1=boot("net_big_all", M1),
                 training=train_reports, summary=summary)
+
+
+def select34(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E34 rule: best pooled IoU≥0.5 among quality-passing configurations; ties → fewer nudges, then late."""
+    if not _complete(reports, E34_METHODS):
+        return dict(outcome="incomplete", selected=None)
+    summary, success = _summary(reports, E34_METHODS, cfg)
+    boot = lambda a, b: paired_bootstrap(success(a), success(b), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    rows = {}
+    for m in E34_GRID:
+        q = quality(summary[m], cfg)
+        rows[m] = dict(iou=summary[m]["pooled_iou_050"], passes=all(q.values()), quality=q, vs_m1=boot(m, M1),
+                       clip=summary[m]["pooled_clip_ratio"], kid=summary[m]["kid_excess"]["mean"], masked_kid=summary[m]["masked_kid_excess"])
+    passing = [m for m in E34_GRID if rows[m]["passes"]]
+    cost = lambda m: (parse_combo(m)["n"], parse_combo(m)["structure"] == "full")
+    selected = max(passing, key=lambda m: (rows[m]["iou"], tuple(-c for c in cost(m)))) if passing else None
+    return dict(outcome="selected" if selected else "stop_negative_no_quality_passing_config", selected=selected,
+                configs=rows, m1_iou=summary[M1]["pooled_iou_050"], summary=summary, scope="dev tuning (64 × 3); selection is not a result")
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
