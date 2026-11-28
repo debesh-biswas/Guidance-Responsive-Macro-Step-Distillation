@@ -25,9 +25,9 @@ status, and report paths after it leaves the scheduler.
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|8995786|E34 Stage 1 dev grid, replicate 0 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8995787|E34 Stage 1 dev grid, replicate 1 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
-|8995788|E34 Stage 1 dev grid, replicate 2 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|pending|pending|
+|8995786|E34 Stage 1 dev grid, replicate 0 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-28|L40S / 1085 s; replicate_completed|
+|8995787|E34 Stage 1 dev grid, replicate 1 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-28|L40S / 886 s; replicate_completed|
+|8995788|E34 Stage 1 dev grid, replicate 2 (18 methods); commit db1113c, checkout .worktrees/E34-execution-db1113c|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail abe|2026-11-28|L40S / 1027 s; replicate_completed|
 
 ## E32/E33 (branch E32-combined-and-outcome-push)
 

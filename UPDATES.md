@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-11-28 — E34 Stage 1 complete: selected combo_late_n2_e030_p100 (dev 77.6, passes quality)
+
+- **Jobs:** 8995786, 8995787 and 8995788, `replicate_completed` (1085/886/1027 s). The Stage 1 report is committed at `experiments/E34-softened-combination/final-report/stage1-report.json`, and `selection.json` is committed **before Stage 2**.
+- **Dev grid (pooled IoU≥0.5; M1 = 66.1):** 10 of 16 configurations pass quality.
+  - The best passing configurations, both at 77.6 (+11.5 vs M1):
+    - **combo_late_n2_e030_p100:** CLIP 0.971, KID **0.0068** (limit 0.006848), masked KID 0.0056, vs M1 [+5.7, +17.7];
+    - **combo_full_n2_e030_p075:** CLIP 0.976, KID 0.0054, masked KID 0.0053, vs M1 [+6.2, +17.2].
+  - Other passing configurations range from 69.8 to 76.0.
+  - The highest-placing configurations (81.2 and 78.6) fail quality.
+- **Selection (registered rule):** highest IoU among quality-passing configurations; ties go to fewer nudges, then `late`. This selects **combo_late_n2_e030_p100**.
+  - **Caveat:** its dev KID sits just under the limit (0.00682 vs 0.00685). The tied `full_p075` is cleaner on KID, but the rule chooses `late`.
+  - These are dev tuning numbers, the best of 16 configurations, so they are optimistic.
+- **Next:** Stage 2, the selected configuration once on the 256 E22 fresh rows × 3 replicates, compared with E22 M1.
+
 ## 2026-11-28 — E34 implemented; Stage 1 submitted
 
 - **Code:**
