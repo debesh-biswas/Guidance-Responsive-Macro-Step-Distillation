@@ -1,5 +1,23 @@
 # Project Updates
 
+## 2026-11-28 — E35 Stage 1 complete: selected combo_full_n2_e030_p075 (tuning on the E22 fresh rows)
+
+- **Jobs:** 8999688, 8999689 and 8999690, `replicate_completed` (2525/2751/2552 s). The report is at `experiments/E35-background-protected-combination/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
+- **Reproduction:** `combo_late_n2_e030_p100` re-generated gives 76.3 IoU and masked KID 0.00902, identical to the E34 fresh result.
+- **Grid** (256 × 3; pooled IoU≥0.5; masked KID; E22 M1 = 60.9):
+  - **late_p100:**
+    - none 76.3 / 0.0090;
+    - mask 75.5 / 0.0082;
+    - anchor 76.0 / **0.0069**;
+    - both 74.6 / 0.0070.
+    - Anchoring removes most of the background damage at a cost of 0.3 IoU, but stays above the 0.00657 selection margin.
+  - **full_p075:** none **76.7 / 0.0064**; mask 75.5 / 0.0059; anchor 76.0 / 0.0064; both 74.3 / 0.0062. All are eligible.
+  - **late_p075:** 75.0 / 0.0051; mask 71.4 / 0.0049; anchor 73.3 / 0.0051; both 72.9 / 0.0051. All are eligible.
+- **Selected (registered rule):** `combo_full_n2_e030_p075`, the E34 dev tie, **without** protection. On the tuning rows: 76.7, +15.8 [+11.6, ...] vs M1; CLIP 0.973, KID 0.0036, masked KID 0.0064.
+  - The background protections lower masked KID but cost some IoU. For the already-clean bases they do not win under the rule.
+  - These are tuning numbers, the best of 12 configurations.
+- **Next:** Stage 2 on STUDY1 rows 256–511.
+
 ## 2026-11-28 — E35 registered, implemented, Stage 1 submitted
 
 - **Branch:** `E35-background-protected-combination`. Spec: `experiments/E35-background-protected-combination/spec.md` (34672f7, before code). User: "try it".
