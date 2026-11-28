@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-27 — E31 merged; E32 (network + M1) and E33 (outcome-trained push) registered
+
+- **Merge:** `E31-larger-push-network` merged into `main` as 6894945.
+- **User:** "no more fable"; "ok try a and b".
+- **E32** (`experiments/E32-network-plus-m1/spec.md`): two combinations of the E31 push with M1 nudges, `combo_late` and `combo_full`. No training. The rule: beat M1 with quality.
+- **E33** (`experiments/E33-outcome-trained-push/spec.md`):
+  - fine-tune E31 big_all per student on the student's own outcome: box energy over its 3 passes, plus a scene-preservation term, plus an anchor to the teacher push;
+  - pilot first;
+  - the rule: beat M1 with quality.
+- **Deviation:** two units on one branch, so that E32 can run while E33 is being built.
+
 ## 2026-11-27 — E31 complete: STOP (registered rule). More data improved fit, not placement
 
 - **Jobs:** 8991849, 8991850 and 8991851, `replicate_completed` (493/491/415 s). Aggregate committed at `experiments/E31-larger-push-network/final-report/aggregate-report.json`.
