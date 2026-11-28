@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-11-28 — E34 implemented; Stage 1 submitted
+
+- **Code:**
+  - `pusheval`: `combo_name` and `parse_combo` (E32 names map to n = 2, η = 0.06, scale = 1.0); `nudge_n`; a generalised `run_combo` (n, η, push scale, late or full); `E34_GRID` (16 configurations) and `E34_METHODS`; `select34`, the registered selection rule.
+  - `run.py`:
+    - `push --part e34` (dev grid) and `e34-fresh` (the fresh stage, on the E22 rows and teacher stores);
+    - `push-aggregate --unit e34`, which writes `experiments/E34-.../selection.json`, and `--unit e34-fresh`.
+  - `source_hashes` now skips registered unit files that do not exist yet. This fixes the cause of the E32 startup failure.
+- **Verification:** `E34Tests` (grid and names, combination factors, selection with a quality-failing best configuration and with none passing). `tests/pixart/test_push.py` 26 OK. Full suite 467 OK, 1 skipped.
+- **Approval:** user: "try 1". It covers Stage 1 and the single Stage 2 confirmation.
+
 ## 2026-11-28 — E32/E33 merged; E34 softened combination registered
 
 - **Merge:** `E32-combined-and-outcome-push` merged into `main` as 32773de.
