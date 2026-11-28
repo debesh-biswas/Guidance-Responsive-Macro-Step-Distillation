@@ -1,5 +1,60 @@
 # Project Updates
 
+## 2026-11-28 — E35 Stage 2 complete: NOT CONFIRMED (masked KID 0.00751 vs limit 0.0073; M1 itself 0.00811)
+
+- **Jobs:** 8999885, 8999886 and 8999887, `replicate_completed` (1499/1537/1481 s), commit 372876b. The report is at `experiments/E35-background-protected-combination/final-report/confirm-report.json`.
+- **New rows:** STUDY1 rows 256–511 × 3 replicates. The teacher stores, `tdm_plain`, M1 and the selected configuration were generated in the same jobs.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess | Masked KID | S | s/img |
+  |---|---|---|---|---|---|---|
+  | tdm_plain | 17.2 | 1.004 | 0.00241 | 0.00511 | 0.863 | 0.12 |
+  | M1 | 66.9 ± 0.5 | 0.971 | 0.00337 | **0.00811** | 0.554 | 0.46 |
+  | combo_full_n2_e030_p075 | **80.5 ± 1.2** | 0.965 | 0.00377 | **0.00751** | 0.582 | 0.61 |
+
+- **vs M1:** +13.5 [+9.9, +17.2] (paired prompt-cluster bootstrap, 10k resamples, seed 19).
+- **Outcome under the registered rule: `not_confirmed`.** Placement, CLIP and KID pass. Masked KID misses the 0.0073 limit by 0.0002.
+- **Context:**
+  - **M1 also fails masked KID on these rows (0.00811).** The selected method's masked KID is lower than M1's; no interval was computed.
+  - The selected method beats M1 on placement and is at least as clean as M1 on the background, but the absolute masked-KID limit is not met on this row set.
+  - The 0.0073 limit was derived on dev. On two fresh row sets, the guided teacher (A14: 0.00735) and M1 (here: 0.00811) are at or above it.
+- **Not done:** the spec's follow-up KID intervals vs M1 (a `kid_ci`-style A-unit) were not run.
+- **Next:** the user decides.
+
+## 2026-11-28 — E35 Stage 1 complete: selected combo_full_n2_e030_p075 (tuning on the E22 fresh rows)
+
+- **Jobs:** 8999688, 8999689 and 8999690, `replicate_completed` (2525/2751/2552 s). The report is at `experiments/E35-background-protected-combination/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
+- **Reproduction:** `combo_late_n2_e030_p100` re-generated gives 76.3 IoU and masked KID 0.00902, identical to the E34 fresh result.
+- **Grid** (256 × 3; pooled IoU≥0.5; masked KID; E22 M1 = 60.9):
+  - **late_p100:**
+    - none 76.3 / 0.0090;
+    - mask 75.5 / 0.0082;
+    - anchor 76.0 / **0.0069**;
+    - both 74.6 / 0.0070.
+    - Anchoring removes most of the background damage at a cost of 0.3 IoU, but stays above the 0.00657 selection margin.
+  - **full_p075:** none **76.7 / 0.0064**; mask 75.5 / 0.0059; anchor 76.0 / 0.0064; both 74.3 / 0.0062. All are eligible.
+  - **late_p075:** 75.0 / 0.0051; mask 71.4 / 0.0049; anchor 73.3 / 0.0051; both 72.9 / 0.0051. All are eligible.
+- **Selected (registered rule):** `combo_full_n2_e030_p075`, the E34 dev tie, **without** protection. On the tuning rows: 76.7, +15.8 [+11.6, ...] vs M1; CLIP 0.973, KID 0.0036, masked KID 0.0064.
+  - The background protections lower masked KID but cost some IoU. For the already-clean bases they do not win under the rule.
+  - These are tuning numbers, the best of 12 configurations.
+- **Next:** Stage 2 on STUDY1 rows 256–511: jobs 8999885–8999887 (commit 372876b).
+
+## 2026-11-28 — E35 registered, implemented, Stage 1 submitted
+
+- **Branch:** `E35-background-protected-combination`. Spec: `experiments/E35-background-protected-combination/spec.md` (34672f7, before code). User: "try it".
+- **Idea:** the masked-KID loss is in the background (A12 masks out the object). Two protections are added to the E34 combination:
+  - `mask`: the 674/449 nudge changes are multiplied by the edit region M;
+  - `anchor`: the latent outside M is reset to the plain student path before the 674 and 449 steps.
+  - `both` combines them.
+- **Grid:** 3 bases × {none, mask, anchor, both}.
+- **Tuning set:** the 256 E22 fresh rows, because A14 showed 64-row dev masked KID did not predict fresh rows. The selection requires 10% margins on the limits, CLIP ≥ 0.96, and beating E22 M1.
+- **Stage 2:** STUDY1 rows 256–511, new and asserted disjoint, with the teacher stores, M1, `tdm_plain` and the selected configuration generated in the same jobs.
+- **Code:**
+  - `pusheval`: `parse_combo` region suffix, `run_combo` region options, `E35_GRID`, `select35`, `decide35`;
+  - `run.py`: `push --part e35|e35-confirm`, `confirm_rows`, `push-aggregate --unit e35|e35-confirm`.
+- **Verification:** `E35Tests` (names/stages/rows, region mechanics, selection margins, decision); full suite 472 OK, 1 skipped.
+- **Jobs:** 8999647–8999649 failed at startup (short commit hash passed to the immutability check; nothing ran). Resubmitted as 8999688–8999690 (commit ccfca12, full hash).
+- **Next:** `push-aggregate --unit e35` from the E35 worktree; commit `selection.json`; submit Stage 2.
+
 ## 2026-11-28 — A14 complete: E34's realism cost vs M1 is real but small; the guided teacher also misses the masked limit
 
 - **Job:** 8998582, scc-503 L40S, 475 s, exit 0. The report is at `experiments/A14-fresh-masked-kid/final-report/report.json`.

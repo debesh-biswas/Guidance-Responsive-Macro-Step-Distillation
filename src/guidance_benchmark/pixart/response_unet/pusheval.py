@@ -47,15 +47,18 @@ def parse_combo(method: str) -> dict[str, Any]:
     import re
 
     if method in ("combo_late", "combo_full"):
-        return dict(structure=method[6:], n=2, eta=0.06, scale=1.0)
-    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)", method)
+        return dict(structure=method[6:], n=2, eta=0.06, scale=1.0, region="none")
+    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)(?:_r(mask|anchor|both))?", method)
     if not m:
         raise ValueError("unregistered combination: " + method)
-    return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100)
+    return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100, region=m[5] or "none")
 
 
 E34_GRID = tuple(combo_name(st, n, e, sc) for st in ("late", "full") for n in (1, 2) for e in (0.03, 0.06) for sc in (0.75, 1.0))
 E34_METHODS = ("tdm_plain", M1, *E34_GRID)
+E35_UNIT = Path("experiments/E35-background-protected-combination")
+E35_BASES = ("combo_late_n2_e030_p100", "combo_full_n2_e030_p075", "combo_late_n2_e030_p075")
+E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
 NET = {"net_q": ("net_q", "both"), "net_h": ("net_h", "both"), "abl_none": ("abl_none", "none"), "abl_n899": ("abl_n899", "n899"), "abl_n674": ("abl_n674", "n674")}
@@ -100,17 +103,33 @@ class PushEvalBackend(PushDataBackend):
         return x
 
     def run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
-        """E32/E34: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first."""
+        """E32/E34/E35: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first.
+
+        E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
+        `anchor` replaces the latent outside M by the plain student path (same noise) before the 674 and 449 steps.
+        """
         p = parse_combo(method)
+        masked, anchored = p["region"] in ("mask", "both"), p["region"] in ("anchor", "both")
         z = self.noise(seed)
         if p["structure"] == "full":
             z = self.nudge_n(row, z, 899, p["n"], p["eta"], count)
         inp = self.inputs674(row, z)
+        M = inp["M"] if masked or anchored else None
         m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
         push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         x = (inp["x674"] + p["scale"] * push).to(torch.float16)
+        plain = None
+        if anchored:
+            plain = inp["x674"].to(torch.float16) if p["structure"] == "late" else self.student_step(row, self.noise(seed), 899, self.student, count)
         for t in (674, 449):
-            x = self.student_step(row, self.nudge_n(row, x, t, p["n"], p["eta"], count), t, self.student, count)
+            y = self.nudge_n(row, x, t, p["n"], p["eta"], count)
+            if masked:
+                y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+            if anchored:
+                y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
+                if t == 674:
+                    plain = self.student_step(row, plain, 674, self.student, count)
+            x = self.student_step(row, y, t, self.student, count)
         return self.student_step(row, x, 224, self.student, count)
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
@@ -315,6 +334,42 @@ def select34(reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, An
     selected = max(passing, key=lambda m: (rows[m]["iou"], tuple(-c for c in cost(m)))) if passing else None
     return dict(outcome="selected" if selected else "stop_negative_no_quality_passing_config", selected=selected,
                 configs=rows, m1_iou=summary[M1]["pooled_iou_050"], summary=summary, scope="dev tuning (64 × 3); selection is not a result")
+
+
+def select35(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E35 Stage 1 rule on the E22 fresh rows (tuning): margins on every limit, beat E22 M1, best IoU; ties → lower masked KID."""
+    if not _complete(reports, E35_GRID):
+        return dict(outcome="incomplete", selected=None)
+    for r, e in zip(reports, e22_reports):
+        if r["row_ids"] != e["row_ids"]:
+            raise ValueError("E35 tuning rows must match E22 fresh rows")
+    summary, success = _summary(reports, E35_GRID, cfg)
+    m1 = np.array([[v >= 0.5 for v in e["methods"][M1]["per_seed"][0]["per_image_iou"]] for e in e22_reports], dtype=float)
+    mg = cfg["selection_margin"]
+    rows = {}
+    for m in E35_GRID:
+        s = summary[m]
+        vs = paired_bootstrap(success(m), m1, cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+        checks = dict(clip=s["pooled_clip_ratio"] >= cfg["selection_clip_minimum"], kid=s["kid_excess"]["mean"] <= mg * cfg["kid_allowance"],
+                      masked_kid=s["masked_kid_excess"] <= mg * cfg["masked_kid_allowance"], beats_m1=vs["lower95"] > 0)
+        rows[m] = dict(iou=s["pooled_iou_050"], eligible=all(checks.values()), checks=checks, vs_m1=vs, clip=s["pooled_clip_ratio"],
+                       kid=s["kid_excess"]["mean"], masked_kid=s["masked_kid_excess"])
+    eligible = [m for m in E35_GRID if rows[m]["eligible"]]
+    selected = max(eligible, key=lambda m: (rows[m]["iou"], -rows[m]["masked_kid"])) if eligible else None
+    return dict(outcome="selected" if selected else "stop_negative_no_eligible_config", selected=selected, configs=rows,
+                m1_iou=float(m1.mean()), summary=summary, scope="tuning on E22 fresh rows (256 × 3); selection is not a result")
+
+
+def decide35(reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E35 Stage 2 rule: selected − M1 (same run, new rows) lower95 > 0 and the project quality limits."""
+    methods = ("tdm_plain", M1, method)
+    if not _complete(reports, methods):
+        return dict(outcome="incomplete")
+    summary, success = _summary(reports, methods, cfg)
+    vs = paired_bootstrap(success(method), success(M1), cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    q = quality(summary[method], cfg)
+    return dict(outcome="confirmed" if vs["lower95"] > 0 and all(q.values()) else "not_confirmed", vs_m1=vs, quality=q,
+                m1_quality=quality(summary[M1], cfg), selected=method, summary=summary)
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:

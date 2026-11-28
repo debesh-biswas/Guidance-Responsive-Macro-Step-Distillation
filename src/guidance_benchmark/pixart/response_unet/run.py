@@ -37,7 +37,8 @@ BASE27 = Path("results/E27-stronger-masked-target-headroom")
 PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path("experiments/E28-first-push-network"),
               "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation"),
               "e31": Path("experiments/E31-larger-push-network"), "e32": Path("experiments/E32-network-plus-m1"),
-              "e33": Path("experiments/E33-outcome-trained-push"), "e34": Path("experiments/E34-softened-combination")}
+              "e33": Path("experiments/E33-outcome-trained-push"), "e34": Path("experiments/E34-softened-combination"),
+              "e35": Path("experiments/E35-background-protected-combination")}
 
 
 def push_parts(push: str) -> tuple[str, str, int]:
@@ -49,8 +50,10 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "full", int(push.rsplit("-", 1)[1])
     if push.startswith("e29-data-shard-") or push.startswith("e31-data-shard-"):
         return unit, "data", int(push.rsplit("-", 1)[1])
-    if push == "e34-fresh":
+    if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
+    if push == "e35-confirm":
+        return unit, "confirm", -1
     if push == "e33-pilot":
         return unit, "pilot", -1
     if push == "e33-train":
@@ -70,6 +73,8 @@ def push_root(push: str, index: int) -> Path:
         return pushdata.OUT / f"ext-shard-{shard}" if unit == "e31" else pushdata.OUT2 / f"shard-{shard}"
     if mode == "fresh":
         return Path("results") / PUSH_UNITS[unit].name / f"fresh-replicate-{index}"
+    if mode == "confirm":
+        return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}"
     if unit == "e33" and mode in ("pilot", "train"):
         return Path("results") / PUSH_UNITS[unit].name / (f"pilot-replicate-{index}" if mode == "pilot" else f"train-replicate-{index}")
     return Path("results") / PUSH_UNITS[unit].name / f"replicate-{index}"
@@ -269,6 +274,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                     push_rows = study_rows(eligible())[: fresh30.config()["fresh_rows"]]
                     fresh30.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
                     check_confirmation(push_rows)
+                elif mode_p == "confirm":
+                    from guidance_benchmark.pixart.response_unet import fresh as fresh35
+                    from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
+
+                    push_rows = confirm_rows(study_rows(eligible()), fresh35.config()["fresh_rows"], load(PUSH_UNITS["e35"] / "config.json")["confirm_rows"])
+                    fresh35.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
+                    check_confirmation(push_rows)
             if e22:
                 from guidance_benchmark.pixart.response_unet import fresh
                 from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
@@ -370,6 +382,29 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         root, load(PUSH_UNITS["e34"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, e22_teacher, featurize,
                         (selected,), scene=False,
+                    )
+                elif unit_p == "e35" and mode_p == "fresh":
+                    e22_root = BASE22 / f"replicate-{index}"
+                    e22_teacher = Store(e22_root / "teacher", dict(load(e22_root / "resolved.json")["fingerprint"], scope="teacher"))
+                    result = pusheval.execute(
+                        root, load(PUSH_UNITS["e35"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, e22_teacher, featurize,
+                        pusheval.E35_GRID, scene=False,
+                    )
+                elif unit_p == "e35" and mode_p == "confirm":
+                    selected = load(PUSH_UNITS["e35"] / "selection.json")["selected"]
+                    if not selected:
+                        raise ValueError("E35 selected no configuration; Stage 2 does not run")
+                    cfg35 = load(PUSH_UNITS["e35"] / "config.json")
+                    seed35, teacher_methods = rep["development_noise_seed"], tuple(cfg35["teacher_methods"])
+                    teacher35 = Store(root / "teacher", dict(fingerprint, scope="teacher"))
+                    pusheval.collect_units(teacher35, push_rows, [seed35], teacher_methods, backend.control, evaluator.evaluate,
+                                           partial(clip_condition, evaluator), stop)
+                    pusheval.validate_store(root / "teacher", teacher35.fingerprint, push_rows, [seed35], teacher_methods)
+                    result = pusheval.execute(
+                        root, cfg35, index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, seed35, dev_bases, teacher35, featurize,
+                        ("tdm_plain", pusheval.M1, selected),
                     )
                 elif unit_p in ("e28", "e29", "e31", "e32", "e33", "e34"):
                     result = pusheval.execute(
@@ -646,8 +681,8 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         _atomic_json(result, output or pushdata.OUT / "pilot" / "pilot-report.json")
         return result
     reports, missing = [], []
-    prefix = "fresh-replicate" if unit == "e34-fresh" else "replicate"
-    unit_dir = PUSH_UNITS["e34"] if unit == "e34-fresh" else PUSH_UNITS[unit]
+    prefix = {"e34-fresh": "fresh-replicate", "e35": "fresh-replicate", "e35-confirm": "confirm-replicate"}.get(unit, "replicate")
+    unit_dir = PUSH_UNITS[unit.split("-")[0]]
     for i in (0, 1, 2):
         try:
             reports.append(frozen_report(Path("results") / unit_dir.name / f"{prefix}-{i}"))
@@ -668,6 +703,12 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         result = pusheval.select34(reports, cfg)
         if output is None and result.get("outcome") != "incomplete":
             _atomic_json(dict(selected=result["selected"], outcome=result["outcome"]), PUSH_UNITS["e34"] / "selection.json")
+    elif unit == "e35":
+        result = pusheval.select35(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], cfg)
+        if output is None and result.get("outcome") != "incomplete":
+            _atomic_json(dict(selected=result["selected"], outcome=result["outcome"]), PUSH_UNITS["e35"] / "selection.json")
+    elif unit == "e35-confirm":
+        result = pusheval.decide35(reports, load(PUSH_UNITS["e35"] / "selection.json")["selected"], cfg)
     elif unit == "e34-fresh":
         selected = load(PUSH_UNITS["e34"] / "selection.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
@@ -679,8 +720,16 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
     result.update(missing=missing, replicates_reported=len(reports))
-    _atomic_json(result, output or Path("results") / unit_dir.name / ("fresh-report.json" if unit == "e34-fresh" else "report.json"))
+    _atomic_json(result, output or Path("results") / unit_dir.name / {"e34-fresh": "fresh-report.json", "e35": "selection-report.json", "e35-confirm": "confirm-report.json"}.get(unit, "report.json"))
     return result
+
+
+def confirm_rows(study: list[dict[str, Any]], used: int, count: int) -> list[dict[str, Any]]:
+    """E35 Stage 2 rows: the next `count` STUDY1 rows after the `used` E22 fresh rows; asserted disjoint from them."""
+    rows = study[used: used + count]
+    if len(rows) != count or {r["image_id"] for r in rows} & {r["image_id"] for r in study[:used]}:
+        raise ValueError("E35 confirmation rows must be new and disjoint from the E22 fresh rows")
+    return rows
 
 
 def select22() -> dict[str, Any]:
@@ -778,7 +827,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")

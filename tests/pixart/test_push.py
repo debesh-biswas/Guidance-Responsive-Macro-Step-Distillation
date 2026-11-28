@@ -241,8 +241,8 @@ class E34Tests(unittest.TestCase):
     def test_grid_and_names(self) -> None:
         self.assertEqual(len(pusheval.E34_GRID), 16)
         self.assertEqual(len(set(pusheval.E34_GRID)), 16)
-        self.assertEqual(pusheval.parse_combo("combo_full_n1_e030_p075"), dict(structure="full", n=1, eta=0.03, scale=0.75))
-        self.assertEqual(pusheval.parse_combo("combo_late"), dict(structure="late", n=2, eta=0.06, scale=1.0))
+        self.assertEqual(pusheval.parse_combo("combo_full_n1_e030_p075"), dict(structure="full", n=1, eta=0.03, scale=0.75, region="none"))
+        self.assertEqual(pusheval.parse_combo("combo_late"), dict(structure="late", n=2, eta=0.06, scale=1.0, region="none"))
         self.assertIn(pusheval.combo_name("full", 2, 0.06, 1.0), pusheval.E34_GRID)
         self.assertEqual(push_parts("e34-fresh"), ("e34", "fresh", -1))
         self.assertEqual(push_root("e34-fresh", 1), Path("results/E34-softened-combination/fresh-replicate-1"))
@@ -284,6 +284,89 @@ class E34Tests(unittest.TestCase):
             for m in pusheval.E34_GRID:
                 r["methods"][m]["per_seed"][0]["kid_excess"] = 0.02
         self.assertIsNone(pusheval.select34(reps, cfg)["selected"])
+
+
+class E35Tests(unittest.TestCase):
+    def test_grid_names_and_stages(self) -> None:
+        from guidance_benchmark.pixart.response_unet.run import confirm_rows
+
+        self.assertEqual(len(pusheval.E35_GRID), 12)
+        self.assertEqual(len(set(pusheval.E35_GRID)), 12)
+        self.assertIn("combo_late_n2_e030_p100", pusheval.E35_GRID)  # the E34 configuration, re-generated
+        self.assertEqual(pusheval.parse_combo("combo_full_n2_e030_p075_rboth")["region"], "both")
+        with self.assertRaises(ValueError):
+            pusheval.parse_combo("combo_late_n2_e030_p100_rblur")
+        self.assertEqual(push_parts("e35"), ("e35", "fresh", -1))
+        self.assertEqual(push_parts("e35-confirm"), ("e35", "confirm", -1))
+        self.assertEqual(push_root("e35-confirm", 2), Path("results/E35-background-protected-combination/confirm-replicate-2"))
+        study = [dict(image_id=i) for i in range(600)]
+        self.assertEqual([r["image_id"] for r in confirm_rows(study, 256, 256)], list(range(256, 512)))
+        with self.assertRaises(ValueError):
+            confirm_rows(study, 256, 400)  # not enough new rows
+        dup = study[:256] + [dict(image_id=3)] + study[257:]
+        with self.assertRaises(ValueError):
+            confirm_rows(dup, 256, 256)
+
+    def region_backend(self) -> Any:
+        b = E32Tests.backend(E32Tests())
+        M = torch.zeros((1, 1, 2, 2))
+        M[..., 0] = 1.0  # left column is the edit region
+        b.inputs674 = lambda row, z: dict(x674=z.float(), M=M)
+        return b
+
+    def combo(self, method: str) -> Any:
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            return self.region_backend().run_combo(dict(prompt="p", category="c"), 0, method, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+
+    def test_region_mechanics(self) -> None:
+        # fake nudge = +1 per call, 2 calls (674, 449); identity student steps; plain path = zeros
+        x = self.combo("combo_late_n2_e030_p100")
+        self.assertEqual((float(x[..., 0].mean()), float(x[..., 1].mean())), (12.0, 12.0))
+        x = self.combo("combo_late_n2_e030_p100_rmask")
+        self.assertEqual((float(x[..., 0].mean()), float(x[..., 1].mean())), (12.0, 10.0))  # nudges only inside M
+        x = self.combo("combo_late_n2_e030_p100_ranchor")
+        self.assertEqual((float(x[..., 0].mean()), float(x[..., 1].mean())), (12.0, 0.0))  # background = plain path
+        x = self.combo("combo_full_n2_e030_p075_rboth")
+        self.assertEqual(float(x[..., 1].abs().max()), 0.0)
+
+    def cfg(self) -> dict[str, Any]:
+        cfg = json.loads(Path("experiments/E35-background-protected-combination/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        return cfg
+
+    def test_select35_margins(self) -> None:
+        grid = pusheval.E35_GRID
+        rates = {m: 0.62 for m in grid}
+        best, safe = grid[0], grid[5]
+        rates.update({pusheval.M1: 0.6, best: 0.95, safe: 0.85})
+        reps = DecisionTests.reports(DecisionTests(), grid, rates)
+        e22 = DecisionTests.reports(DecisionTests(), (pusheval.M1,), {pusheval.M1: 0.6})
+        for r, e in zip(reps, e22):
+            r["row_ids"] = e["row_ids"] = list(range(64))
+            r["methods"][best]["per_seed"][0]["masked_kid_excess"] = 0.0068  # under the limit 0.0073 but over the 0.9 margin
+        d = pusheval.select35(reps, e22, self.cfg())
+        self.assertFalse(d["configs"][best]["eligible"])
+        self.assertFalse(d["configs"][grid[1]]["checks"]["beats_m1"])
+        self.assertEqual(d["selected"], safe)
+        for r in reps:
+            r["methods"][safe]["per_seed"][0]["clip"] = 0.955  # under the 0.96 selection minimum
+        self.assertEqual(pusheval.select35(reps, e22, self.cfg())["outcome"], "stop_negative_no_eligible_config")
+        reps[0]["row_ids"] = list(range(1, 65))
+        with self.assertRaises(ValueError):
+            pusheval.select35(reps, e22, self.cfg())
+
+    def test_decide35(self) -> None:
+        sel = pusheval.E35_GRID[3]
+        methods = ("tdm_plain", pusheval.M1, sel)
+        reps = DecisionTests.reports(DecisionTests(), methods, {pusheval.M1: 0.6, sel: 0.9, "tdm_plain": 0.2})
+        self.assertEqual(pusheval.decide35(reps, sel, self.cfg())["outcome"], "confirmed")
+        for r in reps:
+            r["methods"][sel]["per_seed"][0]["masked_kid_excess"] = 0.0075
+        self.assertEqual(pusheval.decide35(reps, sel, self.cfg())["outcome"], "not_confirmed")
 
 
 class BackendNameTests(unittest.TestCase):
