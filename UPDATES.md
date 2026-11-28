@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-11-28 — E35 registered, implemented, Stage 1 submitted
+
+- **Branch:** `E35-background-protected-combination`. Spec: `experiments/E35-background-protected-combination/spec.md` (34672f7, before code). User: "try it".
+- **Idea:** the masked-KID loss is in the background (A12 masks out the object). Two protections are added to the E34 combination:
+  - `mask`: the 674/449 nudge changes are multiplied by the edit region M;
+  - `anchor`: the latent outside M is reset to the plain student path before the 674 and 449 steps.
+  - `both` combines them.
+- **Grid:** 3 bases × {none, mask, anchor, both}.
+- **Tuning set:** the 256 E22 fresh rows, because A14 showed 64-row dev masked KID did not predict fresh rows. The selection requires 10% margins on the limits, CLIP ≥ 0.96, and beating E22 M1.
+- **Stage 2:** STUDY1 rows 256–511, new and asserted disjoint, with the teacher stores, M1, `tdm_plain` and the selected configuration generated in the same jobs.
+- **Code:**
+  - `pusheval`: `parse_combo` region suffix, `run_combo` region options, `E35_GRID`, `select35`, `decide35`;
+  - `run.py`: `push --part e35|e35-confirm`, `confirm_rows`, `push-aggregate --unit e35|e35-confirm`.
+- **Verification:** `E35Tests` (names/stages/rows, region mechanics, selection margins, decision); full suite 472 OK, 1 skipped.
+- **Jobs:** 8999647–8999649 (commit ccfca12).
+- **Next:** `push-aggregate --unit e35` from the E35 worktree; commit `selection.json`; submit Stage 2.
+
 ## 2026-11-28 — A14 complete: E34's realism cost vs M1 is real but small; the guided teacher also misses the masked limit
 
 - **Job:** 8998582, scc-503 L40S, 475 s, exit 0. The report is at `experiments/A14-fresh-masked-kid/final-report/report.json`.
