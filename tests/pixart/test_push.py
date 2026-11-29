@@ -403,6 +403,26 @@ class E36Tests(unittest.TestCase):
         self.assertEqual(pusheval.decide36(confirm, ci, cfg)["checks"]["kid"], False)
 
 
+class E37Tests(unittest.TestCase):
+    def test_stage_rows_and_rule(self) -> None:
+        from guidance_benchmark.pixart.response_unet.run import closed_rows
+
+        self.assertEqual(push_parts("e37"), ("e37", "confirm", -1))
+        self.assertEqual(push_root("e37", 2), Path("results/E37-closed-set-confirmation/confirm-replicate-2"))
+        c36 = json.loads(Path("experiments/E36-m1-relative-confirmation/config.json").read_text())
+        c37 = json.loads(Path("experiments/E37-closed-set-confirmation/config.json").read_text())
+        for k in ("method", "clip_ratio_minimum", "kid_allowance", "masked_kid_noninferiority_margin", "bootstrap_resamples", "bootstrap_seed"):
+            self.assertEqual(c36[k], c37[k], k)  # the E36 rule, unchanged
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "c.jsonl"
+            p.write_text("\n".join(json.dumps(dict(image_id=i)) for i in (5, 6, 7)))
+            self.assertEqual([r["image_id"] for r in closed_rows(p, [dict(image_id=1)], 3)], [5, 6, 7])
+            with self.assertRaises(ValueError):
+                closed_rows(p, [dict(image_id=6)], 3)  # overlaps a STUDY1 row
+            with self.assertRaises(ValueError):
+                closed_rows(p, [], 4)  # wrong count
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

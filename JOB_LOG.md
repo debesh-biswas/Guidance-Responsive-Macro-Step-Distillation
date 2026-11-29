@@ -770,3 +770,12 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9010349|E36 generation, replicate 1; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1662 s; replicate_completed|
 |9010350|E36 generation, replicate 2; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1550 s; replicate_completed|
 |9010844|E36 kid_ci intervals (KID_UNIT=e36); same checkout|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-28|scc-505 L40S / 350 s; exit 0; results/E36-m1-relative-confirmation/kid-ci/report.json|
+
+## E37 closed-set confirmation (branch E37-closed-set-confirmation)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9011063|E37 generation, replicate 0 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on the 256 closed confirmation rows); commit be2df78, checkout .worktrees/E37-execution-be2df78|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-28|L40S / 1807 s; replicate_completed|
+|9011064|E37 generation, replicate 1; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 2019 s; replicate_completed|
+|9011065|E37 generation, replicate 2; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1723 s; replicate_completed|
+|9015290|E37 kid_ci intervals (KID_UNIT=e37); same checkout|2026-11-29|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-29|scc-508 L40S / 456 s; exit 0; results/E37-closed-set-confirmation/kid-ci/report.json|
