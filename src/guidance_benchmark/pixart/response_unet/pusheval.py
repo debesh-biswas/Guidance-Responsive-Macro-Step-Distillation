@@ -372,6 +372,22 @@ def decide35(reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) ->
                 m1_quality=quality(summary[M1], cfg), selected=method, summary=summary)
 
 
+def decide36(confirm: dict[str, Any], ci: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E36 rule (fixed in the A15 spec): placement and CLIP/KID as E35, plus masked-KID non-inferiority to M1 by kid_ci."""
+    method = cfg["method"]
+    if confirm.get("selected") != method or "vs_m1" not in confirm:
+        return dict(outcome="incomplete")
+    if not ci.get("pipeline_valid"):
+        return dict(outcome="invalid", reason="kid_ci pipeline checks failed", ci_checks={k: ci.get(k) for k in ("pipeline_max_cosine_gap", "masked_kid_reproduction_gap")})
+    s = confirm["summary"][method]
+    masked_vs = ci["masked_kid"][method]["vs_m1"]
+    checks = dict(placement=confirm["vs_m1"]["lower95"] > 0, clip=s["pooled_clip_ratio"] >= cfg["clip_ratio_minimum"],
+                  kid=s["kid_excess"]["mean"] <= cfg["kid_allowance"], background=masked_vs["upper95"] <= cfg["masked_kid_noninferiority_margin"])
+    return dict(outcome="confirmed" if all(checks.values()) else "not_confirmed", checks=checks, method=method,
+                placement_vs_m1=confirm["vs_m1"], masked_kid_vs_m1=masked_vs, kid_vs_m1=ci["kid"][method]["vs_m1"],
+                pooled_iou_050={m: confirm["summary"][m]["pooled_iou_050"] for m in confirm["summary"]})
+
+
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
     if not _complete(reports, (method,)):
         return dict(outcome="incomplete")

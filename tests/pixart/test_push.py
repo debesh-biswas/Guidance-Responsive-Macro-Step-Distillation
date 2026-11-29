@@ -369,6 +369,40 @@ class E35Tests(unittest.TestCase):
         self.assertEqual(pusheval.decide35(reps, sel, self.cfg())["outcome"], "not_confirmed")
 
 
+class E36Tests(unittest.TestCase):
+    def cfg(self) -> dict[str, Any]:
+        return json.loads(Path("experiments/E36-m1-relative-confirmation/config.json").read_text())
+
+    def test_stage_and_rows(self) -> None:
+        from guidance_benchmark.pixart.response_unet.run import confirm_rows
+
+        self.assertEqual(push_parts("e36"), ("e36", "confirm", -1))
+        self.assertEqual(push_root("e36", 0), Path("results/E36-m1-relative-confirmation/confirm-replicate-0"))
+        cfg = self.cfg()
+        study = [dict(image_id=i) for i in range(813)]
+        self.assertEqual([r["image_id"] for r in confirm_rows(study, cfg["rows_start"], cfg["confirm_rows"])], list(range(512, 768)))
+        self.assertEqual(cfg["method"], "combo_full_n2_e030_p075")
+
+    def inputs(self, placement_lo: float, upper: float, valid: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
+        m = self.cfg()["method"]
+        summary = {k: dict(pooled_iou_050=0.7, pooled_clip_ratio=0.97, kid_excess=dict(mean=0.004)) for k in ("tdm_plain", pusheval.M1, m)}
+        confirm = dict(selected=m, vs_m1=dict(difference=0.1, lower95=placement_lo, upper95=0.2), summary=summary)
+        ci = dict(pipeline_valid=valid, masked_kid={m: dict(vs_m1=dict(difference=0.0, lower95=-0.002, upper95=upper))},
+                  kid={m: dict(vs_m1=dict(difference=0.0, lower95=-0.001, upper95=0.001))})
+        return confirm, ci
+
+    def test_decide36(self) -> None:
+        cfg = self.cfg()
+        self.assertEqual(pusheval.decide36(*self.inputs(0.05, 0.0019), cfg)["outcome"], "confirmed")
+        d = pusheval.decide36(*self.inputs(0.05, 0.0021), cfg)
+        self.assertEqual((d["outcome"], d["checks"]["background"]), ("not_confirmed", False))
+        self.assertEqual(pusheval.decide36(*self.inputs(-0.01, 0.001), cfg)["outcome"], "not_confirmed")
+        self.assertEqual(pusheval.decide36(*self.inputs(0.05, 0.001, valid=False), cfg)["outcome"], "invalid")
+        confirm, ci = self.inputs(0.05, 0.001)
+        confirm["summary"][cfg["method"]]["kid_excess"]["mean"] = 0.0069
+        self.assertEqual(pusheval.decide36(confirm, ci, cfg)["checks"]["kid"], False)
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

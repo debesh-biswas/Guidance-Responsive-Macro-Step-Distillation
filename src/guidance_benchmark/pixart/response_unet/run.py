@@ -38,7 +38,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e29": Path("experiments/E29-second-push-network"), "e30": Path("experiments/E30-learned-push-fresh-confirmation"),
               "e31": Path("experiments/E31-larger-push-network"), "e32": Path("experiments/E32-network-plus-m1"),
               "e33": Path("experiments/E33-outcome-trained-push"), "e34": Path("experiments/E34-softened-combination"),
-              "e35": Path("experiments/E35-background-protected-combination")}
+              "e35": Path("experiments/E35-background-protected-combination"),
+              "e36": Path("experiments/E36-m1-relative-confirmation")}
 
 
 def push_parts(push: str) -> tuple[str, str, int]:
@@ -52,7 +53,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
-    if push == "e35-confirm":
+    if push in ("e35-confirm", "e36"):
         return unit, "confirm", -1
     if push == "e33-pilot":
         return unit, "pilot", -1
@@ -278,7 +279,8 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                     from guidance_benchmark.pixart.response_unet import fresh as fresh35
                     from guidance_benchmark.studies.box_conditioned.data import check_confirmation, eligible, study_rows
 
-                    push_rows = confirm_rows(study_rows(eligible()), fresh35.config()["fresh_rows"], load(PUSH_UNITS["e35"] / "config.json")["confirm_rows"])
+                    cfg_c = load(PUSH_UNITS[unit_p] / "config.json")
+                    push_rows = confirm_rows(study_rows(eligible()), cfg_c.get("rows_start", fresh35.config()["fresh_rows"]), cfg_c["confirm_rows"])
                     fresh35.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
                     check_confirmation(push_rows)
             if e22:
@@ -391,11 +393,11 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, e22_teacher, featurize,
                         pusheval.E35_GRID, scene=False,
                     )
-                elif unit_p == "e35" and mode_p == "confirm":
-                    selected = load(PUSH_UNITS["e35"] / "selection.json")["selected"]
+                elif unit_p in ("e35", "e36") and mode_p == "confirm":
+                    cfg35 = load(PUSH_UNITS[unit_p] / "config.json")
+                    selected = load(PUSH_UNITS["e35"] / "selection.json")["selected"] if unit_p == "e35" else cfg35["method"]
                     if not selected:
                         raise ValueError("E35 selected no configuration; Stage 2 does not run")
-                    cfg35 = load(PUSH_UNITS["e35"] / "config.json")
                     seed35, teacher_methods = rep["development_noise_seed"], tuple(cfg35["teacher_methods"])
                     teacher35 = Store(root / "teacher", dict(fingerprint, scope="teacher"))
                     pusheval.collect_units(teacher35, push_rows, [seed35], teacher_methods, backend.control, evaluator.evaluate,
@@ -681,7 +683,13 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         _atomic_json(result, output or pushdata.OUT / "pilot" / "pilot-report.json")
         return result
     reports, missing = [], []
-    prefix = {"e34-fresh": "fresh-replicate", "e35": "fresh-replicate", "e35-confirm": "confirm-replicate"}.get(unit, "replicate")
+    if unit == "e36-final":
+        confirm = load(Path("results") / PUSH_UNITS["e36"].name / "confirm-report.json")
+        ci = load(Path("results") / PUSH_UNITS["e36"].name / "kid-ci" / "report.json")
+        result = pusheval.decide36(confirm, ci, load(PUSH_UNITS["e36"] / "config.json"))
+        _atomic_json(result, output or Path("results") / PUSH_UNITS["e36"].name / "decision.json")
+        return result
+    prefix = {"e34-fresh": "fresh-replicate", "e35": "fresh-replicate", "e35-confirm": "confirm-replicate", "e36": "confirm-replicate"}.get(unit, "replicate")
     unit_dir = PUSH_UNITS[unit.split("-")[0]]
     for i in (0, 1, 2):
         try:
@@ -709,6 +717,9 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
             _atomic_json(dict(selected=result["selected"], outcome=result["outcome"]), PUSH_UNITS["e35"] / "selection.json")
     elif unit == "e35-confirm":
         result = pusheval.decide35(reports, load(PUSH_UNITS["e35"] / "selection.json")["selected"], cfg)
+    elif unit == "e36":
+        result = pusheval.decide35(reports, cfg["method"], cfg)
+        result["outcome"] = "awaiting_masked_kid_intervals"  # the E36 decision needs kid_ci; see push-aggregate --unit e36-final
     elif unit == "e34-fresh":
         selected = load(PUSH_UNITS["e34"] / "selection.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
@@ -720,7 +731,7 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         selected = load(Path("results") / PUSH_UNITS["e29"].name / "report.json")["selected"]
         result = pusheval.decide30(reports, [frozen_report(BASE22 / f"replicate-{i}") for i in (0, 1, 2)], selected, cfg)
     result.update(missing=missing, replicates_reported=len(reports))
-    _atomic_json(result, output or Path("results") / unit_dir.name / {"e34-fresh": "fresh-report.json", "e35": "selection-report.json", "e35-confirm": "confirm-report.json"}.get(unit, "report.json"))
+    _atomic_json(result, output or Path("results") / unit_dir.name / {"e34-fresh": "fresh-report.json", "e35": "selection-report.json", "e35-confirm": "confirm-report.json", "e36": "confirm-report.json"}.get(unit, "report.json"))
     return result
 
 
@@ -827,7 +838,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm", "e36", "e36-final"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")
