@@ -755,3 +755,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |8999885|E35 Stage 2 confirmation, replicate 0 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on STUDY1 rows 256–511); commit 372876b, checkout .worktrees/E35-execution-372876b|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-28|L40S / 1499 s; replicate_completed|
 |8999886|E35 Stage 2 confirmation, replicate 1 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on STUDY1 rows 256–511); commit 372876b, checkout .worktrees/E35-execution-372876b|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-28|L40S / 1537 s; replicate_completed|
 |8999887|E35 Stage 2 confirmation, replicate 2 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on STUDY1 rows 256–511); commit 372876b, checkout .worktrees/E35-execution-372876b|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-28|L40S / 1481 s; replicate_completed|
+
+## A15 confirm-row KID intervals (branch A15-confirm-masked-kid)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9010304|A15 KID/masked KID intervals on E35 confirmation rows (256 × 3); commit 919d110, checkout .worktrees/A15-execution-919d110|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-28|scc-513 L40S / 485 s; exit 0; results/A15-confirm-masked-kid/report.json|

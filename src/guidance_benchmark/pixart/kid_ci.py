@@ -28,6 +28,9 @@ E34 = Path("results/E34-softened-combination")
 E34_SELECTED = "combo_late_n2_e030_p100"
 E34_MASKED_KID = 0.009022051196053779
 STUDENT14 = ("tdm_plain", M1, E34_SELECTED)
+E35_SELECTED = "combo_full_n2_e030_p075"
+CONFIRM = {"a15": Path("results/E35-background-protected-combination"), "e36": Path("results/E36-m1-relative-confirmation")}
+CONFIRM_OUT = {"a15": Path("results/A15-confirm-masked-kid"), "e36": Path("results/E36-m1-relative-confirmation/kid-ci")}
 
 
 def layout(unit: str, rep: int, seed: int) -> tuple[list[dict[str, Any]], dict[str, Path], tuple[str, ...]]:
@@ -37,15 +40,20 @@ def layout(unit: str, rep: int, seed: int) -> tuple[list[dict[str, Any]], dict[s
         roots = {m: E27 / f"replicate-{rep}/student/units/{seed}" for m in STUDENT}
         roots.update({m: E14 / f"replicate-{rep}/teacher/units/{seed}" for m in (*TEACHER, *REFS)})
         return rows, roots, STUDENT
+    if unit in CONFIRM:
+        base = CONFIRM[unit] / f"confirm-replicate-{rep}"
+        roots = {m: base / f"student/units/{seed}" for m in ("tdm_plain", M1, E35_SELECTED)}
+        roots.update({m: base / f"teacher/units/{seed}" for m in (*TEACHER, *REFS)})
+        return fresh_rows(roots, E35_SELECTED), roots, ("tdm_plain", M1, E35_SELECTED)
     roots = {m: E22 / f"replicate-{rep}/student/units/{seed}" for m in ("tdm_plain", M1)}
     roots[E34_SELECTED] = E34 / f"fresh-replicate-{rep}/student/units/{seed}"
     roots.update({m: E22 / f"replicate-{rep}/teacher/units/{seed}" for m in (*TEACHER, *REFS)})
     return fresh_rows(roots), roots, STUDENT14
 
 
-def fresh_rows(roots: dict[str, Path]) -> list[dict[str, Any]]:
+def fresh_rows(roots: dict[str, Path], anchor: str = E34_SELECTED) -> list[dict[str, Any]]:
     """Rows from each unit's stored generated.json; ids and boxes must agree across every store."""
-    ids = sorted(int(p.name) for p in roots[E34_SELECTED].iterdir() if p.is_dir())
+    ids = sorted(int(p.name) for p in roots[anchor].iterdir() if p.is_dir())
     rows = []
     for i in ids:
         boxes = {m: json.loads((root / str(i) / f"{m}.generated.json").read_text())["row"]["box_xyxy_512"] for m, root in roots.items()}
@@ -117,7 +125,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--resamples", type=int, default=10000)
-    ap.add_argument("--unit", choices=("a13", "a14"), default="a13")
+    ap.add_argument("--unit", choices=("a13", "a14", "a15", "e36"), default="a13")
     args = ap.parse_args()
     import torch
     from PIL import Image
@@ -138,7 +146,7 @@ def main() -> None:
             net(transforms(Image.fromarray(image)).unsqueeze(0).cuda())
         return grabbed["f"].flatten().cpu().numpy().astype(np.float32)
 
-    student = STUDENT if args.unit == "a13" else STUDENT14
+    student = STUDENT if args.unit == "a13" else STUDENT14 if args.unit == "a14" else ("tdm_plain", M1, E35_SELECTED)
     names = (*student, *TEACHER, *REFS)
     plain: dict[str, list[np.ndarray]] = {m: [] for m in names}
     masked: dict[str, list[np.ndarray]] = {m: [] for m in names}
@@ -170,7 +178,11 @@ def main() -> None:
     if args.unit == "a14":
         gap = abs(out["masked_kid"][E34_SELECTED]["point"] - E34_MASKED_KID)
         out.update(e34_masked_kid_reproduction_gap=gap, pipeline_valid=out["pipeline_valid"] and gap <= 1e-6)
-    dest = OUT if args.unit == "a13" else OUT14
+    if args.unit in CONFIRM:
+        stored = json.loads((CONFIRM[args.unit] / "confirm-report.json").read_text())["summary"][E35_SELECTED]["masked_kid_excess"]
+        gap = abs(out["masked_kid"][E35_SELECTED]["point"] - stored)
+        out.update(stored_masked_kid=stored, masked_kid_reproduction_gap=gap, pipeline_valid=out["pipeline_valid"] and gap <= 1e-6)
+    dest = OUT if args.unit == "a13" else OUT14 if args.unit == "a14" else CONFIRM_OUT[args.unit]
     dest.mkdir(parents=True, exist_ok=True)
     _atomic_json(out, dest / "report.json")
 

@@ -1,5 +1,23 @@
 # Project Updates
 
+## 2026-11-28 — A15 complete: on the E35 confirmation rows the selected method is tied with M1 on background realism
+
+- **Job:** 9010304, scc-513 L40S, 485 s, exit 0. The report is at `experiments/A15-confirm-masked-kid/final-report/report.json`.
+- **Pipeline:** valid. The cosine gap is 1.2e-7, and the E35 masked KID is reproduced (gap 1.5e-16).
+- **Results (point [95%]; vs M1 [95%]):**
+
+  | Row | KID excess | vs M1 | Masked KID | vs M1 |
+  |---|---|---|---|---|
+  | tdm_plain | 0.00241 [0.00199, 0.00306] | −0.00095 [−0.00213, −0.00060] | 0.00511 [0.00437, 0.00615] | −0.00300 [−0.00563, −0.00130] |
+  | M1 | 0.00337 [0.00312, 0.00462] | — | 0.00811 [0.00648, 0.01094] | — |
+  | combo_full_n2_e030_p075 | 0.00377 [0.00353, 0.00508] | +0.00041 [−0.00016, +0.00104] | 0.00751 [0.00607, 0.01020] | **−0.00060 [−0.00219, +0.00101]** |
+  | guided teacher | 0.00227 [0.00204, 0.00340] | −0.00109 [−0.00194, −0.00037] | **0.00926 [0.00752, 0.01219]** (entirely above 0.0073) | +0.00114 [−0.00092, +0.00317] |
+
+- **Reading:** the selected method's background realism is statistically tied with M1's, with a point estimate slightly better. Its whole-image KID is also tied with M1's.
+- **Context:** the guided teacher's masked KID lies entirely above the 0.0073 limit on these rows. The absolute masked limit is not met by the guidance target itself.
+- **Report only:** the E35 decision stands.
+- **E36 rule:** fixed in the A15 spec (fae385d) before this job ran.
+
 ## 2026-11-28 — E35 Stage 2 complete: NOT CONFIRMED (masked KID 0.00751 vs limit 0.0073; M1 itself 0.00811)
 
 - **Jobs:** 8999885, 8999886 and 8999887, `replicate_completed` (1499/1537/1481 s), commit 372876b. The report is at `experiments/E35-background-protected-combination/final-report/confirm-report.json`.

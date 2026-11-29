@@ -61,6 +61,27 @@ class FreshRowsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 kid_ci.fresh_rows(roots)
 
+    def test_confirm_layout(self) -> None:
+        """A15/E36: student and teacher roots come from the unit's confirm-replicate stores."""
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            orig = dict(kid_ci.CONFIRM)
+            kid_ci.CONFIRM["a15"] = Path(d)
+            try:
+                for scope, names in (("student", ("tdm_plain", kid_ci.M1, kid_ci.E35_SELECTED)), ("teacher", ("original_guided", "reference", "original"))):
+                    for m in names:
+                        u = Path(d) / f"confirm-replicate-1/{scope}/units/9209/5"
+                        u.mkdir(parents=True, exist_ok=True)
+                        (u / f"{m}.generated.json").write_text(json.dumps(dict(row=dict(box_xyxy_512=[0, 0, 9, 9]))))
+                rows, roots, student = kid_ci.layout("a15", 1, 9209)
+                self.assertEqual(rows, [dict(image_id=5, box_xyxy_512=[0, 0, 9, 9])])
+                self.assertEqual(student[-1], kid_ci.E35_SELECTED)
+                self.assertEqual(roots["reference"], Path(d) / "confirm-replicate-1/teacher/units/9209")
+            finally:
+                kid_ci.CONFIRM.update(orig)
+
 
 if __name__ == "__main__":
     unittest.main()
