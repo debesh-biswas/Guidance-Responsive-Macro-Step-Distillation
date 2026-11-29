@@ -15,7 +15,7 @@
 
 - **Selected (registered rule; via clearly-cleaner):** `combo_full_n2_e030_p075_rmask`. It has the highest IoU among the candidates with Δmask ≤ −0.0005, and it is cleaner than M1 on every set.
 - **Status:** tuning numbers, not a result.
-- **Next:** Stage 2.
+- **Next:** Stage 2, jobs 9019499–9019511 (12 jobs; commit c872313).
 
 ## 2026-11-29 — E38 registered, implemented, Stage 1 submitted
 
