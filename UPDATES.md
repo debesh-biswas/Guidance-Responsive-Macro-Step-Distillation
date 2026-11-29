@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-11-28 — E37 registered, implemented, submitted (closed confirmation set)
+
+- **Branch:** `E37-closed-set-confirmation`; spec at 8145754. User: "do full confirmation then", choosing the closed confirmation set over unused train2017 prompts.
+- **Method and rule:** the frozen `combo_full_n2_e030_p075` with the E36 rule, unchanged (asserted in tests).
+- **Rows:** all 256 rows of `data/coco2017-prompts/confirmation.jsonl`. The file hash is registered and checked; the rows are asserted disjoint from all 813 STUDY1 rows and from PixArt train/dev. They were previously opened only by E10, the teacher-only headroom study.
+- **Code:** `run.py` `closed_rows`, `push --part e37`, `push-aggregate --unit e37|e37-final`; `kid_ci --unit e37`.
+- **Verification:** `E37Tests`; full suite 476 OK, 1 skipped (675 s on a loaded node).
+- **Jobs:** 9011063–9011065 (commit be2df78).
+- **Next:**
+  1. `push-aggregate --unit e37`;
+  2. `kid_ci` with `KID_UNIT=e37`;
+  3. `push-aggregate --unit e37-final`.
+
 ## 2026-11-28 — E36 complete: CONFIRMED (frozen E35 method beats M1 on new rows with M1-level realism)
 
 - **Jobs:** 9010348, 9010349 and 9010350 (generation; 1600/1662/1550 s) and 9010844 (`kid_ci`, 350 s), all completed, commit 955e0d1.
