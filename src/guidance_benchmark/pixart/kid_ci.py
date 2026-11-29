@@ -29,8 +29,10 @@ E34_SELECTED = "combo_late_n2_e030_p100"
 E34_MASKED_KID = 0.009022051196053779
 STUDENT14 = ("tdm_plain", M1, E34_SELECTED)
 E35_SELECTED = "combo_full_n2_e030_p075"
-CONFIRM = {"a15": Path("results/E35-background-protected-combination"), "e36": Path("results/E36-m1-relative-confirmation")}
-CONFIRM_OUT = {"a15": Path("results/A15-confirm-masked-kid"), "e36": Path("results/E36-m1-relative-confirmation/kid-ci")}
+CONFIRM = {"a15": Path("results/E35-background-protected-combination"), "e36": Path("results/E36-m1-relative-confirmation"),
+           "e37": Path("results/E37-closed-set-confirmation")}
+CONFIRM_OUT = {"a15": Path("results/A15-confirm-masked-kid"), "e36": Path("results/E36-m1-relative-confirmation/kid-ci"),
+               "e37": Path("results/E37-closed-set-confirmation/kid-ci")}
 
 
 def layout(unit: str, rep: int, seed: int) -> tuple[list[dict[str, Any]], dict[str, Path], tuple[str, ...]]:
@@ -125,7 +127,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--resamples", type=int, default=10000)
-    ap.add_argument("--unit", choices=("a13", "a14", "a15", "e36"), default="a13")
+    ap.add_argument("--unit", choices=("a13", "a14", "a15", "e36", "e37"), default="a13")
     args = ap.parse_args()
     import torch
     from PIL import Image
