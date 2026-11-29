@@ -1,5 +1,30 @@
 # Project Updates
 
+## 2026-11-29 — E37 complete: NOT CONFIRMED on the closed confirmation set (background margin missed by 0.00025)
+
+- **Jobs:** 9011063, 9011064 and 9011065 (generation; 1807/2019/1723 s) and 9015290 (`kid_ci`, 456 s), all completed, commit be2df78.
+- **Reports:** `experiments/E37-closed-set-confirmation/final-report/{confirm-report,kid-ci-report,decision}.json`.
+- **Rows:** the 256 closed confirmation rows × 3 replicates. The reserved set is now used.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess | Masked KID | s/img |
+  |---|---|---|---|---|---|
+  | tdm_plain | 17.3 | 1.002 | 0.00262 | 0.00548 | 0.14 |
+  | M1 | 62.8 | 0.974 | 0.00359 | 0.00566 | 0.53 |
+  | combo_full_n2_e030_p075 | **76.3** | 0.972 | 0.00402 | 0.00636 | 0.72 |
+  | guided teacher | — | — | 0.00179 | 0.00709 | — |
+
+- **Registered rule (E36 rule, unchanged):**
+  1. **placement** − M1 = **+13.5 [+9.6, +17.6]** ✓;
+  2. **CLIP** 0.972 ✓;
+  3. **KID** 0.00402 ✓;
+  4. **masked KID** − M1 = +0.00070 [−0.00067, **+0.00225**], with upper95 > 0.002 ✗.
+- **Pipeline:** valid. The cosine gap is 1.2e-7, and masked KID is reproduced (gap 3e-16).
+- **Outcome: `not_confirmed`.** The background non-inferiority margin was missed by 0.00025 at the upper bound. The point difference (+0.0007) is not significant: the interval includes 0. Whole-image KID vs M1 is +0.00044 [−0.00016, +0.00119]. All three methods pass the original absolute masked-KID limit on these rows (0.0073).
+- **Across the confirmations of this method:**
+  - **Placement** was clearly better than M1 every time: +15.8 (tuning rows), +13.5 (E35 rows), +13.2 (E36), +13.5 (E37).
+  - **Masked KID vs M1** was −0.0006 (E35 rows), +0.00004 (E36) and +0.0007 (E37). None of these differences is significant, but E37's upper bound exceeds the registered 0.002 margin.
+- **Next:** the user decides. No unseen val2017 rows of this size remain: 45 STUDY1 rows are left, and the closed set is used.
+
 ## 2026-11-28 — E37 registered, implemented, submitted (closed confirmation set)
 
 - **Branch:** `E37-closed-set-confirmation`; spec at 8145754. User: "do full confirmation then", choosing the closed confirmation set over unused train2017 prompts.
