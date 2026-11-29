@@ -784,12 +784,12 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|9018975|E38 Stage 1 tuning, set B replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018976|E38 Stage 1 tuning, set B replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018977|E38 Stage 1 tuning, set B replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018978|E38 Stage 1 tuning, set C replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018979|E38 Stage 1 tuning, set C replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018980|E38 Stage 1 tuning, set C replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018981|E38 Stage 1 tuning, set D replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018982|E38 Stage 1 tuning, set D replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9018983|E38 Stage 1 tuning, set D replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018975|E38 Stage 1 tuning, set B replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 1012 s; replicate_completed|
+|9018976|E38 Stage 1 tuning, set B replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 978 s; replicate_completed|
+|9018977|E38 Stage 1 tuning, set B replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 929 s; replicate_completed|
+|9018978|E38 Stage 1 tuning, set C replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 1012 s; replicate_completed|
+|9018979|E38 Stage 1 tuning, set C replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 930 s; replicate_completed|
+|9018980|E38 Stage 1 tuning, set C replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 1012 s; replicate_completed|
+|9018981|E38 Stage 1 tuning, set D replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 941 s; replicate_completed|
+|9018982|E38 Stage 1 tuning, set D replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 976 s; replicate_completed|
+|9018983|E38 Stage 1 tuning, set D replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 947 s; replicate_completed|

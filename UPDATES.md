@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-11-29 — E38 Stage 1 complete: selected combo_full_n2_e030_p075_rmask (cleaner than M1 on all 4 sets)
+
+- **Jobs:** 9018975–9018983, all `replicate_completed` (929–1012 s). The report is at `experiments/E38-clean-background-large-confirmation/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
+- **Pooled over 1,024 used rows × 3** (M1 IoU 63.0; Δmask is the mean over sets A–D):
+
+  | Candidate | IoU | vs M1 [lower95] | CLIP | KID | Δmask | Per-set Δmask |
+  |---|---|---|---|---|---|---|
+  | full_p075 | 77.0 | +14.0 [+12.1] | 0.970 | 0.00369 | +0.00003 | 0 / −0.0006 / +0.00004 / +0.0007 |
+  | **full_p075_rmask** | **76.5** | +13.5 [+11.6] | 0.976 | 0.00380 | **−0.00084** | −0.0005 / −0.0018 / −0.0008 / −0.0002 |
+  | full_p075_rboth | 74.8 | +11.8 | 0.982 | 0.00386 | −0.00048 | |
+  | late_p075 | 74.7 | +11.7 | 0.977 | 0.00336 | −0.00161 | |
+  | late_p075_rmask | 72.6 | +9.6 | 0.982 | 0.00360 | −0.00170 | |
+
+- **Selected (registered rule; via clearly-cleaner):** `combo_full_n2_e030_p075_rmask`. It has the highest IoU among the candidates with Δmask ≤ −0.0005, and it is cleaner than M1 on every set.
+- **Status:** tuning numbers, not a result.
+- **Next:** Stage 2.
+
 ## 2026-11-29 — E38 registered, implemented, Stage 1 submitted
 
 - **Branch:** `E38-clean-background-large-confirmation`; spec at cd0eccd. User: "ok do 3".
