@@ -16,7 +16,7 @@ On STUDY1 rows 256–511, E35's `combo_full_n2_e030_p075` scored masked KID 0.00
 
 The A13/A14 method (`pixart/kid_ci`), unchanged, with the same pipeline checks:
 - the stored-feature cosine gap is ≤ 0.001;
-- masked KID reproduces the E35 Stage 2 value, 0.007514 (±1e-6; the exact stored value is checked).
+- masked KID reproduces the E35 Stage 2 value, 0.0075099, read from `confirm-report.json` (within 1e-6).
 
 **Reported:** points, 95% intervals, the position relative to the limits, and the paired difference vs M1. This is a report only: the E35 `not_confirmed` decision stands.
 
