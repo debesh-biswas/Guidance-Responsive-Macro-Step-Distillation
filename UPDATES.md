@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-28 — E36 registered, implemented, submitted (M1-relative confirmation on STUDY1 rows 512–767)
+
+- **Branch:** `E36-m1-relative-confirmation`. Spec at f6d6269; the rule was fixed in the A15 spec (fae385d) before A15 ran. The frozen method is `combo_full_n2_e030_p075`. User: "do".
+- **Rule:** placement lower95 > 0 vs M1; CLIP ≥ 0.95; KID ≤ 0.006848; masked KID (method − M1) upper95 ≤ 0.002 by `kid_ci`.
+- **Code:**
+  - `run.py`: `push --part e36` (confirm mode; `rows_start` 512), `push-aggregate --unit e36` (writes `confirm-report.json`) and `--unit e36-final` (writes `decision.json`);
+  - `pusheval.decide36`;
+  - `kid_ci --unit e36` (results under `results/E36-.../kid-ci/`); job script `scripts/active/run_kid_ci_scc.sh` with `KID_UNIT=e36`.
+- **Verification:** `E36Tests`; full suite 475 OK, 1 skipped.
+- **Jobs:** 9010348–9010350 (commit 955e0d1).
+- **Next, in order:**
+  1. `push-aggregate --unit e36`;
+  2. submit `kid_ci` with `KID_UNIT=e36` from the same worktree;
+  3. `push-aggregate --unit e36-final`.
+
 ## 2026-11-28 — A15 complete: on the E35 confirmation rows the selected method is tied with M1 on background realism
 
 - **Job:** 9010304, scc-513 L40S, 485 s, exit 0. The report is at `experiments/A15-confirm-masked-kid/final-report/report.json`.
