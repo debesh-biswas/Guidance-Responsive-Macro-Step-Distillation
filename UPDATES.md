@@ -1,5 +1,31 @@
 # Project Updates
 
+## 2026-11-28 — E36 complete: CONFIRMED (frozen E35 method beats M1 on new rows with M1-level realism)
+
+- **Jobs:** 9010348, 9010349 and 9010350 (generation; 1600/1662/1550 s) and 9010844 (`kid_ci`, 350 s), all completed, commit 955e0d1.
+- **Reports:** `experiments/E36-m1-relative-confirmation/final-report/{confirm-report,kid-ci-report,decision}.json`.
+- **Rows:** STUDY1 rows 512–767 × 3 replicates, never used by any PixArt unit. The teacher stores, `tdm_plain`, M1 and the method were generated in the same jobs.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess | Masked KID | s/img |
+  |---|---|---|---|---|---|
+  | tdm_plain | 14.6 | 1.004 | 0.00282 | 0.00560 | 0.13 |
+  | M1 | 61.3 | 0.978 | 0.00346 | 0.00644 | 0.47 |
+  | combo_full_n2_e030_p075 | **74.5** | 0.970 | 0.00338 | 0.00648 | 0.62 |
+  | guided teacher | — | — | 0.00190 | 0.00721 | — |
+
+- **Registered rule (fixed in the A15 spec, fae385d) — all four pass:**
+  1. **placement** − M1 = **+13.2 [+9.2, +17.1]**;
+  2. **CLIP** 0.970 ≥ 0.95;
+  3. **KID** 0.00338 ≤ 0.006848;
+  4. **masked KID** − M1 = +0.00004 [−0.00133, **+0.00147**], with upper95 ≤ 0.002.
+- **Pipeline:** valid. The cosine gap is 1.2e-7, and masked KID is reproduced (gap 1.5e-16).
+- **Outcome: `confirmed`.**
+  - The method needs no teacher at generation: the frozen 4-step TDM student, the E31 push network, and student self-nudges. It uses 0.62 s per image, against 0.47 s for M1.
+  - It places objects in the box +13 points more often than M1, with background and whole-image realism statistically equal to M1's.
+  - It also passes the original absolute limits on these rows.
+- **Full record of the attempts:** E34 failed on masked KID; E35 was not confirmed under the absolute limit (M1 also failed it); A14 and A15 are the interval analyses. E36 is the first confirmed result, under an M1-relative rule registered before its data existed.
+- **Next:** the user decides.
+
 ## 2026-11-28 — E36 registered, implemented, submitted (M1-relative confirmation on STUDY1 rows 512–767)
 
 - **Branch:** `E36-m1-relative-confirmation`. Spec at f6d6269; the rule was fixed in the A15 spec (fae385d) before A15 ran. The frozen method is `combo_full_n2_e030_p075`. User: "do".

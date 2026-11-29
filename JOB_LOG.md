@@ -766,6 +766,7 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|9010348|E36 generation, replicate 0 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on STUDY1 rows 512–767); commit 955e0d1, checkout .worktrees/E36-execution-955e0d1|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9010349|E36 generation, replicate 1; same commit/checkout|2026-11-28|same|pending|pending|
-|9010350|E36 generation, replicate 2; same commit/checkout|2026-11-28|same|pending|pending|
+|9010348|E36 generation, replicate 0 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075 on STUDY1 rows 512–767); commit 955e0d1, checkout .worktrees/E36-execution-955e0d1|2026-11-28|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-28|L40S / 1600 s; replicate_completed|
+|9010349|E36 generation, replicate 1; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1662 s; replicate_completed|
+|9010350|E36 generation, replicate 2; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1550 s; replicate_completed|
+|9010844|E36 kid_ci intervals (KID_UNIT=e36); same checkout|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-28|scc-505 L40S / 350 s; exit 0; results/E36-m1-relative-confirmation/kid-ci/report.json|
