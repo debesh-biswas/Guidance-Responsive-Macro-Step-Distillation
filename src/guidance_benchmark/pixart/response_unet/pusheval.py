@@ -58,6 +58,9 @@ E34_GRID = tuple(combo_name(st, n, e, sc) for st in ("late", "full") for n in (1
 E34_METHODS = ("tdm_plain", M1, *E34_GRID)
 E35_UNIT = Path("experiments/E35-background-protected-combination")
 E35_BASES = ("combo_late_n2_e030_p100", "combo_full_n2_e030_p075", "combo_late_n2_e030_p075")
+E38_CANDIDATES = ("combo_full_n2_e030_p075", "combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth",
+                  "combo_late_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
+E38_NEW = E38_CANDIDATES[1:]
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
@@ -386,6 +389,70 @@ def decide36(confirm: dict[str, Any], ci: dict[str, Any], cfg: dict[str, Any]) -
     return dict(outcome="confirmed" if all(checks.values()) else "not_confirmed", checks=checks, method=method,
                 placement_vs_m1=confirm["vs_m1"], masked_kid_vs_m1=masked_vs, kid_vs_m1=ci["kid"][method]["vs_m1"],
                 pooled_iou_050={m: confirm["summary"][m]["pooled_iou_050"] for m in confirm["summary"]})
+
+
+def select38(sets: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E38 Stage 1 rule over the 4 used row sets (tuning).
+
+    Each set: reports = {method: [3 replicate reports holding it]}, m1_reports = [3 reports holding M1 per-image IoU],
+    m1_masked = M1 masked KID (replicate mean). All report row orders within a set must agree.
+    """
+    for st in sets:
+        ids = [r.get("row_ids") for r in st["m1_reports"]]
+        for m in E38_CANDIDATES:
+            if [r.get("row_ids") for r in st["reports"][m]] != ids:
+                raise ValueError(f"E38 set {st['name']}: rows of {m} differ from M1's")
+            if not _complete(st["reports"][m], (m,)):
+                return dict(outcome="incomplete", selected=None)
+    m1 = np.concatenate([np.array([[v >= 0.5 for v in r["methods"][M1]["per_seed"][0]["per_image_iou"]] for r in st["m1_reports"]], dtype=float)
+                         for st in sets], axis=1)
+    rows: dict[str, Any] = {}
+    for m in E38_CANDIDATES:
+        per_set, succ = [], []
+        for st in sets:
+            summary, success = _summary(st["reports"][m], (m,), cfg)
+            sm = summary[m]
+            per_set.append(dict(set=st["name"], iou=sm["pooled_iou_050"], clip=sm["pooled_clip_ratio"], kid=sm["kid_excess"]["mean"],
+                                masked_kid=sm["masked_kid_excess"], m1_masked_kid=st["m1_masked"], delta_mask=sm["masked_kid_excess"] - st["m1_masked"]))
+            succ.append(success(m))
+        a = np.concatenate(succ, axis=1)
+        vs = paired_bootstrap(a, m1, cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+        clip, kidv = float(np.mean([x["clip"] for x in per_set])), float(np.mean([x["kid"] for x in per_set]))
+        dmask = float(np.mean([x["delta_mask"] for x in per_set]))
+        checks = dict(clip=clip >= cfg["selection_clip_minimum"], kid=kidv <= cfg["selection_margin"] * cfg["kid_allowance"],
+                      beats_m1=vs["lower95"] > 0, not_dirtier=dmask <= 0)
+        rows[m] = dict(iou=float(a.mean()), vs_m1=vs, clip=clip, kid=kidv, delta_mask=dmask, eligible=all(checks.values()),
+                       clearly_cleaner=all(checks.values()) and dmask <= cfg["clearly_cleaner_delta"], checks=checks, per_set=per_set)
+    clean = [m for m in E38_CANDIDATES if rows[m]["clearly_cleaner"]]
+    eligible = [m for m in E38_CANDIDATES if rows[m]["eligible"]]
+    if clean:
+        selected = max(clean, key=lambda m: (rows[m]["iou"], -rows[m]["delta_mask"]))
+    elif eligible:
+        selected = min(eligible, key=lambda m: rows[m]["delta_mask"])
+    else:
+        selected = None
+    return dict(outcome="selected" if selected else "stop_negative_no_eligible_candidate", selected=selected,
+                via="clearly_cleaner" if clean else "lowest_delta_mask" if eligible else None, candidates=rows,
+                m1_iou=float(m1.mean()), scope="tuning on 1,024 used rows (4 sets × 256 × 3); selection is not a result")
+
+
+def decide38(shards: list[list[dict[str, Any]]], ci: dict[str, Any], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E38 Stage 2 rule on the pooled 1,024 rows. shards[k] = the 3 replicate reports of shard k."""
+    if len(shards) != cfg["confirm_shards"] or not all(_complete(sh, ("tdm_plain", M1, method)) for sh in shards):
+        return dict(outcome="incomplete")
+    if not ci.get("pipeline_valid"):
+        return dict(outcome="invalid", reason="kid_ci pipeline checks failed",
+                    ci_checks={k: ci.get(k) for k in ("pipeline_max_cosine_gap", "shard_masked_kid_reproduction_gap")})
+    succ = {m: np.concatenate([_summary(sh, (m,), cfg)[1](m) for sh in shards], axis=1) for m in ("tdm_plain", M1, method)}
+    vs = paired_bootstrap(succ[method], succ[M1], cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    clip = {m: float(np.mean([_summary(sh, (m,), cfg)[0][m]["pooled_clip_ratio"] for sh in shards])) for m in ("tdm_plain", M1, method)}
+    kid_point = ci["kid"][method]["point"]
+    masked_vs = ci["masked_kid"][method]["vs_m1"]
+    checks = dict(placement=vs["lower95"] > 0, clip=clip[method] >= cfg["clip_ratio_minimum"], kid=kid_point <= cfg["kid_allowance"],
+                  background=masked_vs["upper95"] <= cfg["masked_kid_noninferiority_margin"])
+    return dict(outcome="confirmed" if all(checks.values()) else "not_confirmed", checks=checks, method=method,
+                placement_vs_m1=vs, pooled_iou_050={m: float(a.mean()) for m, a in succ.items()}, pooled_clip_ratio=clip,
+                kid={m: ci["kid"][m] for m in ci["kid"]}, masked_kid={m: ci["masked_kid"][m] for m in ci["masked_kid"]}, masked_kid_vs_m1=masked_vs)
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:

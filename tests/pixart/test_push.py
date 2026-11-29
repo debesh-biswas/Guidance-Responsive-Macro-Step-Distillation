@@ -423,6 +423,72 @@ class E37Tests(unittest.TestCase):
                 closed_rows(p, [], 4)  # wrong count
 
 
+class E38Tests(unittest.TestCase):
+    def cfg(self) -> dict[str, Any]:
+        cfg = json.loads(Path("experiments/E38-clean-background-large-confirmation/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        return cfg
+
+    def test_parts_and_rows(self) -> None:
+        from guidance_benchmark.pixart.response_unet.run import e38_confirm_rows
+
+        self.assertEqual(push_parts("e38-tune-D"), ("e38", "tune", 2))
+        self.assertEqual(push_parts("e38-confirm-3"), ("e38", "confirm38", 3))
+        with self.assertRaises(ValueError):
+            push_parts("e38-tune-A")  # set A is reused from E35, never regenerated
+        self.assertEqual(push_root("e38-tune-B", 0), Path("results/E38-clean-background-large-confirmation/tune-B-replicate-0"))
+        self.assertEqual(push_root("e38-confirm-1", 2), Path("results/E38-clean-background-large-confirmation/confirm-replicate-2/shard-1"))
+        cfg = dict(trained_pool=8, confirm_rows=8, confirm_shards=4)
+        pool = lambda n: [dict(image_id=i) for i in range(n)]
+        self.assertEqual([r["image_id"] for r in e38_confirm_rows(pool, cfg, 1)], [10, 11])
+        unstable = lambda n: [dict(image_id=i + (n == 8)) for i in range(n)]
+        with self.assertRaises(ValueError):
+            e38_confirm_rows(unstable, cfg, 0)
+
+    def sets(self, rates: dict[str, float], masked: dict[str, float], m1_masked: float = 0.0064) -> list[dict[str, Any]]:
+        out = []
+        for name in "ABCD":
+            reps = DecisionTests.reports(DecisionTests(), (pusheval.M1, *pusheval.E38_CANDIDATES), rates)
+            for r in reps:
+                r["row_ids"] = list(range(64))
+                for m in pusheval.E38_CANDIDATES:
+                    r["methods"][m]["per_seed"][0]["masked_kid_excess"] = masked.get(m, 0.0064)
+            out.append(dict(name=name, reports={m: reps for m in pusheval.E38_CANDIDATES}, m1_reports=reps, m1_masked=m1_masked))
+        return out
+
+    def test_select38(self) -> None:
+        c = pusheval.E38_CANDIDATES
+        rates = {pusheval.M1: 0.6, c[0]: 0.95, c[1]: 0.85, c[2]: 0.72, c[3]: 0.9, c[4]: 0.45}
+        masked = {c[0]: 0.0065, c[1]: 0.0058, c[2]: 0.0057, c[3]: 0.0062, c[4]: 0.0050}
+        d = pusheval.select38(self.sets(rates, masked), self.cfg())
+        self.assertFalse(d["candidates"][c[0]]["eligible"])  # best IoU but dirtier than M1
+        self.assertFalse(d["candidates"][c[3]]["clearly_cleaner"])  # cleaner by only 0.0002
+        self.assertFalse(d["candidates"][c[4]]["checks"]["beats_m1"])
+        self.assertEqual((d["selected"], d["via"]), (c[1], "clearly_cleaner"))
+        masked = {c[0]: 0.0065, c[1]: 0.0063, c[2]: 0.0062, c[3]: 0.0063, c[4]: 0.0050}
+        d = pusheval.select38(self.sets(rates, masked), self.cfg())
+        self.assertEqual((d["selected"], d["via"]), (c[2], "lowest_delta_mask"))  # c4 cleanest but does not beat M1
+        bad = self.sets(rates, masked)
+        bad[2]["reports"][c[1]] = DecisionTests.reports(DecisionTests(), (c[1],), rates)
+        for r in bad[2]["reports"][c[1]]:
+            r["row_ids"] = list(range(1, 65))
+        with self.assertRaises(ValueError):
+            pusheval.select38(bad, self.cfg())
+
+    def test_decide38(self) -> None:
+        sel = pusheval.E38_CANDIDATES[1]
+        cfg = self.cfg()
+        shards = [DecisionTests.reports(DecisionTests(), ("tdm_plain", pusheval.M1, sel), {pusheval.M1: 0.6, sel: 0.85}) for _ in range(4)]
+        ci = dict(pipeline_valid=True, kid={sel: dict(point=0.004)}, masked_kid={sel: dict(point=0.006, vs_m1=dict(difference=-0.001, lower95=-0.002, upper95=0.0005))})
+        d = pusheval.decide38(shards, ci, sel, cfg)
+        self.assertEqual(d["outcome"], "confirmed")
+        ci["masked_kid"][sel]["vs_m1"]["upper95"] = 0.0021
+        self.assertEqual(pusheval.decide38(shards, ci, sel, cfg)["outcome"], "not_confirmed")
+        self.assertEqual(pusheval.decide38(shards[:3], ci, sel, cfg)["outcome"], "incomplete")
+        ci["pipeline_valid"] = False
+        self.assertEqual(pusheval.decide38(shards, ci, sel, cfg)["outcome"], "invalid")
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

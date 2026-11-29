@@ -1,0 +1,29 @@
+{
+  "status": "approved_e38",
+  "approved_utc": "2026-11-28",
+  "approval_text": "ok do 3",
+  "modes": [
+    "tune",
+    "confirm38"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "Stage 1: 9 tuning jobs (4 configs on used sets B-D); Stage 2: 12 shard jobs on 1,024 new train2017 rows plus one kid_ci job (~10 GPU-h total)",
+  "automatic_retries": false
+}
