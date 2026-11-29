@@ -1,0 +1,30 @@
+{
+  "outcome": "confirmed",
+  "checks": {
+    "placement": true,
+    "clip": true,
+    "kid": true,
+    "background": true
+  },
+  "method": "combo_full_n2_e030_p075",
+  "placement_vs_m1": {
+    "difference": 0.13151041666666663,
+    "lower95": 0.09244791666666666,
+    "upper95": 0.17057291666666666
+  },
+  "masked_kid_vs_m1": {
+    "difference": 3.934214393597202e-05,
+    "lower95": -0.0013317327259418248,
+    "upper95": 0.001469912583544555
+  },
+  "kid_vs_m1": {
+    "difference": -8.616331246713571e-05,
+    "lower95": -0.0006455956750484459,
+    "upper95": 0.0005926092949436058
+  },
+  "pooled_iou_050": {
+    "tdm_plain": 0.14583333333333334,
+    "tdm_m1_s899-674-449_n2_e060": 0.61328125,
+    "combo_full_n2_e030_p075": 0.7447916666666666
+  }
+}
