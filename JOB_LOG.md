@@ -779,3 +779,17 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9011064|E37 generation, replicate 1; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 2019 s; replicate_completed|
 |9011065|E37 generation, replicate 2; same commit/checkout|2026-11-28|same|2026-11-28|L40S / 1723 s; replicate_completed|
 |9015290|E37 kid_ci intervals (KID_UNIT=e37); same checkout|2026-11-29|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-29|scc-508 L40S / 456 s; exit 0; results/E37-closed-set-confirmation/kid-ci/report.json|
+
+## E38 clean-background selection and large confirmation (branch E38-clean-background-large-confirmation)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9018975|E38 Stage 1 tuning, set B replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018976|E38 Stage 1 tuning, set B replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018977|E38 Stage 1 tuning, set B replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018978|E38 Stage 1 tuning, set C replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018979|E38 Stage 1 tuning, set C replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018980|E38 Stage 1 tuning, set C replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018981|E38 Stage 1 tuning, set D replicate 0 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018982|E38 Stage 1 tuning, set D replicate 1 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9018983|E38 Stage 1 tuning, set D replicate 2 (4 new candidates); commit dd4c047, checkout .worktrees/E38-execution-dd4c047|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|

@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-11-29 — E38 registered, implemented, Stage 1 submitted
+
+- **Branch:** `E38-clean-background-large-confirmation`; spec at cd0eccd. User: "ok do 3".
+- **Stage 1:** select a configuration cleaner than M1 from 5 candidates over 1,024 used rows (sets A–D). The rule requires beating M1, CLIP ≥ 0.96, KID within a 10% margin, and a mean masked-KID difference vs M1 ≤ −0.0005, preferring the best IoU among those.
+- **Stage 2:** run once on train2017 pool rows 12,288–13,311 in 4 shards, pooled by `kid_ci --unit e38`, under the E36 rule.
+- **Code:**
+  - `pusheval`: `E38_CANDIDATES`, `select38`, `decide38`;
+  - `run.py`: `push --part e38-tune-{B,C,D}|e38-confirm-{0..3}`, `e38_tune_rows`, `e38_confirm_rows`, `e38_sets`, `push-aggregate --unit e38|e38-final`;
+  - `kid_ci`: `segments`, with a per-shard reproduction check.
+- **Verification:**
+  - the tuning rows match the E35/E36/E37 report row ids exactly;
+  - train-pool prefix stability was verified on real data;
+  - full suite 479 OK, 1 skipped.
+- **Jobs:** Stage 1 9018975–9018983 (commit dd4c047).
+- **Next:** `push-aggregate --unit e38`; commit `selection.json`; submit `e38-confirm-{0..3}` × 3 replicates.
+
 ## 2026-11-29 — E37 complete: NOT CONFIRMED on the closed confirmation set (background margin missed by 0.00025)
 
 - **Jobs:** 9011063, 9011064 and 9011065 (generation; 1807/2019/1723 s) and 9015290 (`kid_ci`, 456 s), all completed, commit be2df78.
