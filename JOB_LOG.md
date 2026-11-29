@@ -760,4 +760,4 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|9010304|A15 KID/masked KID intervals on E35 confirmation rows (256 × 3); commit 919d110, checkout .worktrees/A15-execution-919d110|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|pending|pending|
+|9010304|A15 KID/masked KID intervals on E35 confirmation rows (256 × 3); commit 919d110, checkout .worktrees/A15-execution-919d110|2026-11-28|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-11-28|scc-513 L40S / 485 s; exit 0; results/A15-confirm-masked-kid/report.json|
