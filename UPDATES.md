@@ -1,5 +1,31 @@
 # Project Updates
 
+## 2026-11-29 — E38 complete: CONFIRMED on 1,024 new rows; background significantly cleaner than M1
+
+- **Jobs:** 12 shard jobs 9019499–9019511 (1485–1788 s each) and `kid_ci` 9021000 (scc-510, 5269 s), all completed, commit c872313.
+- **Reports:** `experiments/E38-clean-background-large-confirmation/final-report/{selection-report,decision,kid-ci-report}.json`.
+- **Rows:** train2017 pool rows 12,288–13,311 (1,024 new images, disjoint from the push-network training pool) × 3 replicates.
+- **Method:** `combo_full_n2_e030_p075_rmask`, selected in Stage 1 on 1,024 used rows. It is the E31 push network at 674 (× 0.75), plus 2 M1-style nudges (η 0.03) at 899, and 674/449 nudges restricted to the edit region M.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess [95%] | Masked KID [95%] |
+  |---|---|---|---|---|
+  | tdm_plain | 15.4 | 1.001 | 0.00252 [0.00230, 0.00280] | 0.00532 [0.00495, 0.00576] |
+  | M1 | 62.8 | 0.978 | 0.00327 [0.00306, 0.00374] | 0.00611 [0.00538, 0.00710] |
+  | **method** | **77.1** | 0.979 | 0.00363 [0.00341, 0.00412] | **0.00539 [0.00496, 0.00610]** |
+  | guided teacher | — | — | 0.00183 | 0.00639 |
+
+- **Registered rule (E36 rule) — all four pass:**
+  1. **placement** − M1 = **+14.3 [+12.4, +16.2]**;
+  2. **CLIP** 0.979;
+  3. **KID** 0.00363 ≤ 0.006848;
+  4. **masked KID** − M1 = **−0.00073 [−0.00139, −0.00006]**, upper95 ≤ 0.002. The method's background is cleaner than M1's, with the whole interval below 0.
+- **Pipeline:** valid. The cosine gap is 1.2e-7; the per-shard masked-KID reproduction gap is 1.3e-15.
+- **Outcome: `confirmed`.**
+- **Also reported:**
+  - whole-image KID vs M1 is +0.00036 [+0.00008, +0.00065]: slightly worse than M1, statistically, though far below the absolute limit;
+  - the method's background masked KID is below the guided teacher's (0.00639).
+- **Disclosure:** these rows are train2017 captions (same source as the push-network training prompts, different images). The val2017 closed-set test (E37) of the earlier, unmasked configuration was not confirmed.
+
 ## 2026-11-29 — E38 Stage 1 complete: selected combo_full_n2_e030_p075_rmask (cleaner than M1 on all 4 sets)
 
 - **Jobs:** 9018975–9018983, all `replicate_completed` (929–1012 s). The report is at `experiments/E38-clean-background-large-confirmation/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
