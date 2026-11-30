@@ -1,5 +1,66 @@
 # Project Updates
 
+## 2026-11-30 — E39 complete: val2017 CONFIRMED; ablations, baselines and GAD supported; matched-latency rule NOT met (slower M1 matches placement only by breaking every quality limit)
+
+- **Jobs:** 18 generation jobs 9024806–9024823 (Part A 3713–4104 s; Part B 1512–1595 s), plus `kid_ci` 9028528 (Part A, 8633 s) and 9028529 (Part B, 1436 s). All completed, commit 733f42c. Pipeline checks are valid in both parts (cosine gap 1.2e-7; shard reproduction ≤ 9e-16).
+- **Reports:** `experiments/E39-completeness-checks/final-report/`.
+- **Part A** (1,024 new train2017 rows × 3):
+
+  | Method | IoU≥0.5 | s/img | CLIP | KID | Masked KID |
+  |---|---|---|---|---|---|
+  | tdm_plain | 17.5 | 0.13 | 1.001 | 0.0024 | 0.0055 |
+  | M1 n2 | 64.3 | 0.48 | 0.973 | 0.0036 | 0.0071 |
+  | M1 n3 | 72.5 | 0.65 | **0.932** | **0.0077** | **0.0226** |
+  | M1 n4 | 77.5 | 0.83 | **0.889** | **0.0124** | **0.0397** |
+  | **method** | **77.3** | 0.64 | 0.975 | 0.0038 | 0.0061 |
+  | push only | 61.3 | 0.29 | 0.991 | 0.0032 | 0.0049 |
+  | masked nudges only | 51.7 | 0.64 | 0.996 | 0.0022 | 0.0044 |
+  | no mask | 78.2 | 0.63 | 0.968 | 0.0039 | 0.0076 |
+  | DSG g010 | 40.2 | 0.24 | 0.999 | 0.0020 | 0.0028 |
+  | noise-opt k10 | 25.0 | 2.40 | 0.995 | 0.0018 | 0.0036 |
+  | gad_plain | 16.9 | 0.13 | 1.003 | 0.0028 | 0.0065 |
+  | gad M1 | 63.7 | 0.48 | 0.970 | 0.0045 | 0.0089 |
+  | method on GAD | **78.4** | 0.64 | 0.976 | 0.0046 | 0.0065 |
+
+- **Item 1, matched latency (registered): `not_confirmed`.**
+  - The method takes 0.643 s; M1 n3 (0.65 s) and n4 (0.83 s) are at least as slow.
+  - **vs n3:** **+4.8 [+3.0, +6.4]** ✓.
+  - **vs n4:** −0.2 [−2.0, +1.6] ✗ (tie).
+  - **Quality** (E36 rule) passes for the method. Masked KID vs M1 n2 is −0.00103 [−0.00179, −0.00033].
+  - **Context:** the rule did not condition on the baselines' quality. M1 n3 and n4 fail every quality limit:
+    - CLIP 0.932 and 0.889 (limit 0.95);
+    - KID 0.0077 and 0.0124 (limit 0.0068);
+    - masked KID 0.022 and 0.040 (limit 0.0073).
+  - At equal or greater compute, M1 reaches the method's placement only with 4 nudges per step, and then breaks all quality limits. The method's masked KID is lower than n3/n4 by 0.017 and 0.033 (intervals far from 0).
+- **Item 2, ablations.**
+  - **Push only:** method +16.0 [+14.2] ✓.
+  - **Masked nudges only:** method +25.6 [+23.3] ✓. Both components are needed.
+  - **No mask:** method −0.9 [−1.9] ✗ (not supported on IoU, as expected). The mask's role is background quality (masked KID 0.0061 vs 0.0076), not placement.
+- **Item 3, baselines.**
+  - **DSG:** method +37.0 [+34.6] ✓.
+  - **Initial-noise optimization (k10, 2.4 s):** method +52.2 [+49.9] ✓.
+  - **GAD transfer:** method on GAD − GAD M1 = **+14.7 [+12.9, +16.6]** ✓. This is the TDM-trained push network used unchanged on GAD, with quality inside the limits.
+- **Item 4, val2017 (Part B, 512 E14 train rows × 3): `confirmed`.**
+  1. **placement** 77.8 vs M1 64.6 = **+13.2 [+10.6, +15.8]**;
+  2. **CLIP** 0.979;
+  3. **KID** 0.00354;
+  4. **masked KID** vs M1 **−0.00124 [−0.00237, −0.00018]**: cleaner than M1.
+
+## 2026-11-30 — E39 registered, implemented, submitted (completeness checks, items 1–4)
+
+- **Branch:** `E39-completeness-checks`; spec at b8d9a8e. User: "do 1-4 please" (full plan approved, ~20 GPU-h; E14 train rows for val2017).
+- **Part A** (train2017 rows 13,312–14,335, 4 shards): checks the matched-latency M1 ladder (n2/n3/n4), the ablations (push only / masked nudges only / no mask), DSG `b_dsg_g010`, initial-noise optimization `tdm_m2_lr020_k10`, and GAD (`gad_m1_e060` vs the method with the GAD student).
+- **Part B:** the 512 E14 train rows (val2017, 2 shards), under the E36 rule.
+- **Code:**
+  - `pusheval`: `parse_combo` `_sgad`, a GAD student swap in `run_combo`, routing of the M1 ladder/M2/DSG/GAD baselines to the E22/E23 generators, and `decide39a`;
+  - `run.py`: `push --part e39-a-K|e39-b-K`, `e39_val_rows`, `push-aggregate --unit e39a-final|e39b-final`;
+  - `kid_ci`: `sharded()` for e38/e39a/e39b, matched-latency masked-KID comparisons, and a single bootstrap draw reused for all comparisons.
+- **Verification:** `E39Tests`; full suite 483 OK, 1 skipped.
+- **Jobs:** Part A 9024806–9024817, Part B 9024818–9024823 (commit 733f42c).
+- **Next, after the jobs:**
+  1. `kid_ci` with `KID_UNIT=e39a` (h_rt 4 h) and `KID_UNIT=e39b` (h_rt 2 h);
+  2. `push-aggregate --unit e39a-final` and `--unit e39b-final`.
+
 ## 2026-11-29 — E38 complete: CONFIRMED on 1,024 new rows; background significantly cleaner than M1
 
 - **Jobs:** 12 shard jobs 9019499–9019511 (1485–1788 s each) and `kid_ci` 9021000 (scc-510, 5269 s), all completed, commit c872313.

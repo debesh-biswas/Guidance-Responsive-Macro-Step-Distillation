@@ -41,7 +41,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e35": Path("experiments/E35-background-protected-combination"),
               "e36": Path("experiments/E36-m1-relative-confirmation"),
               "e37": Path("experiments/E37-closed-set-confirmation"),
-              "e38": Path("experiments/E38-clean-background-large-confirmation")}
+              "e38": Path("experiments/E38-clean-background-large-confirmation"),
+              "e39": Path("experiments/E39-completeness-checks")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
 
@@ -60,6 +61,11 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "tune", "BCD".index(push[-1])
     if push.startswith("e38-confirm-") and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
+    if push.startswith(("e39-a-", "e39-b-")):
+        part, k = push.split("-")[1], int(push.rsplit("-", 1)[1])
+        if k not in (range(4) if part == "a" else range(2)):
+            raise ValueError("unregistered push command: " + push)
+        return unit, f"part_{part}", k
     if push in ("e35-confirm", "e36", "e37"):
         return unit, "confirm", -1
     if push == "e33-pilot":
@@ -85,6 +91,8 @@ def push_root(push: str, index: int) -> Path:
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}"
     if mode == "tune":
         return Path("results") / PUSH_UNITS[unit].name / f"tune-{'BCD'[shard]}-replicate-{index}"
+    if mode in ("part_a", "part_b"):
+        return Path("results") / PUSH_UNITS[unit].name / mode.replace("_", "-") / f"confirm-replicate-{index}" / f"shard-{shard}"
     if mode == "confirm38":
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}" / f"shard-{shard}"
     if unit == "e33" and mode in ("pilot", "train"):
@@ -292,6 +300,16 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                     push_rows = e38_tune_rows("BCD"[shard_p], study_rows(eligible()))
                     fresh38.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
+                elif mode_p in ("part_a", "part_b"):
+                    from guidance_benchmark.pixart.response_unet import fresh as fresh39
+                    from guidance_benchmark.studies.box_conditioned.data import eligible, study_rows
+
+                    cfg39 = load(PUSH_UNITS["e39"] / "config.json")
+                    if mode_p == "part_a":
+                        push_rows = e38_confirm_rows(pushdata.train_pool, dict(trained_pool=cfg39["a_pool_start"], confirm_rows=cfg39["a_rows"], confirm_shards=cfg39["a_shards"]), shard_p)
+                    else:
+                        push_rows = e39_val_rows(cfg39, study_rows(eligible()), source["rows"]["development"], shard_p)
+                    fresh39.check_fresh_rows(push_rows, source["rows"]["development"])
                 elif mode_p == "confirm38":
                     from guidance_benchmark.pixart.response_unet import fresh as fresh38
 
@@ -429,6 +447,18 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         root, load(PUSH_UNITS["e38"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         pusheval.E38_NEW, scene=False,
+                    )
+                elif unit_p == "e39":
+                    cfg39 = load(PUSH_UNITS["e39"] / "config.json")
+                    seed39, teacher_methods = rep["development_noise_seed"], tuple(cfg39["teacher_methods"])
+                    teacher39 = Store(root / "teacher", dict(fingerprint, scope="teacher"))
+                    pusheval.collect_units(teacher39, push_rows, [seed39], teacher_methods, backend.control, evaluator.evaluate,
+                                           partial(clip_condition, evaluator), stop)
+                    pusheval.validate_store(root / "teacher", teacher39.fingerprint, push_rows, [seed39], teacher_methods)
+                    result = pusheval.execute(
+                        root, cfg39, index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, seed39, dev_bases, teacher39, featurize,
+                        pusheval.E39A_METHODS if mode_p == "part_a" else pusheval.E39B_METHODS, scene=False,
                     )
                 elif unit_p == "e38" and mode_p == "confirm38":
                     cfg38 = load(PUSH_UNITS["e38"] / "config.json")
@@ -748,6 +778,19 @@ def aggregate_push(unit: str, output: Path | None = None) -> dict[str, Any]:
         result = pusheval.decide38(shards, load(base / "kid-ci" / "report.json"), load(PUSH_UNITS["e38"] / "selection.json")["selected"], cfg38)
         _atomic_json(result, output or base / "decision.json")
         return result
+    if unit in ("e39a-final", "e39b-final"):
+        cfg39 = load(PUSH_UNITS["e39"] / "config.json")
+        part = unit[3]
+        base = Path("results") / PUSH_UNITS["e39"].name / f"part-{part}"
+        n = cfg39[f"{part}_shards"]
+        shards = [[frozen_report(base / f"confirm-replicate-{i}" / f"shard-{k}") for i in (0, 1, 2)] for k in range(n)]
+        ci = load(base / "kid-ci" / "report.json")
+        if part == "a":
+            result = pusheval.decide39a(shards, ci, cfg39)
+        else:
+            result = pusheval.decide38(shards, ci, pusheval.E39_METHOD, dict(cfg39, confirm_shards=n))
+        _atomic_json(result, output or base / "decision.json")
+        return result
     if unit in ("e36-final", "e37-final"):
         u = unit.split("-")[0]
         confirm = load(Path("results") / PUSH_UNITS[u].name / "confirm-report.json")
@@ -843,6 +886,20 @@ def e38_confirm_rows(pool_fn: Any, cfg: dict[str, Any], shard: int) -> list[dict
         raise ValueError("E38 confirmation rows must be new train2017 images")
     size = n // k
     return new[shard * size:(shard + 1) * size]
+
+
+def e39_val_rows(cfg: dict[str, Any], study: list[dict[str, Any]], development: list[dict[str, Any]], shard: int) -> list[dict[str, Any]]:
+    """E39 Part B rows: the 512 E14 'train' rows (val2017), md5-checked, disjoint from E14 dev, STUDY1 and the closed set."""
+    path = Path(cfg["b_rows_file"])
+    if hashlib.md5(path.read_bytes()).hexdigest() != cfg["b_rows_md5"]:
+        raise ValueError("E14 train rows differ from the registered file")
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    closed = {json.loads(line)["image_id"] for line in Path("data/coco2017-prompts/confirmation.jsonl").read_text().splitlines() if line.strip()}
+    ids = {r["image_id"] for r in rows}
+    if len(rows) != cfg["b_rows"] or len(ids) != len(rows) or ids & ({r["image_id"] for r in study} | {r["image_id"] for r in development} | closed):
+        raise ValueError("E39 val2017 rows must be the registered, disjoint E14 train rows")
+    size = len(rows) // cfg["b_shards"]
+    return rows[shard * size:(shard + 1) * size]
 
 
 def e38_sets() -> list[dict[str, Any]]:
@@ -959,7 +1016,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm", "e36", "e36-final", "e37", "e37-final", "e38", "e38-final"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm", "e36", "e36-final", "e37", "e37-final", "e38", "e38-final", "e39a-final", "e39b-final"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")
