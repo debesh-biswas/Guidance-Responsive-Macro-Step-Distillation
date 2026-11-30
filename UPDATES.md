@@ -1,5 +1,64 @@
 # Project Updates
 
+## 2026-11-29 — E38 complete: CONFIRMED on 1,024 new rows; background significantly cleaner than M1
+
+- **Jobs:** 12 shard jobs 9019499–9019511 (1485–1788 s each) and `kid_ci` 9021000 (scc-510, 5269 s), all completed, commit c872313.
+- **Reports:** `experiments/E38-clean-background-large-confirmation/final-report/{selection-report,decision,kid-ci-report}.json`.
+- **Rows:** train2017 pool rows 12,288–13,311 (1,024 new images, disjoint from the push-network training pool) × 3 replicates.
+- **Method:** `combo_full_n2_e030_p075_rmask`, selected in Stage 1 on 1,024 used rows. It is the E31 push network at 674 (× 0.75), plus 2 M1-style nudges (η 0.03) at 899, and 674/449 nudges restricted to the edit region M.
+
+  | Method | Pooled IoU≥0.5 | CLIP | KID excess [95%] | Masked KID [95%] |
+  |---|---|---|---|---|
+  | tdm_plain | 15.4 | 1.001 | 0.00252 [0.00230, 0.00280] | 0.00532 [0.00495, 0.00576] |
+  | M1 | 62.8 | 0.978 | 0.00327 [0.00306, 0.00374] | 0.00611 [0.00538, 0.00710] |
+  | **method** | **77.1** | 0.979 | 0.00363 [0.00341, 0.00412] | **0.00539 [0.00496, 0.00610]** |
+  | guided teacher | — | — | 0.00183 | 0.00639 |
+
+- **Registered rule (E36 rule) — all four pass:**
+  1. **placement** − M1 = **+14.3 [+12.4, +16.2]**;
+  2. **CLIP** 0.979;
+  3. **KID** 0.00363 ≤ 0.006848;
+  4. **masked KID** − M1 = **−0.00073 [−0.00139, −0.00006]**, upper95 ≤ 0.002. The method's background is cleaner than M1's, with the whole interval below 0.
+- **Pipeline:** valid. The cosine gap is 1.2e-7; the per-shard masked-KID reproduction gap is 1.3e-15.
+- **Outcome: `confirmed`.**
+- **Also reported:**
+  - whole-image KID vs M1 is +0.00036 [+0.00008, +0.00065]: slightly worse than M1, statistically, though far below the absolute limit;
+  - the method's background masked KID is below the guided teacher's (0.00639).
+- **Disclosure:** these rows are train2017 captions (same source as the push-network training prompts, different images). The val2017 closed-set test (E37) of the earlier, unmasked configuration was not confirmed.
+
+## 2026-11-29 — E38 Stage 1 complete: selected combo_full_n2_e030_p075_rmask (cleaner than M1 on all 4 sets)
+
+- **Jobs:** 9018975–9018983, all `replicate_completed` (929–1012 s). The report is at `experiments/E38-clean-background-large-confirmation/final-report/selection-report.json`; `selection.json` is committed before Stage 2.
+- **Pooled over 1,024 used rows × 3** (M1 IoU 63.0; Δmask is the mean over sets A–D):
+
+  | Candidate | IoU | vs M1 [lower95] | CLIP | KID | Δmask | Per-set Δmask |
+  |---|---|---|---|---|---|---|
+  | full_p075 | 77.0 | +14.0 [+12.1] | 0.970 | 0.00369 | +0.00003 | 0 / −0.0006 / +0.00004 / +0.0007 |
+  | **full_p075_rmask** | **76.5** | +13.5 [+11.6] | 0.976 | 0.00380 | **−0.00084** | −0.0005 / −0.0018 / −0.0008 / −0.0002 |
+  | full_p075_rboth | 74.8 | +11.8 | 0.982 | 0.00386 | −0.00048 | |
+  | late_p075 | 74.7 | +11.7 | 0.977 | 0.00336 | −0.00161 | |
+  | late_p075_rmask | 72.6 | +9.6 | 0.982 | 0.00360 | −0.00170 | |
+
+- **Selected (registered rule; via clearly-cleaner):** `combo_full_n2_e030_p075_rmask`. It has the highest IoU among the candidates with Δmask ≤ −0.0005, and it is cleaner than M1 on every set.
+- **Status:** tuning numbers, not a result.
+- **Next:** Stage 2, jobs 9019499–9019511 (12 jobs; commit c872313).
+
+## 2026-11-29 — E38 registered, implemented, Stage 1 submitted
+
+- **Branch:** `E38-clean-background-large-confirmation`; spec at cd0eccd. User: "ok do 3".
+- **Stage 1:** select a configuration cleaner than M1 from 5 candidates over 1,024 used rows (sets A–D). The rule requires beating M1, CLIP ≥ 0.96, KID within a 10% margin, and a mean masked-KID difference vs M1 ≤ −0.0005, preferring the best IoU among those.
+- **Stage 2:** run once on train2017 pool rows 12,288–13,311 in 4 shards, pooled by `kid_ci --unit e38`, under the E36 rule.
+- **Code:**
+  - `pusheval`: `E38_CANDIDATES`, `select38`, `decide38`;
+  - `run.py`: `push --part e38-tune-{B,C,D}|e38-confirm-{0..3}`, `e38_tune_rows`, `e38_confirm_rows`, `e38_sets`, `push-aggregate --unit e38|e38-final`;
+  - `kid_ci`: `segments`, with a per-shard reproduction check.
+- **Verification:**
+  - the tuning rows match the E35/E36/E37 report row ids exactly;
+  - train-pool prefix stability was verified on real data;
+  - full suite 479 OK, 1 skipped.
+- **Jobs:** Stage 1 9018975–9018983 (commit dd4c047).
+- **Next:** `push-aggregate --unit e38`; commit `selection.json`; submit `e38-confirm-{0..3}` × 3 replicates.
+
 ## 2026-11-29 — E37 complete: NOT CONFIRMED on the closed confirmation set (background margin missed by 0.00025)
 
 - **Jobs:** 9011063, 9011064 and 9011065 (generation; 1807/2019/1723 s) and 9015290 (`kid_ci`, 456 s), all completed, commit be2df78.
