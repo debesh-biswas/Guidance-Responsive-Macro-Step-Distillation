@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-11-30 — E39 registered, implemented, submitted (completeness checks, items 1–4)
+
+- **Branch:** `E39-completeness-checks`; spec at b8d9a8e. User: "do 1-4 please" (full plan approved, ~20 GPU-h; E14 train rows for val2017).
+- **Part A** (train2017 rows 13,312–14,335, 4 shards): checks the matched-latency M1 ladder (n2/n3/n4), the ablations (push only / masked nudges only / no mask), DSG `b_dsg_g010`, initial-noise optimization `tdm_m2_lr020_k10`, and GAD (`gad_m1_e060` vs the method with the GAD student).
+- **Part B:** the 512 E14 train rows (val2017, 2 shards), under the E36 rule.
+- **Code:**
+  - `pusheval`: `parse_combo` `_sgad`, a GAD student swap in `run_combo`, routing of the M1 ladder/M2/DSG/GAD baselines to the E22/E23 generators, and `decide39a`;
+  - `run.py`: `push --part e39-a-K|e39-b-K`, `e39_val_rows`, `push-aggregate --unit e39a-final|e39b-final`;
+  - `kid_ci`: `sharded()` for e38/e39a/e39b, matched-latency masked-KID comparisons, and a single bootstrap draw reused for all comparisons.
+- **Verification:** `E39Tests`; full suite 483 OK, 1 skipped.
+- **Jobs:** Part A 9024806–9024817, Part B 9024818–9024823 (commit 733f42c).
+- **Next, after the jobs:**
+  1. `kid_ci` with `KID_UNIT=e39a` (h_rt 4 h) and `KID_UNIT=e39b` (h_rt 2 h);
+  2. `push-aggregate --unit e39a-final` and `--unit e39b-final`.
+
 ## 2026-11-29 — E38 complete: CONFIRMED on 1,024 new rows; background significantly cleaner than M1
 
 - **Jobs:** 12 shard jobs 9019499–9019511 (1485–1788 s each) and `kid_ci` 9021000 (scc-510, 5269 s), all completed, commit c872313.

@@ -806,3 +806,26 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9019510|E38 Stage 2 confirmation, shard 3 replicate 1 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075_rmask on train2017 pool rows 13056–13311); commit c872313, checkout .worktrees/E38-execution-c872313|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 1745 s; replicate_completed|
 |9019511|E38 Stage 2 confirmation, shard 3 replicate 2 (teacher stores + tdm_plain + M1 + combo_full_n2_e030_p075_rmask on train2017 pool rows 13056–13311); commit c872313, checkout .worktrees/E38-execution-c872313|2026-11-29|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-29|L40S / 1788 s; replicate_completed|
 |9021000|E38 pooled kid_ci (KID_UNIT=e38, 1,024 rows × 3); same checkout|2026-11-29|1 L40S /8 slots /4 workers /h_rt 2h; mail bea|2026-11-29|scc-510 L40S / 5269 s; exit 0; results/E38-clean-background-large-confirmation/kid-ci/report.json|
+
+## E39 completeness checks (branch E39-completeness-checks)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9024806|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 0 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024807|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 0 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024808|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 0 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024809|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 1 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024810|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 1 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024811|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 1 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024812|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 2 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024813|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 2 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024814|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 2 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024815|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 3 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024816|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 3 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024817|E39 Part A (13 methods + teacher, train2017 rows 13312–14335), shard 3 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024818|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 0 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024819|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 0 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024820|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 0 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024821|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 1 replicate 0; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024822|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 1 replicate 1; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9024823|E39 Part B (tdm_plain/M1/method + teacher, 512 E14 val2017 rows), shard 1 replicate 2; commit 733f42c, checkout .worktrees/E39-execution-733f42c|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
