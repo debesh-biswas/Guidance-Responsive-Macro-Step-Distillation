@@ -1,0 +1,29 @@
+{
+  "status": "approved_e39",
+  "approved_utc": "2026-11-28",
+  "approval_text": "do 1-4 please; Full plan, ~20 GPU-h; Use the 512 E14 prompts",
+  "modes": [
+    "part_a",
+    "part_b"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "Part A: 12 jobs on 1,024 new train2017 rows (16 methods); Part B: 6 jobs on 512 val2017 E14 train rows; two kid_ci jobs (~20 GPU-h)",
+  "automatic_retries": false
+}

@@ -241,8 +241,8 @@ class E34Tests(unittest.TestCase):
     def test_grid_and_names(self) -> None:
         self.assertEqual(len(pusheval.E34_GRID), 16)
         self.assertEqual(len(set(pusheval.E34_GRID)), 16)
-        self.assertEqual(pusheval.parse_combo("combo_full_n1_e030_p075"), dict(structure="full", n=1, eta=0.03, scale=0.75, region="none"))
-        self.assertEqual(pusheval.parse_combo("combo_late"), dict(structure="late", n=2, eta=0.06, scale=1.0, region="none"))
+        self.assertEqual(pusheval.parse_combo("combo_full_n1_e030_p075"), dict(structure="full", n=1, eta=0.03, scale=0.75, region="none", student="tdm"))
+        self.assertEqual(pusheval.parse_combo("combo_late"), dict(structure="late", n=2, eta=0.06, scale=1.0, region="none", student="tdm"))
         self.assertIn(pusheval.combo_name("full", 2, 0.06, 1.0), pusheval.E34_GRID)
         self.assertEqual(push_parts("e34-fresh"), ("e34", "fresh", -1))
         self.assertEqual(push_root("e34-fresh", 1), Path("results/E34-softened-combination/fresh-replicate-1"))
@@ -487,6 +487,84 @@ class E38Tests(unittest.TestCase):
         self.assertEqual(pusheval.decide38(shards[:3], ci, sel, cfg)["outcome"], "incomplete")
         ci["pipeline_valid"] = False
         self.assertEqual(pusheval.decide38(shards, ci, sel, cfg)["outcome"], "invalid")
+
+
+class E39Tests(unittest.TestCase):
+    def cfg(self) -> dict[str, Any]:
+        cfg = json.loads(Path("experiments/E39-completeness-checks/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        return cfg
+
+    def test_names_parts_and_routing(self) -> None:
+        from guidance_benchmark.pixart.response_unet import fresh, wall
+
+        self.assertEqual(pusheval.parse_combo(pusheval.E39_METHOD + "_sgad")["student"], "gad")
+        self.assertEqual(pusheval.parse_combo(pusheval.E39_METHOD)["student"], "tdm")
+        self.assertEqual(pusheval.parse_combo("combo_full_n0_e030_p075")["n"], 0)
+        self.assertEqual(len(set(pusheval.E39A_METHODS)), 13)
+        for v in pusheval.E39_LADDER[1:]:
+            self.assertEqual(fresh.parse(v)["family"], "m1")
+        self.assertEqual(fresh.parse("tdm_m2_lr020_k10")["family"], "m2")
+        for m in ("b_dsg_g010", "gad_plain", "gad_m1_e060"):
+            wall.parse(m)
+        self.assertEqual(push_parts("e39-a-3"), ("e39", "part_a", 3))
+        self.assertEqual(push_parts("e39-b-1"), ("e39", "part_b", 1))
+        with self.assertRaises(ValueError):
+            push_parts("e39-b-2")
+        self.assertEqual(push_root("e39-a-0", 2), Path("results/E39-completeness-checks/part-a/confirm-replicate-2/shard-0"))
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        b.generate_e23 = lambda row, seed, m: seen.append(("e23", m)) or (None, {})
+        b.generate_e22 = lambda row, seed, m, c, p, r, kmax, ks: seen.append(("e22", m, kmax, ks)) or (None, {})
+        b.text = {("p", "c"): {"tokens": (1,)}}
+        for m in ("b_dsg_g010", "gad_m1_e060", pusheval.E39_LADDER[2], "tdm_m2_lr020_k10"):
+            b.generate_push(dict(prompt="p", category="c"), 0, m)
+        self.assertEqual([x[0] for x in seen], ["e23", "e23", "e22", "e22"])
+        self.assertEqual(seen[3][3], [10])
+
+    def test_gad_switch_restores_student(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.student, b.gad, used = "TDM", "GAD", []
+        b._run_combo = lambda row, seed, method, count: used.append(b.student) or (_ for _ in ()).throw(RuntimeError("boom"))
+        with self.assertRaises(RuntimeError):
+            b.run_combo({}, 0, pusheval.E39_METHOD + "_sgad", {})
+        self.assertEqual((used, b.student), (["GAD"], "TDM"))
+
+    def test_val_rows(self) -> None:
+        import hashlib
+        from guidance_benchmark.pixart.response_unet.run import e39_val_rows
+
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "train.jsonl"
+            p.write_text("\n".join(json.dumps(dict(image_id=10**9 + i)) for i in range(4)))
+            cfg = dict(b_rows_file=str(p), b_rows_md5=hashlib.md5(p.read_bytes()).hexdigest(), b_rows=4, b_shards=2)
+            self.assertEqual([r["image_id"] for r in e39_val_rows(cfg, [], [], 1)], [10**9 + 2, 10**9 + 3])
+            with self.assertRaises(ValueError):
+                e39_val_rows(cfg, [dict(image_id=10**9)], [], 0)  # overlaps STUDY1
+            with self.assertRaises(ValueError):
+                e39_val_rows(dict(cfg, b_rows_md5="0"), [], [], 0)
+
+    def test_decide39a(self) -> None:
+        me = pusheval.E39_METHOD
+        rates = {m: 0.5 for m in pusheval.E39A_METHODS}
+        rates.update({me: 0.9, pusheval.M1: 0.6, pusheval.E39_ABLATIONS[2]: 0.88, pusheval.E39_GAD[2]: 0.85, "gad_m1_e060": 0.6})
+        shards = [DecisionTests.reports(DecisionTests(), pusheval.E39A_METHODS, rates) for _ in range(4)]
+        secs = {pusheval.M1: 0.48, pusheval.E39_LADDER[1]: 0.66, pusheval.E39_LADDER[2]: 0.84, me: 0.65}
+        for sh in shards:
+            for r in sh:
+                for m, v in secs.items():
+                    r["methods"][m]["per_seed"][0]["generation_seconds_mean"] = v
+        ci = dict(pipeline_valid=True, kid={me: dict(point=0.004)}, masked_kid={me: dict(point=0.005, vs_m1=dict(difference=-0.001, lower95=-0.002, upper95=0.0))})
+        d = pusheval.decide39a(shards, ci, self.cfg())
+        self.assertEqual(d["item1"]["slower_variants"], list(pusheval.E39_LADDER[1:]))
+        self.assertEqual(d["outcome"], "matched_latency_confirmed")
+        self.assertTrue(d["item2"][pusheval.E39_ABLATIONS[0]]["ablation_supported"])
+        self.assertFalse(d["item2"][pusheval.E39_ABLATIONS[2]]["ablation_supported"])  # 0.88 vs 0.9: not separable
+        self.assertTrue(d["item3"]["gad"]["transfers_to_gad"])
+        for sh in shards:
+            for r in sh:
+                r["methods"][me]["per_seed"][0]["generation_seconds_mean"] = 0.9
+        self.assertEqual(pusheval.decide39a(shards, ci, self.cfg())["outcome"], "matched_latency_not_reached")
 
 
 class BackendNameTests(unittest.TestCase):

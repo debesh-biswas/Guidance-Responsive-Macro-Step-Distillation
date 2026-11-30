@@ -47,11 +47,12 @@ def parse_combo(method: str) -> dict[str, Any]:
     import re
 
     if method in ("combo_late", "combo_full"):
-        return dict(structure=method[6:], n=2, eta=0.06, scale=1.0, region="none")
-    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)(?:_r(mask|anchor|both))?", method)
+        return dict(structure=method[6:], n=2, eta=0.06, scale=1.0, region="none", student="tdm")
+    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)(?:_r(mask|anchor|both))?(_sgad)?", method)
     if not m:
         raise ValueError("unregistered combination: " + method)
-    return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100, region=m[5] or "none")
+    return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100, region=m[5] or "none",
+                student="gad" if m[6] else "tdm")
 
 
 E34_GRID = tuple(combo_name(st, n, e, sc) for st in ("late", "full") for n in (1, 2) for e in (0.03, 0.06) for sc in (0.75, 1.0))
@@ -61,6 +62,13 @@ E35_BASES = ("combo_late_n2_e030_p100", "combo_full_n2_e030_p075", "combo_late_n
 E38_CANDIDATES = ("combo_full_n2_e030_p075", "combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth",
                   "combo_late_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
 E38_NEW = E38_CANDIDATES[1:]
+E39_METHOD = "combo_full_n2_e030_p075_rmask"
+E39_LADDER = (M1, "tdm_m1_s899-674-449_n3_e060", "tdm_m1_s899-674-449_n4_e060")
+E39_ABLATIONS = ("combo_full_n0_e030_p075", "combo_full_n2_e030_p000_rmask", "combo_full_n2_e030_p075")
+E39_BASELINES = ("b_dsg_g010", "tdm_m2_lr020_k10")
+E39_GAD = ("gad_plain", "gad_m1_e060", E39_METHOD + "_sgad")
+E39A_METHODS = ("tdm_plain", *E39_LADDER, E39_METHOD, *E39_ABLATIONS, *E39_BASELINES, *E39_GAD)
+E39B_METHODS = ("tdm_plain", M1, E39_METHOD)
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
@@ -106,6 +114,17 @@ class PushEvalBackend(PushDataBackend):
         return x
 
     def run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if parse_combo(method)["student"] == "gad":
+            # E39 transfer test: every student call (push inputs, nudges, steps) uses the frozen GAD student.
+            tdm = self.student
+            self.student = self.gad
+            try:
+                return self._run_combo(row, seed, method, count)
+            finally:
+                self.student = tdm
+        return self._run_combo(row, seed, method, count)
+
+    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
         """E32/E34/E35: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first.
 
         E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
@@ -178,8 +197,13 @@ class PushEvalBackend(PushDataBackend):
     def generate_push(self, row: dict[str, Any], seed: int, method: str) -> tuple[np.ndarray, dict[str, Any]]:
         if not self.text[row["prompt"], row["category"]]["tokens"]:
             raise AlgorithmFailure("token_invalid")
-        if method in ("tdm_plain", M1):
+        if method in ("tdm_plain", M1) or method.startswith(("b_dsg_", "gad_plain", "gad_m1_e")):
             return self.generate_e23(row, seed, method)
+        if method.startswith(("tdm_m1_", "tdm_m2_")):  # E39 M1 ladder and initial-noise optimization (E22 code paths)
+            from guidance_benchmark.pixart.response_unet.fresh import k_plan
+
+            kmax, ks = k_plan((method,))
+            return self.generate_e22(row, seed, method, None, None, 0.0, kmax, ks)
         if method in ("b_mask", CTL):
             return self.generate_e25(row, seed, method)
         if method == "mask2":
@@ -453,6 +477,37 @@ def decide38(shards: list[list[dict[str, Any]]], ci: dict[str, Any], method: str
     return dict(outcome="confirmed" if all(checks.values()) else "not_confirmed", checks=checks, method=method,
                 placement_vs_m1=vs, pooled_iou_050={m: float(a.mean()) for m, a in succ.items()}, pooled_clip_ratio=clip,
                 kid={m: ci["kid"][m] for m in ci["kid"]}, masked_kid={m: ci["masked_kid"][m] for m in ci["masked_kid"]}, masked_kid_vs_m1=masked_vs)
+
+
+def decide39a(shards: list[list[dict[str, Any]]], ci: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E39 Part A checks (items 1-3) on the pooled 1,024 rows; shards[k] = the 3 replicate reports of shard k."""
+    if len(shards) != cfg["a_shards"] or not all(_complete(sh, E39A_METHODS) for sh in shards):
+        return dict(outcome="incomplete")
+    if not ci.get("pipeline_valid"):
+        return dict(outcome="invalid", reason="kid_ci pipeline checks failed")
+    succ = {m: np.concatenate([_summary(sh, (m,), cfg)[1](m) for sh in shards], axis=1) for m in E39A_METHODS}
+    summ = [_summary(sh, E39A_METHODS, cfg)[0] for sh in shards]
+    mean = lambda m, f: float(np.mean([s[m][f] if not isinstance(s[m][f], dict) else s[m][f]["mean"] for s in summ]))
+    latency = {m: mean(m, "generation_seconds_mean") for m in E39A_METHODS}
+    boot = lambda a, b: paired_bootstrap(succ[a], succ[b], cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    me = E39_METHOD
+    slower = [v for v in E39_LADDER if latency[v] >= latency[me]]
+    vs_ladder = {v: boot(me, v) for v in E39_LADDER}
+    quality = dict(clip=mean(me, "pooled_clip_ratio") >= cfg["clip_ratio_minimum"], kid=ci["kid"][me]["point"] <= cfg["kid_allowance"],
+                   background=ci["masked_kid"][me]["vs_m1"]["upper95"] <= cfg["masked_kid_noninferiority_margin"])
+    if not slower:
+        item1 = "matched_latency_not_reached"
+    else:
+        item1 = "matched_latency_confirmed" if all(vs_ladder[v]["lower95"] > 0 for v in slower) and all(quality.values()) else "not_confirmed"
+    ablations = {a: dict(vs_method=boot(me, a), ablation_supported=boot(me, a)["lower95"] > 0) for a in E39_ABLATIONS}
+    baselines = {b: dict(vs_method=boot(me, b), method_better=boot(me, b)["lower95"] > 0) for b in E39_BASELINES}
+    gad = boot(E39_GAD[2], "gad_m1_e060")
+    per = {m: dict(pooled_iou_050=float(succ[m].mean()), seconds=latency[m], pooled_clip_ratio=mean(m, "pooled_clip_ratio"),
+                   kid_excess=mean(m, "kid_excess"), masked_kid_excess=mean(m, "masked_kid_excess")) for m in E39A_METHODS}
+    return dict(outcome=item1, item1=dict(outcome=item1, method_seconds=latency[me], slower_variants=slower, vs_ladder=vs_ladder,
+                                          quality=quality, masked_kid_vs=ci.get("masked_kid_vs", {})),
+                item2=ablations, item3=dict(baselines=baselines, gad=dict(vs_gad_m1=gad, transfers_to_gad=gad["lower95"] > 0)),
+                per_method=per, kid=ci["kid"], masked_kid=ci["masked_kid"])
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
