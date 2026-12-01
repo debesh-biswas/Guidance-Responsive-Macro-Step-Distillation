@@ -72,6 +72,8 @@ E39B_METHODS = ("tdm_plain", M1, E39_METHOD)
 E40_LADDER = (M1, "tdm_m1_s899-674-449_n3_e040", "tdm_m1_s899-674-449_n3_e060",
               "tdm_m1_s899-674-449_n4_e030", "tdm_m1_s899-674-449_n4_e045", "tdm_m1_s899-674-449_n4_e060")
 E40_METHODS = ("tdm_plain", *E40_LADDER, E39_METHOD)
+TEACHER_MATCHED = "teacher_matched"
+MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
@@ -157,7 +159,53 @@ class PushEvalBackend(PushDataBackend):
             x = self.student_step(row, y, t, self.student, count)
         return self.student_step(row, x, 224, self.student, count)
 
+    def run_teacher_matched(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
+        """E41: the 20-step teacher (CFG 4.5) given the E38 method's guidance at the same trajectory points.
+
+        899: 2 self-guidance nudges (0.03), then the window-0 nudge; window 0: one nudge per step at 0.06 x 0.75;
+        674 and 449: 2 nudges each (0.03) limited to M = edit_region(teacher attention at 674, box), computed once at 674.
+        """
+        from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
+        from guidance_benchmark.pixart.response_unet.anchored import edit_region
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW0
+
+        predict, objective, _, _ = self.functions(row)
+        x = self.noise(seed)
+        a = self.scheduler.alphas_cumprod.sqrt().to(x.device).to(x.dtype)
+        sg = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).to(x.dtype)
+        M = None
+
+        def guided(x: torch.Tensor, t: int, eta: float, region: torch.Tensor | None) -> torch.Tensor:
+            y, info = nudge(x, lambda v: objective(v, t), eta)
+            count["teacher_forwards"] += 1
+            count["teacher_backwards"] = count.get("teacher_backwards", 0) + info["backwards"]
+            return y if region is None else (x.float() + region * (y.float() - x.float())).to(x.dtype)
+
+        for t in range(899, -1, -45):
+            if t == 899:
+                for _ in range(2):
+                    x = guided(x, t, 0.03, None)
+            if t in WINDOW0:
+                x = guided(x, t, MATCHED_PUSH_ETA, None)
+            if t == 674:
+                box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+                M = torch.from_numpy(edit_region(self.attention_map(row, x), box64)).to(x.device)[None, None]
+            if t in (674, 449):
+                for _ in range(2):
+                    x = guided(x, t, 0.03, M)
+            with torch.no_grad():
+                eps = predict(x, t)
+                clean = (x - sg[t] * eps) / a[t]
+                if t - 45 >= 0:
+                    x = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+            count["teacher_forwards"] += 2
+            if not torch.isfinite(clean).all():
+                raise AlgorithmFailure("nonfinite_sample")
+        return clean
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method == TEACHER_MATCHED:
+            return self.run_teacher_matched(row, seed, count)
         if method.startswith("combo_"):
             return self.run_combo(row, seed, method, count)
         z = self.noise(seed)
@@ -544,6 +592,30 @@ def decide40(shards: list[list[dict[str, Any]]], ci: dict[str, Any], cfg: dict[s
                 method=dict(seconds=latency[me], pooled_iou_050=float(succ[me].mean()), clip=clip[me], kid=ci["kid"][me]["point"],
                             masked_kid=ci["masked_kid"][me]["point"], quality=method_quality, masked_kid_vs_m1=ci["masked_kid"][me]["vs_m1"]),
                 variants=variants, plain=dict(pooled_iou_050=float(succ["tdm_plain"].mean()), seconds=latency["tdm_plain"]))
+
+
+def decide41(matched: list[list[dict[str, Any]]], method: list[list[dict[str, Any]]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """E41 descriptive comparison on the pooled E38 rows; matched[k] / method[k] = the 3 replicate reports of shard k."""
+    me, tm = E39_METHOD, TEACHER_MATCHED
+    if len(matched) != len(method) or not all(_complete(a, (tm,)) and _complete(b, (me,)) for a, b in zip(matched, method)):
+        return dict(outcome="incomplete")
+    for a, b in zip(matched, method):
+        if [r["row_ids"] for r in a] != [r["row_ids"] for r in b]:
+            raise ValueError("E41 rows must match the E38 rows")
+    succ = {tm: np.concatenate([_summary(a, (tm,), cfg)[1](tm) for a in matched], axis=1),
+            me: np.concatenate([_summary(b, (me,), cfg)[1](me) for b in method], axis=1)}
+    vs = paired_bootstrap(succ[tm], succ[me], cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+
+    def shard_mean(group: list[list[dict[str, Any]]], m: str) -> dict[str, float]:
+        rows = [r["methods"][m]["per_seed"][0] for sh in group for r in sh]
+        teacher_clip = [r["teacher"]["original"]["per_seed"][0]["clip"] for sh in group for r in sh]
+        return dict(pooled_iou_050=float(succ[m].mean()), clip_ratio=float(sum(x["clip"] for x in rows) / sum(teacher_clip)),
+                    kid_excess=float(np.mean([x["kid_excess"] for x in rows])), masked_kid_excess=float(np.mean([x["masked_kid_excess"] for x in rows])),
+                    seconds=float(np.mean([x["generation_seconds_mean"] for x in rows])))
+
+    reading = "teacher_better" if vs["lower95"] > 0 else "student_exceeds" if vs["upper95"] < 0 else "student_matches"
+    return dict(outcome=reading, matched_minus_method=vs, teacher_matched=shard_mean(matched, tm), method=shard_mean(method, me),
+                note="quality values are per-shard means computed identically for both (not the pooled kid_ci values)")
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:

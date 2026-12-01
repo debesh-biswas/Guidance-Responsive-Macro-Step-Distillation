@@ -1,5 +1,36 @@
 # Project Updates
 
+## 2026-12-01 — E41 complete: the teacher given the method's guidance places slightly more objects, but breaks every quality limit
+
+- **Jobs:** 9051133–9051144, all `replicate_completed` (597–780 s), commit f222719. The report is at `experiments/E41-matched-teacher/final-report/decision.json`.
+- **Rows:** the E38 rows (1,024 × 3), scored against the E38 teacher stores. Quality values are per-shard means, computed identically for both.
+
+  | Method | Objects in box | CLIP ratio | KID excess | Masked KID | s/img |
+  |---|---|---|---|---|---|
+  | teacher_matched (20 steps, the method's guidance) | 79.3% | 0.901 | 0.0118 | 0.0653 | 1.60 |
+  | method (4-step student) | 77.1% | 0.979 | 0.0040 | 0.0056 | 0.65 |
+
+- **Registered reading: `teacher_better`.** Placement matched − method = +2.2 [+0.4, +4.1].
+- **Context:** given the same guidance, the teacher fails every quality limit, by a wide margin on background realism. The 4-step method stays within all limits, at 0.4× the teacher's time.
+- **Next:** update the deck's teacher discussion with this result; M4 stays paused at the user's request.
+
+## 2026-12-01 — E41 matched teacher registered and submitted; deck v3; M4 paused
+
+- **E41** (branch `E41-matched-teacher`; spec at a992c36): user "run the matched teacher and rename the row for now".
+  - **Matched teacher:** the 20-step teacher (CFG 4.5) given the E38 method's guidance at the same trajectory points:
+    - 899: 2× self-guidance nudges (η 0.03), then the window-0 nudge;
+    - window 0 (899–719): one nudge per step at 0.045 (= 0.06 push target × 0.75 push scale);
+    - 674 and 449: 2× nudges (η 0.03) limited to M from the teacher's own attention at 674.
+  - **Rows:** the E38 rows, scored against the E38 teacher stores.
+  - **Reading (registered):** teacher better / student matches / student exceeds, by paired bootstrap on placement.
+  - **Code:** `pusheval.run_teacher_matched`, `decide41`; `run.py` `push --part e41-K`, `push-aggregate --unit e41`.
+  - **Verification:** `E41Tests`, which check the nudge schedule (899×3, 854/809/764/719×1, 674×2, 449×2), that M is computed once, the counters and the readings. Full suite 487 OK, 1 skipped.
+  - **Jobs:** 9051133–9051144 (commit f222719).
+- **Talk deck** (user-requested): Google Slides v3, with the guided-teacher row renamed "Teacher, best one-stretch setting from earlier search" and a footnote.
+  - Built by scratch scripts that read every number from the committed final reports (E38–E40).
+  - Abbreviations replaced by full forms, at the user's request.
+- **M4 paused** on its branch: the second smoke (9049237) failed with "missing or stale evaluation fingerprint"; the pilot never ran. The Stable Diffusion transfer study will take the next free E number (the E41 name in the M4 draft is superseded).
+
 ## 2026-12-01 — CHORE2 job-worktree cleanup (user: "yes do both")
 
 - **Removed:** the 18 detached job worktrees (A14, A15, E31–E40 executions) with `git worktree remove --force`. Each was first verified to have no tracked changes, and its `results`/`data`/`hf_cache`/`third_party`/`.venv*` entries to be symlinks. Removal deletes only the links, not their targets.
