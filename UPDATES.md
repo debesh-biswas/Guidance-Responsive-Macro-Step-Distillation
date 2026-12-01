@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-11-30 — E40 registered, implemented, submitted (quality-aware matched latency)
+
+- **Branch:** `E40-matched-latency-quality`; spec at 6918fdd. User: "do 1".
+- **What changes from E39:**
+  - **Corrected rule:** the method must beat every M1 variant that is at least as slow **and** passes the quality limits.
+  - **Ladder extended** with gentler variants: n3 η 0.04/0.06; n4 η 0.03/0.045/0.06.
+- **Rows:** 768 new train2017 rows (14,336–15,103) × 3.
+- **Code:** `pusheval.E40_LADDER`, `decide40`; `run.py` `push --part e40-K`, `push-aggregate --unit e40-final`; `kid_ci --unit e40`.
+- **Verification:** `E40Tests`; full suite 485 OK, 1 skipped.
+- **Jobs:** 9042336–9042344 (commit e246912).
+- **Next:** `kid_ci` with `KID_UNIT=e40` (h_rt 5 h), then `push-aggregate --unit e40-final`.
+
 ## 2026-11-30 — E39 complete: val2017 CONFIRMED; ablations, baselines and GAD supported; matched-latency rule NOT met (slower M1 matches placement only by breaking every quality limit)
 
 - **Jobs:** 18 generation jobs 9024806–9024823 (Part A 3713–4104 s; Part B 1512–1595 s), plus `kid_ci` 9028528 (Part A, 8633 s) and 9028529 (Part B, 1436 s). All completed, commit 733f42c. Pipeline checks are valid in both parts (cosine gap 1.2e-7; shard reproduction ≤ 9e-16).
