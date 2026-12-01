@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-12-01 — CHORE2 job-worktree cleanup (user: "yes do both")
+
+- **Removed:** the 18 detached job worktrees (A14, A15, E31–E40 executions) with `git worktree remove --force`. Each was first verified to have no tracked changes, and its `results`/`data`/`hf_cache`/`third_party`/`.venv*` entries to be symlinks. Removal deletes only the links, not their targets.
+- **Kept:** every job commit stays in git history. The job logs were copied to `runs/archived-worktree-logs/<worktree>/` (git-ignored, 56 KB).
+- **`results/` untouched:** 127 GB. All result images (E34–E40) are kept at the user's choice.
+- **Knowledge graph:** refreshed with `graphify update .` (graphify-out is untracked).
+- **Next:** M4, the SD 1.5 backend for the E41 cross-model transfer study. The draft spec is ready.
+
 ## 2026-12-01 — E40 complete: CONFIRMED — no M1 variant at equal or greater latency passes quality; the method beats every equal-latency variant regardless
 
 - **Jobs:** 9042336–9042344 (2592–2807 s) and `kid_ci` 9044915 (scc-511, 6698 s), all completed, commit e246912. Pipeline valid (cosine gap 1.2e-7; shard reproduction 1.3e-15).
