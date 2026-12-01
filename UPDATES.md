@@ -1,5 +1,19 @@
 # Project Updates
 
+## 2026-12-01 — E41 complete: the teacher given the method's guidance places slightly more objects, but breaks every quality limit
+
+- **Jobs:** 9051133–9051144, all `replicate_completed` (597–780 s), commit f222719. The report is at `experiments/E41-matched-teacher/final-report/decision.json`.
+- **Rows:** the E38 rows (1,024 × 3), scored against the E38 teacher stores. Quality values are per-shard means, computed identically for both.
+
+  | Method | Objects in box | CLIP ratio | KID excess | Masked KID | s/img |
+  |---|---|---|---|---|---|
+  | teacher_matched (20 steps, the method's guidance) | 79.3% | 0.901 | 0.0118 | 0.0653 | 1.60 |
+  | method (4-step student) | 77.1% | 0.979 | 0.0040 | 0.0056 | 0.65 |
+
+- **Registered reading: `teacher_better`.** Placement matched − method = +2.2 [+0.4, +4.1].
+- **Context:** given the same guidance, the teacher fails every quality limit, by a wide margin on background realism. The 4-step method stays within all limits, at 0.4× the teacher's time.
+- **Next:** update the deck's teacher discussion with this result; M4 stays paused at the user's request.
+
 ## 2026-12-01 — E41 matched teacher registered and submitted; deck v3; M4 paused
 
 - **E41** (branch `E41-matched-teacher`; spec at a992c36): user "run the matched teacher and rename the row for now".
