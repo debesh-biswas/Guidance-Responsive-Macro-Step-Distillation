@@ -1,5 +1,22 @@
 # Project Updates
 
+## 2026-12-01 — E41 matched teacher registered and submitted; deck v3; M4 paused
+
+- **E41** (branch `E41-matched-teacher`; spec at a992c36): user "run the matched teacher and rename the row for now".
+  - **Matched teacher:** the 20-step teacher (CFG 4.5) given the E38 method's guidance at the same trajectory points:
+    - 899: 2× self-guidance nudges (η 0.03), then the window-0 nudge;
+    - window 0 (899–719): one nudge per step at 0.045 (= 0.06 push target × 0.75 push scale);
+    - 674 and 449: 2× nudges (η 0.03) limited to M from the teacher's own attention at 674.
+  - **Rows:** the E38 rows, scored against the E38 teacher stores.
+  - **Reading (registered):** teacher better / student matches / student exceeds, by paired bootstrap on placement.
+  - **Code:** `pusheval.run_teacher_matched`, `decide41`; `run.py` `push --part e41-K`, `push-aggregate --unit e41`.
+  - **Verification:** `E41Tests`, which check the nudge schedule (899×3, 854/809/764/719×1, 674×2, 449×2), that M is computed once, the counters and the readings. Full suite 487 OK, 1 skipped.
+  - **Jobs:** 9051133–9051144 (commit f222719).
+- **Talk deck** (user-requested): Google Slides v3, with the guided-teacher row renamed "Teacher, best one-stretch setting from earlier search" and a footnote.
+  - Built by scratch scripts that read every number from the committed final reports (E38–E40).
+  - Abbreviations replaced by full forms, at the user's request.
+- **M4 paused** on its branch: the second smoke (9049237) failed with "missing or stale evaluation fingerprint"; the pilot never ran. The Stable Diffusion transfer study will take the next free E number (the E41 name in the M4 draft is superseded).
+
 ## 2026-12-01 — CHORE2 job-worktree cleanup (user: "yes do both")
 
 - **Removed:** the 18 detached job worktrees (A14, A15, E31–E40 executions) with `git worktree remove --force`. Each was first verified to have no tracked changes, and its `results`/`data`/`hf_cache`/`third_party`/`.venv*` entries to be symlinks. Removal deletes only the links, not their targets.

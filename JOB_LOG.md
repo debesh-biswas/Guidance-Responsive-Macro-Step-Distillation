@@ -846,3 +846,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9042343|E40 shard 2 replicate 1 (M1 ladder ×6 + method + tdm_plain + teacher, train2017 rows 14336–15103); commit e246912, checkout .worktrees/E40-execution-e246912|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-30|L40S / 2748 s; replicate_completed|
 |9042344|E40 shard 2 replicate 2 (M1 ladder ×6 + method + tdm_plain + teacher, train2017 rows 14336–15103); commit e246912, checkout .worktrees/E40-execution-e246912|2026-11-30|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-11-30|L40S / 2670 s; replicate_completed|
 |9044915|E40 pooled kid_ci (KID_UNIT=e40); checkout .worktrees/E40-execution-e246912|2026-12-01|1 L40S /8 slots /4 workers /h_rt 5h; mail bea|2026-12-01 (end 02:21)|scc-511 L40S / 6698 s; exit 0; results/E40-matched-latency-quality/kid-ci/report.json|
+
+## E41 matched teacher (branch E41-matched-teacher)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9051133|E41 teacher_matched, shard 0 replicate 0 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051134|E41 teacher_matched, shard 0 replicate 1 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051135|E41 teacher_matched, shard 0 replicate 2 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051136|E41 teacher_matched, shard 1 replicate 0 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051137|E41 teacher_matched, shard 1 replicate 1 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051138|E41 teacher_matched, shard 1 replicate 2 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051139|E41 teacher_matched, shard 2 replicate 0 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051140|E41 teacher_matched, shard 2 replicate 1 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051141|E41 teacher_matched, shard 2 replicate 2 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051142|E41 teacher_matched, shard 3 replicate 0 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051143|E41 teacher_matched, shard 3 replicate 1 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9051144|E41 teacher_matched, shard 3 replicate 2 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
