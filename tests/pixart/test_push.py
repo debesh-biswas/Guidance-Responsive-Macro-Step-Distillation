@@ -567,6 +567,56 @@ class E39Tests(unittest.TestCase):
         self.assertEqual(pusheval.decide39a(shards, ci, self.cfg())["outcome"], "matched_latency_not_reached")
 
 
+class E40Tests(unittest.TestCase):
+    def cfg(self) -> dict[str, Any]:
+        cfg = json.loads(Path("experiments/E40-matched-latency-quality/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        return cfg
+
+    def setup(self, rates: dict[str, float], secs: dict[str, float], bad: tuple[str, ...]) -> tuple[list[Any], dict[str, Any]]:
+        me = pusheval.E39_METHOD
+        shards = [DecisionTests.reports(DecisionTests(), pusheval.E40_METHODS, rates) for _ in range(3)]
+        for sh in shards:
+            for r in sh:
+                for m, v in secs.items():
+                    r["methods"][m]["per_seed"][0]["generation_seconds_mean"] = v
+        kid = {m: dict(point=0.02 if m in bad else 0.004) for m in pusheval.E40_METHODS}
+        masked = {m: dict(point=0.03 if m in bad else 0.006) for m in pusheval.E40_METHODS}
+        masked[me]["vs_m1"] = dict(difference=-0.001, lower95=-0.002, upper95=0.0)
+        return shards, dict(pipeline_valid=True, kid=kid, masked_kid=masked)
+
+    def test_parts_and_names(self) -> None:
+        from guidance_benchmark.pixart.response_unet import fresh
+
+        self.assertEqual(push_parts("e40-2"), ("e40", "ladder", 2))
+        with self.assertRaises(ValueError):
+            push_parts("e40-3")
+        self.assertEqual(push_root("e40-1", 0), Path("results/E40-matched-latency-quality/confirm-replicate-0/shard-1"))
+        for v in pusheval.E40_LADDER[1:]:
+            self.assertEqual(fresh.parse(v)["family"], "m1")
+        self.assertEqual(len(set(pusheval.E40_METHODS)), 8)
+
+    def test_decide40(self) -> None:
+        L = pusheval.E40_LADDER
+        me = pusheval.E39_METHOD
+        rates = {m: 0.6 for m in pusheval.E40_METHODS}
+        rates.update({me: 0.9, L[5]: 0.92, L[4]: 0.7, L[3]: 0.65})
+        secs = {L[0]: 0.48, L[1]: 0.65, L[2]: 0.65, L[3]: 0.83, L[4]: 0.83, L[5]: 0.83, me: 0.64}
+        shards, ci = self.setup(rates, secs, bad=(L[2], L[5]))  # the strongest variant fails quality
+        d = pusheval.decide40(shards, ci, self.cfg())
+        self.assertEqual(d["competitors"], [L[1], L[3], L[4]])
+        self.assertEqual(d["outcome"], "confirmed")
+        rates[L[4]] = 0.9  # a quality-passing slower variant ties the method
+        shards, ci = self.setup(rates, secs, bad=(L[2], L[5]))
+        self.assertEqual(pusheval.decide40(shards, ci, self.cfg())["outcome"], "not_confirmed")
+        shards, ci = self.setup(rates, secs, bad=tuple(L))
+        d = pusheval.decide40(shards, ci, self.cfg())
+        self.assertEqual((d["outcome"], d["competitors"]), ("confirmed", []))
+        self.assertIsNotNone(d["note"])
+        ci["pipeline_valid"] = False
+        self.assertEqual(pusheval.decide40(shards, ci, self.cfg())["outcome"], "invalid")
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

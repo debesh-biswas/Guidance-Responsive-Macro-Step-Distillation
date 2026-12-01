@@ -1,5 +1,40 @@
 # Project Updates
 
+## 2026-12-01 — E40 complete: CONFIRMED — no M1 variant at equal or greater latency passes quality; the method beats every equal-latency variant regardless
+
+- **Jobs:** 9042336–9042344 (2592–2807 s) and `kid_ci` 9044915 (scc-511, 6698 s), all completed, commit e246912. Pipeline valid (cosine gap 1.2e-7; shard reproduction 1.3e-15).
+- **Reports:** `experiments/E40-matched-latency-quality/final-report/`.
+- **Rows:** 768 new train2017 rows × 3. `tdm_plain` IoU 15.5 at 0.13 s.
+
+  | Variant | s/img | IoU≥0.5 | CLIP | KID | Masked KID | Passes quality | Method − variant |
+  |---|---|---|---|---|---|---|---|
+  | M1 n2 η.06 | 0.48 | 61.6 | 0.974 | 0.0033 | 0.0069 | yes | +15.1 [+12.8, +17.3] |
+  | M1 n3 η.04 | 0.65 | 68.3 | 0.972 | 0.0035 | **0.0083** | no (masked) | +8.3 [+6.3, +10.5] |
+  | M1 n3 η.06 | 0.64 | 72.2 | **0.932** | **0.0072** | **0.0228** | no | +4.4 [+2.5, +6.5] |
+  | M1 n4 η.03 | 0.82 | 71.1 | 0.966 | 0.0036 | **0.0098** | no (masked) | +5.5 [+3.6, +7.5] |
+  | M1 n4 η.045 | 0.82 | 75.5 | **0.931** | **0.0072** | **0.0257** | no | +1.2 [−0.8, +3.2] |
+  | M1 n4 η.06 | 0.82 | 76.1 | **0.894** | **0.0120** | **0.0399** | no | +0.5 [−1.5, +2.6] |
+  | **method** | **0.63** | **76.6** | 0.978 | 0.0035 | 0.0058 | yes | — |
+
+- **Method quality (E36 rule):** passes. Masked KID vs M1 n2 is −0.00118 [−0.00206, −0.00039], i.e. cleaner.
+- **Outcome: `confirmed`.** No M1 variant at ≥ the method's latency passes the quality limits, so the competitor set is empty, as registered.
+- **Context beyond the rule:**
+  - The method beats every equal-latency variant (n3) outright, by +4.4 and +8.3.
+  - The only variants that tie it on placement (n4 η 0.045/0.06) are 30% slower and break every quality limit.
+  - The gentler variants (η 0.03/0.04) keep CLIP and KID but still damage the background more than the masked-KID limit allows, and place 5–8 points worse.
+
+## 2026-11-30 — E40 registered, implemented, submitted (quality-aware matched latency)
+
+- **Branch:** `E40-matched-latency-quality`; spec at 6918fdd. User: "do 1".
+- **What changes from E39:**
+  - **Corrected rule:** the method must beat every M1 variant that is at least as slow **and** passes the quality limits.
+  - **Ladder extended** with gentler variants: n3 η 0.04/0.06; n4 η 0.03/0.045/0.06.
+- **Rows:** 768 new train2017 rows (14,336–15,103) × 3.
+- **Code:** `pusheval.E40_LADDER`, `decide40`; `run.py` `push --part e40-K`, `push-aggregate --unit e40-final`; `kid_ci --unit e40`.
+- **Verification:** `E40Tests`; full suite 485 OK, 1 skipped.
+- **Jobs:** 9042336–9042344 (commit e246912).
+- **Next:** `kid_ci` with `KID_UNIT=e40` (h_rt 5 h), then `push-aggregate --unit e40-final`.
+
 ## 2026-11-30 — E39 complete: val2017 CONFIRMED; ablations, baselines and GAD supported; matched-latency rule NOT met (slower M1 matches placement only by breaking every quality limit)
 
 - **Jobs:** 18 generation jobs 9024806–9024823 (Part A 3713–4104 s; Part B 1512–1595 s), plus `kid_ci` 9028528 (Part A, 8633 s) and 9028529 (Part B, 1436 s). All completed, commit 733f42c. Pipeline checks are valid in both parts (cosine gap 1.2e-7; shard reproduction ≤ 9e-16).
