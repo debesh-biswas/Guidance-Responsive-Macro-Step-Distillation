@@ -69,6 +69,9 @@ E39_BASELINES = ("b_dsg_g010", "tdm_m2_lr020_k10")
 E39_GAD = ("gad_plain", "gad_m1_e060", E39_METHOD + "_sgad")
 E39A_METHODS = ("tdm_plain", *E39_LADDER, E39_METHOD, *E39_ABLATIONS, *E39_BASELINES, *E39_GAD)
 E39B_METHODS = ("tdm_plain", M1, E39_METHOD)
+E40_LADDER = (M1, "tdm_m1_s899-674-449_n3_e040", "tdm_m1_s899-674-449_n3_e060",
+              "tdm_m1_s899-674-449_n4_e030", "tdm_m1_s899-674-449_n4_e045", "tdm_m1_s899-674-449_n4_e060")
+E40_METHODS = ("tdm_plain", *E40_LADDER, E39_METHOD)
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
 E29_METHODS = ("tdm_plain", M1, "b_mask", CTL, "mask2", "net1", "net1_exact2", "net12")
@@ -508,6 +511,39 @@ def decide39a(shards: list[list[dict[str, Any]]], ci: dict[str, Any], cfg: dict[
                                           quality=quality, masked_kid_vs=ci.get("masked_kid_vs", {})),
                 item2=ablations, item3=dict(baselines=baselines, gad=dict(vs_gad_m1=gad, transfers_to_gad=gad["lower95"] > 0)),
                 per_method=per, kid=ci["kid"], masked_kid=ci["masked_kid"])
+
+
+def decide40(shards: list[list[dict[str, Any]]], ci: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Registered E40 rule: method passes the E36 quality rule and beats every quality-passing M1 variant at >= its latency."""
+    if len(shards) != cfg["shards"] or not all(_complete(sh, E40_METHODS) for sh in shards):
+        return dict(outcome="incomplete")
+    if not ci.get("pipeline_valid"):
+        return dict(outcome="invalid", reason="kid_ci pipeline checks failed")
+    me = E39_METHOD
+    succ = {m: np.concatenate([_summary(sh, (m,), cfg)[1](m) for sh in shards], axis=1) for m in E40_METHODS}
+    summ = [_summary(sh, E40_METHODS, cfg)[0] for sh in shards]
+    mean = lambda m, f: float(np.mean([s[m][f]["mean"] if isinstance(s[m][f], dict) else s[m][f] for s in summ]))
+    latency = {m: mean(m, "generation_seconds_mean") for m in E40_METHODS}
+    clip = {m: mean(m, "pooled_clip_ratio") for m in E40_METHODS}
+    boot = lambda a, b: paired_bootstrap(succ[a], succ[b], cfg["bootstrap_resamples"], cfg["bootstrap_seed"])
+    method_quality = dict(clip=clip[me] >= cfg["clip_ratio_minimum"], kid=ci["kid"][me]["point"] <= cfg["kid_allowance"],
+                          background=ci["masked_kid"][me]["vs_m1"]["upper95"] <= cfg["masked_kid_noninferiority_margin"])
+    variants = {}
+    for v in E40_LADDER:
+        q = dict(clip=clip[v] >= cfg["clip_ratio_minimum"], kid=ci["kid"][v]["point"] <= cfg["kid_allowance"],
+                 masked_kid=ci["masked_kid"][v]["point"] <= cfg["masked_kid_allowance"])
+        vs = boot(me, v)
+        variants[v] = dict(seconds=latency[v], pooled_iou_050=float(succ[v].mean()), clip=clip[v], kid=ci["kid"][v]["point"],
+                           masked_kid=ci["masked_kid"][v]["point"], passes_quality=all(q.values()), quality=q,
+                           at_least_as_slow=latency[v] >= latency[me], competitor=all(q.values()) and latency[v] >= latency[me],
+                           method_vs=vs, method_beats=vs["lower95"] > 0, masked_kid_vs_method=ci.get("masked_kid_vs", {}).get(v))
+    competitors = [v for v in E40_LADDER if variants[v]["competitor"]]
+    ok = all(method_quality.values()) and all(variants[v]["method_beats"] for v in competitors)
+    return dict(outcome="confirmed" if ok else "not_confirmed", competitors=competitors,
+                note=None if competitors else "no M1 variant at >= equal latency passes quality",
+                method=dict(seconds=latency[me], pooled_iou_050=float(succ[me].mean()), clip=clip[me], kid=ci["kid"][me]["point"],
+                            masked_kid=ci["masked_kid"][me]["point"], quality=method_quality, masked_kid_vs_m1=ci["masked_kid"][me]["vs_m1"]),
+                variants=variants, plain=dict(pooled_iou_050=float(succ["tdm_plain"].mean()), seconds=latency["tdm_plain"]))
 
 
 def decide30(reports: list[dict[str, Any]], e22_reports: list[dict[str, Any]], method: str, cfg: dict[str, Any]) -> dict[str, Any]:
