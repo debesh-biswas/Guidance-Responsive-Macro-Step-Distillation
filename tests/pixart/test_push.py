@@ -617,6 +617,61 @@ class E40Tests(unittest.TestCase):
         self.assertEqual(pusheval.decide40(shards, ci, self.cfg())["outcome"], "invalid")
 
 
+class E41Tests(unittest.TestCase):
+    def backend(self) -> Any:
+        from types import SimpleNamespace
+
+        b = object.__new__(pusheval.PushEvalBackend)
+        calls: dict[str, list[int]] = dict(nudge=[], att=[])
+        sched = SimpleNamespace(alphas_cumprod=torch.linspace(0.9999, 0.0001, 1000).flip(0).clamp(1e-4, 0.9999),
+                                add_noise=lambda c, e, t: c + 0.1 * e)
+
+        def objective(v: torch.Tensor, t: int) -> torch.Tensor:
+            calls["nudge"].append(t)
+            return (v.float() ** 2).mean()
+
+        b.functions = lambda row: (lambda x, t: torch.zeros_like(x), objective, None, None)
+        b.noise = lambda seed: torch.ones((1, 4, 64, 64), dtype=torch.float32)
+        b.scheduler = sched
+        b.attention_map = lambda row, x: (calls["att"].append(1), np.ones((64, 64), np.float32))[1]
+        b.calls = calls
+        return b
+
+    def test_matched_guidance_schedule(self) -> None:
+        b = self.backend()
+        count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+        out = b.run_teacher_matched(dict(prompt="p", category="c", box_xyxy_512=[0.0, 0.0, 128.0, 128.0]), 0, count)
+        from collections import Counter
+        self.assertEqual(Counter(b.calls["nudge"]), Counter({899: 3, 854: 1, 809: 1, 764: 1, 719: 1, 674: 2, 449: 2}))
+        self.assertEqual(len(b.calls["att"]), 1)  # edit region computed once, at 674
+        self.assertEqual(count["teacher_backwards"], 11)
+        self.assertEqual(count["teacher_forwards"], 11 + 2 * 20)
+        self.assertEqual(tuple(out.shape), (1, 4, 64, 64))
+        self.assertAlmostEqual(pusheval.MATCHED_PUSH_ETA, 0.045)
+
+    def test_parts_and_reading(self) -> None:
+        self.assertEqual(push_parts("e41-3"), ("e41", "matched", 3))
+        self.assertEqual(push_root("e41-0", 1), Path("results/E41-matched-teacher/confirm-replicate-1/shard-0"))
+        cfg = json.loads(Path("experiments/E41-matched-teacher/config.json").read_text())
+        cfg["bootstrap_resamples"] = 200
+        tm, me = pusheval.TEACHER_MATCHED, pusheval.E39_METHOD
+
+        def group(m: str, rate: float) -> list[list[dict[str, Any]]]:
+            out = []
+            for _ in range(4):
+                sh = DecisionTests.reports(DecisionTests(), (m,), {m: rate})
+                for r in sh:
+                    r["row_ids"] = list(range(64))
+                out.append(sh)
+            return out
+
+        self.assertEqual(pusheval.decide41(group(tm, 0.95), group(me, 0.6), cfg)["outcome"], "teacher_better")
+        self.assertEqual(pusheval.decide41(group(tm, 0.4), group(me, 0.9), cfg)["outcome"], "student_exceeds")
+        d = pusheval.decide41(group(tm, 0.6), group(me, 0.6), cfg)
+        self.assertEqual(d["outcome"], "student_matches")
+        self.assertIn("seconds", d["teacher_matched"])
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
