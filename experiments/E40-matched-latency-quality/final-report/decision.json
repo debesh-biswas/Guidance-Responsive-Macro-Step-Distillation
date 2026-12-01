@@ -1,0 +1,184 @@
+{
+  "outcome": "confirmed",
+  "competitors": [],
+  "note": "no M1 variant at >= equal latency passes quality",
+  "method": {
+    "seconds": 0.629077049636496,
+    "pooled_iou_050": 0.7664930555555556,
+    "clip": 0.9784529612834104,
+    "kid": 0.003459466031051702,
+    "masked_kid": 0.00576368796283333,
+    "quality": {
+      "clip": true,
+      "kid": true,
+      "background": true
+    },
+    "masked_kid_vs_m1": {
+      "difference": -0.0011798022733781428,
+      "lower95": -0.0020622521163817828,
+      "upper95": -0.0003879955283546088
+    }
+  },
+  "variants": {
+    "tdm_m1_s899-674-449_n2_e060": {
+      "seconds": 0.4756855855143587,
+      "pooled_iou_050": 0.6158854166666666,
+      "clip": 0.973729274898749,
+      "kid": 0.003288158416995035,
+      "masked_kid": 0.006943490236211473,
+      "passes_quality": true,
+      "quality": {
+        "clip": true,
+        "kid": true,
+        "masked_kid": true
+      },
+      "at_least_as_slow": false,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.15060763888888887,
+        "lower95": 0.12760416666666666,
+        "upper95": 0.17317708333333334
+      },
+      "method_beats": true,
+      "masked_kid_vs_method": {
+        "difference": -0.0011798022733781428,
+        "lower95": -0.0020622521163817828,
+        "upper95": -0.0003879955283546088
+      }
+    },
+    "tdm_m1_s899-674-449_n3_e040": {
+      "seconds": 0.6445470651749664,
+      "pooled_iou_050": 0.6831597222222222,
+      "clip": 0.9720748388736912,
+      "kid": 0.0035121801747903802,
+      "masked_kid": 0.008334547596100084,
+      "passes_quality": false,
+      "quality": {
+        "clip": true,
+        "kid": true,
+        "masked_kid": false
+      },
+      "at_least_as_slow": true,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.08333333333333333,
+        "lower95": 0.06293402777777778,
+        "upper95": 0.10460069444444443
+      },
+      "method_beats": true,
+      "masked_kid_vs_method": {
+        "difference": -0.0025708596332667533,
+        "lower95": -0.0036281359159534006,
+        "upper95": -0.0016444354789881086
+      }
+    },
+    "tdm_m1_s899-674-449_n3_e060": {
+      "seconds": 0.6439727244032901,
+      "pooled_iou_050": 0.7222222222222222,
+      "clip": 0.9317384323225723,
+      "kid": 0.007229915801188369,
+      "masked_kid": 0.022817151397776552,
+      "passes_quality": false,
+      "quality": {
+        "clip": false,
+        "kid": false,
+        "masked_kid": false
+      },
+      "at_least_as_slow": true,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.044270833333333336,
+        "lower95": 0.024739583333333332,
+        "upper95": 0.06467013888888888
+      },
+      "method_beats": true,
+      "masked_kid_vs_method": {
+        "difference": -0.01705346343494322,
+        "lower95": -0.019642348690053883,
+        "upper95": -0.014709949172712525
+      }
+    },
+    "tdm_m1_s899-674-449_n4_e030": {
+      "seconds": 0.8175622161483287,
+      "pooled_iou_050": 0.7113715277777778,
+      "clip": 0.9662698208600117,
+      "kid": 0.0035568544429221602,
+      "masked_kid": 0.009788027504501548,
+      "passes_quality": false,
+      "quality": {
+        "clip": true,
+        "kid": true,
+        "masked_kid": false
+      },
+      "at_least_as_slow": true,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.05512152777777777,
+        "lower95": 0.03559027777777777,
+        "upper95": 0.07508680555555554
+      },
+      "method_beats": true,
+      "masked_kid_vs_method": {
+        "difference": -0.004024339541668217,
+        "lower95": -0.005266854605327291,
+        "upper95": -0.0029051208652389375
+      }
+    },
+    "tdm_m1_s899-674-449_n4_e045": {
+      "seconds": 0.8202519429603714,
+      "pooled_iou_050": 0.7547743055555556,
+      "clip": 0.9311599805086109,
+      "kid": 0.00722998553962606,
+      "masked_kid": 0.02572559881357576,
+      "passes_quality": false,
+      "quality": {
+        "clip": false,
+        "kid": false,
+        "masked_kid": false
+      },
+      "at_least_as_slow": true,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.01171875,
+        "lower95": -0.007812500000000002,
+        "upper95": 0.031684027777777776
+      },
+      "method_beats": false,
+      "masked_kid_vs_method": {
+        "difference": -0.01996191085074243,
+        "lower95": -0.022788462120591588,
+        "upper95": -0.0174878532848222
+      }
+    },
+    "tdm_m1_s899-674-449_n4_e060": {
+      "seconds": 0.8212276254625218,
+      "pooled_iou_050": 0.7612847222222222,
+      "clip": 0.8941339574917931,
+      "kid": 0.011967858964471834,
+      "masked_kid": 0.039908534846075185,
+      "passes_quality": false,
+      "quality": {
+        "clip": false,
+        "kid": false,
+        "masked_kid": false
+      },
+      "at_least_as_slow": true,
+      "competitor": false,
+      "method_vs": {
+        "difference": 0.005208333333333333,
+        "lower95": -0.015190972222222224,
+        "upper95": 0.025607638888888885
+      },
+      "method_beats": false,
+      "masked_kid_vs_method": {
+        "difference": -0.034144846883241854,
+        "lower95": -0.037990437942597426,
+        "upper95": -0.030811847595309114
+      }
+    }
+  },
+  "plain": {
+    "pooled_iou_050": 0.1545138888888889,
+    "seconds": 0.12703307358856364
+  }
+}
