@@ -904,15 +904,15 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|9068478|E44 combo_early_n2_e030_p075, shard 0 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068480|E44 combo_early_n2_e030_p075, shard 0 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068481|E44 combo_early_n2_e030_p075, shard 0 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068482|E44 combo_early_n2_e030_p075, shard 1 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068483|E44 combo_early_n2_e030_p075, shard 1 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068484|E44 combo_early_n2_e030_p075, shard 1 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068485|E44 combo_early_n2_e030_p075, shard 2 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068486|E44 combo_early_n2_e030_p075, shard 2 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068487|E44 combo_early_n2_e030_p075, shard 2 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068488|E44 combo_early_n2_e030_p075, shard 3 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068489|E44 combo_early_n2_e030_p075, shard 3 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
-|9068490|E44 combo_early_n2_e030_p075, shard 3 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9068478|E44 combo_early_n2_e030_p075, shard 0 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068480|E44 combo_early_n2_e030_p075, shard 0 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068481|E44 combo_early_n2_e030_p075, shard 0 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068482|E44 combo_early_n2_e030_p075, shard 1 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068483|E44 combo_early_n2_e030_p075, shard 1 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068484|E44 combo_early_n2_e030_p075, shard 1 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068485|E44 combo_early_n2_e030_p075, shard 2 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068486|E44 combo_early_n2_e030_p075, shard 2 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068487|E44 combo_early_n2_e030_p075, shard 2 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068488|E44 combo_early_n2_e030_p075, shard 3 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068489|E44 combo_early_n2_e030_p075, shard 3 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9068490|E44 combo_early_n2_e030_p075, shard 3 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|

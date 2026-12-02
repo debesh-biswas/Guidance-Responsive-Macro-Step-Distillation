@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-12-02 — E44 complete: dropping the later fenced nudges loses 12 points of placement and barely changes the background
+
+- **Jobs:** 12 completed (commit a8d75f4). Aggregated with `push-aggregate --unit e44`; the reports are at `experiments/E44-early-nudges-push-only/final-report/` (`decision.json`, `paired-background.json`).
+- **Comparison:** `combo_early_n2_e030_p075` against the method, on the E38 rows (1,024 × 3).
+  - **Placement:** 65.2% against 77.1%; difference −11.8 [−13.5, −10.2]. `decide41` labels this `student_exceeds`, meaning the method beats the variant.
+  - **Quality (per-shard means):**
+
+    | | CLIP ratio | KID | Masked KID | Background kept | Detail ratio | Flat share | s/img |
+    |---|---|---|---|---|---|---|---|
+    | variant | 0.988 | 0.0036 | 0.0049 | 0.36 [0.35, 0.37] | 0.55 | 0.39 | 0.42 |
+    | method | 0.979 | 0.0040 | 0.0056 | 0.35 [0.34, 0.36] | 0.51 | 0.43 | 0.65 |
+
+- **Reading:** the later fenced nudges cost almost nothing in background (0.35 against 0.36 kept), but they add 12 points of placement.
+- **Remaining cause:** most of the per-image background change happens before them, either at the whole-image 899 nudges or in the push. This is a hypothesis.
+- **Code:** `bg_paired.extra(..., own=)` with `--extra-own`. A variable-shadowing bug in the first edit was caught by a run-time error and fixed before any result was produced.
+
 ## 2026-12-02 — A20 complete; deck v15 adds per-image "background kept" to the main table
 
 - **Branch:** `A20-fenced-teacher-paired-background`. `bg_paired.extra` plus the `--extra-store/--extra-method` options; a test checks the stored-path mapping. CPU, 6 min.
