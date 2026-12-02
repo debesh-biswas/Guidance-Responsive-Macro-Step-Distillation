@@ -50,7 +50,7 @@ class TraceTests(unittest.TestCase):
     def test_ours_sequence_and_fence(self) -> None:
         fr = self.frames("ours")
         self.assertEqual([f["kind"] for f in fr], ["before", "half", "half", "step", "region", "push",
-                                                  "half_fenced", "half_fenced", "step", "half_fenced", "half_fenced", "step", "final"])
+                                                  "half_fenced", "step", "half_fenced", "step", "final"])
         push = next(f for f in fr if f["kind"] == "push")
         ch = np.array(push["change"])
         self.assertGreater(ch[:8, :8].min(), 0)  # changed inside the region

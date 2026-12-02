@@ -108,11 +108,14 @@ def student_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, mode: 
         x = (inp["x674"] + 0.75 * push).to(torch.float16)
         rec.add("push", "Learned push added (75% strength, inside the edit region)", 674, student_clean(be, row, x, 674), change_map(x674, x), grid32(M))
         for t in (674, 449):
-            for k in range(2):
-                y = nudge(x, t, 0.03)
-                y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
-                rec.add("half_fenced", f"Half-strength nudge {k + 1} of 2, edit region only", t, student_clean(be, row, y, t), change_map(x, y), grid32(M))
-                x = y
+            # As in PushEvalBackend._run_combo: both nudges are taken in sequence, then their combined change is kept
+            # only inside the edit region (one fence per pair).
+            y = x
+            for _ in range(2):
+                y = nudge(y, t, 0.03)
+            y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+            rec.add("half_fenced", "2 half-strength nudges, change kept only inside the edit region", t, student_clean(be, row, y, t), change_map(x, y), grid32(M))
+            x = y
             x = be.student_step(row, x, t, be.student, count)
             nxt = STUDENT_STEPS[STUDENT_STEPS.index(t) + 1]
             rec.add("step", f"After the student's {names[t]} step", nxt, student_clean(be, row, x, nxt))
