@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-12-02 — E44 early nudges + push only registered and submitted
+
+- **Branch:** `E44-early-nudges-push-only`; spec at b6a21da. User: "try that" (drop the later fenced nudges and let the student finish).
+- **Design:** `combo_early_n2_e030_p075`, which is the method without its 674/449 nudges. It is compared with the method on the E38 rows (`decide41`).
+- **Code:**
+  - `parse_combo` accepts `early`;
+  - `_run_combo` early branch;
+  - `run.py` `push --part e44-K`, `push-aggregate --unit e44`.
+- **Verification:** `E44Tests` (nudges only at 899; push unchanged); push and trace tests 49 OK.
+- **Jobs:** 9068478, 9068480–9068490 (commit a8d75f4), about 2 GPU-h.
+
 ## 2026-12-02 — A18 complete: the animated "teacher with box guidance" is now the results-table teacher
 
 - **Branch:** `A18-table-teacher-trace`. The user noticed that the animated guided teacher lost its background.
