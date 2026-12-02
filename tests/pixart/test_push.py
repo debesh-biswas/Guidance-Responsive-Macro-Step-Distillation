@@ -672,6 +672,19 @@ class E41Tests(unittest.TestCase):
         self.assertIn("seconds", d["teacher_matched"])
 
 
+class E42Tests(unittest.TestCase):
+    def test_fenced_schedule(self) -> None:
+        b = E41Tests.backend(E41Tests())
+        count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+        b.run_teacher_matched(dict(prompt="p", category="c", box_xyxy_512=[0.0, 0.0, 128.0, 128.0]), 0, count, fence_all=True)
+        from collections import Counter
+        self.assertEqual(Counter(b.calls["nudge"]), Counter({899: 3, 854: 1, 809: 1, 764: 1, 719: 1, 674: 2, 449: 2}))  # same guidance as E41
+        self.assertEqual(len(b.calls["att"]), 1)  # region drawn once, from the pre-pass
+        self.assertEqual(count["teacher_forwards"], 11 + 2 * 20 + 2 * 5)  # E41 plus the 5-step unguided pre-pass
+        self.assertEqual(push_parts("e42-2"), ("e42", "matched", 2))
+        self.assertEqual(push_root("e42-1", 0), Path("results/E42-fenced-teacher/confirm-replicate-0/shard-1"))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

@@ -870,3 +870,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |---|---|---|---|---|---|
 |9062766|A16 step-by-step traces: 3 E38 rows × 5 methods, frames + change maps + fidelity check; commit f1b5708, checkout .worktrees/A16-execution-f1b5708|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02, 160 s|completed, but the fidelity check **failed for `ours`** (trace fenced each nudge; the method fences each pair). Output moved to results/A16-generation-traces-mismatch-9062766|
 |9062779|A16 traces re-run after the fix; commit 23aa801, checkout .worktrees/A16-execution-23aa801|2026-12-02|same|2026-12-02|completed; fidelity check passes for all 15 traces (mean pixel difference 0)|
+
+## E42 fenced teacher (branch E42-fenced-teacher)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9062079|E42 teacher_fenced, shard 0 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062080|E42 teacher_fenced, shard 0 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062081|E42 teacher_fenced, shard 0 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062082|E42 teacher_fenced, shard 1 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062083|E42 teacher_fenced, shard 1 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062084|E42 teacher_fenced, shard 1 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062085|E42 teacher_fenced, shard 2 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062086|E42 teacher_fenced, shard 2 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062087|E42 teacher_fenced, shard 2 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062088|E42 teacher_fenced, shard 3 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062089|E42 teacher_fenced, shard 3 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+|9062090|E42 teacher_fenced, shard 3 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
