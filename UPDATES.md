@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-12-01 — E42 fenced teacher registered and submitted
+
+- **Branch:** `E42-fenced-teacher`; spec at eb9e150. User: "run teacher and add flow".
+- **Design:** the E41 matched teacher with all guidance after the 899 nudges fenced to an edit region drawn from an unguided teacher pre-pass to 674. This matches the method, whose learned push is fenced by M.
+- **Code:**
+  - `pusheval.run_teacher_matched(..., fence_all)`, `TEACHER_FENCED`;
+  - `decide41` takes the method name;
+  - `run.py` `push --part e42-K`, `push-aggregate --unit e42`.
+- **Verification:** `E42Tests` (same nudge schedule as E41, region drawn once, pre-pass cost); full suite 488 OK, 1 skipped.
+- **Jobs:** 9062079–9062090 (commit d3fe7f8).
+
 ## 2026-12-01 — E41 complete: the teacher given the method's guidance places slightly more objects, but breaks every quality limit
 
 - **Jobs:** 9051133–9051144, all `replicate_completed` (597–780 s), commit f222719. The report is at `experiments/E41-matched-teacher/final-report/decision.json`.
