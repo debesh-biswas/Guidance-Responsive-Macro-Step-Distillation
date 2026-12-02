@@ -863,3 +863,10 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9051142|E41 teacher_matched, shard 3 replicate 0 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01|L40S / 607 s; replicate_completed|
 |9051143|E41 teacher_matched, shard 3 replicate 1 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01|L40S / 627 s; replicate_completed|
 |9051144|E41 teacher_matched, shard 3 replicate 2 (E38 rows, E38 teacher stores as KID reference); commit f222719, checkout .worktrees/E41-execution-f222719|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01|L40S / 609 s; replicate_completed|
+
+## A16 generation traces (branch A16-generation-traces)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9062766|A16 step-by-step traces: 3 E38 rows × 5 methods, frames + change maps + fidelity check; commit f1b5708, checkout .worktrees/A16-execution-f1b5708|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02, 160 s|completed, but the fidelity check **failed for `ours`** (trace fenced each nudge; the method fences each pair). Output moved to results/A16-generation-traces-mismatch-9062766|
+|9062779|A16 traces re-run after the fix; commit 23aa801, checkout .worktrees/A16-execution-23aa801|2026-12-02|same|2026-12-02|completed; fidelity check passes for all 15 traces (mean pixel difference 0)|

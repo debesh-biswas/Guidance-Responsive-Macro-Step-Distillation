@@ -1,0 +1,170 @@
+"""A16: step-by-step traces of how each method generates an image (visualisation only, no claims).
+
+Every frame is the decoded clean estimate x0 at that moment. Nudges, half-strength nudges and the learned push
+each get a frame after they are applied, plus a change map (RMS latent change per position, 32 x 32) showing which
+part of the image they touched. Each traced generation is checked against the project generator for the same row
+and noise; the check result is stored with the trace.
+"""
+
+from __future__ import annotations
+import json
+from pathlib import Path
+from typing import Any, Callable
+import numpy as np
+import torch
+import torch.nn.functional as F
+from PIL import Image
+
+ROWS = (541911, 529649, 400554)  # E38 qualitative-slide rows: polar bear, cat, truck
+METHODS = ("teacher_unguided", "teacher_guided", "student_unguided", "student_self_guidance", "ours")
+TEACHER_STEPS = tuple(range(899, -1, -45))
+STUDENT_STEPS = (899, 674, 449, 224)
+WINDOW0 = (899, 854, 809, 764, 719)
+
+
+def change_map(before: torch.Tensor, after: torch.Tensor) -> list[list[float]]:
+    """RMS change over latent channels, average-pooled to 32 x 32."""
+    d = (after.float() - before.float()).square().mean(1, keepdim=True).sqrt()
+    return F.avg_pool2d(d, 2)[0, 0].cpu().numpy().round(5).tolist()
+
+
+def grid32(m: torch.Tensor) -> list[list[float]]:
+    return F.avg_pool2d(m.float(), 2)[0, 0].cpu().numpy().round(4).tolist()
+
+
+class Recorder:
+    """Collects frames for one (row, method) trace; images are written to disk, metadata kept for trace.json."""
+
+    def __init__(self, out: Path, decode: Callable[[torch.Tensor], np.ndarray]) -> None:
+        self.out, self.decode, self.frames = out, decode, []
+        out.mkdir(parents=True, exist_ok=True)
+
+    def add(self, kind: str, label: str, step: int, clean: torch.Tensor, change: list | None = None, region: list | None = None) -> None:
+        i = len(self.frames)
+        Image.fromarray(self.decode(clean.to(torch.float16))).save(self.out / f"{i:02d}.png")
+        self.frames.append(dict(index=i, kind=kind, label=label, step=step, file=f"{i:02d}.png", change=change, region=region))
+
+
+def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool) -> torch.Tensor:
+    from guidance_benchmark.pixart.layout.guidance import nudge
+
+    predict, objective, _, _ = be.functions(row)
+    a = be.scheduler.alphas_cumprod.sqrt().to("cuda")
+    s = (1 - be.scheduler.alphas_cumprod).sqrt().to("cuda")
+    x = be.noise(seed)
+    a, s = a.to(x.dtype), s.to(x.dtype)
+    clean = None
+    for n, t in enumerate(TEACHER_STEPS):
+        if guided and t in WINDOW0:
+            with torch.no_grad():
+                eps = predict(x, t)
+            rec.add("before", f"Teacher step {n + 1} of 20: before the nudge", t, (x - s[t] * eps) / a[t])
+            y, _ = nudge(x, lambda v: objective(v, t), 0.06)
+            with torch.no_grad():
+                eps = predict(y, t)
+            rec.add("nudge", f"Teacher step {n + 1}: box-guidance nudge applied (whole image)", t, (y - s[t] * eps) / a[t], change_map(x, y))
+            x = y
+        with torch.no_grad():
+            eps = predict(x, t)
+            clean = (x - s[t] * eps) / a[t]
+            if t - 45 >= 0:
+                x = be.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+        rec.add("step", f"Teacher step {n + 1} of 20", t, clean)
+    return clean
+
+
+def student_clean(be: Any, row: dict[str, Any], x: torch.Tensor, t: int) -> torch.Tensor:
+    a, s = be.coefficients(x.device)
+    with torch.no_grad():
+        eps = be.forward(row, x, t, False)[0]
+    return (x.float() - s[t] * eps.float()) / a[t]
+
+
+def student_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, mode: str) -> torch.Tensor:
+    """mode: unguided | self (2 x eta 0.06 at 899/674/449, whole image) | ours (E38 method)."""
+    from guidance_benchmark.pixart.response_unet import pusheval
+    from guidance_benchmark.pixart.response_unet.pushnet import FIRST, predict
+    from guidance_benchmark.pixart.response_unet.wall import constrained_update
+
+    def nudge(x: torch.Tensor, t: int, eta: float) -> torch.Tensor:
+        return constrained_update(x, be.grad(row, x, t, be.student)[1], eta, "none")
+
+    count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+    x = be.noise(seed)
+    names = {899: "first", 674: "second", 449: "third", 224: "fourth"}
+    if mode == "ours":
+        rec.add("before", "Start: the student's first guess from pure noise", 899, student_clean(be, row, x, 899))
+        for k in range(2):
+            y = nudge(x, 899, 0.03)
+            rec.add("half", f"Half-strength nudge {k + 1} of 2 (whole image)", 899, student_clean(be, row, y, 899), change_map(x, y))
+            x = y
+        inp = be.inputs674(row, x)
+        x674 = inp["x674"].to(torch.float16)
+        M = inp["M"]
+        rec.add("step", "After the student's first step", 674, student_clean(be, row, x674, 674))
+        rec.add("region", "Edit region marked: the box plus where the object word is attended", 674, student_clean(be, row, x674, 674), region=grid32(M))
+        m, scales = be.push_model(pusheval.E31_MODELS, f"big_all_s{be.replicate}", FIRST)
+        push = predict(m, scales, FIRST, "both", inp, be.text[row["prompt"], row["category"]])
+        x = (inp["x674"] + 0.75 * push).to(torch.float16)
+        rec.add("push", "Learned push added (75% strength, inside the edit region)", 674, student_clean(be, row, x, 674), change_map(x674, x), grid32(M))
+        for t in (674, 449):
+            # As in PushEvalBackend._run_combo: both nudges are taken in sequence, then their combined change is kept
+            # only inside the edit region (one fence per pair).
+            y = x
+            for _ in range(2):
+                y = nudge(y, t, 0.03)
+            y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+            rec.add("half_fenced", "2 half-strength nudges, change kept only inside the edit region", t, student_clean(be, row, y, t), change_map(x, y), grid32(M))
+            x = y
+            x = be.student_step(row, x, t, be.student, count)
+            nxt = STUDENT_STEPS[STUDENT_STEPS.index(t) + 1]
+            rec.add("step", f"After the student's {names[t]} step", nxt, student_clean(be, row, x, nxt))
+        final = be.student_step(row, x, 224, be.student, count)
+        rec.add("final", "Final image", 0, final)
+        return final
+    for t in STUDENT_STEPS:
+        rec.add("before", f"Before the student's {names[t]} step", t, student_clean(be, row, x, t))
+        if mode == "self" and t != 224:
+            for k in range(2):
+                y = nudge(x, t, 0.06)
+                rec.add("full", f"Full-strength nudge {k + 1} of 2 (whole image)", t, student_clean(be, row, y, t), change_map(x, y))
+                x = y
+        x = be.student_step(row, x, t, be.student, count)
+    rec.add("final", "Final image", 0, x)
+    return x
+
+
+def reference_pixels(be: Any, row: dict[str, Any], seed: int, method: str) -> np.ndarray:
+    """The project generator's image for the same row and noise (fidelity check)."""
+    from guidance_benchmark.pixart.layout.guidance import sample_path
+
+    if method.startswith("teacher"):
+        predict, objective, conditional, unconditional = be.functions(row)
+        clean, _ = sample_path(be.noise(seed), be.scheduler, conditional, unconditional, objective, WINDOW0 if method == "teacher_guided" else (), 0.06 if method == "teacher_guided" else 0.0)
+        return be.decode(clean)
+    name = {"student_unguided": "tdm_plain", "student_self_guidance": "tdm_m1_s899-674-449_n2_e060", "ours": "combo_full_n2_e030_p075_rmask"}[method]
+    return be.generate_push(row, seed, name)[0]
+
+
+def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+    from guidance_benchmark.pixart.response.protocol import noise_seed
+
+    out: dict[str, Any] = dict(status="replicate_completed", rows=[], checks={})
+    for row in rows:
+        seed = noise_seed("development", base_seed, row)
+        entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
+        for method in METHODS:
+            rec = Recorder(root / str(row["image_id"]) / method, be.decode)
+            if method.startswith("teacher"):
+                final = teacher_trace(be, row, seed, rec, guided=method == "teacher_guided")
+            else:
+                final = student_trace(be, row, seed, rec, {"student_unguided": "unguided", "student_self_guidance": "self", "ours": "ours"}[method])
+            traced = be.decode(final.to(torch.float16))
+            ref = reference_pixels(be, row, seed, method)
+            diff = float(np.abs(traced.astype(np.float32) - ref.astype(np.float32)).mean())
+            out["checks"][f"{row['image_id']}/{method}"] = dict(mean_abs_pixel_difference=diff, matches=diff <= 1.0)
+            entry["methods"][method] = rec.frames
+        out["rows"].append(entry)
+    out["all_match"] = all(v["matches"] for v in out["checks"].values())
+    (root / "trace.json").write_text(json.dumps(out))
+    return out

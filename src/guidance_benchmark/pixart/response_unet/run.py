@@ -44,7 +44,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e38": Path("experiments/E38-clean-background-large-confirmation"),
               "e39": Path("experiments/E39-completeness-checks"),
               "e40": Path("experiments/E40-matched-latency-quality"),
-              "e41": Path("experiments/E41-matched-teacher")}
+              "e41": Path("experiments/E41-matched-teacher"),
+              "a16": Path("experiments/A16-generation-traces")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
 
@@ -63,6 +64,8 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "tune", "BCD".index(push[-1])
     if push.startswith("e38-confirm-") and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
+    if push == "a16-trace":
+        return unit, "trace", -1
     if push.startswith("e41-") and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
     if push.startswith("e40-") and push.rsplit("-", 1)[1] in ("0", "1", "2"):
@@ -97,6 +100,8 @@ def push_root(push: str, index: int) -> Path:
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}"
     if mode == "tune":
         return Path("results") / PUSH_UNITS[unit].name / f"tune-{'BCD'[shard]}-replicate-{index}"
+    if mode == "trace":
+        return Path("results") / PUSH_UNITS[unit].name
     if mode == "matched":
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}" / f"shard-{shard}"
     if mode == "ladder":
@@ -310,6 +315,12 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                     push_rows = e38_tune_rows("BCD"[shard_p], study_rows(eligible()))
                     fresh38.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
+                elif mode_p == "trace":
+                    from guidance_benchmark.pixart.response_unet import fresh as fresh16, trace as trace16
+
+                    pool16 = {r["image_id"]: r for r in pushdata.train_pool(13312)[12288:]}
+                    push_rows = [pool16[i] for i in trace16.ROWS]
+                    fresh16.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
                 elif mode_p == "matched":
                     from guidance_benchmark.pixart.response_unet import fresh as fresh41
 
@@ -469,6 +480,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         pusheval.E38_NEW, scene=False,
                     )
+                elif unit_p == "a16":
+                    from guidance_benchmark.pixart.response_unet import trace as trace16
+
+                    if index != 0:
+                        raise ValueError("A16 traces use replicate 0 noise")
+                    backend.replicate, backend.models = index, {}
+                    result = trace16.run(root, backend, push_rows, rep["development_noise_seed"])
                 elif unit_p == "e41":
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
