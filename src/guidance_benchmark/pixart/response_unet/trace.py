@@ -20,6 +20,7 @@ METHODS = ("teacher_unguided", "teacher_guided", "teacher_matched", "student_ung
 TEACHER_STEPS = tuple(range(899, -1, -45))
 STUDENT_STEPS = (899, 674, 449, 224)
 WINDOW0 = (899, 854, 809, 764, 719)
+TABLE_ARM = "window-1-0.30"  # A18: the guided teacher in the results table (E10 best one-stretch setting)
 
 
 def change_map(before: torch.Tensor, after: torch.Tensor) -> list[list[float]]:
@@ -48,6 +49,9 @@ class Recorder:
 def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool) -> torch.Tensor:
     from guidance_benchmark.pixart.layout.guidance import nudge
 
+    from guidance_benchmark.pixart.layout.protocol import arm_named
+
+    arm = arm_named(TABLE_ARM)
     predict, objective, _, _ = be.functions(row)
     a = be.scheduler.alphas_cumprod.sqrt().to("cuda")
     s = (1 - be.scheduler.alphas_cumprod).sqrt().to("cuda")
@@ -55,11 +59,11 @@ def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided
     a, s = a.to(x.dtype), s.to(x.dtype)
     clean = None
     for n, t in enumerate(TEACHER_STEPS):
-        if guided and t in WINDOW0:
+        if guided and t in arm.times:
             with torch.no_grad():
                 eps = predict(x, t)
             rec.add("before", f"Teacher step {n + 1} of 20: before the nudge", t, (x - s[t] * eps) / a[t])
-            y, _ = nudge(x, lambda v: objective(v, t), 0.06)
+            y, _ = nudge(x, lambda v: objective(v, t), arm.local_strength)
             with torch.no_grad():
                 eps = predict(y, t)
             rec.add("nudge", f"Teacher step {n + 1}: box-guidance nudge applied (whole image)", t, (y - s[t] * eps) / a[t], change_map(x, y))
@@ -188,7 +192,10 @@ def reference_pixels(be: Any, row: dict[str, Any], seed: int, method: str) -> np
         return be.decode(be.run_teacher_matched(row, seed, dict(student_forwards=0, student_backwards=0, teacher_forwards=0)))
     if method.startswith("teacher"):
         predict, objective, conditional, unconditional = be.functions(row)
-        clean, _ = sample_path(be.noise(seed), be.scheduler, conditional, unconditional, objective, WINDOW0 if method == "teacher_guided" else (), 0.06 if method == "teacher_guided" else 0.0)
+        from guidance_benchmark.pixart.layout.protocol import arm_named
+
+        arm = arm_named(TABLE_ARM if method == "teacher_guided" else "unguided")
+        clean, _ = sample_path(be.noise(seed), be.scheduler, conditional, unconditional, objective, arm.times, arm.local_strength)
         return be.decode(clean)
     name = {"student_unguided": "tdm_plain", "student_self_guidance": "tdm_m1_s899-674-449_n2_e060", "ours": "combo_full_n2_e030_p075_rmask"}[method]
     return be.generate_push(row, seed, name)[0]

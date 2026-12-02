@@ -93,6 +93,13 @@ class TraceTests(unittest.TestCase):
         whole = [np.array(f["change"]) for f in rec.frames if f["kind"] in ("half", "nudge")]
         self.assertTrue(all(float(c.min()) > 0 for c in whole))  # unfenced nudges touch the whole image
 
+    def test_guided_teacher_uses_table_setting(self) -> None:
+        from guidance_benchmark.pixart.layout.protocol import arm_named
+
+        arm = arm_named(trace.TABLE_ARM)
+        self.assertEqual(arm.times, (674, 629, 584, 539, 494))
+        self.assertAlmostEqual(arm.local_strength, 0.06)
+
     def test_change_map_shape(self) -> None:
         a = torch.zeros((1, 4, 64, 64))
         self.assertEqual(np.array(trace.change_map(a, a + 1)).shape, (32, 32))
