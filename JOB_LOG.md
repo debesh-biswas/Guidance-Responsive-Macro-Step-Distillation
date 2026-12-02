@@ -887,3 +887,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9062088|E42 teacher_fenced, shard 3 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
 |9062089|E42 teacher_fenced, shard 3 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
 |9062090|E42 teacher_fenced, shard 3 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+
+## A17 matched-teacher trace (branch A17-matched-teacher-trace)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9067897|A17 traces: 3 E38 rows × 6 methods (adds the E41 matched teacher), frames + change maps + fidelity check; commit 0fd6677, checkout .worktrees/A17-execution-0fd6677|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 18 traces (mean pixel difference 0)|

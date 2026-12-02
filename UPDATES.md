@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-12-02 — A17 matched-teacher trace complete; page, GIFs and deck v13
+
+- **Branch:** `A17-matched-teacher-trace`. User: "in animation add the unfenced teacher run".
+- **Code:** `trace.matched_teacher_trace` (frame-by-frame copy of `run_teacher_matched`, E41), `push --part a17-trace`, and a test of its nudge, region and fence sequence.
+- **Job 9067897:** all 18 traces match the generator (difference 0). The output is at `results/A17-matched-teacher-trace`.
+- **Visual only, not a result:**
+  - the private animation page now has six players;
+  - looping GIFs were made by `results/A16-generation-traces/page/make_gifs.py` (labels such as "Step 1", "Half nudge", "Learned push"; 0.5 s per frame);
+  - deck v13 adds a GIF slide and the E42 fenced-teacher row in the main table, marked with † because it shows per-shard means rather than pooled values.
+- **Known gap:** pooled Kernel Inception Distance intervals for the fenced and anchored teachers are not computed yet (they need a `kid_ci` unit and a GPU job).
 ## 2026-12-02 — E42 complete: the fenced teacher is the upper reference for placement, but still fails the background limit
 
 - **Jobs:** 9062079–9062090, all `replicate_completed`, commit d3fe7f8. Aggregated with `push-aggregate --unit e42`; the report is at `experiments/E42-fenced-teacher/final-report/decision.json`.
