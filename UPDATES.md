@@ -1,5 +1,21 @@
 # Project Updates
 
+## 2026-12-02 — E42 complete: the fenced teacher is the upper reference for placement, but still fails the background limit
+
+- **Jobs:** 9062079–9062090, all `replicate_completed`, commit d3fe7f8. Aggregated with `push-aggregate --unit e42`; the report is at `experiments/E42-fenced-teacher/final-report/decision.json`.
+- **Rows:** the E38 rows (1,024 × 3), scored against the E38 teacher stores. Quality values are per-shard means, computed identically for all three rows.
+
+  | Method | Objects in box | CLIP ratio | KID excess | Masked KID | s/img |
+  |---|---|---|---|---|---|
+  | teacher_fenced (E42) | 79.2% | 0.960 | 0.0045 | 0.0204 | 1.77 |
+  | teacher_matched, unfenced (E41) | 79.3% | 0.901 | 0.0118 | 0.0653 | 1.60 |
+  | method (4-step student) | 77.1% | 0.979 | 0.0040 | 0.0056 | 0.65 |
+
+- **Registered reading: `teacher_better`.** Placement fenced − method = +2.1 [+0.6, +3.7].
+- **What the fence fixes:** CLIP ratio and unmasked KID now pass.
+- **What it does not fix:** masked KID is still about 3× its 0.0073 limit. This is consistent with the teacher's 15 later steps redrawing the background around the changed object; the fence limits only each nudge's direct change.
+- **Next:** E43 (background-anchored teacher); then the deck teacher row becomes the fenced teacher.
+
 ## 2026-12-01 — E42 fenced teacher registered and submitted
 
 - **Branch:** `E42-fenced-teacher`; spec at eb9e150. User: "run teacher and add flow".
