@@ -1,5 +1,30 @@
 # Project Updates
 
+## 2026-12-02 — A20 complete; deck v15 adds per-image "background kept" to the main table
+
+- **Branch:** `A20-fenced-teacher-paired-background`. `bg_paired.extra` plus the `--extra-store/--extra-method` options; a test checks the stored-path mapping. CPU, 6 min.
+- **Result:** `teacher_fenced` keeps 0.39 [0.38, 0.40] of its background per image (SSIM to the unguided teacher), with detail ratio 0.40 and flat-patch share 0.65. The report is at `experiments/A20-fenced-teacher-paired-background/final-report/report.json`.
+- **Deck v15 (Drive; v14 trashed):**
+  - **Main table:** new column "Background kept (per image)", from the committed A19/A20 reports. Values: plain student 1 (reference), self-guidance 0.29, ours 0.35, one-stretch teacher 0.51, fenced teacher 0.39.
+  - **Metrics slide:** defines the new column.
+  - **Background card:** now states that the per-image measure favours the guided teacher.
+
+## 2026-12-02 — A19 complete: per image, the guided teacher changes its background less than our method does
+
+- **Branch:** `A19-paired-background-check`. CPU only (2 cores, about 18 min). The report is at `experiments/A19-paired-background-check/final-report/report.json`; random grids are in `results/A19-paired-background-check/grid-{1,2,3}.jpg`.
+- **Rows:** 3,072 images per method (E38 rows, stored images). The background is everything outside the box plus a 16 px margin.
+
+  | Method | SSIM to own unguided model | Detail kept | Flat-patch share |
+  |---|---|---|---|
+  | Teacher guided (table) vs unguided teacher | 0.51 [0.50, 0.52] | 0.67 [0.64, 0.70] | 0.52 (unguided 0.35) |
+  | Ours vs plain student | 0.35 [0.34, 0.36] | 0.51 [0.49, 0.52] | 0.43 (plain 0.16) |
+  | Self-guidance vs plain student | 0.29 [0.28, 0.30] | 0.50 [0.48, 0.52] | 0.55 |
+
+- **Reading:**
+  - **Against the user's observation:** the paired measures agree with what the user saw. The guided teacher keeps more of its own background than either student method does.
+  - **Ours against self-guidance:** ours beats self-guidance on similarity and flat patches, and ties on detail.
+  - **Against the set-level background gap:** it ranked the teacher worse. That gap compares sets against unguided-teacher images; the paired check compares each image with its own unguided version, and these are different questions.
+- **Next:** decide whether a paired background measure should accompany the masked KID in reports.
 ## 2026-12-02 — E44 early nudges + push only registered and submitted
 
 - **Branch:** `E44-early-nudges-push-only`; spec at b6a21da. User: "try that" (drop the later fenced nudges and let the student finish).
