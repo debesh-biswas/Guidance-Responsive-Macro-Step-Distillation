@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-12-02 — A16 generation traces complete; animation page published (private)
+
+- **Branch:** `A16-generation-traces`; spec at 3c8523d. User request: an animation of how each method generates an image, with every nudge and push shown.
+- **Code:**
+  - `response_unet/trace.py` records a frame (decoded clean estimate) at every step, nudge, edit-region marking and learned push, for 5 methods on 3 E38 rows (replicate-0 noise), with change maps (32 × 32);
+  - `run.py` `push --part a16-trace`;
+  - `tests/pixart/test_trace.py`.
+- **Fidelity check (registered):** each trace's final image must equal the project generator's image.
+  - **First run (9062766):** failed for `ours` (mean pixel difference 6–19). The trace fenced each nudge separately, but `PushEvalBackend._run_combo` applies the two nudges in sequence and fences their combined change once per pair.
+  - **Fix:** the trace now matches the code (23aa801). **Re-run (9062779):** all 15 traces match (difference 0).
+- **Discrepancy recorded:** the E35 spec text ("each nudge's latent change is multiplied by M") reads as per-nudge fencing; the implementation used in E35–E40 fences each pair of nudges. All confirmed results used the implementation, which is now the documented behaviour.
+- **Page:** built in the session scratchpad from `results/A16-generation-traces` and published as a private artifact for the user (not a result).
+
 ## 2026-12-01 — E41 complete: the teacher given the method's guidance places slightly more objects, but breaks every quality limit
 
 - **Jobs:** 9051133–9051144, all `replicate_completed` (597–780 s), commit f222719. The report is at `experiments/E41-matched-teacher/final-report/decision.json`.
