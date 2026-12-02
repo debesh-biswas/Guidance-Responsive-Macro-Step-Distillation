@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-12-02 — A21 complete; deck v18 shows the fenced teacher in the animation slide
+
+- **Branch:** `A21-fenced-teacher-trace`. The user noted that the animation slide showed the E41 unfenced teacher, while the table's upper reference is the E42 fenced teacher.
+- **Code:** `trace.matched_teacher_trace(..., fence_all=True)` (pre-pass region at 899; fenced window-0 nudges, kind `nudge_fenced`), with a test.
+- **Job 9070697:** all 21 traces match (difference 0).
+- **Updated:**
+  - deck v18 (v17 trashed): the GIF slide's top-right is now "Teacher given our guidance, fenced";
+  - the page has 7 players;
+  - GIFs are in `results/A21-fenced-teacher-trace/gifs*`.
+- **Earlier deck edits, now in v18:**
+  - v16: main-table row "Ours without the later nudges" (E44);
+  - v17: realism gap definition now names its reference (unguided teacher, same prompts, different noise; the unguided teacher scores 0).
+
 ## 2026-12-02 — E44 complete: dropping the later fenced nudges loses 12 points of placement and barely changes the background
 
 - **Jobs:** 12 completed (commit a8d75f4). Aggregated with `push-aggregate --unit e44`; the reports are at `experiments/E44-early-nudges-push-only/final-report/` (`decision.json`, `paired-background.json`).
