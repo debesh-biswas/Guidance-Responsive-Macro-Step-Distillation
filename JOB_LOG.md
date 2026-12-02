@@ -916,3 +916,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9068488|E44 combo_early_n2_e030_p075, shard 3 replicate 0 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
 |9068489|E44 combo_early_n2_e030_p075, shard 3 replicate 1 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
 |9068490|E44 combo_early_n2_e030_p075, shard 3 replicate 2 (E38 rows); commit a8d75f4, checkout .worktrees/E44-execution-a8d75f4|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+
+## A21 fenced-teacher trace (branch A21-fenced-teacher-trace)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9070697|A21 traces: E42 fenced teacher (+ the other 6 methods); commit 35b8646, checkout .worktrees/A21-execution-35b8646|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 21 traces (mean pixel difference 0)|
