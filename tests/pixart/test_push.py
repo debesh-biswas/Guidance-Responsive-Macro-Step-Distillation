@@ -685,6 +685,30 @@ class E42Tests(unittest.TestCase):
         self.assertEqual(push_root("e42-1", 0), Path("results/E42-fenced-teacher/confirm-replicate-0/shard-1"))
 
 
+class E44Tests(unittest.TestCase):
+    def test_early_variant(self) -> None:
+        self.assertEqual(pusheval.parse_combo(pusheval.E44_VARIANT), dict(structure="early", n=2, eta=0.03, scale=0.75, region="none", student="tdm"))
+        b = E32Tests.backend(E32Tests())
+        del b.nudge_n
+        b.grad = lambda row, x, t, model: (None, -torch.ones_like(x))
+        orig, origu = pusheval.predict, None
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            from guidance_benchmark.pixart.response_unet import wall
+            origu = wall.constrained_update
+            wall.constrained_update = lambda x, g, eta, variant: x + eta
+            count = dict(student_forwards=0, student_backwards=0)
+            x = b.run_combo(dict(prompt="p", category="c"), 0, pusheval.E44_VARIANT, count)
+            self.assertEqual(count["student_backwards"], 2)  # only the 2 nudges at 899
+            self.assertAlmostEqual(float(x.float().mean()), 7.5 + 2 * 0.03, places=2)  # 899 nudges carried into x674 + scaled push; no later nudges
+        finally:
+            pusheval.predict = orig
+            if origu:
+                wall.constrained_update = origu
+        self.assertEqual(push_parts("e44-1"), ("e44", "matched", 1))
+        self.assertEqual(push_root("e44-2", 0), Path("results/E44-early-nudges-push-only/confirm-replicate-0/shard-2"))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

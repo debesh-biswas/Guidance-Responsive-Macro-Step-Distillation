@@ -48,7 +48,7 @@ def parse_combo(method: str) -> dict[str, Any]:
 
     if method in ("combo_late", "combo_full"):
         return dict(structure=method[6:], n=2, eta=0.06, scale=1.0, region="none", student="tdm")
-    m = re.fullmatch(r"combo_(late|full)_n(\d)_e(\d+)_p(\d+)(?:_r(mask|anchor|both))?(_sgad)?", method)
+    m = re.fullmatch(r"combo_(late|full|early)_n(\d)_e(\d+)_p(\d+)(?:_r(mask|anchor|both))?(_sgad)?", method)
     if not m:
         raise ValueError("unregistered combination: " + method)
     return dict(structure=m[1], n=int(m[2]), eta=int(m[3]) / 1000, scale=int(m[4]) / 100, region=m[5] or "none",
@@ -74,6 +74,7 @@ E40_LADDER = (M1, "tdm_m1_s899-674-449_n3_e040", "tdm_m1_s899-674-449_n3_e060",
 E40_METHODS = ("tdm_plain", *E40_LADDER, E39_METHOD)
 TEACHER_MATCHED = "teacher_matched"
 TEACHER_FENCED = "teacher_fenced"
+E44_VARIANT = "combo_early_n2_e030_p075"  # 899 nudges + push, no later nudges
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
@@ -135,16 +136,22 @@ class PushEvalBackend(PushDataBackend):
 
         E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
         `anchor` replaces the latent outside M by the plain student path (same noise) before the 674 and 449 steps.
+        E44 `early`: the 899 nudges and the push (already limited to M by `predict`), then plain student steps with no further nudges.
         """
         p = parse_combo(method)
         masked, anchored = p["region"] in ("mask", "both"), p["region"] in ("anchor", "both")
         z = self.noise(seed)
-        if p["structure"] == "full":
+        if p["structure"] in ("full", "early"):
             z = self.nudge_n(row, z, 899, p["n"], p["eta"], count)
         inp = self.inputs674(row, z)
         M = inp["M"] if masked or anchored else None
         m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
         push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
+        if p["structure"] == "early":
+            x = (inp["x674"] + p["scale"] * push).to(torch.float16)  # predict() already restricts the push to M
+            for t in (674, 449):
+                x = self.student_step(row, x, t, self.student, count)
+            return self.student_step(row, x, 224, self.student, count)
         x = (inp["x674"] + p["scale"] * push).to(torch.float16)
         plain = None
         if anchored:
