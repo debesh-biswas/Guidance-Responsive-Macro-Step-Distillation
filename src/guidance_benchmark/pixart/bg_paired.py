@@ -134,9 +134,9 @@ def extra(store: Path, method: str, reference: list[dict[str, Any]], own: str = 
             raise FileNotFoundError(f"{p}: rows must match A19")
         mask = background_mask(u["box"])
         g, ref = gray(p), gray(Path(u["paths"][own]))
-        own = detail(ref, mask)
+        ref_detail = detail(ref, mask)
         out.append({"image_id": u["image_id"], "rep": u["rep"], f"ssim_own/{method}": ssim_bg(g, ref, mask),
-                    f"detail_ratio/{method}": detail(g, mask) / max(own, 1e-6), f"flat/{method}": flat_share(g, mask)})
+                    f"detail_ratio/{method}": detail(g, mask) / max(ref_detail, 1e-6), f"flat/{method}": flat_share(g, mask)})
     return out
 
 
