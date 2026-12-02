@@ -16,7 +16,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 ROWS = (541911, 529649, 400554)  # E38 qualitative-slide rows: polar bear, cat, truck
-METHODS = ("teacher_unguided", "teacher_guided", "teacher_matched", "student_unguided", "student_self_guidance", "ours")
+METHODS = ("teacher_unguided", "teacher_guided", "teacher_matched", "teacher_fenced", "student_unguided", "student_self_guidance", "ours")
 TEACHER_STEPS = tuple(range(899, -1, -45))
 STUDENT_STEPS = (899, 674, 449, 224)
 WINDOW0 = (899, 854, 809, 764, 719)
@@ -77,8 +77,9 @@ def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided
     return clean
 
 
-def matched_teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder) -> torch.Tensor:
-    """Frame-by-frame copy of PushEvalBackend.run_teacher_matched (E41): the teacher given the method's guidance."""
+def matched_teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, fence_all: bool = False) -> torch.Tensor:
+    """Frame-by-frame copy of PushEvalBackend.run_teacher_matched: E41 (unfenced main guidance) or, with fence_all,
+    E42 (edit region from an unguided pre-pass to 674 after the 899 nudges; every later nudge fenced to it)."""
     from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
     from guidance_benchmark.pixart.response_unet.anchored import edit_region
     from guidance_benchmark.pixart.response_unet.pusheval import MATCHED_PUSH_ETA
@@ -105,9 +106,21 @@ def matched_teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder
             rec.add("before", "Teacher start: its first guess from pure noise", t, clean_of(x, t))
             for k in range(2):
                 x = guided(x, t, 0.03, None, f"Half-strength nudge {k + 1} of 2 (whole image)", "half")
+            if fence_all:
+                y = x
+                with torch.no_grad():
+                    for tp in WINDOW0:
+                        ep = predict(y, tp)
+                        y = be.scheduler.add_noise((y - sg[tp] * ep) / a[tp], ep, torch.full((1,), tp - 45, device=y.device, dtype=torch.long)).to(y.dtype)
+                box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+                M = torch.from_numpy(edit_region(be.attention_map(row, y), box64)).to(x.device)[None, None]
+                rec.add("region", "Edit region marked from an unguided look-ahead to step 6", t, clean_of(x, t), region=grid32(M))
         if t in WINDOW0:
-            x = guided(x, t, MATCHED_PUSH_ETA, None, f"Teacher step {n + 1}: the guidance our push copies, at 75% strength (whole image)", "nudge")
-        if t == 674:
+            if fence_all:
+                x = guided(x, t, MATCHED_PUSH_ETA, M, f"Teacher step {n + 1}: the guidance our push copies, at 75% strength, edit region only", "nudge_fenced")
+            else:
+                x = guided(x, t, MATCHED_PUSH_ETA, None, f"Teacher step {n + 1}: the guidance our push copies, at 75% strength (whole image)", "nudge")
+        if t == 674 and not fence_all:
             box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
             M = torch.from_numpy(edit_region(be.attention_map(row, x), box64)).to(x.device)[None, None]
             rec.add("region", "Edit region marked from the teacher's attention", t, clean_of(x, t), region=grid32(M))
@@ -188,8 +201,8 @@ def reference_pixels(be: Any, row: dict[str, Any], seed: int, method: str) -> np
     """The project generator's image for the same row and noise (fidelity check)."""
     from guidance_benchmark.pixart.layout.guidance import sample_path
 
-    if method == "teacher_matched":
-        return be.decode(be.run_teacher_matched(row, seed, dict(student_forwards=0, student_backwards=0, teacher_forwards=0)))
+    if method in ("teacher_matched", "teacher_fenced"):
+        return be.decode(be.run_teacher_matched(row, seed, dict(student_forwards=0, student_backwards=0, teacher_forwards=0), fence_all=method == "teacher_fenced"))
     if method.startswith("teacher"):
         predict, objective, conditional, unconditional = be.functions(row)
         from guidance_benchmark.pixart.layout.protocol import arm_named
@@ -210,8 +223,8 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict
         entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
         for method in METHODS:
             rec = Recorder(root / str(row["image_id"]) / method, be.decode)
-            if method == "teacher_matched":
-                final = matched_teacher_trace(be, row, seed, rec)
+            if method in ("teacher_matched", "teacher_fenced"):
+                final = matched_teacher_trace(be, row, seed, rec, fence_all=method == "teacher_fenced")
             elif method.startswith("teacher"):
                 final = teacher_trace(be, row, seed, rec, guided=method == "teacher_guided")
             else:

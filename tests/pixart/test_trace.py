@@ -93,6 +93,38 @@ class TraceTests(unittest.TestCase):
         whole = [np.array(f["change"]) for f in rec.frames if f["kind"] in ("half", "nudge")]
         self.assertTrue(all(float(c.min()) > 0 for c in whole))  # unfenced nudges touch the whole image
 
+    def test_fenced_teacher_sequence_and_fence(self) -> None:
+        from types import SimpleNamespace
+        from guidance_benchmark.pixart.layout import guidance
+        from guidance_benchmark.pixart.response_unet import anchored
+
+        ab = torch.linspace(0.9999, 0.0001, 1000).flip(0).clamp(1e-4, 0.9999)
+        sched = SimpleNamespace(alphas_cumprod=ab, add_noise=lambda c, e, t: c)
+        be = SimpleNamespace(scheduler=sched, noise=lambda seed: torch.ones((1, 4, 64, 64), dtype=torch.float16),
+                             functions=lambda row: (lambda x, t: torch.zeros_like(x), None, None, None),
+                             attention_map=lambda row, x: np.zeros((64, 64)))
+        region = np.zeros((64, 64), np.float32)
+        region[:16, :16] = 1.0
+        saved = guidance.nudge, guidance.box_mask, anchored.edit_region
+        guidance.nudge = lambda x, f, eta: (x + 1, {"backwards": 1})
+        guidance.box_mask = lambda box, grid: torch.zeros(grid * grid)
+        anchored.edit_region = lambda att, box: region
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = trace.Recorder(Path(d), lambda x: np.zeros((8, 8, 3), np.uint8))
+                trace.matched_teacher_trace(be, dict(box_xyxy_512=[0, 0, 1, 1]), 0, rec, fence_all=True)
+        finally:
+            guidance.nudge, guidance.box_mask, anchored.edit_region = saved
+        kinds = [f["kind"] for f in rec.frames]
+        self.assertEqual(kinds[:5], ["before", "half", "half", "region", "nudge_fenced"])  # region drawn at 899, before window 0
+        self.assertEqual(kinds.count("nudge_fenced"), 5)
+        self.assertEqual(kinds.count("nudge"), 0)
+        self.assertEqual(kinds.count("region"), 1)
+        self.assertEqual(kinds.count("half_fenced"), 4)
+        self.assertEqual(kinds.count("step"), 20)
+        fenced = [np.array(f["change"]) for f in rec.frames if f["kind"] in ("nudge_fenced", "half_fenced")]
+        self.assertTrue(all(float(c[16:, 16:].max()) == 0.0 and c[:8, :8].min() > 0 for c in fenced))
+
     def test_guided_teacher_uses_table_setting(self) -> None:
         from guidance_benchmark.pixart.layout.protocol import arm_named
 
