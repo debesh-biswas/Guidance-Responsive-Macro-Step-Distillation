@@ -1,5 +1,14 @@
 # Project Updates
 
+## 2026-12-02 — A20 complete; deck v15 adds per-image "background kept" to the main table
+
+- **Branch:** `A20-fenced-teacher-paired-background`. `bg_paired.extra` plus the `--extra-store/--extra-method` options; a test checks the stored-path mapping. CPU, 6 min.
+- **Result:** `teacher_fenced` keeps 0.39 [0.38, 0.40] of its background per image (SSIM to the unguided teacher), with detail ratio 0.40 and flat-patch share 0.65. The report is at `experiments/A20-fenced-teacher-paired-background/final-report/report.json`.
+- **Deck v15 (Drive; v14 trashed):**
+  - **Main table:** new column "Background kept (per image)", from the committed A19/A20 reports. Values: plain student 1 (reference), self-guidance 0.29, ours 0.35, one-stretch teacher 0.51, fenced teacher 0.39.
+  - **Metrics slide:** defines the new column.
+  - **Background card:** now states that the per-image measure favours the guided teacher.
+
 ## 2026-12-02 — A19 complete: per image, the guided teacher changes its background less than our method does
 
 - **Branch:** `A19-paired-background-check`. CPU only (2 cores, about 18 min). The report is at `experiments/A19-paired-background-check/final-report/report.json`; random grids are in `results/A19-paired-background-check/grid-{1,2,3}.jpg`.
