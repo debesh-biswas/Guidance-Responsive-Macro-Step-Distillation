@@ -1,5 +1,17 @@
 # Project Updates
 
+## 2026-12-02 — A18 complete: the animated "teacher with box guidance" is now the results-table teacher
+
+- **Branch:** `A18-table-teacher-trace`. The user noticed that the animated guided teacher lost its background.
+- **Cause:** A16/A17 traced the push-target teacher (window 0, 899–719), which is how the training data are made; this is not the table teacher.
+- **Change:** `trace.TABLE_ARM = "window-1-0.30"` (steps 674–494, 0.06 each), also used by the fidelity reference. Test: `test_guided_teacher_uses_table_setting`.
+- **Job 9068096:** all 18 traces match the generator (difference 0). The output is at `results/A18-table-teacher-trace`.
+- **Updated from the A18 traces:**
+  - the page (private artifact);
+  - the GIFs (`results/A18-table-teacher-trace/gifs`, `gifs-small`);
+  - deck v14 (Drive; v13 trashed).
+- **Verification:** trace and push tests 48 OK. The A17 merge commit 8fe38a8 was made after one E39 test failed in a temporary worktree that had no `data/` link. The same tests pass in the main checkout, so the failure was environmental.
+
 ## 2026-12-02 — A17 matched-teacher trace complete; page, GIFs and deck v13
 
 - **Branch:** `A17-matched-teacher-trace`. User: "in animation add the unfenced teacher run".
