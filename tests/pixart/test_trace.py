@@ -60,6 +60,39 @@ class TraceTests(unittest.TestCase):
         half = [np.array(f["change"]) for f in fr if f["kind"] == "half"]
         self.assertTrue(all(float(c[16:, 16:].min()) > 0 for c in half))  # first nudges touch the whole image
 
+    def test_matched_teacher_sequence_and_fence(self) -> None:
+        from types import SimpleNamespace
+        from guidance_benchmark.pixart.layout import guidance
+        from guidance_benchmark.pixart.response_unet import anchored
+
+        ab = torch.linspace(0.9999, 0.0001, 1000).flip(0).clamp(1e-4, 0.9999)
+        sched = SimpleNamespace(alphas_cumprod=ab, add_noise=lambda c, e, t: c)
+        be = SimpleNamespace(scheduler=sched, noise=lambda seed: torch.ones((1, 4, 64, 64), dtype=torch.float16),
+                             functions=lambda row: (lambda x, t: torch.zeros_like(x), None, None, None),
+                             attention_map=lambda row, x: np.zeros((64, 64)))
+        region = np.zeros((64, 64), np.float32)
+        region[:16, :16] = 1.0
+        saved = guidance.nudge, guidance.box_mask, anchored.edit_region
+        guidance.nudge = lambda x, f, eta: (x + 1, {"backwards": 1})
+        guidance.box_mask = lambda box, grid: torch.zeros(grid * grid)
+        anchored.edit_region = lambda att, box: region
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = trace.Recorder(Path(d), lambda x: np.zeros((8, 8, 3), np.uint8))
+                trace.matched_teacher_trace(be, dict(box_xyxy_512=[0, 0, 1, 1]), 0, rec)
+        finally:
+            guidance.nudge, guidance.box_mask, anchored.edit_region = saved
+        kinds = [f["kind"] for f in rec.frames]
+        self.assertEqual(kinds[:4], ["before", "half", "half", "nudge"])  # 2 half nudges then window-0 nudge at 899
+        self.assertEqual(kinds.count("nudge"), 5)
+        self.assertEqual(kinds.count("region"), 1)
+        self.assertEqual(kinds.count("half_fenced"), 4)  # 2 at 674, 2 at 449
+        self.assertEqual(kinds.count("step"), 20)
+        fenced = [np.array(f["change"]) for f in rec.frames if f["kind"] == "half_fenced"]
+        self.assertTrue(all(float(c[16:, 16:].max()) == 0.0 and c[:8, :8].min() > 0 for c in fenced))
+        whole = [np.array(f["change"]) for f in rec.frames if f["kind"] in ("half", "nudge")]
+        self.assertTrue(all(float(c.min()) > 0 for c in whole))  # unfenced nudges touch the whole image
+
     def test_change_map_shape(self) -> None:
         a = torch.zeros((1, 4, 64, 64))
         self.assertEqual(np.array(trace.change_map(a, a + 1)).shape, (32, 32))

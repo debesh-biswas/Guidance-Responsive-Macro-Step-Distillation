@@ -1,0 +1,26 @@
+{
+  "status": "approved_a17",
+  "approved_utc": "2026-11-28",
+  "approval_text": "in animation add the unfenced teacher run quickly",
+  "modes": [
+    "trace"
+  ],
+  "replicates": [
+    0
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "one trace job on 3 rows, 5 methods (~5 min)",
+  "automatic_retries": false
+}

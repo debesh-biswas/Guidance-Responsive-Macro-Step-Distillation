@@ -16,7 +16,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 ROWS = (541911, 529649, 400554)  # E38 qualitative-slide rows: polar bear, cat, truck
-METHODS = ("teacher_unguided", "teacher_guided", "student_unguided", "student_self_guidance", "ours")
+METHODS = ("teacher_unguided", "teacher_guided", "teacher_matched", "student_unguided", "student_self_guidance", "ours")
 TEACHER_STEPS = tuple(range(899, -1, -45))
 STUDENT_STEPS = (899, 674, 449, 224)
 WINDOW0 = (899, 854, 809, 764, 719)
@@ -67,6 +67,52 @@ def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided
         with torch.no_grad():
             eps = predict(x, t)
             clean = (x - s[t] * eps) / a[t]
+            if t - 45 >= 0:
+                x = be.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+        rec.add("step", f"Teacher step {n + 1} of 20", t, clean)
+    return clean
+
+
+def matched_teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder) -> torch.Tensor:
+    """Frame-by-frame copy of PushEvalBackend.run_teacher_matched (E41): the teacher given the method's guidance."""
+    from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
+    from guidance_benchmark.pixart.response_unet.anchored import edit_region
+    from guidance_benchmark.pixart.response_unet.pusheval import MATCHED_PUSH_ETA
+
+    predict, objective, _, _ = be.functions(row)
+    x = be.noise(seed)
+    a = be.scheduler.alphas_cumprod.sqrt().to(x.device).to(x.dtype)
+    sg = (1 - be.scheduler.alphas_cumprod).sqrt().to(x.device).to(x.dtype)
+    M = None
+
+    def clean_of(v: torch.Tensor, t: int) -> torch.Tensor:
+        with torch.no_grad():
+            return (v - sg[t] * predict(v, t)) / a[t]
+
+    def guided(x: torch.Tensor, t: int, eta: float, region: torch.Tensor | None, label: str, kind: str) -> torch.Tensor:
+        y, _ = nudge(x, lambda v: objective(v, t), eta)
+        y = y if region is None else (x.float() + region * (y.float() - x.float())).to(x.dtype)
+        rec.add(kind, label, t, clean_of(y, t), change_map(x, y), None if region is None else grid32(region))
+        return y
+
+    clean = None
+    for n, t in enumerate(TEACHER_STEPS):
+        if t == 899:
+            rec.add("before", "Teacher start: its first guess from pure noise", t, clean_of(x, t))
+            for k in range(2):
+                x = guided(x, t, 0.03, None, f"Half-strength nudge {k + 1} of 2 (whole image)", "half")
+        if t in WINDOW0:
+            x = guided(x, t, MATCHED_PUSH_ETA, None, f"Teacher step {n + 1}: the guidance our push copies, at 75% strength (whole image)", "nudge")
+        if t == 674:
+            box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+            M = torch.from_numpy(edit_region(be.attention_map(row, x), box64)).to(x.device)[None, None]
+            rec.add("region", "Edit region marked from the teacher's attention", t, clean_of(x, t), region=grid32(M))
+        if t in (674, 449):
+            for k in range(2):
+                x = guided(x, t, 0.03, M, f"Half-strength nudge {k + 1} of 2, edit region only", "half_fenced")
+        with torch.no_grad():
+            eps = predict(x, t)
+            clean = (x - sg[t] * eps) / a[t]
             if t - 45 >= 0:
                 x = be.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
         rec.add("step", f"Teacher step {n + 1} of 20", t, clean)
@@ -138,6 +184,8 @@ def reference_pixels(be: Any, row: dict[str, Any], seed: int, method: str) -> np
     """The project generator's image for the same row and noise (fidelity check)."""
     from guidance_benchmark.pixart.layout.guidance import sample_path
 
+    if method == "teacher_matched":
+        return be.decode(be.run_teacher_matched(row, seed, dict(student_forwards=0, student_backwards=0, teacher_forwards=0)))
     if method.startswith("teacher"):
         predict, objective, conditional, unconditional = be.functions(row)
         clean, _ = sample_path(be.noise(seed), be.scheduler, conditional, unconditional, objective, WINDOW0 if method == "teacher_guided" else (), 0.06 if method == "teacher_guided" else 0.0)
@@ -155,7 +203,9 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict
         entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
         for method in METHODS:
             rec = Recorder(root / str(row["image_id"]) / method, be.decode)
-            if method.startswith("teacher"):
+            if method == "teacher_matched":
+                final = matched_teacher_trace(be, row, seed, rec)
+            elif method.startswith("teacher"):
                 final = teacher_trace(be, row, seed, rec, guided=method == "teacher_guided")
             else:
                 final = student_trace(be, row, seed, rec, {"student_unguided": "unguided", "student_self_guidance": "self", "ours": "ours"}[method])
