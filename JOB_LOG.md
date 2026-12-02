@@ -893,3 +893,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |9067897|A17 traces: 3 E38 rows × 6 methods (adds the E41 matched teacher), frames + change maps + fidelity check; commit 0fd6677, checkout .worktrees/A17-execution-0fd6677|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 18 traces (mean pixel difference 0)|
+
+## A18 table-teacher trace (branch A18-table-teacher-trace)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9068096|A18 traces: guided teacher with the table setting window-1-0.30 (+ the other 5 methods); commit f2097a0, checkout .worktrees/A18-execution-f2097a0|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 18 traces (mean pixel difference 0). Queued E43 jobs were set to priority -10 so this short job ran first|
