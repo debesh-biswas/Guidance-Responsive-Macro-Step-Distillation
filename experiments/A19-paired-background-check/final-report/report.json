@@ -1,0 +1,290 @@
+{
+ "images": 3072,
+ "summary": {
+  "detail/combo_full_n2_e030_p075_rmask": {
+   "mean": 6.698859664651043,
+   "lower95": 6.383292891484858,
+   "upper95": 7.016630369595682,
+   "n": 3072
+  },
+  "detail/original": {
+   "mean": 10.417316481772382,
+   "lower95": 10.094847297602545,
+   "upper95": 10.748806349666983,
+   "n": 3072
+  },
+  "detail/original_guided": {
+   "mean": 8.040936792095232,
+   "lower95": 7.476493159049182,
+   "upper95": 8.605749115468708,
+   "n": 3072
+  },
+  "detail/tdm_m1_s899-674-449_n2_e060": {
+   "mean": 6.79065341217633,
+   "lower95": 6.427246078875251,
+   "upper95": 7.1735096215876135,
+   "n": 3072
+  },
+  "detail/tdm_plain": {
+   "mean": 13.430923775654884,
+   "lower95": 13.026162741647102,
+   "upper95": 13.83241048323657,
+   "n": 3072
+  },
+  "detail_ratio/combo_full_n2_e030_p075_rmask": {
+   "mean": 0.505937096697186,
+   "lower95": 0.48990005668564274,
+   "upper95": 0.5219215267193846,
+   "n": 3072
+  },
+  "detail_ratio/original_guided": {
+   "mean": 0.6676197521852676,
+   "lower95": 0.6391974681001519,
+   "upper95": 0.6992068650071228,
+   "n": 3072
+  },
+  "detail_ratio/tdm_m1_s899-674-449_n2_e060": {
+   "mean": 0.496933452846504,
+   "lower95": 0.4799883360777964,
+   "upper95": 0.5152661940906872,
+   "n": 3072
+  },
+  "flat/combo_full_n2_e030_p075_rmask": {
+   "mean": 0.4331703034739798,
+   "lower95": 0.4198373675428346,
+   "upper95": 0.446469626167592,
+   "n": 3072
+  },
+  "flat/original": {
+   "mean": 0.34837941316021065,
+   "lower95": 0.3381761835931991,
+   "upper95": 0.35860110900188774,
+   "n": 3072
+  },
+  "flat/original_guided": {
+   "mean": 0.5147866900831021,
+   "lower95": 0.5024463230349339,
+   "upper95": 0.5274745218383265,
+   "n": 3072
+  },
+  "flat/tdm_m1_s899-674-449_n2_e060": {
+   "mean": 0.5503549273823286,
+   "lower95": 0.5361288810388836,
+   "upper95": 0.5642286728551948,
+   "n": 3072
+  },
+  "flat/tdm_plain": {
+   "mean": 0.16198458635275514,
+   "lower95": 0.15545332118279429,
+   "upper95": 0.16871486708962447,
+   "n": 3072
+  },
+  "ssim_own/combo_full_n2_e030_p075_rmask": {
+   "mean": 0.3502728674088433,
+   "lower95": 0.342638096710269,
+   "upper95": 0.3580698160612372,
+   "n": 3072
+  },
+  "ssim_own/original_guided": {
+   "mean": 0.5087132039756551,
+   "lower95": 0.5006902421969032,
+   "upper95": 0.5171886195020822,
+   "n": 3072
+  },
+  "ssim_own/tdm_m1_s899-674-449_n2_e060": {
+   "mean": 0.2898225563461993,
+   "lower95": 0.282632318446159,
+   "upper95": 0.29716678284815157,
+   "n": 3072
+  },
+  "ssim_teacher/combo_full_n2_e030_p075_rmask": {
+   "mean": 0.3722394065392829,
+   "lower95": 0.3646089608837928,
+   "upper95": 0.38028768639291494,
+   "n": 3072
+  },
+  "ssim_teacher/original_guided": {
+   "mean": 0.5087132039756551,
+   "lower95": 0.5006902421969032,
+   "upper95": 0.5171886195020822,
+   "n": 3072
+  },
+  "ssim_teacher/tdm_m1_s899-674-449_n2_e060": {
+   "mean": 0.3387994563040035,
+   "lower95": 0.3306014670181004,
+   "upper95": 0.34730352431109757,
+   "n": 3072
+  },
+  "ssim_teacher/tdm_plain": {
+   "mean": 0.4460009667312428,
+   "lower95": 0.4401942444556552,
+   "upper95": 0.45160224173739916,
+   "n": 3072
+  }
+ },
+ "grids": [
+  "results/A19-paired-background-check/grid-1.jpg",
+  "results/A19-paired-background-check/grid-2.jpg",
+  "results/A19-paired-background-check/grid-3.jpg"
+ ],
+ "grid_rows": [
+  {
+   "image_id": 163030,
+   "prompt": "a cow eating garbage on the side of a road",
+   "category": "cow"
+  },
+  {
+   "image_id": 288872,
+   "prompt": "A man wearing a tie sitting near a messy desk.",
+   "category": "tie"
+  },
+  {
+   "image_id": 317480,
+   "prompt": "A black cat rest comfortably on a wooden chair next to a green plant.",
+   "category": "cat"
+  },
+  {
+   "image_id": 374723,
+   "prompt": "A man standing in front of a red building holding a skateboard.",
+   "category": "skateboard"
+  },
+  {
+   "image_id": 465838,
+   "prompt": "The wedding cake was vanilla cake with white icing.",
+   "category": "cake"
+  },
+  {
+   "image_id": 482002,
+   "prompt": "A man holding an umbrella talking on a phone.",
+   "category": "umbrella"
+  },
+  {
+   "image_id": 482021,
+   "prompt": "A group of teenage girls are walking a dog on the grass.",
+   "category": "dog"
+  },
+  {
+   "image_id": 147961,
+   "prompt": "a person is holding up food with a bite in it",
+   "category": "person"
+  },
+  {
+   "image_id": 170929,
+   "prompt": "A picture of a an outhouse toilet and a storage container of mulch.",
+   "category": "toilet"
+  },
+  {
+   "image_id": 294688,
+   "prompt": "A basket with a onion rings, coleslaw and a sandwich in it",
+   "category": "sandwich"
+  },
+  {
+   "image_id": 310390,
+   "prompt": "A white and black dog steps onto a doormat.",
+   "category": "dog"
+  },
+  {
+   "image_id": 326968,
+   "prompt": "A large dog sitting in a living room in front of a fireplace.",
+   "category": "dog"
+  },
+  {
+   "image_id": 54464,
+   "prompt": "Two laptops are set on an unmade bed.",
+   "category": "bed"
+  },
+  {
+   "image_id": 124124,
+   "prompt": "A train traveling on a bridge over a river by some buildings.",
+   "category": "train"
+  },
+  {
+   "image_id": 314154,
+   "prompt": "A small Asian girl holding a rolling suitcase.",
+   "category": "suitcase"
+  },
+  {
+   "image_id": 349475,
+   "prompt": "a large airplane is going down a runway",
+   "category": "airplane"
+  },
+  {
+   "image_id": 371155,
+   "prompt": "A bench is surrounded by grass and a few flowers.",
+   "category": "bench"
+  },
+  {
+   "image_id": 381646,
+   "prompt": "A train traveling down train tracks near a forest.",
+   "category": "train"
+  },
+  {
+   "image_id": 412195,
+   "prompt": "Girl with dog over shoulder hiking in the mountains",
+   "category": "dog"
+  },
+  {
+   "image_id": 511734,
+   "prompt": "A police motorcycle driving along a street with flags flying from his vehicle.",
+   "category": "motorcycle"
+  },
+  {
+   "image_id": 548240,
+   "prompt": "a cat that is hanging out of a car window",
+   "category": "cat"
+  },
+  {
+   "image_id": 574592,
+   "prompt": "a small vase with flowers inside of it",
+   "category": "vase"
+  },
+  {
+   "image_id": 103414,
+   "prompt": "A man that is bald and with a beard eating a pizza.",
+   "category": "pizza"
+  },
+  {
+   "image_id": 158841,
+   "prompt": "A person on a surfboard riding a wave in the ocean.",
+   "category": "person"
+  },
+  {
+   "image_id": 23084,
+   "prompt": "A small boy holding a tennis racket in mid swing",
+   "category": "tennis racket"
+  },
+  {
+   "image_id": 251974,
+   "prompt": "The man is riding a bicycle next to a train.",
+   "category": "bicycle"
+  },
+  {
+   "image_id": 292136,
+   "prompt": "A group of people riding bikes down a street next to a bus.",
+   "category": "bus"
+  },
+  {
+   "image_id": 381106,
+   "prompt": "two kids play at the beach with their kite",
+   "category": "kite"
+  },
+  {
+   "image_id": 434083,
+   "prompt": "A horse standing next to a man in a hat.",
+   "category": "horse"
+  },
+  {
+   "image_id": 552945,
+   "prompt": "a girl stands by an elephant near some trees",
+   "category": "elephant"
+  }
+ ],
+ "settings": {
+  "dilate": 16,
+  "patch": 16,
+  "flat_std": 4.0,
+  "resamples": 2000,
+  "bootstrap_seed": 19,
+  "grid_seed": 2026
+ }
+}
