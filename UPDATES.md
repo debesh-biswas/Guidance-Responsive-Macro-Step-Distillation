@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-12-02 — E43 anchored teacher registered and submitted
+
+- **Branch:** `E43-anchored-teacher`; spec at the first E43 commit. User: "can we preserve background?" then "yes try that".
+- **Design:** the E42 fenced teacher plus an unguided teacher run from the same noise. After every step down to noise level 224, the state outside M is copied from the unguided run; the last 5 steps run free.
+- **Code:**
+  - `pusheval.run_teacher_matched(..., anchor)`, `TEACHER_ANCHORED`, `ANCHOR_LAST`;
+  - `run.py` `push --part e43-K`, `push-aggregate --unit e43`.
+- **Verification:** `E43Tests` (same nudges as E42; 15 extra unguided steps); push tests 44 OK.
+- **Jobs:** 9067972–9067983 (commit d33227a), about 4 GPU-h.
+
 ## 2026-12-02 — E42 complete: the fenced teacher is the upper reference for placement, but still fails the background limit
 
 - **Jobs:** 9062079–9062090, all `replicate_completed`, commit d3fe7f8. Aggregated with `push-aggregate --unit e42`; the report is at `experiments/E42-fenced-teacher/final-report/decision.json`.

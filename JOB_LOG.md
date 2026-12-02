@@ -887,3 +887,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9062088|E42 teacher_fenced, shard 3 replicate 0 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
 |9062089|E42 teacher_fenced, shard 3 replicate 1 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
 |9062090|E42 teacher_fenced, shard 3 replicate 2 (E38 rows); commit d3fe7f8, checkout .worktrees/E42-execution-d3fe7f8|2026-12-01|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-01/02|replicate_completed|
+
+## E43 anchored teacher (branch E43-anchored-teacher)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9067972|E43 teacher_anchored, shard 0 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067973|E43 teacher_anchored, shard 0 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067974|E43 teacher_anchored, shard 0 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067975|E43 teacher_anchored, shard 1 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067976|E43 teacher_anchored, shard 1 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067977|E43 teacher_anchored, shard 1 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067978|E43 teacher_anchored, shard 2 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067979|E43 teacher_anchored, shard 2 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067980|E43 teacher_anchored, shard 2 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067981|E43 teacher_anchored, shard 3 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067982|E43 teacher_anchored, shard 3 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9067983|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
