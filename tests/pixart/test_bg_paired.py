@@ -18,6 +18,15 @@ class BgPairedTests(unittest.TestCase):
         self.assertGreater(bp.detail(noisy, m), bp.detail(flat, m))
         self.assertAlmostEqual(bp.ssim_bg(noisy, noisy, m), 1.0, places=6)
 
+    def test_extra_requires_matching_rows(self) -> None:
+        import tempfile
+        from pathlib import Path
+        u = dict(image_id=1, rep=0, box=[0, 0, 10, 10], paths=dict(tdm_plain="/x/confirm-replicate-0/shard-0/student/units/9/1/tdm_plain.png", original="/none.png"))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(FileNotFoundError) as e:
+                bp.extra(Path(d), "teacher_fenced", [u])
+            self.assertIn(str(Path(d) / "confirm-replicate-0" / "shard-0" / "student" / "units" / "9" / "1" / "teacher_fenced.png"), str(e.exception))
+
     def test_cluster_ci(self) -> None:
         v = np.array([1.0, 1.0, 3.0, 3.0])
         c = np.array([1, 1, 2, 2])

@@ -124,10 +124,34 @@ def grid(sample: list[dict[str, Any]], out: Path, per_sheet: int = 10, size: int
     return files
 
 
+def extra(store: Path, method: str, reference: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A20: the same measures for a teacher method stored in another unit with the E38 rows (compared with `original`)."""
+    out = []
+    for u in reference:
+        rep_dir = Path(u["paths"]["tdm_plain"]).parents[4]  # .../confirm-replicate-r/shard-k
+        p = store / rep_dir.parent.name / rep_dir.name / "student" / "units" / Path(u["paths"]["tdm_plain"]).parent.parent.name / str(u["image_id"]) / f"{method}.png"
+        if not p.exists():
+            raise FileNotFoundError(f"{p}: rows must match A19")
+        mask = background_mask(u["box"])
+        g, ref = gray(p), gray(Path(u["paths"]["original"]))
+        own = detail(ref, mask)
+        out.append({"image_id": u["image_id"], "rep": u["rep"], f"ssim_own/{method}": ssim_bg(g, ref, mask),
+                    f"detail_ratio/{method}": detail(g, mask) / max(own, 1e-6), f"flat/{method}": flat_share(g, mask)})
+    return out
+
+
 def main() -> None:
     pa = argparse.ArgumentParser()
     pa.add_argument("--out", default="results/A19-paired-background-check")
+    pa.add_argument("--extra-store", help="A20: unit results directory holding a teacher method on the E38 rows")
+    pa.add_argument("--extra-method")
     a = pa.parse_args()
+    if a.extra_store:
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        records = extra(Path(a.extra_store), a.extra_method, units())
+        (out / "report.json").write_text(json.dumps(dict(images=len(records), summary=summarize(records)), indent=1))
+        return
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     us = units()
