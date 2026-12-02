@@ -709,6 +709,39 @@ class E44Tests(unittest.TestCase):
         self.assertEqual(push_root("e44-2", 0), Path("results/E44-early-nudges-push-only/confirm-replicate-0/shard-2"))
 
 
+class E45Tests(unittest.TestCase):
+    def test_parts_roots_and_shards(self) -> None:
+        self.assertEqual(push_parts("e45-data-shard-7"), ("e45", "data", 7))
+        self.assertEqual(push_root("e45-data-shard-7", 1), Path("results/E45-run-a-push/data/shard-7"))
+        shards = [pushdata.e45_shard_indices(12288, k) for k in range(12)]
+        self.assertEqual(sorted(i for sh in shards for i in sh), list(range(12288)))  # every prompt exactly once
+        self.assertTrue(all(pushdata.ext_shard_replicate(k) == (i % 6) % 3 for k, sh in enumerate(shards) for i in sh))
+        cfg = json.loads(Path("experiments/E45-run-a-push/config.json").read_text())
+        self.assertEqual((cfg["n_pool"], cfg["data_shards"], cfg["noises"], cfg["heldout_range"]), (12288, 12, [0], [3687, 4095]))
+
+    def test_example449_uses_plain_step1_state_and_window1(self) -> None:
+        b = object.__new__(pushdata.PushDataBackend)
+        seen: dict[str, Any] = {}
+        x674 = torch.full((1, 4, 64, 64), 2.0)
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64))
+        b.inputs674 = lambda row, z: dict(x674=x674)
+        b.forward = lambda row, x, t, e, model=None: (torch.zeros_like(x), None)
+        b.step = lambda x, eps, t: (seen.setdefault("step_from", x.clone()), x + 1)[1]
+        b.inputs449 = lambda row, x: dict(x449=x, clean=x, nudge449=x, attention=x[:, :1], box=x[:, :1], M=x[:, :1])
+        def pair(row, x, window, key):
+            seen["teacher_from"], seen["window"] = x.clone(), window
+            return torch.ones((1, 4, 64, 64)), 0.1, 0.2
+        b.teacher_pair = pair
+        out = b.example449(dict(image_id=1, box_xyxy_512=[0, 0, 1, 1]), 0, pushdata.no_first_push)
+        self.assertTrue(torch.equal(seen["teacher_from"].float(), x674))  # teacher starts from the plain student state
+        self.assertTrue(torch.equal(seen["step_from"].float(), x674))
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW1
+        self.assertEqual(tuple(seen["window"]), WINDOW1)
+        self.assertEqual(WINDOW1, (674, 629, 584, 539, 494))  # run A: teacher steps 6-10
+        self.assertEqual(set(out), {"x449", "clean", "nudge449", "attention", "box", "M", "d", "energy_guided", "energy_unguided"})
+        self.assertEqual(set(pushnet.SECOND["fields"]) - set(out), set())
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
