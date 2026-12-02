@@ -73,6 +73,7 @@ E40_LADDER = (M1, "tdm_m1_s899-674-449_n3_e040", "tdm_m1_s899-674-449_n3_e060",
               "tdm_m1_s899-674-449_n4_e030", "tdm_m1_s899-674-449_n4_e045", "tdm_m1_s899-674-449_n4_e060")
 E40_METHODS = ("tdm_plain", *E40_LADDER, E39_METHOD)
 TEACHER_MATCHED = "teacher_matched"
+TEACHER_FENCED = "teacher_fenced"
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
 E28_METHODS = ("tdm_plain", M1, "b_mask", CTL, "oracle_ds", "net_full", "net_q", "net_h", "abl_none", "abl_n899", "abl_n674")
@@ -159,11 +160,12 @@ class PushEvalBackend(PushDataBackend):
             x = self.student_step(row, y, t, self.student, count)
         return self.student_step(row, x, 224, self.student, count)
 
-    def run_teacher_matched(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
+    def run_teacher_matched(self, row: dict[str, Any], seed: int, count: dict[str, int], fence_all: bool = False) -> torch.Tensor:
         """E41: the 20-step teacher (CFG 4.5) given the E38 method's guidance at the same trajectory points.
 
         899: 2 self-guidance nudges (0.03), then the window-0 nudge; window 0: one nudge per step at 0.06 x 0.75;
         674 and 449: 2 nudges each (0.03) limited to M = edit_region(teacher attention at 674, box), computed once at 674.
+        E42 (fence_all): M comes from an unguided teacher pre-pass 899->674 after the 899 nudges, and the window-0 nudges are fenced too.
         """
         from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
         from guidance_benchmark.pixart.response_unet.anchored import edit_region
@@ -181,13 +183,26 @@ class PushEvalBackend(PushDataBackend):
             count["teacher_backwards"] = count.get("teacher_backwards", 0) + info["backwards"]
             return y if region is None else (x.float() + region * (y.float() - x.float())).to(x.dtype)
 
+        def region_from_prepass(x: torch.Tensor) -> torch.Tensor:
+            y = x
+            with torch.no_grad():
+                for t in WINDOW0:
+                    eps = predict(y, t)
+                    clean = (y - sg[t] * eps) / a[t]
+                    y = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=y.device, dtype=torch.long)).to(y.dtype)
+                    count["teacher_forwards"] += 2
+            box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+            return torch.from_numpy(edit_region(self.attention_map(row, y), box64)).to(x.device)[None, None]
+
         for t in range(899, -1, -45):
             if t == 899:
                 for _ in range(2):
                     x = guided(x, t, 0.03, None)
+                if fence_all:
+                    M = region_from_prepass(x)
             if t in WINDOW0:
-                x = guided(x, t, MATCHED_PUSH_ETA, None)
-            if t == 674:
+                x = guided(x, t, MATCHED_PUSH_ETA, M if fence_all else None)
+            if t == 674 and not fence_all:
                 box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
                 M = torch.from_numpy(edit_region(self.attention_map(row, x), box64)).to(x.device)[None, None]
             if t in (674, 449):
@@ -204,8 +219,8 @@ class PushEvalBackend(PushDataBackend):
         return clean
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
-        if method == TEACHER_MATCHED:
-            return self.run_teacher_matched(row, seed, count)
+        if method in (TEACHER_MATCHED, TEACHER_FENCED):
+            return self.run_teacher_matched(row, seed, count, fence_all=method == TEACHER_FENCED)
         if method.startswith("combo_"):
             return self.run_combo(row, seed, method, count)
         z = self.noise(seed)
@@ -594,9 +609,9 @@ def decide40(shards: list[list[dict[str, Any]]], ci: dict[str, Any], cfg: dict[s
                 variants=variants, plain=dict(pooled_iou_050=float(succ["tdm_plain"].mean()), seconds=latency["tdm_plain"]))
 
 
-def decide41(matched: list[list[dict[str, Any]]], method: list[list[dict[str, Any]]], cfg: dict[str, Any]) -> dict[str, Any]:
-    """E41 descriptive comparison on the pooled E38 rows; matched[k] / method[k] = the 3 replicate reports of shard k."""
-    me, tm = E39_METHOD, TEACHER_MATCHED
+def decide41(matched: list[list[dict[str, Any]]], method: list[list[dict[str, Any]]], cfg: dict[str, Any], tm: str = TEACHER_MATCHED) -> dict[str, Any]:
+    """E41/E42 descriptive comparison on the pooled E38 rows; matched[k] / method[k] = the 3 replicate reports of shard k."""
+    me = E39_METHOD
     if len(matched) != len(method) or not all(_complete(a, (tm,)) and _complete(b, (me,)) for a, b in zip(matched, method)):
         return dict(outcome="incomplete")
     for a, b in zip(matched, method):
