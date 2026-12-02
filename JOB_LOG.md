@@ -870,3 +870,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |---|---|---|---|---|---|
 |9062766|A16 step-by-step traces: 3 E38 rows × 5 methods, frames + change maps + fidelity check; commit f1b5708, checkout .worktrees/A16-execution-f1b5708|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02, 160 s|completed, but the fidelity check **failed for `ours`** (trace fenced each nudge; the method fences each pair). Output moved to results/A16-generation-traces-mismatch-9062766|
 |9062779|A16 traces re-run after the fix; commit 23aa801, checkout .worktrees/A16-execution-23aa801|2026-12-02|same|2026-12-02|completed; fidelity check passes for all 15 traces (mean pixel difference 0)|
+
+## A17 matched-teacher trace (branch A17-matched-teacher-trace)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9067897|A17 traces: 3 E38 rows × 6 methods (adds the E41 matched teacher), frames + change maps + fidelity check; commit 0fd6677, checkout .worktrees/A17-execution-0fd6677|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 18 traces (mean pixel difference 0)|
