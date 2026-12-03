@@ -722,6 +722,44 @@ class E43Tests(unittest.TestCase):
         self.assertEqual(push_root("e43-0", 2), Path("results/E43-anchored-teacher/confirm-replicate-2/shard-0"))
 
 
+class E48Tests(unittest.TestCase):
+    def test_anchor224_and_late(self) -> None:
+        from tests.pixart.test_push import E35Tests
+        t = E35Tests()
+        b = t.region_backend()
+        steps: list[int] = []
+        step0 = b.student_step
+        b.student_step = lambda row, x, tt, model, count: (steps.append(tt), x + 100)[1]  # every step adds 100
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            x = b.run_push(dict(prompt="p", category="c"), 0, pusheval.RUNB_ANCHOR, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+            b.student_step = step0
+        # outside M (right column) the image equals the plain path: 3 plain steps (899, 674, 449) + the final 224 step
+        self.assertAlmostEqual(float(x[..., 1].mean()), 400.0, places=0)
+        self.assertIn(449, steps[steps.index(674):])  # the plain path is advanced to 224 before the last step
+        self.assertEqual(pusheval.parse_combo(pusheval.RUNB_LATE)["structure"], "late")
+        self.assertEqual(push_parts("e48-0"), ("e48", "matched", 0))
+        self.assertEqual(push_root("e48-2", 1), Path("results/E48-run-b-completion/confirm-replicate-1/shard-2"))
+
+    def test_runb_box_teacher_uses_window0(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = {}
+        from guidance_benchmark.pixart.layout import guidance
+        orig = guidance.sample_path
+        guidance.sample_path = lambda noise, sch, c, u, obj, times, eta: (seen.update(times=times, eta=eta), (torch.zeros((1, 4, 64, 64)), {}))[1]
+        b.functions = lambda row: (None, None, None, None)
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64))
+        b.scheduler = None
+        try:
+            b.run_push(dict(prompt="p", category="c"), 0, pusheval.TEACHER_RUNB_BOX, dict(student_forwards=0, student_backwards=0, teacher_forwards=0))
+        finally:
+            guidance.sample_path = orig
+        self.assertEqual((seen["times"], seen["eta"]), ((899, 854, 809, 764, 719), 0.06))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
