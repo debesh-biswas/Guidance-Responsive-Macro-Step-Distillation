@@ -722,6 +722,62 @@ class E43Tests(unittest.TestCase):
         self.assertEqual(push_root("e43-0", 2), Path("results/E43-anchored-teacher/confirm-replicate-2/shard-0"))
 
 
+class E46Tests(unittest.TestCase):
+    def teacher(self, anchor: bool) -> tuple[Any, dict[str, int]]:
+        b = E41Tests.backend(E41Tests())
+        calls = b.calls
+        b.attention_map = lambda row, x, t=674: (calls["att"].append(t), np.ones((64, 64), np.float32))[1]
+        count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+        out = b.run_teacher_runa(dict(prompt="p", category="c", box_xyxy_512=[0.0, 0.0, 128.0, 128.0]), 0, count, anchor=anchor)
+        self.assertEqual(tuple(out.shape), (1, 4, 64, 64))
+        return b, count
+
+    def test_runa_teacher_schedule(self) -> None:
+        from collections import Counter
+        b, count = self.teacher(False)
+        self.assertEqual(Counter(b.calls["nudge"]), Counter({674: 1, 629: 1, 584: 1, 539: 1, 494: 1, 449: 2}))  # run A + 2 half nudges
+        self.assertEqual(b.calls["att"], [449])  # region drawn once, from the look-ahead to 449
+        self.assertEqual(count["teacher_forwards"], 2 * 20 + 2 * 5 + 7)
+        b, count = self.teacher(True)
+        self.assertEqual(count["teacher_forwards"], 2 * 20 + 2 * 5 + 7 + 2 * 10)  # unguided run alongside, steps at 674..269
+
+    def test_runa_student(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[int] = []
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1.0
+        b.replicate, b.student, b.models = 0, "S", {}
+        b.text = {("p", "c"): {}}
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64), dtype=torch.float16)
+        b.student_step = lambda row, x, t, model, count: (steps.append(t), x)[1]
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: ("NET", {})
+        b.nudge_n = lambda row, x, t, n, eta, count: (steps.append(-t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
+        try:
+            x = b.run_runa_student(dict(prompt="p", category="c"), 0, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+        self.assertEqual(steps, [899, 674, -449, 449, 224])  # plain steps 1-2, nudges at 449, steps 3-4
+        self.assertAlmostEqual(float(x[0, 0, 0, 0]), 0.75 * 2 + 1, places=2)  # push x0.75 + fenced nudge change inside M
+        self.assertAlmostEqual(float(x[0, 0, 40, 0]), 0.75 * 2, places=2)  # outside M: push only (push is masked by predict in real use)
+
+    def test_runa_network_rule(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.replicate, b.models = 1, {}
+        orig = pusheval.load_model
+        pusheval.load_model = lambda path, kind: ("NET", {}, dict(fit=dict(net_cosine=dict(mean=0.1), scalar_nudge_cosine=dict(mean=0.2))))
+        try:
+            from guidance_benchmark.pixart.layout.guidance import AlgorithmFailure
+            with self.assertRaises(AlgorithmFailure):
+                b.runa_network()
+        finally:
+            pusheval.load_model = orig
+        self.assertEqual(push_parts("e46-2"), ("e46", "matched", 2))
+        self.assertEqual(push_root("e46-1", 0), Path("results/E46-run-a-evaluation/confirm-replicate-0/shard-1"))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""

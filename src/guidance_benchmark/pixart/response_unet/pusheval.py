@@ -76,6 +76,11 @@ TEACHER_MATCHED = "teacher_matched"
 TEACHER_FENCED = "teacher_fenced"
 E44_VARIANT = "combo_early_n2_e030_p075"  # 899 nudges + push, no later nudges
 TEACHER_ANCHORED = "teacher_anchored"
+TEACHER_RUNA_FENCED = "teacher_runa_fenced"  # E46: run-A timing (steps 6-10), fenced, matched to the run-A student
+TEACHER_RUNA_ANCHORED = "teacher_runa_anchored"  # E46: as above, background anchored to an unguided teacher run
+RUNA_STUDENT = "runa_push_p075"  # E46: plain steps 1-2, run-A push x0.75 at 449, 2 fenced half nudges, steps 3-4
+E45_MODELS = Path("results/E45-run-a-push/models")
+E46_METHODS = (RUNA_STUDENT, TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED)
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -238,7 +243,91 @@ class PushEvalBackend(PushDataBackend):
                 raise AlgorithmFailure("nonfinite_sample")
         return clean
 
+    def runa_network(self) -> tuple[Any, dict[str, float]]:
+        """E45 run-A push for this replicate; refuses a network that fails the E45 continue rule."""
+        name = f"big_all_s{self.replicate}"
+        key = str(E45_MODELS / name)
+        if key not in self.models:
+            m, scales, meta = load_model(E45_MODELS / name, SECOND)
+            fit = meta["fit"]
+            if not fit["net_cosine"]["mean"] > fit["scalar_nudge_cosine"]["mean"]:
+                raise AlgorithmFailure("e45_continue_rule_failed")
+            self.models[key] = (m, scales)
+        return self.models[key]
+
+    def run_runa_student(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
+        """E46 `runa_push_p075`: plain 899 and 674 steps; run-A push x0.75 at 449; 2 half nudges fenced once per pair; 449 and 224 steps."""
+        x = self.noise(seed)
+        for t in (899, 674):
+            x = self.student_step(row, x, t, self.student, count)
+        inp = self.inputs449(row, x)
+        count["student_backwards"] += 1
+        m, scales = self.runa_network()
+        push = predict(m, scales, SECOND, "both", inp, self.text[row["prompt"], row["category"]])
+        x = (inp["x449"] + 0.75 * push).to(torch.float16)
+        y = self.nudge_n(row, x, 449, 2, 0.03, count)
+        x = (x.float() + inp["M"] * (y.float() - x.float())).to(torch.float16)
+        x = self.student_step(row, x, 449, self.student, count)
+        return self.student_step(row, x, 224, self.student, count)
+
+    def run_teacher_runa(self, row: dict[str, Any], seed: int, count: dict[str, int], anchor: bool = False) -> torch.Tensor:
+        """E46 run-A matched teacher: steps 1-5 unguided; at 674 M from an unguided look-ahead to 449 (teacher attention at 449);
+        one nudge (0.045) before each of steps 6-10 and 2 half nudges (0.03) at 449, all kept inside M.
+        anchor: an unguided teacher run from the 674 state goes alongside, and the state outside M is copied from it
+        after every step whose new noise level is >= ANCHOR_LAST."""
+        from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
+        from guidance_benchmark.pixart.response_unet.anchored import edit_region
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW1
+
+        predict_t, objective, _, _ = self.functions(row)
+        x = self.noise(seed)
+        a = self.scheduler.alphas_cumprod.sqrt().to(x.device).to(x.dtype)
+        sg = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).to(x.dtype)
+        M, u = None, None
+
+        def step(v: torch.Tensor, t: int) -> tuple[torch.Tensor, torch.Tensor]:
+            eps = predict_t(v, t)
+            clean = (v - sg[t] * eps) / a[t]
+            nxt = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=v.device, dtype=torch.long)).to(v.dtype) if t - 45 >= 0 else clean
+            count["teacher_forwards"] += 2
+            return nxt, clean
+
+        def fenced(v: torch.Tensor, t: int, eta: float) -> torch.Tensor:
+            y, info = nudge(v, lambda w: objective(w, t), eta)
+            count["teacher_forwards"] += 1
+            count["teacher_backwards"] = count.get("teacher_backwards", 0) + info["backwards"]
+            return (v.float() + M * (y.float() - v.float())).to(v.dtype)
+
+        clean = None
+        for t in range(899, -1, -45):
+            if t == 674:
+                y = x
+                with torch.no_grad():
+                    for tp in WINDOW1:
+                        y, _ = step(y, tp)
+                box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+                M = torch.from_numpy(edit_region(self.attention_map(row, y, 449), box64)).to(x.device)[None, None]
+                if anchor:
+                    u = x.clone()
+            if t in WINDOW1:
+                x = fenced(x, t, MATCHED_PUSH_ETA)
+            if t == 449:
+                for _ in range(2):
+                    x = fenced(x, t, 0.03)
+            with torch.no_grad():
+                x, clean = step(x, t)
+                if u is not None and t - 45 >= ANCHOR_LAST:
+                    u, _ = step(u, t)
+                    x = (u.float() + M * (x.float() - u.float())).to(x.dtype)
+            if not torch.isfinite(clean).all():
+                raise AlgorithmFailure("nonfinite_sample")
+        return clean
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method == RUNA_STUDENT:
+            return self.run_runa_student(row, seed, count)
+        if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):
+            return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
         if method in (TEACHER_MATCHED, TEACHER_FENCED, TEACHER_ANCHORED):
             return self.run_teacher_matched(row, seed, count, fence_all=method == TEACHER_FENCED, anchor=method == TEACHER_ANCHORED)
         if method.startswith("combo_"):

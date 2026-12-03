@@ -12,8 +12,8 @@ from guidance_benchmark.pixart.student_response.core import student_path, teache
 
 
 class LayoutBackend(CostateBackend):
-    def attention_map(self, row: dict[str, Any], state: torch.Tensor) -> np.ndarray:
-        """Teacher cross-attention mass of the object token at s674, 64×64 by repetition."""
+    def attention_map(self, row: dict[str, Any], state: torch.Tensor, t: int = 674) -> np.ndarray:
+        """Teacher cross-attention mass of the object token at noise level t (default 674), 64×64 by repetition."""
         text = self.text[row["prompt"], row["category"]]
         if not text["tokens"]:
             raise AlgorithmFailure("token_invalid")
@@ -21,7 +21,7 @@ class LayoutBackend(CostateBackend):
         with torch.no_grad(), Capture(self.model, text["tokens"], mask) as captured:
             self.model(
                 state,
-                timestep=torch.full((1,), 674, device=state.device, dtype=torch.long),
+                timestep=torch.full((1,), t, device=state.device, dtype=torch.long),
                 encoder_hidden_states=text["embeddings"].cuda(),
                 encoder_attention_mask=mask,
                 added_cond_kwargs={"resolution": None, "aspect_ratio": None},
