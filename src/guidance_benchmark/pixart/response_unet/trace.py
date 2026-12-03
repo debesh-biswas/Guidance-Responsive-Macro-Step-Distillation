@@ -238,3 +238,56 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict
     out["all_match"] = all(v["matches"] for v in out["checks"].values())
     (root / "trace.json").write_text(json.dumps(out))
     return out
+
+
+A23_METHODS = ("teacher_runa_fenced", "teacher_runa_anchored", "teacher_anchored", "runa_push_p075", "runa_push_p075_anchor",
+               "runa_push_p075_nolate", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
+NUDGE_KINDS = ("half", "half_fenced", "nudge", "nudge_fenced", "push", "anchor")
+
+
+def hooked_trace(be: Any, row: dict[str, Any], seed: int, method: str, rec: Recorder) -> torch.Tensor:
+    """A23: record frames through the generator's own `_frame` hook; returns the final clean latent."""
+    predict = be.functions(row)[0] if method.startswith("teacher") else None
+    prev: dict[str, Any] = dict(x=None)
+
+    def hook(kind: str, label: str, t: int, x: Any, clean: Any, region: Any, model: str) -> None:
+        if clean is None:
+            if model == "student":
+                clean = student_clean(be, row, x, t)
+            else:
+                ac = be.scheduler.alphas_cumprod.to(x.device)
+                with torch.no_grad():
+                    clean = (x - (1 - ac[t]).sqrt().to(x.dtype) * predict(x, t)) / ac[t].sqrt().to(x.dtype)
+        change = change_map(prev["x"], x) if kind in NUDGE_KINDS and x is not None and prev["x"] is not None else None
+        prev["x"] = x
+        rec.add(kind, label, t, clean, change, grid32(region) if region is not None else None)
+
+    be.frame_hook = hook
+    try:
+        out = be.run_push(row, seed, method, dict(student_forwards=0, student_backwards=0, teacher_forwards=0))
+    finally:
+        be.frame_hook = None
+    if not method.startswith("teacher"):
+        rec.add("final", "Step 4", 0, out)
+    return out
+
+
+def run23(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+    from guidance_benchmark.pixart.response.protocol import noise_seed
+
+    out: dict[str, Any] = dict(status="replicate_completed", rows=[], checks={})
+    for row in rows:
+        seed = noise_seed("development", base_seed, row)
+        entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
+        for method in A23_METHODS:
+            rec = Recorder(root / str(row["image_id"]) / method, be.decode)
+            final = hooked_trace(be, row, seed, method, rec)
+            traced = be.decode(final.to(torch.float16))
+            ref = be.decode(be.run_push(row, seed, method, dict(student_forwards=0, student_backwards=0, teacher_forwards=0)).to(torch.float16))
+            diff = float(np.abs(traced.astype(np.float32) - ref.astype(np.float32)).mean())
+            out["checks"][f"{row['image_id']}/{method}"] = dict(mean_abs_pixel_difference=diff, matches=diff <= 1.0)
+            entry["methods"][method] = rec.frames
+        out["rows"].append(entry)
+    out["all_match"] = all(v["matches"] for v in out["checks"].values())
+    (root / "trace.json").write_text(json.dumps(out))
+    return out

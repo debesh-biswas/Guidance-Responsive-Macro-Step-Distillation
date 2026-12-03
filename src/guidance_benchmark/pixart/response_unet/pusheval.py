@@ -154,33 +154,44 @@ class PushEvalBackend(PushDataBackend):
         p = parse_combo(method)
         masked, anchored = p["region"] in ("mask", "both"), p["region"] in ("anchor", "both")
         z = self.noise(seed)
+        self._frame("before", "Start (noise)", 899, z)
         if p["structure"] in ("full", "early"):
             z = self.nudge_n(row, z, 899, p["n"], p["eta"], count)
+            self._frame("half", "2 half nudges, whole image", 899, z)
         inp = self.inputs674(row, z)
         M = inp["M"] if masked or anchored else None
+        self._frame("step", "Step 1", 674, inp["x674"])
+        self._frame("region", "Mark edit region", 674, inp["x674"], region=inp.get("M"))
         m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
         push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         if p["structure"] == "early":
             x = (inp["x674"] + p["scale"] * push).to(torch.float16)  # predict() already restricts the push to M
-            for t in (674, 449):
+            self._frame("push", "Learned push", 674, x, region=inp.get("M"))
+            for k, t in ((2, 674), (3, 449)):
                 x = self.student_step(row, x, t, self.student, count)
+                self._frame("step", f"Step {k}", t - 225, x)
             return self.student_step(row, x, 224, self.student, count)
         x = (inp["x674"] + p["scale"] * push).to(torch.float16)
+        self._frame("push", "Learned push", 674, x, region=inp.get("M"))
         plain = None
         if anchored:
             plain = inp["x674"].to(torch.float16) if p["structure"] == "late" else self.student_step(row, self.noise(seed), 899, self.student, count)
-        for t in (674, 449):
+        for k, t in ((2, 674), (3, 449)):
             y = self.nudge_n(row, x, t, p["n"], p["eta"], count)
             if masked:
                 y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+            self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
             if anchored:
                 y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
+                self._frame("anchor", "Background copied back", t, y, region=M)
                 if t == 674:
                     plain = self.student_step(row, plain, 674, self.student, count)
             x = self.student_step(row, y, t, self.student, count)
+            self._frame("step", f"Step {k}", t - 225, x)
         if anchor224:  # E48: also before the last step, with the plain path advanced to 224
             plain = self.student_step(row, plain, 449, self.student, count)
             x = (M * x.float() + (1 - M) * plain.float()).to(torch.float16)
+            self._frame("anchor", "Background copied back", 224, x, region=M)
         return self.student_step(row, x, 224, self.student, count)
 
     def run_teacher_runb_box(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
@@ -234,20 +245,26 @@ class PushEvalBackend(PushDataBackend):
 
         fence_all = fence_all or anchor
         u = x.clone() if anchor else None  # unguided teacher state, same noise, no nudges
-        for t in range(899, -1, -45):
+        self._frame("before", "Start (noise)", 899, x, model="teacher")
+        for n, t in enumerate(range(899, -1, -45), 1):
             if t == 899:
                 for _ in range(2):
                     x = guided(x, t, 0.03, None)
+                self._frame("half", "2 half nudges, whole image", t, x, model="teacher")
                 if fence_all:
                     M = region_from_prepass(x)
+                    self._frame("region", "Mark edit region", t, x, region=M, model="teacher")
             if t in WINDOW0:
                 x = guided(x, t, MATCHED_PUSH_ETA, M if fence_all else None)
+                self._frame("nudge_fenced" if fence_all else "nudge", "Nudge, region only" if fence_all else "Guidance nudge", t, x, region=M, model="teacher")
             if t == 674 and not fence_all:
                 box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
                 M = torch.from_numpy(edit_region(self.attention_map(row, x), box64)).to(x.device)[None, None]
+                self._frame("region", "Mark edit region", t, x, region=M, model="teacher")
             if t in (674, 449):
                 for _ in range(2):
                     x = guided(x, t, 0.03, M)
+                self._frame("half_fenced", "2 half nudges, region only", t, x, region=M, model="teacher")
             with torch.no_grad():
                 eps = predict(x, t)
                 clean = (x - sg[t] * eps) / a[t]
@@ -259,6 +276,9 @@ class PushEvalBackend(PushDataBackend):
                     u = self.scheduler.add_noise(cu, eu, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
                     count["teacher_forwards"] += 2
                     x = (u.float() + M * (x.float() - u.float())).to(x.dtype)
+                    self._frame("step", f"Step {n}, background kept", t, clean=(cu.float() + M * (clean.float() - cu.float())).to(clean.dtype), region=M, model="teacher")
+                else:
+                    self._frame("step", f"Step {n}", t, clean=clean, region=M, model="teacher")
             count["teacher_forwards"] += 2
             if not torch.isfinite(clean).all():
                 raise AlgorithmFailure("nonfinite_sample")
@@ -280,24 +300,33 @@ class PushEvalBackend(PushDataBackend):
         """E46 `runa_push_p075`: plain 899 and 674 steps; run-A push x0.75 at 449; 2 half nudges fenced once per pair; 449 and 224 steps.
         E47: late=False drops the half nudges; anchor=True copies the plain path outside M before the 449 and 224 steps."""
         x = self.noise(seed)
-        for t in (899, 674):
+        self._frame("before", "Start (noise)", 899, x)
+        for k, t in ((1, 899), (2, 674)):
             x = self.student_step(row, x, t, self.student, count)
+            self._frame("step", f"Step {k}", t - 225, x)
         inp = self.inputs449(row, x)
+        self._frame("region", "Mark edit region", 449, inp["x449"], region=inp["M"])
         count["student_backwards"] += 1
         m, scales = self.runa_network()
         push = predict(m, scales, SECOND, "both", inp, self.text[row["prompt"], row["category"]])
         x = (inp["x449"] + 0.75 * push).to(torch.float16)
+        self._frame("push", "Learned push", 449, x, region=inp["M"])
         if late:
             y = self.nudge_n(row, x, 449, 2, 0.03, count)
             x = (x.float() + inp["M"] * (y.float() - x.float())).to(torch.float16)
+            self._frame("half_fenced", "2 half nudges, region only", 449, x, region=inp["M"])
         M = inp["M"]
         plain = inp["x449"].to(torch.float16)
         for t in (449, 224):
             if anchor:
                 x = (plain.float() + M * (x.float() - plain.float())).to(torch.float16)
+                if t == 224:  # at 449 the copy changes nothing (push and nudges are inside M)
+                    self._frame("anchor", "Background copied back", t, x, region=M)
                 if t == 449:
                     plain = self.student_step(row, plain, 449, self.student, count)
             x = self.student_step(row, x, t, self.student, count)
+            if t == 449:
+                self._frame("step", "Step 3", 224, x)
         return x
 
     def run_teacher_runa(self, row: dict[str, Any], seed: int, count: dict[str, int], anchor: bool = False) -> torch.Tensor:
@@ -329,7 +358,8 @@ class PushEvalBackend(PushDataBackend):
             return (v.float() + M * (y.float() - v.float())).to(v.dtype)
 
         clean = None
-        for t in range(899, -1, -45):
+        self._frame("before", "Start (noise)", 899, x, model="teacher")
+        for n, t in enumerate(range(899, -1, -45), 1):
             if t == 674:
                 y = x
                 with torch.no_grad():
@@ -337,21 +367,34 @@ class PushEvalBackend(PushDataBackend):
                         y, _ = step(y, tp)
                 box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
                 M = torch.from_numpy(edit_region(self.attention_map(row, y, 449), box64)).to(x.device)[None, None]
+                self._frame("region", "Mark edit region", t, x, region=M, model="teacher")
                 if anchor:
                     u = x.clone()
             if t in WINDOW1:
                 x = fenced(x, t, MATCHED_PUSH_ETA)
+                self._frame("nudge_fenced", "Nudge, region only", t, x, region=M, model="teacher")
             if t == 449:
                 for _ in range(2):
                     x = fenced(x, t, 0.03)
+                self._frame("half_fenced", "2 half nudges, region only", t, x, region=M, model="teacher")
             with torch.no_grad():
                 x, clean = step(x, t)
                 if u is not None and t - 45 >= ANCHOR_LAST:
-                    u, _ = step(u, t)
+                    u, cu = step(u, t)
                     x = (u.float() + M * (x.float() - u.float())).to(x.dtype)
+                    self._frame("step", f"Step {n}, background kept", t, clean=(cu.float() + M * (clean.float() - cu.float())).to(clean.dtype), region=M, model="teacher")
+                else:
+                    self._frame("step", f"Step {n}", t, clean=clean, region=M, model="teacher")
             if not torch.isfinite(clean).all():
                 raise AlgorithmFailure("nonfinite_sample")
         return clean
+
+    def _frame(self, kind: str, label: str, t: int, x: torch.Tensor | None = None, clean: torch.Tensor | None = None,
+               region: torch.Tensor | None = None, model: str = "student") -> None:
+        """A23: optional animation hook; does nothing unless `frame_hook` is set (generation is unchanged)."""
+        hook = getattr(self, "frame_hook", None)
+        if hook is not None:
+            hook(kind, label, t, x, clean, region, model)
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
         if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):
