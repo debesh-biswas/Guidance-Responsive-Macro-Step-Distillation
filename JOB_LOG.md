@@ -1002,3 +1002,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |9078766|A23 hooked traces: 9 run-A/run-B methods × 3 rows, fidelity against untraced run_push; commit af2ed73, checkout .worktrees/A23-execution-af2ed73|2026-12-03|1 L40S /8 slots /4 workers /h_rt 2h; mail bea|pending|pending|
+
+## A25 edit-region seams (branch A25-edit-region-seams)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082309|A25 edit regions (run A and run B), shard 0 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082310|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082311|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082312|A25 edit regions (run A and run B), shard 1 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082313|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082314|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082315|A25 edit regions (run A and run B), shard 2 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082316|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082317|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082318|A25 edit regions (run A and run B), shard 3 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082319|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9082320|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
