@@ -145,7 +145,10 @@ class TraceTests(unittest.TestCase):
         b.runa_network = lambda: ("NET", {})
         b.nudge_n = lambda row, x, t, n, eta, count: x + 1
         b.coefficients = lambda device: (torch.ones(1000), torch.zeros(1000))
-        b.forward = lambda row, x, t, e, model=None: (torch.zeros_like(x), None)
+        def fwd(row: Any, x: torch.Tensor, t: int, e: bool, model: Any = None) -> tuple[torch.Tensor, None]:
+            self.assertEqual(x.dtype, torch.float16)  # the model runs in half precision
+            return torch.zeros_like(x), None
+        b.forward = fwd
         orig = pusheval.predict
         pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
         try:

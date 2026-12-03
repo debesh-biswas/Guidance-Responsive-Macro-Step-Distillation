@@ -253,11 +253,12 @@ def hooked_trace(be: Any, row: dict[str, Any], seed: int, method: str, rec: Reco
     def hook(kind: str, label: str, t: int, x: Any, clean: Any, region: Any, model: str) -> None:
         if clean is None:
             if model == "student":
-                clean = student_clean(be, row, x, t)
+                clean = student_clean(be, row, x.to(torch.float16), t)  # some states are kept in float32 (e.g. x449)
             else:
                 ac = be.scheduler.alphas_cumprod.to(x.device)
+                xh = x.to(torch.float16)
                 with torch.no_grad():
-                    clean = (x - (1 - ac[t]).sqrt().to(x.dtype) * predict(x, t)) / ac[t].sqrt().to(x.dtype)
+                    clean = (xh - (1 - ac[t]).sqrt().to(xh.dtype) * predict(xh, t)) / ac[t].sqrt().to(xh.dtype)
         change = change_map(prev["x"], x) if kind in NUDGE_KINDS and x is not None and prev["x"] is not None else None
         prev["x"] = x
         rec.add(kind, label, t, clean, change, grid32(region) if region is not None else None)
