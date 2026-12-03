@@ -1,5 +1,18 @@
 # Project Updates
 
+## 2026-12-02 — A22 complete: the background-anchored student keeps far more of its background (tuning rows)
+
+- **Branch:** `A22-anchored-student-background`. CPU only (stored images). The report is at `experiments/A22-anchored-student-background/final-report/report.json`.
+- **Rows:** 2,304 images per method: the E38 tuning sets B, C and D, 256 rows × 3 replicates each. Each is compared with the plain student from the same noise; the noise hash was checked.
+
+  | | Background kept | Detail ratio | Flat share | Placement (E38 selection) |
+  |---|---|---|---|---|
+  | `…_rboth` (fence + plain background copied back before student steps 2 and 3) | 0.55 [0.54, 0.56] | 0.71 | 0.27 | 74.8% |
+  | `…_rmask` (the method) | 0.35 [0.34, 0.36] | 0.52 | 0.43 | 76.5% |
+  | self-guidance | 0.29 [0.28, 0.30] | 0.50 | 0.55 | 62.9% |
+
+- **Reading:** anchoring raises per-image background kept from 0.35 to 0.55, at about 1.7 placement points on these rows. E38 rejected `rboth` only because its set-level masked-KID gain was not "clearly cleaner". These are tuning rows, not the test set.
+
 ## 2026-12-02 — E43 complete: the background-anchored teacher keeps its background and matches the student's placement
 
 - **Jobs:** 12 `replicate_completed`: 9067972–9067977, plus 9071203–9071215, which resubmitted the 6 that had been cancelled while queued. Commit d33227a.

@@ -140,13 +140,54 @@ def extra(store: Path, method: str, reference: list[dict[str, Any]], own: str = 
     return out
 
 
+TUNING = {"B": Path("results/E35-background-protected-combination"), "C": Path("results/E36-m1-relative-confirmation"),
+          "D": Path("results/E37-closed-set-confirmation")}  # E38 tuning set -> confirm store holding tdm_plain and self-guidance
+TUNING_METHODS = (OURS, "combo_full_n2_e030_p075_rboth", SELF)
+
+
+def tuning(base: Path = E38) -> list[dict[str, Any]]:
+    """A22: background measures on the E38 tuning rows against the plain student with the same noise."""
+    out = []
+    for name, ref_root in TUNING.items():
+        for rep in (0, 1, 2):
+            for d in sorted((base / f"tune-{name}-replicate-{rep}" / "student" / "units").glob("*/*")):
+                ref = ref_root / f"confirm-replicate-{rep}" / "student" / "units" / d.parent.name / d.name
+                paths = {OURS: d / f"{OURS}.png", "combo_full_n2_e030_p075_rboth": d / "combo_full_n2_e030_p075_rboth.png",
+                         SELF: ref / f"{SELF}.png", "tdm_plain": ref / "tdm_plain.png"}
+                if not all(p.exists() for p in paths.values()):
+                    raise FileNotFoundError(f"{d}: tuning row without all images")
+                a = json.loads((d / "combo_full_n2_e030_p075_rboth.generated.json").read_text())
+                b = json.loads((ref / "tdm_plain.generated.json").read_text())
+                if a["initial_noise_sha256"] != b["initial_noise_sha256"]:
+                    raise ValueError(f"{d}: noise differs from the plain-student reference")
+                row = b["row"]
+                mask = background_mask(row["box_xyxy_512"])
+                g = {m: gray(p) for m, p in paths.items()}
+                r: dict[str, Any] = dict(image_id=int(row["image_id"]), rep=rep, set=name)
+                ref_detail = detail(g["tdm_plain"], mask)
+                for m in TUNING_METHODS:
+                    r[f"ssim_own/{m}"] = ssim_bg(g[m], g["tdm_plain"], mask)
+                    r[f"detail_ratio/{m}"] = detail(g[m], mask) / max(ref_detail, 1e-6)
+                    r[f"flat/{m}"] = flat_share(g[m], mask)
+                r["flat/tdm_plain"] = flat_share(g["tdm_plain"], mask)
+                out.append(r)
+    return out
+
+
 def main() -> None:
     pa = argparse.ArgumentParser()
     pa.add_argument("--out", default="results/A19-paired-background-check")
     pa.add_argument("--extra-store", help="A20: unit results directory holding a teacher method on the E38 rows")
     pa.add_argument("--extra-method")
     pa.add_argument("--extra-own", default="original", choices=METHODS)
+    pa.add_argument("--tuning", action="store_true", help="A22: E38 tuning rows (anchored student variant)")
     a = pa.parse_args()
+    if a.tuning:
+        out = Path(a.out)
+        out.mkdir(parents=True, exist_ok=True)
+        records = tuning()
+        (out / "report.json").write_text(json.dumps(dict(images=len(records), summary=summarize(records)), indent=1))
+        return
     if a.extra_store:
         out = Path(a.out)
         out.mkdir(parents=True, exist_ok=True)

@@ -27,6 +27,11 @@ class BgPairedTests(unittest.TestCase):
                 bp.extra(Path(d), "teacher_fenced", [u])
             self.assertIn(str(Path(d) / "confirm-replicate-0" / "shard-0" / "student" / "units" / "9" / "1" / "teacher_fenced.png"), str(e.exception))
 
+    def test_tuning_sets_map_to_confirm_stores(self) -> None:
+        self.assertEqual(sorted(bp.TUNING), ["B", "C", "D"])
+        self.assertIn("combo_full_n2_e030_p075_rboth", bp.TUNING_METHODS)
+        self.assertIn(bp.OURS, bp.TUNING_METHODS)
+
     def test_cluster_ci(self) -> None:
         v = np.array([1.0, 1.0, 3.0, 3.0])
         c = np.array([1, 1, 2, 2])
