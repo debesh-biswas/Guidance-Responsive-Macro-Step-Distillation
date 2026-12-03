@@ -81,6 +81,8 @@ TEACHER_RUNA_ANCHORED = "teacher_runa_anchored"  # E46: as above, background anc
 RUNA_STUDENT = "runa_push_p075"  # E46: plain steps 1-2, run-A push x0.75 at 449, 2 fenced half nudges, steps 3-4
 E45_MODELS = Path("results/E45-run-a-push/models")
 E46_METHODS = (RUNA_STUDENT, TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED)
+RUNA_ANCHOR, RUNA_NOLATE = RUNA_STUDENT + "_anchor", RUNA_STUDENT + "_nolate"  # E47 variants
+E47_METHODS = (RUNA_ANCHOR, RUNA_NOLATE)
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -255,8 +257,9 @@ class PushEvalBackend(PushDataBackend):
             self.models[key] = (m, scales)
         return self.models[key]
 
-    def run_runa_student(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
-        """E46 `runa_push_p075`: plain 899 and 674 steps; run-A push x0.75 at 449; 2 half nudges fenced once per pair; 449 and 224 steps."""
+    def run_runa_student(self, row: dict[str, Any], seed: int, count: dict[str, int], late: bool = True, anchor: bool = False) -> torch.Tensor:
+        """E46 `runa_push_p075`: plain 899 and 674 steps; run-A push x0.75 at 449; 2 half nudges fenced once per pair; 449 and 224 steps.
+        E47: late=False drops the half nudges; anchor=True copies the plain path outside M before the 449 and 224 steps."""
         x = self.noise(seed)
         for t in (899, 674):
             x = self.student_step(row, x, t, self.student, count)
@@ -265,10 +268,18 @@ class PushEvalBackend(PushDataBackend):
         m, scales = self.runa_network()
         push = predict(m, scales, SECOND, "both", inp, self.text[row["prompt"], row["category"]])
         x = (inp["x449"] + 0.75 * push).to(torch.float16)
-        y = self.nudge_n(row, x, 449, 2, 0.03, count)
-        x = (x.float() + inp["M"] * (y.float() - x.float())).to(torch.float16)
-        x = self.student_step(row, x, 449, self.student, count)
-        return self.student_step(row, x, 224, self.student, count)
+        if late:
+            y = self.nudge_n(row, x, 449, 2, 0.03, count)
+            x = (x.float() + inp["M"] * (y.float() - x.float())).to(torch.float16)
+        M = inp["M"]
+        plain = inp["x449"].to(torch.float16)
+        for t in (449, 224):
+            if anchor:
+                x = (plain.float() + M * (x.float() - plain.float())).to(torch.float16)
+                if t == 449:
+                    plain = self.student_step(row, plain, 449, self.student, count)
+            x = self.student_step(row, x, t, self.student, count)
+        return x
 
     def run_teacher_runa(self, row: dict[str, Any], seed: int, count: dict[str, int], anchor: bool = False) -> torch.Tensor:
         """E46 run-A matched teacher: steps 1-5 unguided; at 674 M from an unguided look-ahead to 449 (teacher attention at 449);
@@ -324,8 +335,8 @@ class PushEvalBackend(PushDataBackend):
         return clean
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
-        if method == RUNA_STUDENT:
-            return self.run_runa_student(row, seed, count)
+        if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):
+            return self.run_runa_student(row, seed, count, late=method != RUNA_NOLATE, anchor=method == RUNA_ANCHOR)
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):
             return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
         if method in (TEACHER_MATCHED, TEACHER_FENCED, TEACHER_ANCHORED):

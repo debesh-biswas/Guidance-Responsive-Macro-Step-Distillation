@@ -763,6 +763,35 @@ class E46Tests(unittest.TestCase):
         self.assertAlmostEqual(float(x[0, 0, 0, 0]), 0.75 * 2 + 1, places=2)  # push x0.75 + fenced nudge change inside M
         self.assertAlmostEqual(float(x[0, 0, 40, 0]), 0.75 * 2, places=2)  # outside M: push only (push is masked by predict in real use)
 
+    def variant(self, method: str) -> tuple[list[int], torch.Tensor]:
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[int] = []
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1.0
+        b.replicate, b.student, b.models = 0, "S", {}
+        b.text = {("p", "c"): {}}
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64), dtype=torch.float16)
+        b.student_step = lambda row, x, t, model, count: (steps.append(t), x + 10)[1]
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: ("NET", {})
+        b.nudge_n = lambda row, x, t, n, eta, count: (steps.append(-t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
+        try:
+            return steps, b.run_push(dict(prompt="p", category="c"), 0, method, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+
+    def test_runa_variants(self) -> None:
+        steps, x = self.variant(pusheval.RUNA_NOLATE)
+        self.assertEqual(steps, [899, 674, 449, 224])  # no half nudges
+        steps, x = self.variant(pusheval.RUNA_ANCHOR)
+        self.assertEqual(steps, [899, 674, -449, 449, 449, 224])  # nudges, plain path step at 449, then steps 3 and 4
+        # outside M the state equals the plain path after its own step 3 (40) plus step 4 (+10); inside M it keeps the guided change
+        self.assertAlmostEqual(float(x[0, 0, 40, 0]), 20 + 10 + 10, places=1)
+        self.assertAlmostEqual(float(x[0, 0, 0, 0]), 20 + 1.5 + 1 + 10 + 10, places=1)
+        self.assertEqual(push_parts("e47-3"), ("e47", "matched", 3))
+
     def test_runa_network_rule(self) -> None:
         b = object.__new__(pusheval.PushEvalBackend)
         b.replicate, b.models = 1, {}
