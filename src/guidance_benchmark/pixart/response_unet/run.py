@@ -51,6 +51,7 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a18": Path("experiments/A18-table-teacher-trace"),
               "a21": Path("experiments/A21-fenced-teacher-trace"),
               "a23": Path("experiments/A23-animation-traces"),
+              "a25": Path("experiments/A25-edit-region-seams"),
               "e44": Path("experiments/E44-early-nudges-push-only"),
               "e43": Path("experiments/E43-anchored-teacher"),
               "e46": Path("experiments/E46-run-a-evaluation"),
@@ -76,7 +77,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
     if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace"):
         return unit, "trace", -1
-    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
+    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "a25-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
     if push.startswith("e40-") and push.rsplit("-", 1)[1] in ("0", "1", "2"):
         return unit, "ladder", int(push.rsplit("-", 1)[1])
@@ -497,6 +498,11 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         raise ValueError("A16/A17 traces use replicate 0 noise")
                     backend.replicate, backend.models = index, {}
                     result = (trace16.run23 if unit_p == "a23" else trace16.run)(root, backend, push_rows, rep["development_noise_seed"])
+                elif unit_p == "a25":
+                    from guidance_benchmark.pixart.response_unet import regions
+
+                    backend.replicate, backend.models = index, {}
+                    result = regions.run(root, backend, push_rows, index, shard_p)
                 elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))

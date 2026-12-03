@@ -845,6 +845,20 @@ class E48Tests(unittest.TestCase):
         self.assertEqual((seen["times"], seen["eta"]), ((899, 854, 809, 764, 719), 0.06))
 
 
+class A25Tests(unittest.TestCase):
+    def test_noise_check_and_parts(self) -> None:
+        import hashlib
+        from guidance_benchmark.pixart.response_unet import regions
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.noise = lambda seed: torch.full((1, 4, 64, 64), float(seed), dtype=torch.float16)
+        z = b.noise(5)
+        good = dict(noise_seed=5, initial_noise_sha256=hashlib.sha256(z.cpu().numpy().tobytes()).hexdigest())
+        self.assertTrue(torch.equal(regions.noise_for(b, good), z))
+        with self.assertRaises(ValueError):
+            regions.noise_for(b, dict(good, noise_seed=6))
+        self.assertEqual(push_parts("a25-3"), ("a25", "matched", 3))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
