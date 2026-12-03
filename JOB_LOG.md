@@ -1019,3 +1019,21 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9082359|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9082360|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9082361|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E50 run-B push only and A26 trace (branch E50-run-b-push-only)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082547|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082548|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082549|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082550|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082551|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082552|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082553|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082554|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082555|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082556|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082557|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082558|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082559|A26 trace of run-B push only (3 rows), fidelity against untraced run; commit 2627dd3|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
