@@ -35,7 +35,6 @@ This is descriptive and changes no earlier decision.
 
 ## Jobs
 
-- **E46 (teachers):** 12 jobs (4 shards × 3 replicates), both teacher methods per job. About 40 min each, about 8 GPU-h.
-- **E47 (student):** the same unit and design, its own 12 jobs, held until E45 training ends. About 10 min each, about 2 GPU-h.
+12 jobs (4 shards × 3 replicates), each running all three methods. They are held until E45 training ends, because the student needs `big_all_s{replicate}`. About 50 min each, about 10 GPU-h. 1× L40S, 8 slots, h_rt 24:00:00, email bea.
 
-1× L40S, 8 slots, h_rt 24:00:00, email bea.
+**Amendment, before any run:** the teacher and student were first planned as separate job sets (E46 and E47). They are merged into one unit so all three methods write one store per shard.
