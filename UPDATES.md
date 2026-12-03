@@ -1,5 +1,15 @@
 # Project Updates
 
+## 2026-12-02 — E48 run-B completion registered and submitted
+
+- **Branch:** `E48-run-b-completion`, from `main`.
+- **Methods:**
+  - `teacher_runb_box` (arm `window-0-0.30` on the test rows);
+  - `combo_full_n2_e030_p075_rboth_a224` (background kept, anchored before the 674, 449 and 224 steps; replaces the A22 tuning-row ‡ entry);
+  - `combo_late_n2_e030_p075_rmask` (no early nudges).
+- **Code:** `run_teacher_runb_box`, `_run_combo(anchor224=)`, `E48_METHODS`; `run.py` `push --part e48-K`.
+- **Verification:** `E48Tests`; push and trace tests 53 OK.
+- **Jobs:** 9076262–9076273 (commit c61a139), about 5 GPU-h.
 ## 2026-12-02 — E47 run-A student variants registered and submitted
 
 - **Branch:** `E47-run-a-student-variants`, stacked on `E46-run-a-evaluation` because it reuses E46's `run_runa_student`. Spec at 3499b38.

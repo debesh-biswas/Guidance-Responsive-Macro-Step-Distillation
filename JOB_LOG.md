@@ -979,3 +979,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9076177|E47 run-A student variants (anchor, nolate), shard 3 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9076178|E47 run-A student variants (anchor, nolate), shard 3 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9076179|E47 run-A student variants (anchor, nolate), shard 3 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E48 run-B completion (branch E48-run-b-completion)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9076262|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076263|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076264|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076265|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076266|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076267|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076268|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076269|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076270|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076271|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076272|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076273|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|

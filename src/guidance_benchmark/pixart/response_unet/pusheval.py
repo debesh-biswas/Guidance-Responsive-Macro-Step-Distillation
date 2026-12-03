@@ -83,6 +83,10 @@ E45_MODELS = Path("results/E45-run-a-push/models")
 E46_METHODS = (RUNA_STUDENT, TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED)
 RUNA_ANCHOR, RUNA_NOLATE = RUNA_STUDENT + "_anchor", RUNA_STUDENT + "_nolate"  # E47 variants
 E47_METHODS = (RUNA_ANCHOR, RUNA_NOLATE)
+TEACHER_RUNB_BOX = "teacher_runb_box"  # E48: E10 arm window-0-0.30 (nudges before steps 1-5, whole image)
+RUNB_ANCHOR = "combo_full_n2_e030_p075_rboth_a224"  # E48: rboth + anchoring before the 224 step
+RUNB_LATE = "combo_late_n2_e030_p075_rmask"  # E48: no 899 nudges
+E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -140,7 +144,7 @@ class PushEvalBackend(PushDataBackend):
                 self.student = tdm
         return self._run_combo(row, seed, method, count)
 
-    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int], anchor224: bool = False) -> torch.Tensor:
         """E32/E34/E35: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first.
 
         E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
@@ -174,7 +178,22 @@ class PushEvalBackend(PushDataBackend):
                 if t == 674:
                     plain = self.student_step(row, plain, 674, self.student, count)
             x = self.student_step(row, y, t, self.student, count)
+        if anchor224:  # E48: also before the last step, with the plain path advanced to 224
+            plain = self.student_step(row, plain, 449, self.student, count)
+            x = (M * x.float() + (1 - M) * plain.float()).to(torch.float16)
         return self.student_step(row, x, 224, self.student, count)
+
+    def run_teacher_runb_box(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
+        """E48: the teacher with run-B box guidance alone (E10 arm window-0-0.30): one 0.06 nudge before each of steps 1-5."""
+        from guidance_benchmark.pixart.layout.guidance import sample_path
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW0
+
+        _, objective, conditional, unconditional = self.functions(row)
+        clean, meta = sample_path(self.noise(seed), self.scheduler, conditional, unconditional, objective, WINDOW0, 0.06)
+        count["teacher_forwards"] += 2 * 20 + len(WINDOW0)
+        if not torch.isfinite(clean).all():
+            raise AlgorithmFailure("nonfinite_sample")
+        return clean
 
     def run_teacher_matched(self, row: dict[str, Any], seed: int, count: dict[str, int], fence_all: bool = False, anchor: bool = False) -> torch.Tensor:
         """E41: the 20-step teacher (CFG 4.5) given the E38 method's guidance at the same trajectory points.
@@ -339,6 +358,10 @@ class PushEvalBackend(PushDataBackend):
             return self.run_runa_student(row, seed, count, late=method != RUNA_NOLATE, anchor=method == RUNA_ANCHOR)
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):
             return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
+        if method == TEACHER_RUNB_BOX:
+            return self.run_teacher_runb_box(row, seed, count)
+        if method == RUNB_ANCHOR:
+            return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, anchor224=True)
         if method in (TEACHER_MATCHED, TEACHER_FENCED, TEACHER_ANCHORED):
             return self.run_teacher_matched(row, seed, count, fence_all=method == TEACHER_FENCED, anchor=method == TEACHER_ANCHORED)
         if method.startswith("combo_"):
