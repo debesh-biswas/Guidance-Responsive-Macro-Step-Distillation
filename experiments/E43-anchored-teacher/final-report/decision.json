@@ -1,0 +1,23 @@
+{
+  "outcome": "student_matches",
+  "matched_minus_method": {
+    "difference": -0.003580729166666666,
+    "lower95": -0.02083333333333333,
+    "upper95": 0.013671875
+  },
+  "teacher_matched": {
+    "pooled_iou_050": 0.7669270833333334,
+    "clip_ratio": 0.9819795996213444,
+    "kid_excess": 0.001779223810325396,
+    "masked_kid_excess": 0.0030287159520193674,
+    "seconds": 2.4681348943372163
+  },
+  "method": {
+    "pooled_iou_050": 0.7705078125,
+    "clip_ratio": 0.9794081977941045,
+    "kid_excess": 0.003988785633917506,
+    "masked_kid_excess": 0.005635912078742922,
+    "seconds": 0.649472255854126
+  },
+  "note": "quality values are per-shard means computed identically for both (not the pooled kid_ci values)"
+}
