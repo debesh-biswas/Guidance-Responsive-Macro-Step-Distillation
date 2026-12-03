@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-12-02 — E46 run-A evaluation registered and submitted
+
+- **Branch:** `E46-run-a-evaluation`; spec at 43dfa0a, amended at 2c32522 (one job set) before any run.
+- **Methods:**
+  - `runa_push_p075`: plain steps 1–2, the E45 run-A push ×0.75 at 449, 2 fenced half nudges, steps 3–4;
+  - `teacher_runa_fenced`: steps 6–10 nudges at 0.045 inside M (from an unguided look-ahead to 449), plus 2 fenced half nudges at 449;
+  - `teacher_runa_anchored`: as above, with the background anchored to an unguided teacher run.
+- **Precondition:** the E45 fit check passes for s0 and s1 (net cosine 0.59 against scalar reference 0.17). `runa_network` refuses a network that fails it.
+- **Code:**
+  - `backend.attention_map(..., t)`;
+  - `pusheval.run_runa_student`, `run_teacher_runa`, `runa_network`, `E46_METHODS`;
+  - `run.py` `push --part e46-K`.
+- **Verification:** `E46Tests` (teacher nudge schedule, look-ahead region, forward counts with and without anchoring; student step order and fence; network rule; parts and roots). Full suite 503 OK, 1 skipped.
+- **Jobs:** 9075862–9075874 (12 jobs; commit 4edf56d), held on E45 training job 9072544. About 10 GPU-h.
+
 ## 2026-12-02 — A22 complete: the background-anchored student keeps far more of its background (tuning rows)
 
 - **Branch:** `A22-anchored-student-background`. CPU only (stored images). The report is at `experiments/A22-anchored-student-background/final-report/report.json`.

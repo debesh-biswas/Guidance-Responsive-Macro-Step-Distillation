@@ -945,3 +945,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9071212|E43 teacher_anchored, shard 3 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
 |9067983|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071215|
 |9071215|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+
+## E46 run-A evaluation (branch E46-run-a-evaluation)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9075862|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075863|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075864|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075865|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075866|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075867|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075868|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075869|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075870|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075871|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075873|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075874|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
