@@ -1,5 +1,13 @@
 # Project Updates
 
+## 2026-12-03 — A23 animation traces registered and submitted
+
+- **Branch:** `A23-animation-traces`, from E47 with the E48 code merged in. The user asked for animations of every method in the run-A and run-B tables.
+- **Design:** an optional `_frame` hook in `_run_combo`, `run_runa_student`, `run_teacher_matched` and `run_teacher_runa`; it does nothing unless set. `trace.run23` records through the real generator and checks the result against an untraced run.
+- **Verification:** the hooked-trace test, plus the existing push and trace tests. Full suite 507 OK, 1 skipped.
+- **Job:** 9078766 (commit af2ed73).
+- **Deck:** slides 12–13 already show "animation pending" for these methods. The GIFs replace them once the job finishes.
+
 ## 2026-12-02 — E48 run-B completion registered and submitted
 
 - **Branch:** `E48-run-b-completion`, from `main`.

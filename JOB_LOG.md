@@ -996,3 +996,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9076271|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9076272|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9076273|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## A23 animation traces (branch A23-animation-traces)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9078766|A23 hooked traces: 9 run-A/run-B methods × 3 rows, fidelity against untraced run_push; commit af2ed73, checkout .worktrees/A23-execution-af2ed73|2026-12-03|1 L40S /8 slots /4 workers /h_rt 2h; mail bea|pending|pending|
