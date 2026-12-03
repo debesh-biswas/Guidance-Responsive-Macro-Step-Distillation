@@ -273,14 +273,14 @@ def hooked_trace(be: Any, row: dict[str, Any], seed: int, method: str, rec: Reco
     return out
 
 
-def run23(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+def run23(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int, methods: tuple[str, ...] = A23_METHODS) -> dict[str, Any]:
     from guidance_benchmark.pixart.response.protocol import noise_seed
 
     out: dict[str, Any] = dict(status="replicate_completed", rows=[], checks={})
     for row in rows:
         seed = noise_seed("development", base_seed, row)
         entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
-        for method in A23_METHODS:
+        for method in methods:
             rec = Recorder(root / str(row["image_id"]) / method, be.decode)
             final = hooked_trace(be, row, seed, method, rec)
             traced = be.decode(final.to(torch.float16))

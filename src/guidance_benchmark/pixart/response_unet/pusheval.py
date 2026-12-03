@@ -89,6 +89,7 @@ RUNB_LATE = "combo_late_n2_e030_p075_rmask"  # E48: no 899 nudges
 E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
 E49_SKIP = {RUNB_ANCHOR + "_no674": (674,), RUNB_ANCHOR + "_no449": (449,), RUNB_ANCHOR + "_nolate": (674, 449)}  # E49: nudge sets dropped
 E49_METHODS = tuple(E49_SKIP)
+RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"  # E50: no nudges anywhere, learned push only
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -159,7 +160,8 @@ class PushEvalBackend(PushDataBackend):
         self._frame("before", "Start (noise)", 899, z)
         if p["structure"] in ("full", "early"):
             z = self.nudge_n(row, z, 899, p["n"], p["eta"], count)
-            self._frame("half", "2 half nudges, whole image", 899, z)
+            if p["n"] > 0:
+                self._frame("half", "2 half nudges, whole image", 899, z)
         inp = self.inputs674(row, z)
         M = inp["M"] if masked or anchored else None
         self._frame("step", "Step 1", 674, inp["x674"])
@@ -185,7 +187,8 @@ class PushEvalBackend(PushDataBackend):
                 y = self.nudge_n(row, x, t, p["n"], p["eta"], count)
                 if masked:
                     y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
-                self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
+                if p["n"] > 0:
+                    self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
             if anchored:
                 y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
                 self._frame("anchor", "Background copied back", t, y, region=M)

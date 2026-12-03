@@ -161,6 +161,22 @@ class TraceTests(unittest.TestCase):
         self.assertEqual([f["kind"] for f in rec.frames], ["before", "step", "step", "region", "push", "half_fenced", "step", "anchor", "final"])
         self.assertIsNotNone(rec.frames[4]["region"])
 
+    def test_push_only_records_no_nudge_frames(self) -> None:
+        from guidance_benchmark.pixart.response_unet import pusheval
+        from tests.pixart.test_push import E35Tests
+        b = E35Tests().region_backend()
+        b.coefficients = lambda device: (torch.ones(1000), torch.zeros(1000))
+        b.forward = lambda row, x, t, e, model=None: (torch.zeros_like(x), None)
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = trace.Recorder(Path(d), lambda x: np.zeros((8, 8, 3), np.uint8))
+                trace.hooked_trace(b, dict(prompt="p", category="c"), 0, pusheval.RUNB_PUSH_ONLY, rec)
+        finally:
+            pusheval.predict = orig
+        self.assertEqual([f["kind"] for f in rec.frames], ["before", "step", "region", "push", "step", "step", "final"])
+
     def test_change_map_shape(self) -> None:
         a = torch.zeros((1, 4, 64, 64))
         self.assertEqual(np.array(trace.change_map(a, a + 1)).shape, (32, 32))
