@@ -1002,3 +1002,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |9078766|A23 hooked traces: 9 run-A/run-B methods × 3 rows, fidelity against untraced run_push; commit af2ed73, checkout .worktrees/A23-execution-af2ed73|2026-12-03|1 L40S /8 slots /4 workers /h_rt 2h; mail bea|pending|pending|
+
+## E49 run-B background-kept nudge sets (branch E49-run-b-background-kept-nudges)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082350|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082351|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082352|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082353|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082354|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082355|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082356|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082357|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082358|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082359|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082360|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082361|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
