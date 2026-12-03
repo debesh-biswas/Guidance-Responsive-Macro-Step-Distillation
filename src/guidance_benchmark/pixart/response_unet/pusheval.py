@@ -87,6 +87,8 @@ TEACHER_RUNB_BOX = "teacher_runb_box"  # E48: E10 arm window-0-0.30 (nudges befo
 RUNB_ANCHOR = "combo_full_n2_e030_p075_rboth_a224"  # E48: rboth + anchoring before the 224 step
 RUNB_LATE = "combo_late_n2_e030_p075_rmask"  # E48: no 899 nudges
 E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
+E49_SKIP = {RUNB_ANCHOR + "_no674": (674,), RUNB_ANCHOR + "_no449": (449,), RUNB_ANCHOR + "_nolate": (674, 449)}  # E49: nudge sets dropped
+E49_METHODS = tuple(E49_SKIP)
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -144,7 +146,7 @@ class PushEvalBackend(PushDataBackend):
                 self.student = tdm
         return self._run_combo(row, seed, method, count)
 
-    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int], anchor224: bool = False) -> torch.Tensor:
+    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int], anchor224: bool = False, skip: tuple[int, ...] = ()) -> torch.Tensor:
         """E32/E34/E35: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first.
 
         E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
@@ -177,10 +179,13 @@ class PushEvalBackend(PushDataBackend):
         if anchored:
             plain = inp["x674"].to(torch.float16) if p["structure"] == "late" else self.student_step(row, self.noise(seed), 899, self.student, count)
         for k, t in ((2, 674), (3, 449)):
-            y = self.nudge_n(row, x, t, p["n"], p["eta"], count)
-            if masked:
-                y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
-            self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
+            if t in skip:  # E49: this nudge set is dropped; the background copy below still applies
+                y = x
+            else:
+                y = self.nudge_n(row, x, t, p["n"], p["eta"], count)
+                if masked:
+                    y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+                self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
             if anchored:
                 y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
                 self._frame("anchor", "Background copied back", t, y, region=M)
@@ -405,6 +410,8 @@ class PushEvalBackend(PushDataBackend):
             return self.run_teacher_runb_box(row, seed, count)
         if method == RUNB_ANCHOR:
             return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, anchor224=True)
+        if method in E49_SKIP:
+            return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, anchor224=True, skip=E49_SKIP[method])
         if method in (TEACHER_MATCHED, TEACHER_FENCED, TEACHER_ANCHORED):
             return self.run_teacher_matched(row, seed, count, fence_all=method == TEACHER_FENCED, anchor=method == TEACHER_ANCHORED)
         if method.startswith("combo_"):

@@ -845,6 +845,30 @@ class E48Tests(unittest.TestCase):
         self.assertEqual((seen["times"], seen["eta"]), ((899, 854, 809, 764, 719), 0.06))
 
 
+class E49Tests(unittest.TestCase):
+    def run_variant(self, method: str) -> tuple[list[int], Any]:
+        from tests.pixart.test_push import E35Tests
+        b = E35Tests().region_backend()
+        nudges: list[int] = []
+        b.nudge_n = lambda row, x, t, n, eta, count: (nudges.append(t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            x = b.run_push(dict(prompt="p", category="c"), 0, method, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+        return nudges, x
+
+    def test_nudge_sets(self) -> None:
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR)[0], [899, 674, 449])
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR + "_no674")[0], [899, 449])
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR + "_no449")[0], [899, 674])
+        nudges, x = self.run_variant(pusheval.RUNB_ANCHOR + "_nolate")
+        self.assertEqual(nudges, [899])
+        self.assertEqual(float(x[..., 1].abs().max()), 0.0)  # background still copied from the plain path
+        self.assertEqual(push_parts("e49-2"), ("e49", "matched", 2))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
