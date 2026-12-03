@@ -1,9 +1,9 @@
 {
   "status": "approved_a25",
-  "approved_utc": "2026-11-28",
+  "approved_utc": "2026-12-03",
   "approval_text": "yes i think we should do that for both a and b",
   "modes": [
-    "trace"
+    "matched"
   ],
   "replicates": [
     0
