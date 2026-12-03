@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-12-02 — E47 run-A student variants registered and submitted
+
+- **Branch:** `E47-run-a-student-variants`, stacked on `E46-run-a-evaluation` because it reuses E46's `run_runa_student`. Spec at 3499b38.
+- **Methods:**
+  - `runa_push_p075_anchor`: the plain path's state is copied outside M before the 449 and 224 steps;
+  - `runa_push_p075_nolate`: no half nudges at 449.
+- **"No early nudges (run A)"** is the E46 method itself: the run-A student has no nudges before step 3.
+- **Verification:** `E46Tests.test_runa_variants` (step order and anchoring arithmetic); push and trace tests 55 OK.
+- **Jobs:** 9076168–9076179 (commit 76edd54), about 3 GPU-h.
+- **Merge order:** E45 → E46 → E47.
+
 ## 2026-12-02 — E46 run-A evaluation registered and submitted
 
 - **Branch:** `E46-run-a-evaluation`; spec at 43dfa0a, amended at 2c32522 (one job set) before any run.

@@ -962,3 +962,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9075871|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9075873|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9075874|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E47 run-A student variants (branch E47-run-a-student-variants)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9076168|E47 run-A student variants (anchor, nolate), shard 0 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076169|E47 run-A student variants (anchor, nolate), shard 0 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076170|E47 run-A student variants (anchor, nolate), shard 0 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076171|E47 run-A student variants (anchor, nolate), shard 1 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076172|E47 run-A student variants (anchor, nolate), shard 1 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076173|E47 run-A student variants (anchor, nolate), shard 1 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076174|E47 run-A student variants (anchor, nolate), shard 2 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076175|E47 run-A student variants (anchor, nolate), shard 2 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076176|E47 run-A student variants (anchor, nolate), shard 2 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076177|E47 run-A student variants (anchor, nolate), shard 3 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076178|E47 run-A student variants (anchor, nolate), shard 3 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076179|E47 run-A student variants (anchor, nolate), shard 3 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
