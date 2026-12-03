@@ -922,3 +922,26 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |9070697|A21 traces: E42 fenced teacher (+ the other 6 methods); commit 35b8646, checkout .worktrees/A21-execution-35b8646|2026-12-02|1 L40S /8 slots /4 workers /h_rt 1h; mail bea|2026-12-02|completed; fidelity check passes for all 21 traces (mean pixel difference 0)|
+
+## E43 anchored teacher (branch E43-anchored-teacher)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9067972|E43 teacher_anchored, shard 0 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067973|E43 teacher_anchored, shard 0 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067974|E43 teacher_anchored, shard 0 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067975|E43 teacher_anchored, shard 1 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067976|E43 teacher_anchored, shard 1 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067977|E43 teacher_anchored, shard 1 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067978|E43 teacher_anchored, shard 2 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071203|
+|9071203|E43 teacher_anchored, shard 2 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067979|E43 teacher_anchored, shard 2 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071205|
+|9071205|E43 teacher_anchored, shard 2 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067980|E43 teacher_anchored, shard 2 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071207|
+|9071207|E43 teacher_anchored, shard 2 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067981|E43 teacher_anchored, shard 3 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071210|
+|9071210|E43 teacher_anchored, shard 3 replicate 0 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067982|E43 teacher_anchored, shard 3 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071212|
+|9071212|E43 teacher_anchored, shard 3 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+|9067983|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071215|
+|9071215|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|

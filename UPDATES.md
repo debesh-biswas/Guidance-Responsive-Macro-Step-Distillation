@@ -1,5 +1,31 @@
 # Project Updates
 
+## 2026-12-02 — E43 complete: the background-anchored teacher keeps its background and matches the student's placement
+
+- **Jobs:** 12 `replicate_completed`: 9067972–9067977, plus 9071203–9071215, which resubmitted the 6 that had been cancelled while queued. Commit d33227a.
+- **Reports** (`experiments/E43-anchored-teacher/final-report/`):
+  - `decision.json` (`push-aggregate --unit e43`);
+  - `paired-background.json` (`bg_paired --extra-own original`, the A19 measures).
+- **Comparison** on the E38 rows (1,024 × 3):
+
+  | | Objects in box | CLIP ratio | KID | Masked KID | Background kept | s/img |
+  |---|---|---|---|---|---|---|
+  | teacher_anchored | 76.7% | 0.982 | 0.0018 | 0.0030 | 0.75 [0.74, 0.76] | 2.47 |
+  | method | 77.1% | 0.979 | 0.0040 | 0.0056 | 0.35 | 0.65 |
+
+- **Registered reading:** placement `student_matches`; anchored − method = −0.4 [−2.1, +1.4]. **Background preserved:** all three quality limits pass.
+- **Interpretation:** anchoring removes the fenced teacher's background damage (masked KID 0.0204 → 0.0030; background kept 0.39 → 0.75) but costs about 2.5 placement points (79.2 → 76.7). The 4-step student matches it at about 0.26× the time; its background change per image remains much larger.
+
+## 2026-12-02 — E43 anchored teacher registered and submitted
+
+- **Branch:** `E43-anchored-teacher`; spec at the first E43 commit. User: "can we preserve background?" then "yes try that".
+- **Design:** the E42 fenced teacher plus an unguided teacher run from the same noise. After every step down to noise level 224, the state outside M is copied from the unguided run; the last 5 steps run free.
+- **Code:**
+  - `pusheval.run_teacher_matched(..., anchor)`, `TEACHER_ANCHORED`, `ANCHOR_LAST`;
+  - `run.py` `push --part e43-K`, `push-aggregate --unit e43`.
+- **Verification:** `E43Tests` (same nudges as E42; 15 extra unguided steps); push tests 44 OK.
+- **Jobs:** 9067972–9067983 (commit d33227a), about 4 GPU-h.
+
 ## 2026-12-02 — A21 complete; deck v18 shows the fenced teacher in the animation slide
 
 - **Branch:** `A21-fenced-teacher-trace`. The user noted that the animation slide showed the E41 unfenced teacher, while the table's upper reference is the E42 fenced teacher.
