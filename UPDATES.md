@@ -1,5 +1,21 @@
 # Project Updates
 
+
+## 2026-12-04 — A27 run-A failure animation (registered, job pending)
+
+- **Branch:** `A27-run-a-failure-trace` (from `E50-run-b-push-only`).
+- **What:** a trace-only unit, 1 job, about 10 min, approved by the user ("yes"). It records generation frames for the fire-hydrant prompt (558436) for 3 run-A and 5 run-B students. Spec: `experiments/A27-run-a-failure-trace/spec.md`.
+- **Code:** `trace.A27_ROWS`/`A27_METHODS`; `run.py` adds the `a27-trace` part and its row selection. Test `A27Test` added.
+- **Verification:** `tests.pixart.test_trace` and `tests.pixart.test_push` give 61 OK (2 cores).
+- **Also on this date:**
+  - **A25:** jobs 9082499/500/502/503/505/506/508/509 failed at start because approval listed replicate 0 only. Fixed on the A25 branch (`c263eae`) and resubmitted as 9090036–9090043.
+  - **E49/E50 CPU summaries** (not yet recorded in their branches), run B:
+    - no674: 67.1% in box, realism gap 3.75, background kept 0.68;
+    - no449: 72.8%, 3.93, 0.68;
+    - nolate: 61.9%, 3.66, 0.68;
+    - push only: 58.6%, 3.12, 0.44.
+- **Next:** submit the A27 job, then make the GIFs and add the deck slide.
+
 ## 2026-12-03 — A23 animation traces registered and submitted
 
 - **Branch:** `A23-animation-traces`, from E47 with the E48 code merged in. The user asked for animations of every method in the run-A and run-B tables.

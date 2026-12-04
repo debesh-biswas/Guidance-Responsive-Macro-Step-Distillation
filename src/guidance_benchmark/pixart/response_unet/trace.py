@@ -242,6 +242,9 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict
 
 A23_METHODS = ("teacher_runa_fenced", "teacher_runa_anchored", "teacher_anchored", "runa_push_p075", "runa_push_p075_anchor",
                "runa_push_p075_nolate", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
+A27_ROWS = (558436,)  # fire hydrant: first of the 8 random A-vs-B grid prompts (seed 7), where run A duplicates the object
+A27_METHODS = ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate", "combo_full_n2_e030_p075_rmask",
+               "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075")
 NUDGE_KINDS = ("half", "half_fenced", "nudge", "nudge_fenced", "push", "anchor")
 
 

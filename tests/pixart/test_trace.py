@@ -184,3 +184,15 @@ class TraceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class A27Test(unittest.TestCase):
+    def test_a27_part_and_methods(self) -> None:
+        from guidance_benchmark.pixart.response_unet import pusheval, trace
+        from guidance_benchmark.pixart.response_unet.run import push_parts
+
+        self.assertEqual(push_parts("a27-trace"), ("a27", "trace", -1))
+        self.assertEqual(trace.A27_ROWS, (558436,))
+        self.assertIn(pusheval.RUNB_PUSH_ONLY, trace.A27_METHODS)
+        self.assertIn(pusheval.RUNB_ANCHOR, trace.A27_METHODS)
+        self.assertEqual(len(set(trace.A27_METHODS)), 8)
