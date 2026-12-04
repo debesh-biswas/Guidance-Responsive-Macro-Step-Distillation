@@ -19,6 +19,16 @@ METHODS = {  # method -> (store, region key)
     "combo_full_n2_e030_p075_rmask": (E38, "MB"), "combo_full_n2_e030_p075_rboth_a224": (R / "E48-run-b-completion", "MB"),
     "runa_push_p075": (R / "E46-run-a-evaluation", "MA"), "runa_push_p075_anchor": (R / "E47-run-a-student-variants", "MA"),
 }
+A29 = R / "A29-all-seams"
+A29_METHODS = {  # method -> store; region = the method's own (A29 regions29.npz, key = method name)
+    "combo_full_n2_e030_p075_rmask": E38, "combo_full_n2_e030_p075_rboth_a224": R / "E48-run-b-completion",
+    "combo_early_n2_e030_p075": R / "E44-early-nudges-push-only", "combo_late_n2_e030_p075_rmask": R / "E48-run-b-completion",
+    "teacher_fenced": R / "E42-fenced-teacher", "teacher_anchored": R / "E43-anchored-teacher",
+    "runa_push_p075": R / "E46-run-a-evaluation", "runa_push_p075_anchor": R / "E47-run-a-student-variants",
+    "runa_push_p075_nolate": R / "E47-run-a-student-variants",
+    "teacher_runa_fenced": R / "E46-run-a-evaluation", "teacher_runa_anchored": R / "E46-run-a-evaluation",
+}
+REGION_OF = {"combo_full_n2_e030_p075_rboth_a224": "combo_full_n2_e030_p075_rmask", "runa_push_p075_anchor": "runa_push_p075"}  # same pipeline up to the region
 WIDTH = 8
 
 
@@ -51,15 +61,18 @@ def png(store: Path, rep: int, shard: int, image_id: int, method: str) -> np.nda
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=A25 / "seams.json")
+    ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
     a = ap.parse_args()
-    records, skipped = [], {m: 0 for m in METHODS}
+    methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
+    base, name = (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
+    records, skipped = [], {m: 0 for m in methods}
     for rep in range(3):
         for shard in range(4):
-            z = np.load(A25 / f"confirm-replicate-{rep}/shard-{shard}/regions.npz")
+            z = np.load(base / f"confirm-replicate-{rep}/shard-{shard}/{name}")
             for n, image_id in enumerate(z["ids"]):
                 plain = png(E38, rep, shard, int(image_id), "tdm_plain")
                 rec: dict[str, Any] = dict(image_id=int(image_id), rep=rep)
-                for m, (store, key) in METHODS.items():
+                for m, (store, key) in methods.items():
                     inner, outer = bands(z[key][n])
                     r = seam(png(store, rep, shard, int(image_id), m), plain, inner, outer)
                     if r is None:
@@ -70,6 +83,7 @@ def main() -> None:
     ids = np.array([r["image_id"] for r in records])
     keys = sorted({k for r in records for k in r if "/" in k})
     summary = {k: cluster_ci(np.array([r.get(k, np.nan) for r in records], float), ids) for k in keys}
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(dict(images=len(records), skipped=skipped, band_px=WIDTH, summary=summary), indent=1))
     print(json.dumps({k: round(v["mean"], 3) for k, v in summary.items()}))
 
