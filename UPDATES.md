@@ -11,7 +11,13 @@
   - `trace.run28` merges A16- and A23-style traces;
   - `run.py` adds the `a28-trace` part.
 - **Tests:** test_trace and test_push give 62 OK.
-- **Next:** submit; check finals against the stored images; make GIFs; build the slides.
+- **Job:** 9091922 (commit `26b9a8f`, 162 s) completed. `all_match`; all 9 finals equal the stored test-set images (difference 0.0).
+- **Deck v38:**
+  - slides 14–15 are "Generation example 1: Teachers/Students" (polar bear);
+  - slides 16–17 are "Generation example 2: Teachers/Students" (fire hydrant, A27 + A28 GIFs).
+  - The earlier single hydrant slide was removed.
+  - GIFs were inserted via a temporarily link-shared Drive folder, which was trashed straight after.
+- **Next:** housekeeping (record and merge the E45–E50/A23–A28 stack) when the user asks.
 
 ## 2026-12-04 — A27 run-A failure animation (registered, job pending)
 

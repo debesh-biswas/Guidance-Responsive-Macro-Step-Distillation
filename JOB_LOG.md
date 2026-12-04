@@ -1038,3 +1038,4 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9082558|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9082559|A26 trace of run-B push only (3 rows), fidelity against untraced run; commit 2627dd3|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
 |9090290|A27 run-A failure animation trace (fire hydrant 558436, 8 student methods); commit 9aaaaba|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|157 s|completed; all traced finals match untraced runs and stored test images|
+|9091922|A28 hydrant teacher and baseline traces (558436, 9 methods); commit 26b9a8f|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|162 s|completed; all traced finals match untraced runs and stored test images|
