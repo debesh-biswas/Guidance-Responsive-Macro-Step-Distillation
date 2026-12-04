@@ -58,12 +58,21 @@ def png(store: Path, rep: int, shard: int, image_id: int, method: str) -> np.nda
     return np.asarray(Image.open(hits[0]).convert("RGB"))
 
 
+def plain_teacher(rep: int, shard: int, image_id: int) -> np.ndarray:
+    """A29: teachers are compared with the unguided teacher from the same noise (students with the plain student)."""
+    hits = list((E38 / f"confirm-replicate-{rep}/shard-{shard}/teacher/units").glob(f"*/{image_id}/original.png"))
+    return np.asarray(Image.open(hits[0]).convert("RGB"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=A25 / "seams.json")
     ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
+    ap.add_argument("--only", nargs="*", help="restrict to these methods")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
+    if a.only:
+        methods = {m: v for m, v in methods.items() if m in a.only}
     base, name = (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
     records, skipped = [], {m: 0 for m in methods}
     for rep in range(3):
@@ -71,10 +80,11 @@ def main() -> None:
             z = np.load(base / f"confirm-replicate-{rep}/shard-{shard}/{name}")
             for n, image_id in enumerate(z["ids"]):
                 plain = png(E38, rep, shard, int(image_id), "tdm_plain")
+                teacher_plain = plain_teacher(rep, shard, int(image_id))
                 rec: dict[str, Any] = dict(image_id=int(image_id), rep=rep)
                 for m, (store, key) in methods.items():
                     inner, outer = bands(z[key][n])
-                    r = seam(png(store, rep, shard, int(image_id), m), plain, inner, outer)
+                    r = seam(png(store, rep, shard, int(image_id), m), teacher_plain if m.startswith("teacher") else plain, inner, outer)
                     if r is None:
                         skipped[m] += 1
                         continue

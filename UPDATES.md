@@ -17,7 +17,21 @@
   - run A background kept: −0.09, 0.996.
   These are now in the deck tables.
 - **Tests:** A29Tests and A25Tests OK; the merged suite (test_trace, test_push, test_seams) gave 65 OK.
-- **Next:** submit 12 jobs, then stage 2, then the deck tables.
+- **Jobs:** pilot 9091982 plus 9092115–9092125 (commit `b65e811`, about 15.5 min each), all completed. The pilot reproduced the A25 MB and MA regions exactly (max difference 0).
+- **Stage 2:** `results/A29-all-seams/seams.json` (students) and `seams-teachers.json`.
+  - Teachers are compared with the unguided teacher (`seams.plain_teacher`). The first pass compared them with the plain student, which mixes in the teacher-vs-student detail difference, so that pass is not used for teachers.
+- **Colour step / edge ratio (mean; 95% intervals in the json):**
+  - **Run B:**
+    - teacher fenced: 3.28 / 0.549;
+    - teacher background kept: 6.90 / 0.938;
+    - student no later nudges: 4.05 / 0.635;
+    - student no early nudges: 5.79 / 0.768.
+  - **Run A:**
+    - teacher fenced: 0.53 / 1.026;
+    - teacher background kept: −0.05 / 1.010;
+    - student push only: −0.05 / 0.975.
+  - The A25 rows are unchanged.
+- **Deck tables:** border columns filled for every edit-region row; "n/a" for teacher box guidance and self-guidance; the unguided teacher and unguided student are the references.
 
 ## 2026-12-04 — A28 hydrant teacher and baseline traces (registered)
 

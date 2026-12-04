@@ -1075,3 +1075,15 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9090041|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
 |9090042|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
 |9090043|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9091982|A29 region pilot, shard 0 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|931 s|completed; reproduced A25 regions exactly|
+|9092115|A29 regions, shard 0 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092116|A29 regions, shard 0 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092117|A29 regions, shard 1 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092118|A29 regions, shard 1 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092119|A29 regions, shard 1 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092120|A29 regions, shard 2 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092121|A29 regions, shard 2 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092122|A29 regions, shard 2 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092123|A29 regions, shard 3 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092124|A29 regions, shard 3 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092125|A29 regions, shard 3 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
