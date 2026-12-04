@@ -43,3 +43,52 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], rep: int, shard: int) -
     root.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(root / "regions.npz", MB=np.stack(MB).astype(np.float16), MA=np.stack(MA).astype(np.float16), ids=np.array(ids))
     return dict(status="replicate_completed", replicate=rep, shard=shard, rows=len(ids), noise_verified=True)
+
+
+R = Path("results")
+A29_METHODS = {  # method -> store holding its test-set image (its noise seed and hash are read from there)
+    "combo_full_n2_e030_p075_rmask": E38, "runa_push_p075": E46,  # checks: must reproduce the A25 regions MB / MA
+    "combo_early_n2_e030_p075": R / "E44-early-nudges-push-only", "combo_late_n2_e030_p075_rmask": R / "E48-run-b-completion",
+    "runa_push_p075_nolate": R / "E47-run-a-student-variants",
+    "teacher_fenced": R / "E42-fenced-teacher", "teacher_anchored": R / "E43-anchored-teacher",
+    "teacher_runa_fenced": E46, "teacher_runa_anchored": E46,
+}
+
+
+class _RegionMarked(Exception):
+    pass
+
+
+def region_of(be: Any, row: dict[str, Any], seed: int, method: str) -> np.ndarray:
+    """A29: the edit region a method marks itself, read from its first "region" frame; generation stops there."""
+    got: dict[str, torch.Tensor] = {}
+
+    def hook(kind: str, label: str, t: int, x: Any, clean: Any, region: Any, model: str) -> None:
+        if kind == "region":
+            got["M"] = region
+            raise _RegionMarked
+
+    be.frame_hook = hook
+    try:
+        be.run_push(row, seed, method, dict(student_forwards=0, student_backwards=0, teacher_forwards=0))
+    except _RegionMarked:
+        pass
+    finally:
+        be.frame_hook = None
+    if "M" not in got or got["M"] is None:
+        raise ValueError(f"{method}: no edit region marked")
+    return got["M"][0, 0].float().cpu().numpy()
+
+
+def run29(root: Path, be: Any, rows: list[dict[str, Any]], rep: int, shard: int) -> dict[str, Any]:
+    out: dict[str, list[np.ndarray]] = {m: [] for m in A29_METHODS}
+    ids = []
+    for row in rows:
+        for m, store in A29_METHODS.items():
+            g = stored(store, rep, shard, row["image_id"], m)
+            noise_for(be, g)
+            out[m].append(region_of(be, row, int(g["noise_seed"]), m))
+        ids.append(int(row["image_id"]))
+    root.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(root / "regions29.npz", ids=np.array(ids), **{m: np.stack(v).astype(np.float16) for m, v in out.items()})
+    return dict(status="replicate_completed", replicate=rep, shard=shard, rows=len(ids), noise_verified=True)

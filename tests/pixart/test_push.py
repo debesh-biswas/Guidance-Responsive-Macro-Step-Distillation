@@ -964,3 +964,26 @@ class DecisionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class A29Tests(unittest.TestCase):
+    def test_region_of_stops_at_first_region(self) -> None:
+        from guidance_benchmark.pixart.response_unet import regions
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[str] = []
+
+        def fake_run(row, seed, method, count):
+            steps.append("start")
+            b._frame("region", "Mark edit region", 674, None, region=torch.full((1, 1, 64, 64), 0.5))
+            steps.append("after")  # must not run: generation stops once the region is marked
+            return torch.zeros(1)
+
+        b.run_push = fake_run
+        m = regions.region_of(b, dict(), 0, "x")
+        self.assertEqual(m.shape, (64, 64))
+        self.assertEqual(steps, ["start"])
+        self.assertIsNone(b.frame_hook)
+        b.run_push = lambda row, seed, method, count: torch.zeros(1)
+        with self.assertRaises(ValueError):
+            regions.region_of(b, dict(), 0, "y")
+        self.assertEqual(push_parts("a29-1"), ("a29", "matched", 1))

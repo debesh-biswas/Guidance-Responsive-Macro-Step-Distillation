@@ -2,6 +2,23 @@
 
 
 
+
+## 2026-12-04 — A29 border seams for all edit-region rows (registered)
+
+- **Branch:** `A29-all-seams`, which is A28 with `A25-edit-region-seams` merged in (conflicts in run.py, test_push.py and JOB_LOG resolved by keeping both sides).
+- **What:**
+  - `regions.region_of` captures each method's own region from its first "region" frame and stops generation there;
+  - `regions.run29` covers 9 methods per row (2 of them reproduce A25 as a check);
+  - `run.py` adds the `a29-K` parts.
+- **Seam results so far (A25 stage 2, 3,072 images):**
+  - run B student + nudges: colour step 4.50, edge ratio 0.588;
+  - run B background kept: 15.38, 0.909;
+  - run A student + nudges: 0.03, 0.973;
+  - run A background kept: −0.09, 0.996.
+  These are now in the deck tables.
+- **Tests:** A29Tests and A25Tests OK; the merged suite (test_trace, test_push, test_seams) gave 65 OK.
+- **Next:** submit 12 jobs, then stage 2, then the deck tables.
+
 ## 2026-12-04 — A28 hydrant teacher and baseline traces (registered)
 
 - **Branch:** `A28-hydrant-full-trace` (from A27).
