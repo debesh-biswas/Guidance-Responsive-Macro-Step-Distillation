@@ -6,7 +6,9 @@
     "matched"
   ],
   "replicates": [
-    0
+    0,
+    1,
+    2
   ],
   "walltime_seconds": 10800,
   "requested_hrt": "24:00:00",
@@ -21,6 +23,6 @@
     "email": "dbeeby@bu.edu",
     "notifications": "bea"
   },
-  "note": "one trace job on 3 rows, 5 methods (~5 min)",
+  "note": "trace/region jobs on 3 replicates, 4 shards",
   "automatic_retries": false
 }
