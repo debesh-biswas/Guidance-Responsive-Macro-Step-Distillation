@@ -1,6 +1,18 @@
 # Project Updates
 
 
+
+## 2026-12-04 — A28 hydrant teacher and baseline traces (registered)
+
+- **Branch:** `A28-hydrant-full-trace` (from A27).
+- **What:** a trace-only unit, 1 job, about 15 min, requested by the user. It records the 9 teacher and baseline generations for the hydrant prompt, so the deck can show "Generation example 2" (teachers and students) like the polar bear.
+- **Code:**
+  - `trace.run` takes a method list and gains `teacher_runb_box` (arm window-0-0.30);
+  - `trace.run28` merges A16- and A23-style traces;
+  - `run.py` adds the `a28-trace` part.
+- **Tests:** test_trace and test_push give 62 OK.
+- **Next:** submit; check finals against the stored images; make GIFs; build the slides.
+
 ## 2026-12-04 — A27 run-A failure animation (registered, job pending)
 
 - **Branch:** `A27-run-a-failure-trace` (from `E50-run-b-push-only`).

@@ -196,3 +196,17 @@ class A27Test(unittest.TestCase):
         self.assertIn(pusheval.RUNB_PUSH_ONLY, trace.A27_METHODS)
         self.assertIn(pusheval.RUNB_ANCHOR, trace.A27_METHODS)
         self.assertEqual(len(set(trace.A27_METHODS)), 8)
+
+
+class A28Test(unittest.TestCase):
+    def test_a28_part_and_methods(self) -> None:
+        from guidance_benchmark.pixart.layout.protocol import arm_named
+        from guidance_benchmark.pixart.response_unet import trace
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW0
+        from guidance_benchmark.pixart.response_unet.run import push_parts
+
+        self.assertEqual(push_parts("a28-trace"), ("a28", "trace", -1))
+        arm = arm_named(trace.RUNB_ARM)
+        self.assertEqual(tuple(arm.times), tuple(WINDOW0))  # same nudges as pusheval.run_teacher_runb_box
+        self.assertAlmostEqual(arm.local_strength, 0.06)
+        self.assertFalse(set(trace.A28_TRACE) & set(trace.A28_HOOKED))
