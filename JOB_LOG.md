@@ -1039,3 +1039,39 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9082559|A26 trace of run-B push only (3 rows), fidelity against untraced run; commit 2627dd3|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
 |9090290|A27 run-A failure animation trace (fire hydrant 558436, 8 student methods); commit 9aaaaba|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|157 s|completed; all traced finals match untraced runs and stored test images|
 |9091922|A28 hydrant teacher and baseline traces (558436, 9 methods); commit 26b9a8f|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|162 s|completed; all traced finals match untraced runs and stored test images|
+## A25 edit-region seams (branch A25-edit-region-seams)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082309|A25 edit regions (run A and run B), shard 0 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082498|
+|9082498|A25 edit regions (run A and run B), shard 0 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082310|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082499|
+|9082499|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090036|
+|9082311|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082500|
+|9082500|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090037|
+|9082312|A25 edit regions (run A and run B), shard 1 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082501|
+|9082501|A25 edit regions (run A and run B), shard 1 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082313|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082502|
+|9082502|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090038|
+|9082314|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082503|
+|9082503|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090039|
+|9082315|A25 edit regions (run A and run B), shard 2 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082504|
+|9082504|A25 edit regions (run A and run B), shard 2 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082316|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082505|
+|9082505|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090040|
+|9082317|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082506|
+|9082506|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090041|
+|9082318|A25 edit regions (run A and run B), shard 3 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082507|
+|9082507|A25 edit regions (run A and run B), shard 3 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082319|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082508|
+|9082508|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090042|
+|9082320|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082509|
+|9082509|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090043|
+|9090036|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090037|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090038|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090039|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090040|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090041|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090042|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090043|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|

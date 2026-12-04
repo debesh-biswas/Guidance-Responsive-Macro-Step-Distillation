@@ -867,6 +867,18 @@ class E49Tests(unittest.TestCase):
         self.assertEqual(nudges, [899])
         self.assertEqual(float(x[..., 1].abs().max()), 0.0)  # background still copied from the plain path
         self.assertEqual(push_parts("e49-2"), ("e49", "matched", 2))
+class A25Tests(unittest.TestCase):
+    def test_noise_check_and_parts(self) -> None:
+        import hashlib
+        from guidance_benchmark.pixart.response_unet import regions
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.noise = lambda seed: torch.full((1, 4, 64, 64), float(seed), dtype=torch.float16)
+        z = b.noise(5)
+        good = dict(noise_seed=5, initial_noise_sha256=hashlib.sha256(z.cpu().numpy().tobytes()).hexdigest())
+        self.assertTrue(torch.equal(regions.noise_for(b, good), z))
+        with self.assertRaises(ValueError):
+            regions.noise_for(b, dict(good, noise_seed=6))
+        self.assertEqual(push_parts("a25-3"), ("a25", "matched", 3))
 
 
 class BackendNameTests(unittest.TestCase):

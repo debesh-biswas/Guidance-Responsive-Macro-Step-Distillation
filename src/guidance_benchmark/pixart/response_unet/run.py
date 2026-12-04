@@ -56,6 +56,7 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a26": Path("experiments/A26-push-only-traces"),
               "a27": Path("experiments/A27-run-a-failure-trace"),
               "a28": Path("experiments/A28-hydrant-full-trace"),
+              "a25": Path("experiments/A25-edit-region-seams"),
               "e44": Path("experiments/E44-early-nudges-push-only"),
               "e43": Path("experiments/E43-anchored-teacher"),
               "e46": Path("experiments/E46-run-a-evaluation"),
@@ -81,7 +82,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
     if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace", "a26-trace", "a27-trace", "a28-trace"):
         return unit, "trace", -1
-    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
+    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
     if push.startswith("e40-") and push.rsplit("-", 1)[1] in ("0", "1", "2"):
         return unit, "ladder", int(push.rsplit("-", 1)[1])
@@ -509,6 +510,11 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         result = trace16.run23(root, backend, push_rows, rep["development_noise_seed"], (pusheval.RUNB_PUSH_ONLY,))
                     else:
                         result = (trace16.run23 if unit_p == "a23" else trace16.run)(root, backend, push_rows, rep["development_noise_seed"])
+                elif unit_p == "a25":
+                    from guidance_benchmark.pixart.response_unet import regions
+
+                    backend.replicate, backend.models = index, {}
+                    result = regions.run(root, backend, push_rows, index, shard_p)
                 elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
