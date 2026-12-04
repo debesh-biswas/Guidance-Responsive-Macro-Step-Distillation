@@ -14,7 +14,12 @@
     - no449: 72.8%, 3.93, 0.68;
     - nolate: 61.9%, 3.66, 0.68;
     - push only: 58.6%, 3.12, 0.44.
-- **Next:** submit the A27 job, then make the GIFs and add the deck slide.
+- **Job:** 9090290 (commit `9aaaaba`, 1 L40S, 157 s) completed.
+  - The run's own check passed (`all_match`): all 8 traced finals equal untraced runs (mean pixel difference 0.0).
+  - The final frames also equal the stored test-set images (difference 0.0).
+- **GIFs:** `results/A27-run-a-failure-trace/gifs-tiny/`. Deck v38 has a new slide 16, "Generation: a prompt where run A fails".
+  - Inserted via a temporarily link-shared Drive folder, which was trashed straight after.
+- **Next:** merge with the E45–E50/A23–A26 stack when those are recorded.
 
 ## 2026-12-03 — A23 animation traces registered and submitted
 
