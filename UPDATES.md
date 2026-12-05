@@ -8,6 +8,37 @@
 
 
 
+
+## 2026-12-05 — E52/E53 results: students trained on the spherical teachers
+
+- **Jobs:** all 54 completed (commit `3d4f249`): 24 data, 6 training, 24 test-set student jobs.
+- **Fit check:** all six networks pass the continue rule.
+  - E52 held-out cosine 0.655–0.659 vs scalar 0.440;
+  - E53 0.598–0.601 vs 0.154.
+- **Test set:** 1,024 × 3. In box / CLIP / realism gap ×10⁻³ (pooled) / background kept / border colour jump / edge ratio / seconds:
+
+| Student | In box | CLIP | Realism gap | Background kept | Colour jump | Edge ratio | Seconds |
+|---|---|---|---|---|---|---|---|
+| **Spherical steps 6–10 (run-A recipe, E53)** | | | | | | | |
+| + nudges | 66.4% | 0.987 | 5.69 | 0.64 | 0.79 | 0.915 | 0.39 |
+| background kept | 66.7% | 0.986 | 5.58 | 0.74 | 0.84 | 0.963 | 0.40 |
+| push only | 50.3% | 0.992 | 5.08 | 0.66 | 0.71 | 0.920 | 0.26 |
+| **Spherical steps 1–5 (run-B recipe, E52)** | | | | | | | |
+| + nudges | 74.0% | 0.984 | 2.91 | 0.36 | 3.65 | 0.623 | 0.65 |
+| background kept | 72.6% | 0.985 | 3.13 | 0.68 | 13.52 | 0.924 | 0.71 |
+| no later nudges | 61.4% | 0.993 | 2.73 | 0.37 | 3.06 | 0.672 | 0.41 |
+| no early nudges | 70.2% | 0.990 | 2.69 | 0.43 | 4.73 | 0.824 | 0.53 |
+| push only | 54.6% | 0.998 | 2.44 | 0.46 | 3.72 | 0.894 | 0.29 |
+
+- **Method notes:**
+  - Pooled realism uses the A24 method; it reproduces the box run-B background-kept student at 3.95.
+  - Seams use the box students' regions (identical, because the region is marked before the push); `seams.SPHERE_SEAMS`.
+- **Files:** summaries in `results/E52-sphere-runb-push/summary/` and `results/E53-sphere-runa-push/summary/`.
+- **Deck v38:** new slides 19 ("Main results: spherical teacher, steps 6–10") and 21 ("… steps 1–5"), each placed after the matching box-guidance table.
+- **Reading:**
+  - Steps 6–10: about +11 points in box over the box-guided run-A students, at a higher realism gap (5.1–5.7 vs 3.6–3.9).
+  - Steps 1–5: 3–4 points below the box-guided run-B students, with a lower realism gap (2.4–3.1 vs 3.6–4.0).
+
 ## 2026-12-05 — E52/E53 registered: push networks on the two spherical teachers
 
 - **Approval:** user, "do both, thats fine. queue all jobs, similar to what we did for the other method. no need to do animation jobs now".
