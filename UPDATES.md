@@ -1,5 +1,119 @@
 # Project Updates
 
+
+
+
+## 2026-12-04 — A29 border seams for all edit-region rows (registered)
+
+- **Branch:** `A29-all-seams`, which is A28 with `A25-edit-region-seams` merged in (conflicts in run.py, test_push.py and JOB_LOG resolved by keeping both sides).
+- **What:**
+  - `regions.region_of` captures each method's own region from its first "region" frame and stops generation there;
+  - `regions.run29` covers 9 methods per row (2 of them reproduce A25 as a check);
+  - `run.py` adds the `a29-K` parts.
+- **Seam results so far (A25 stage 2, 3,072 images):**
+  - run B student + nudges: colour step 4.50, edge ratio 0.588;
+  - run B background kept: 15.38, 0.909;
+  - run A student + nudges: 0.03, 0.973;
+  - run A background kept: −0.09, 0.996.
+  These are now in the deck tables.
+- **Tests:** A29Tests and A25Tests OK; the merged suite (test_trace, test_push, test_seams) gave 65 OK.
+- **Jobs:** pilot 9091982 plus 9092115–9092125 (commit `b65e811`, about 15.5 min each), all completed. The pilot reproduced the A25 MB and MA regions exactly (max difference 0).
+- **Stage 2:** `results/A29-all-seams/seams.json` (students) and `seams-teachers.json`.
+  - Teachers are compared with the unguided teacher (`seams.plain_teacher`). The first pass compared them with the plain student, which mixes in the teacher-vs-student detail difference, so that pass is not used for teachers.
+- **Colour step / edge ratio (mean; 95% intervals in the json):**
+  - **Run B:**
+    - teacher fenced: 3.28 / 0.549;
+    - teacher background kept: 6.90 / 0.938;
+    - student no later nudges: 4.05 / 0.635;
+    - student no early nudges: 5.79 / 0.768.
+  - **Run A:**
+    - teacher fenced: 0.53 / 1.026;
+    - teacher background kept: −0.05 / 1.010;
+    - student push only: −0.05 / 0.975.
+  - The A25 rows are unchanged.
+- **Deck tables:** border columns filled for every edit-region row; "n/a" for teacher box guidance and self-guidance; the unguided teacher and unguided student are the references.
+
+## 2026-12-04 — A28 hydrant teacher and baseline traces (registered)
+
+- **Branch:** `A28-hydrant-full-trace` (from A27).
+- **What:** a trace-only unit, 1 job, about 15 min, requested by the user. It records the 9 teacher and baseline generations for the hydrant prompt, so the deck can show "Generation example 2" (teachers and students) like the polar bear.
+- **Code:**
+  - `trace.run` takes a method list and gains `teacher_runb_box` (arm window-0-0.30);
+  - `trace.run28` merges A16- and A23-style traces;
+  - `run.py` adds the `a28-trace` part.
+- **Tests:** test_trace and test_push give 62 OK.
+- **Job:** 9091922 (commit `26b9a8f`, 162 s) completed. `all_match`; all 9 finals equal the stored test-set images (difference 0.0).
+- **Deck v38:**
+  - slides 14–15 are "Generation example 1: Teachers/Students" (polar bear);
+  - slides 16–17 are "Generation example 2: Teachers/Students" (fire hydrant, A27 + A28 GIFs).
+  - The earlier single hydrant slide was removed.
+  - GIFs were inserted via a temporarily link-shared Drive folder, which was trashed straight after.
+- **Next:** housekeeping (record and merge the E45–E50/A23–A28 stack) when the user asks.
+
+## 2026-12-04 — A27 run-A failure animation (registered, job pending)
+
+- **Branch:** `A27-run-a-failure-trace` (from `E50-run-b-push-only`).
+- **What:** a trace-only unit, 1 job, about 10 min, approved by the user ("yes"). It records generation frames for the fire-hydrant prompt (558436) for 3 run-A and 5 run-B students. Spec: `experiments/A27-run-a-failure-trace/spec.md`.
+- **Code:** `trace.A27_ROWS`/`A27_METHODS`; `run.py` adds the `a27-trace` part and its row selection. Test `A27Test` added.
+- **Verification:** `tests.pixart.test_trace` and `tests.pixart.test_push` give 61 OK (2 cores).
+- **Also on this date:**
+  - **A25:** jobs 9082499/500/502/503/505/506/508/509 failed at start because approval listed replicate 0 only. Fixed on the A25 branch (`c263eae`) and resubmitted as 9090036–9090043.
+  - **E49/E50 CPU summaries** (not yet recorded in their branches), run B:
+    - no674: 67.1% in box, realism gap 3.75, background kept 0.68;
+    - no449: 72.8%, 3.93, 0.68;
+    - nolate: 61.9%, 3.66, 0.68;
+    - push only: 58.6%, 3.12, 0.44.
+- **Job:** 9090290 (commit `9aaaaba`, 1 L40S, 157 s) completed.
+  - The run's own check passed (`all_match`): all 8 traced finals equal untraced runs (mean pixel difference 0.0).
+  - The final frames also equal the stored test-set images (difference 0.0).
+- **GIFs:** `results/A27-run-a-failure-trace/gifs-tiny/`. Deck v38 has a new slide 16, "Generation: a prompt where run A fails".
+  - Inserted via a temporarily link-shared Drive folder, which was trashed straight after.
+- **Next:** merge with the E45–E50/A23–A26 stack when those are recorded.
+
+## 2026-12-03 — A23 animation traces registered and submitted
+
+- **Branch:** `A23-animation-traces`, from E47 with the E48 code merged in. The user asked for animations of every method in the run-A and run-B tables.
+- **Design:** an optional `_frame` hook in `_run_combo`, `run_runa_student`, `run_teacher_matched` and `run_teacher_runa`; it does nothing unless set. `trace.run23` records through the real generator and checks the result against an untraced run.
+- **Verification:** the hooked-trace test, plus the existing push and trace tests. Full suite 507 OK, 1 skipped.
+- **Job:** 9078766 (commit af2ed73).
+- **Deck:** slides 12–13 already show "animation pending" for these methods. The GIFs replace them once the job finishes.
+
+## 2026-12-02 — E48 run-B completion registered and submitted
+
+- **Branch:** `E48-run-b-completion`, from `main`.
+- **Methods:**
+  - `teacher_runb_box` (arm `window-0-0.30` on the test rows);
+  - `combo_full_n2_e030_p075_rboth_a224` (background kept, anchored before the 674, 449 and 224 steps; replaces the A22 tuning-row ‡ entry);
+  - `combo_late_n2_e030_p075_rmask` (no early nudges).
+- **Code:** `run_teacher_runb_box`, `_run_combo(anchor224=)`, `E48_METHODS`; `run.py` `push --part e48-K`.
+- **Verification:** `E48Tests`; push and trace tests 53 OK.
+- **Jobs:** 9076262–9076273 (commit c61a139), about 5 GPU-h.
+## 2026-12-02 — E47 run-A student variants registered and submitted
+
+- **Branch:** `E47-run-a-student-variants`, stacked on `E46-run-a-evaluation` because it reuses E46's `run_runa_student`. Spec at 3499b38.
+- **Methods:**
+  - `runa_push_p075_anchor`: the plain path's state is copied outside M before the 449 and 224 steps;
+  - `runa_push_p075_nolate`: no half nudges at 449.
+- **"No early nudges (run A)"** is the E46 method itself: the run-A student has no nudges before step 3.
+- **Verification:** `E46Tests.test_runa_variants` (step order and anchoring arithmetic); push and trace tests 55 OK.
+- **Jobs:** 9076168–9076179 (commit 76edd54), about 3 GPU-h.
+- **Merge order:** E45 → E46 → E47.
+
+## 2026-12-02 — E46 run-A evaluation registered and submitted
+
+- **Branch:** `E46-run-a-evaluation`; spec at 43dfa0a, amended at 2c32522 (one job set) before any run.
+- **Methods:**
+  - `runa_push_p075`: plain steps 1–2, the E45 run-A push ×0.75 at 449, 2 fenced half nudges, steps 3–4;
+  - `teacher_runa_fenced`: steps 6–10 nudges at 0.045 inside M (from an unguided look-ahead to 449), plus 2 fenced half nudges at 449;
+  - `teacher_runa_anchored`: as above, with the background anchored to an unguided teacher run.
+- **Precondition:** the E45 fit check passes for s0 and s1 (net cosine 0.59 against scalar reference 0.17). `runa_network` refuses a network that fails it.
+- **Code:**
+  - `backend.attention_map(..., t)`;
+  - `pusheval.run_runa_student`, `run_teacher_runa`, `runa_network`, `E46_METHODS`;
+  - `run.py` `push --part e46-K`.
+- **Verification:** `E46Tests` (teacher nudge schedule, look-ahead region, forward counts with and without anchoring; student step order and fence; network rule; parts and roots). Full suite 503 OK, 1 skipped.
+- **Jobs:** 9075862–9075874 (12 jobs; commit 4edf56d), held on E45 training job 9072544. About 10 GPU-h.
+
 ## 2026-12-03 — A24 complete: pooled realism gap for every † row
 
 - **Branch:** `A24-pooled-realism`. `kid_pooled` uses the `kid_ci` point and interval method on the stored features. CPU, 41 min. The report is at `experiments/A24-pooled-realism/final-report/report.json`.

@@ -1,0 +1,28 @@
+{
+  "status": "approved_e50",
+  "approved_utc": "2026-12-03",
+  "approval_text": "add no nudges at all only learned push for run b",
+  "modes": [
+    "matched"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "12 student-only jobs (~2 GPU-h)",
+  "automatic_retries": false
+}

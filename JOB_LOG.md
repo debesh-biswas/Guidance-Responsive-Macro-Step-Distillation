@@ -964,3 +964,145 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9072542|E45 training big_all_s0 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9072543|E45 training big_all_s1 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
 |9072544|E45 training big_all_s2 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E46 run-A evaluation (branch E46-run-a-evaluation)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9075862|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075863|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075864|E46 run-A student + 2 matched run-A teachers, shard 0 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075865|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075866|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075867|E46 run-A student + 2 matched run-A teachers, shard 1 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075868|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075869|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075870|E46 run-A student + 2 matched run-A teachers, shard 2 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075871|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 0 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075873|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 1 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9075874|E46 run-A student + 2 matched run-A teachers, shard 3 replicate 2 (E38 rows); held on 9072544; commit 4edf56d, checkout .worktrees/E46-execution-4edf56d|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E47 run-A student variants (branch E47-run-a-student-variants)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9076168|E47 run-A student variants (anchor, nolate), shard 0 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076169|E47 run-A student variants (anchor, nolate), shard 0 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076170|E47 run-A student variants (anchor, nolate), shard 0 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076171|E47 run-A student variants (anchor, nolate), shard 1 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076172|E47 run-A student variants (anchor, nolate), shard 1 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076173|E47 run-A student variants (anchor, nolate), shard 1 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076174|E47 run-A student variants (anchor, nolate), shard 2 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076175|E47 run-A student variants (anchor, nolate), shard 2 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076176|E47 run-A student variants (anchor, nolate), shard 2 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076177|E47 run-A student variants (anchor, nolate), shard 3 replicate 0 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076178|E47 run-A student variants (anchor, nolate), shard 3 replicate 1 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076179|E47 run-A student variants (anchor, nolate), shard 3 replicate 2 (E38 rows); commit 76edd54, checkout .worktrees/E47-execution-76edd54|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E48 run-B completion (branch E48-run-b-completion)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9076262|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076263|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076264|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 0 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076265|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076266|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076267|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 1 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076268|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076269|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076270|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 2 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076271|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 0 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076272|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 1 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9076273|E48 run-B completion (box teacher, background-kept student, no-early-nudge student), shard 3 replicate 2 (E38 rows); commit c61a139, checkout .worktrees/E48-execution-c61a139|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## A23 animation traces (branch A23-animation-traces)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9078766|A23 hooked traces: 9 run-A/run-B methods × 3 rows, fidelity against untraced run_push; commit af2ed73, checkout .worktrees/A23-execution-af2ed73|2026-12-03|1 L40S /8 slots /4 workers /h_rt 2h; mail bea|pending|pending|
+
+## E49 run-B background-kept nudge sets (branch E49-run-b-background-kept-nudges)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082350|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082351|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082352|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 0 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082353|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082354|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082355|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 1 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082356|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082357|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082358|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 2 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082359|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 0; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082360|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 1; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082361|E49 run-B background-kept nudge-set variants (no674, no449, nolate), shard 3 replicate 2; commit 6d12fd2|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+
+## E50 run-B push only and A26 trace (branch E50-run-b-push-only)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082547|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082548|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082549|E50 run-B learned push only (combo_full_n0_e030_p075), shard 0 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082550|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082551|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082552|E50 run-B learned push only (combo_full_n0_e030_p075), shard 1 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082553|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082554|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082555|E50 run-B learned push only (combo_full_n0_e030_p075), shard 2 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082556|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 0; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082557|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 1; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082558|E50 run-B learned push only (combo_full_n0_e030_p075), shard 3 replicate 2; commit 2627dd3|2026-12-03|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9082559|A26 trace of run-B push only (3 rows), fidelity against untraced run; commit 2627dd3|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090290|A27 run-A failure animation trace (fire hydrant 558436, 8 student methods); commit 9aaaaba|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|157 s|completed; all traced finals match untraced runs and stored test images|
+|9091922|A28 hydrant teacher and baseline traces (558436, 9 methods); commit 26b9a8f|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|162 s|completed; all traced finals match untraced runs and stored test images|
+## A25 edit-region seams (branch A25-edit-region-seams)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9082309|A25 edit regions (run A and run B), shard 0 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082498|
+|9082498|A25 edit regions (run A and run B), shard 0 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082310|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082499|
+|9082499|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090036|
+|9082311|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082500|
+|9082500|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090037|
+|9082312|A25 edit regions (run A and run B), shard 1 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082501|
+|9082501|A25 edit regions (run A and run B), shard 1 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082313|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082502|
+|9082502|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090038|
+|9082314|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082503|
+|9082503|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090039|
+|9082315|A25 edit regions (run A and run B), shard 2 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082504|
+|9082504|A25 edit regions (run A and run B), shard 2 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082316|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082505|
+|9082505|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090040|
+|9082317|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082506|
+|9082506|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090041|
+|9082318|A25 edit regions (run A and run B), shard 3 replicate 0; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082507|
+|9082507|A25 edit regions (run A and run B), shard 3 replicate 0; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|completed|
+|9082319|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082508|
+|9082508|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090042|
+|9082320|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit 3966fe2|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed mode 'trace', not 'matched' (nothing ran); resubmitted as 9082509|
+|9082509|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit 6da859a|2026-12-03|1 L40S /8 slots /h_rt 2h; mail bea|—|failed at start: approval listed only replicate 0 (nothing ran); resubmitted as 9090043|
+|9090036|A25 edit regions (run A and run B), shard 0 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090037|A25 edit regions (run A and run B), shard 0 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090038|A25 edit regions (run A and run B), shard 1 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090039|A25 edit regions (run A and run B), shard 1 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090040|A25 edit regions (run A and run B), shard 2 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090041|A25 edit regions (run A and run B), shard 2 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090042|A25 edit regions (run A and run B), shard 3 replicate 1; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9090043|A25 edit regions (run A and run B), shard 3 replicate 2; noise verified by hash; commit c263eae|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|pending|pending|
+|9091982|A29 region pilot, shard 0 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|931 s|completed; reproduced A25 regions exactly|
+|9092115|A29 regions, shard 0 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092116|A29 regions, shard 0 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092117|A29 regions, shard 1 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092118|A29 regions, shard 1 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092119|A29 regions, shard 1 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092120|A29 regions, shard 2 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092121|A29 regions, shard 2 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092122|A29 regions, shard 2 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092123|A29 regions, shard 3 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092124|A29 regions, shard 3 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9092125|A29 regions, shard 3 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|

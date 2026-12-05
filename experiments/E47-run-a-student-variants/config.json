@@ -1,0 +1,23 @@
+{
+  "unit": "E47",
+  "masked_kid_allowance": 0.0073,
+  "teacher_methods": [
+    "original",
+    "original_guided",
+    "reference"
+  ],
+  "iou_cutoffs": [
+    0.5,
+    0.3,
+    0.2,
+    0.15
+  ],
+  "clip_ratio_minimum": 0.95,
+  "kid_allowance": 0.006848151475780859,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 19,
+  "walltime_seconds": 10800,
+  "soft_stop_seconds": 10200,
+  "masked_kid_noninferiority_margin": 0.002,
+  "method": "combo_full_n2_e030_p075_rmask"
+}

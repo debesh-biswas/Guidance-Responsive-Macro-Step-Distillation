@@ -753,6 +753,165 @@ class E45Tests(unittest.TestCase):
         self.assertEqual(set(pushnet.SECOND["fields"]) - set(out), set())
 
 
+class E46Tests(unittest.TestCase):
+    def teacher(self, anchor: bool) -> tuple[Any, dict[str, int]]:
+        b = E41Tests.backend(E41Tests())
+        calls = b.calls
+        b.attention_map = lambda row, x, t=674: (calls["att"].append(t), np.ones((64, 64), np.float32))[1]
+        count = dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+        out = b.run_teacher_runa(dict(prompt="p", category="c", box_xyxy_512=[0.0, 0.0, 128.0, 128.0]), 0, count, anchor=anchor)
+        self.assertEqual(tuple(out.shape), (1, 4, 64, 64))
+        return b, count
+
+    def test_runa_teacher_schedule(self) -> None:
+        from collections import Counter
+        b, count = self.teacher(False)
+        self.assertEqual(Counter(b.calls["nudge"]), Counter({674: 1, 629: 1, 584: 1, 539: 1, 494: 1, 449: 2}))  # run A + 2 half nudges
+        self.assertEqual(b.calls["att"], [449])  # region drawn once, from the look-ahead to 449
+        self.assertEqual(count["teacher_forwards"], 2 * 20 + 2 * 5 + 7)
+        b, count = self.teacher(True)
+        self.assertEqual(count["teacher_forwards"], 2 * 20 + 2 * 5 + 7 + 2 * 10)  # unguided run alongside, steps at 674..269
+
+    def test_runa_student(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[int] = []
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1.0
+        b.replicate, b.student, b.models = 0, "S", {}
+        b.text = {("p", "c"): {}}
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64), dtype=torch.float16)
+        b.student_step = lambda row, x, t, model, count: (steps.append(t), x)[1]
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: ("NET", {})
+        b.nudge_n = lambda row, x, t, n, eta, count: (steps.append(-t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
+        try:
+            x = b.run_runa_student(dict(prompt="p", category="c"), 0, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+        self.assertEqual(steps, [899, 674, -449, 449, 224])  # plain steps 1-2, nudges at 449, steps 3-4
+        self.assertAlmostEqual(float(x[0, 0, 0, 0]), 0.75 * 2 + 1, places=2)  # push x0.75 + fenced nudge change inside M
+        self.assertAlmostEqual(float(x[0, 0, 40, 0]), 0.75 * 2, places=2)  # outside M: push only (push is masked by predict in real use)
+
+    def variant(self, method: str) -> tuple[list[int], torch.Tensor]:
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[int] = []
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1.0
+        b.replicate, b.student, b.models = 0, "S", {}
+        b.text = {("p", "c"): {}}
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64), dtype=torch.float16)
+        b.student_step = lambda row, x, t, model, count: (steps.append(t), x + 10)[1]
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: ("NET", {})
+        b.nudge_n = lambda row, x, t, n, eta, count: (steps.append(-t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
+        try:
+            return steps, b.run_push(dict(prompt="p", category="c"), 0, method, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+
+    def test_runa_variants(self) -> None:
+        steps, x = self.variant(pusheval.RUNA_NOLATE)
+        self.assertEqual(steps, [899, 674, 449, 224])  # no half nudges
+        steps, x = self.variant(pusheval.RUNA_ANCHOR)
+        self.assertEqual(steps, [899, 674, -449, 449, 449, 224])  # nudges, plain path step at 449, then steps 3 and 4
+        # outside M the state equals the plain path after its own step 3 (40) plus step 4 (+10); inside M it keeps the guided change
+        self.assertAlmostEqual(float(x[0, 0, 40, 0]), 20 + 10 + 10, places=1)
+        self.assertAlmostEqual(float(x[0, 0, 0, 0]), 20 + 1.5 + 1 + 10 + 10, places=1)
+        self.assertEqual(push_parts("e47-3"), ("e47", "matched", 3))
+
+    def test_runa_network_rule(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.replicate, b.models = 1, {}
+        orig = pusheval.load_model
+        pusheval.load_model = lambda path, kind: ("NET", {}, dict(fit=dict(net_cosine=dict(mean=0.1), scalar_nudge_cosine=dict(mean=0.2))))
+        try:
+            from guidance_benchmark.pixart.layout.guidance import AlgorithmFailure
+            with self.assertRaises(AlgorithmFailure):
+                b.runa_network()
+        finally:
+            pusheval.load_model = orig
+        self.assertEqual(push_parts("e46-2"), ("e46", "matched", 2))
+        self.assertEqual(push_root("e46-1", 0), Path("results/E46-run-a-evaluation/confirm-replicate-0/shard-1"))
+
+
+class E48Tests(unittest.TestCase):
+    def test_anchor224_and_late(self) -> None:
+        from tests.pixart.test_push import E35Tests
+        t = E35Tests()
+        b = t.region_backend()
+        steps: list[int] = []
+        step0 = b.student_step
+        b.student_step = lambda row, x, tt, model, count: (steps.append(tt), x + 100)[1]  # every step adds 100
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            x = b.run_push(dict(prompt="p", category="c"), 0, pusheval.RUNB_ANCHOR, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+            b.student_step = step0
+        # outside M (right column) the image equals the plain path: 3 plain steps (899, 674, 449) + the final 224 step
+        self.assertAlmostEqual(float(x[..., 1].mean()), 400.0, places=0)
+        self.assertIn(449, steps[steps.index(674):])  # the plain path is advanced to 224 before the last step
+        self.assertEqual(pusheval.parse_combo(pusheval.RUNB_LATE)["structure"], "late")
+        self.assertEqual(push_parts("e48-0"), ("e48", "matched", 0))
+        self.assertEqual(push_root("e48-2", 1), Path("results/E48-run-b-completion/confirm-replicate-1/shard-2"))
+
+    def test_runb_box_teacher_uses_window0(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = {}
+        from guidance_benchmark.pixart.layout import guidance
+        orig = guidance.sample_path
+        guidance.sample_path = lambda noise, sch, c, u, obj, times, eta: (seen.update(times=times, eta=eta), (torch.zeros((1, 4, 64, 64)), {}))[1]
+        b.functions = lambda row: (None, None, None, None)
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64))
+        b.scheduler = None
+        try:
+            b.run_push(dict(prompt="p", category="c"), 0, pusheval.TEACHER_RUNB_BOX, dict(student_forwards=0, student_backwards=0, teacher_forwards=0))
+        finally:
+            guidance.sample_path = orig
+        self.assertEqual((seen["times"], seen["eta"]), ((899, 854, 809, 764, 719), 0.06))
+
+
+class E49Tests(unittest.TestCase):
+    def run_variant(self, method: str) -> tuple[list[int], Any]:
+        from tests.pixart.test_push import E35Tests
+        b = E35Tests().region_backend()
+        nudges: list[int] = []
+        b.nudge_n = lambda row, x, t, n, eta, count: (nudges.append(t), x + 1)[1]
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            x = b.run_push(dict(prompt="p", category="c"), 0, method, dict(student_forwards=0, student_backwards=0))
+        finally:
+            pusheval.predict = orig
+        return nudges, x
+
+    def test_nudge_sets(self) -> None:
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR)[0], [899, 674, 449])
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR + "_no674")[0], [899, 449])
+        self.assertEqual(self.run_variant(pusheval.RUNB_ANCHOR + "_no449")[0], [899, 674])
+        nudges, x = self.run_variant(pusheval.RUNB_ANCHOR + "_nolate")
+        self.assertEqual(nudges, [899])
+        self.assertEqual(float(x[..., 1].abs().max()), 0.0)  # background still copied from the plain path
+        self.assertEqual(push_parts("e49-2"), ("e49", "matched", 2))
+class A25Tests(unittest.TestCase):
+    def test_noise_check_and_parts(self) -> None:
+        import hashlib
+        from guidance_benchmark.pixart.response_unet import regions
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.noise = lambda seed: torch.full((1, 4, 64, 64), float(seed), dtype=torch.float16)
+        z = b.noise(5)
+        good = dict(noise_seed=5, initial_noise_sha256=hashlib.sha256(z.cpu().numpy().tobytes()).hexdigest())
+        self.assertTrue(torch.equal(regions.noise_for(b, good), z))
+        with self.assertRaises(ValueError):
+            regions.noise_for(b, dict(good, noise_seed=6))
+        self.assertEqual(push_parts("a25-3"), ("a25", "matched", 3))
+
+
 class BackendNameTests(unittest.TestCase):
     def test_push_model_does_not_shadow_teacher(self) -> None:
         """E28 eval job 8754788 called the teacher transformer with a Path: a method named `model` lost to the teacher attribute."""
@@ -836,3 +995,26 @@ class DecisionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class A29Tests(unittest.TestCase):
+    def test_region_of_stops_at_first_region(self) -> None:
+        from guidance_benchmark.pixart.response_unet import regions
+        b = object.__new__(pusheval.PushEvalBackend)
+        steps: list[str] = []
+
+        def fake_run(row, seed, method, count):
+            steps.append("start")
+            b._frame("region", "Mark edit region", 674, None, region=torch.full((1, 1, 64, 64), 0.5))
+            steps.append("after")  # must not run: generation stops once the region is marked
+            return torch.zeros(1)
+
+        b.run_push = fake_run
+        m = regions.region_of(b, dict(), 0, "x")
+        self.assertEqual(m.shape, (64, 64))
+        self.assertEqual(steps, ["start"])
+        self.assertIsNone(b.frame_hook)
+        b.run_push = lambda row, seed, method, count: torch.zeros(1)
+        with self.assertRaises(ValueError):
+            regions.region_of(b, dict(), 0, "y")
+        self.assertEqual(push_parts("a29-1"), ("a29", "matched", 1))

@@ -132,6 +132,51 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(arm.times, (674, 629, 584, 539, 494))
         self.assertAlmostEqual(arm.local_strength, 0.06)
 
+    def test_hooked_trace_records_generator_frames(self) -> None:
+        from guidance_benchmark.pixart.response_unet import pusheval
+        b = object.__new__(pusheval.PushEvalBackend)
+        M = torch.zeros((1, 1, 64, 64))
+        M[..., :32, :] = 1.0
+        b.replicate, b.student, b.models = 0, "S", {}
+        b.text = {("p", "c"): {}}
+        b.noise = lambda seed: torch.zeros((1, 4, 64, 64), dtype=torch.float16)
+        b.student_step = lambda row, x, t, model, count: x + 10
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: ("NET", {})
+        b.nudge_n = lambda row, x, t, n, eta, count: x + 1
+        b.coefficients = lambda device: (torch.ones(1000), torch.zeros(1000))
+        def fwd(row: Any, x: torch.Tensor, t: int, e: bool, model: Any = None) -> tuple[torch.Tensor, None]:
+            self.assertEqual(x.dtype, torch.float16)  # the model runs in half precision
+            return torch.zeros_like(x), None
+        b.forward = fwd
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 64, 64), 2.0)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = trace.Recorder(Path(d), lambda x: np.zeros((8, 8, 3), np.uint8))
+                trace.hooked_trace(b, dict(prompt="p", category="c"), 0, "runa_push_p075_anchor", rec)
+        finally:
+            pusheval.predict = orig
+        self.assertIsNone(getattr(b, "frame_hook", None))  # hook removed afterwards
+        self.assertEqual([f["kind"] for f in rec.frames], ["before", "step", "step", "region", "push", "half_fenced", "step", "anchor", "final"])
+        self.assertIsNotNone(rec.frames[4]["region"])
+
+    def test_push_only_records_no_nudge_frames(self) -> None:
+        from guidance_benchmark.pixart.response_unet import pusheval
+        from tests.pixart.test_push import E35Tests
+        b = E35Tests().region_backend()
+        b.coefficients = lambda device: (torch.ones(1000), torch.zeros(1000))
+        b.forward = lambda row, x, t, e, model=None: (torch.zeros_like(x), None)
+        orig = pusheval.predict
+        pusheval.predict = lambda m, sc, kind, variant, inp, text: torch.full((1, 4, 2, 2), 10.0)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rec = trace.Recorder(Path(d), lambda x: np.zeros((8, 8, 3), np.uint8))
+                trace.hooked_trace(b, dict(prompt="p", category="c"), 0, pusheval.RUNB_PUSH_ONLY, rec)
+        finally:
+            pusheval.predict = orig
+        self.assertEqual([f["kind"] for f in rec.frames], ["before", "step", "region", "push", "step", "step", "final"])
+
     def test_change_map_shape(self) -> None:
         a = torch.zeros((1, 4, 64, 64))
         self.assertEqual(np.array(trace.change_map(a, a + 1)).shape, (32, 32))
@@ -139,3 +184,29 @@ class TraceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class A27Test(unittest.TestCase):
+    def test_a27_part_and_methods(self) -> None:
+        from guidance_benchmark.pixart.response_unet import pusheval, trace
+        from guidance_benchmark.pixart.response_unet.run import push_parts
+
+        self.assertEqual(push_parts("a27-trace"), ("a27", "trace", -1))
+        self.assertEqual(trace.A27_ROWS, (558436,))
+        self.assertIn(pusheval.RUNB_PUSH_ONLY, trace.A27_METHODS)
+        self.assertIn(pusheval.RUNB_ANCHOR, trace.A27_METHODS)
+        self.assertEqual(len(set(trace.A27_METHODS)), 8)
+
+
+class A28Test(unittest.TestCase):
+    def test_a28_part_and_methods(self) -> None:
+        from guidance_benchmark.pixart.layout.protocol import arm_named
+        from guidance_benchmark.pixart.response_unet import trace
+        from guidance_benchmark.pixart.response_unet.oracle import WINDOW0
+        from guidance_benchmark.pixart.response_unet.run import push_parts
+
+        self.assertEqual(push_parts("a28-trace"), ("a28", "trace", -1))
+        arm = arm_named(trace.RUNB_ARM)
+        self.assertEqual(tuple(arm.times), tuple(WINDOW0))  # same nudges as pusheval.run_teacher_runb_box
+        self.assertAlmostEqual(arm.local_strength, 0.06)
+        self.assertFalse(set(trace.A28_TRACE) & set(trace.A28_HOOKED))

@@ -20,6 +20,7 @@ METHODS = ("teacher_unguided", "teacher_guided", "teacher_matched", "teacher_fen
 TEACHER_STEPS = tuple(range(899, -1, -45))
 STUDENT_STEPS = (899, 674, 449, 224)
 WINDOW0 = (899, 854, 809, 764, 719)
+RUNB_ARM = "window-0-0.30"  # A28: run-B box teacher (= pusheval.run_teacher_runb_box)
 TABLE_ARM = "window-1-0.30"  # A18: the guided teacher in the results table (E10 best one-stretch setting)
 
 
@@ -46,12 +47,12 @@ class Recorder:
         self.frames.append(dict(index=i, kind=kind, label=label, step=step, file=f"{i:02d}.png", change=change, region=region))
 
 
-def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool) -> torch.Tensor:
+def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool, arm_name: str = TABLE_ARM) -> torch.Tensor:
     from guidance_benchmark.pixart.layout.guidance import nudge
 
     from guidance_benchmark.pixart.layout.protocol import arm_named
 
-    arm = arm_named(TABLE_ARM)
+    arm = arm_named(arm_name)
     predict, objective, _, _ = be.functions(row)
     a = be.scheduler.alphas_cumprod.sqrt().to("cuda")
     s = (1 - be.scheduler.alphas_cumprod).sqrt().to("cuda")
@@ -207,23 +208,25 @@ def reference_pixels(be: Any, row: dict[str, Any], seed: int, method: str) -> np
         predict, objective, conditional, unconditional = be.functions(row)
         from guidance_benchmark.pixart.layout.protocol import arm_named
 
-        arm = arm_named(TABLE_ARM if method == "teacher_guided" else "unguided")
+        arm = arm_named({"teacher_guided": TABLE_ARM, "teacher_runb_box": RUNB_ARM}.get(method, "unguided"))
         clean, _ = sample_path(be.noise(seed), be.scheduler, conditional, unconditional, objective, arm.times, arm.local_strength)
         return be.decode(clean)
     name = {"student_unguided": "tdm_plain", "student_self_guidance": "tdm_m1_s899-674-449_n2_e060", "ours": "combo_full_n2_e030_p075_rmask"}[method]
     return be.generate_push(row, seed, name)[0]
 
 
-def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int, methods: tuple[str, ...] = METHODS) -> dict[str, Any]:
     from guidance_benchmark.pixart.response.protocol import noise_seed
 
     out: dict[str, Any] = dict(status="replicate_completed", rows=[], checks={})
     for row in rows:
         seed = noise_seed("development", base_seed, row)
         entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
-        for method in METHODS:
+        for method in methods:
             rec = Recorder(root / str(row["image_id"]) / method, be.decode)
-            if method in ("teacher_matched", "teacher_fenced"):
+            if method == "teacher_runb_box":
+                final = teacher_trace(be, row, seed, rec, guided=True, arm_name=RUNB_ARM)
+            elif method in ("teacher_matched", "teacher_fenced"):
                 final = matched_teacher_trace(be, row, seed, rec, fence_all=method == "teacher_fenced")
             elif method.startswith("teacher"):
                 final = teacher_trace(be, row, seed, rec, guided=method == "teacher_guided")
@@ -235,6 +238,79 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict
             out["checks"][f"{row['image_id']}/{method}"] = dict(mean_abs_pixel_difference=diff, matches=diff <= 1.0)
             entry["methods"][method] = rec.frames
         out["rows"].append(entry)
+    out["all_match"] = all(v["matches"] for v in out["checks"].values())
+    (root / "trace.json").write_text(json.dumps(out))
+    return out
+
+
+A23_METHODS = ("teacher_runa_fenced", "teacher_runa_anchored", "teacher_anchored", "runa_push_p075", "runa_push_p075_anchor",
+               "runa_push_p075_nolate", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
+A27_ROWS = (558436,)  # fire hydrant: first of the 8 random A-vs-B grid prompts (seed 7), where run A duplicates the object
+A27_METHODS = ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate", "combo_full_n2_e030_p075_rmask",
+               "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075")
+NUDGE_KINDS = ("half", "half_fenced", "nudge", "nudge_fenced", "push", "anchor")
+
+
+def hooked_trace(be: Any, row: dict[str, Any], seed: int, method: str, rec: Recorder) -> torch.Tensor:
+    """A23: record frames through the generator's own `_frame` hook; returns the final clean latent."""
+    predict = be.functions(row)[0] if method.startswith("teacher") else None
+    prev: dict[str, Any] = dict(x=None)
+
+    def hook(kind: str, label: str, t: int, x: Any, clean: Any, region: Any, model: str) -> None:
+        if clean is None:
+            if model == "student":
+                clean = student_clean(be, row, x.to(torch.float16), t)  # some states are kept in float32 (e.g. x449)
+            else:
+                ac = be.scheduler.alphas_cumprod.to(x.device)
+                xh = x.to(torch.float16)
+                with torch.no_grad():
+                    clean = (xh - (1 - ac[t]).sqrt().to(xh.dtype) * predict(xh, t)) / ac[t].sqrt().to(xh.dtype)
+        change = change_map(prev["x"], x) if kind in NUDGE_KINDS and x is not None and prev["x"] is not None else None
+        prev["x"] = x
+        rec.add(kind, label, t, clean, change, grid32(region) if region is not None else None)
+
+    be.frame_hook = hook
+    try:
+        out = be.run_push(row, seed, method, dict(student_forwards=0, student_backwards=0, teacher_forwards=0))
+    finally:
+        be.frame_hook = None
+    if not method.startswith("teacher"):
+        rec.add("final", "Step 4", 0, out)
+    return out
+
+
+def run23(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int, methods: tuple[str, ...] = A23_METHODS) -> dict[str, Any]:
+    from guidance_benchmark.pixart.response.protocol import noise_seed
+
+    out: dict[str, Any] = dict(status="replicate_completed", rows=[], checks={})
+    for row in rows:
+        seed = noise_seed("development", base_seed, row)
+        entry = dict(image_id=row["image_id"], prompt=row["prompt"], category=row["category"], box=row["box_xyxy_512"], methods={})
+        for method in methods:
+            rec = Recorder(root / str(row["image_id"]) / method, be.decode)
+            final = hooked_trace(be, row, seed, method, rec)
+            traced = be.decode(final.to(torch.float16))
+            ref = be.decode(be.run_push(row, seed, method, dict(student_forwards=0, student_backwards=0, teacher_forwards=0)).to(torch.float16))
+            diff = float(np.abs(traced.astype(np.float32) - ref.astype(np.float32)).mean())
+            out["checks"][f"{row['image_id']}/{method}"] = dict(mean_abs_pixel_difference=diff, matches=diff <= 1.0)
+            entry["methods"][method] = rec.frames
+        out["rows"].append(entry)
+    out["all_match"] = all(v["matches"] for v in out["checks"].values())
+    (root / "trace.json").write_text(json.dumps(out))
+    return out
+
+
+A28_TRACE = ("teacher_unguided", "teacher_guided", "teacher_runb_box", "teacher_fenced", "student_unguided", "student_self_guidance")
+A28_HOOKED = ("teacher_runa_fenced", "teacher_runa_anchored", "teacher_anchored")
+
+
+def run28(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+    """A28: the teacher-slide and baseline traces for the A27 row (A16-style and A23-style methods, merged)."""
+    a = run(root, be, rows, base_seed, A28_TRACE)
+    b = run23(root, be, rows, base_seed, A28_HOOKED)
+    for ra, rb in zip(a["rows"], b["rows"]):
+        ra["methods"].update(rb["methods"])
+    out = dict(status="replicate_completed", rows=a["rows"], checks={**a["checks"], **b["checks"]})
     out["all_match"] = all(v["matches"] for v in out["checks"].values())
     (root / "trace.json").write_text(json.dumps(out))
     return out
