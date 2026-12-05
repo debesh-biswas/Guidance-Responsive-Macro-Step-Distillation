@@ -68,6 +68,41 @@
   - `pusheval.SPHERE_WINDOWS`, `sphere_params`, `E51_METHODS` (9 grid settings plus the run-B box teacher).
   - `run.py`: part `e51-tune-B` (E38 tuning set B; teacher store E35 confirm-replicate-0, whose `original_guided` is the run-A arm: nudges at 674…494, checked).
 - **Tests:** E51Tests (zero rate is unguided; renoise stays on the sphere; names) plus test_push, test_trace and test_seams: OK.
+## 2026-12-05 — Housekeeping: job logs archived, worktrees cleaned, results index
+
+- **Job logs:** 192 SCC logs were copied from the worktrees to `runs/scc-logs/<worktree>/` (git-ignored), with counts verified.
+- **Worktrees:** 26 finished worktrees were removed. Kept: `E51-branch`, `E51-execution-*` and `main-merge`.
+- **Results index:** new `scripts/results_index.py` writes `docs/RESULTS_INDEX.md`, one row per `results/` folder with purpose, teacher guidance family, status and report.
+- **Housekeeping record:** `docs/HOUSEKEEPING.md`.
+- **Still open:** the user's loose files and the M4/W4 branches.
+
+## 2026-12-05 — Housekeeping: main brought up to date; missing records filled
+
+- **Merged into `main`** (worktree `.worktrees/main-merge`):
+  - `66ae677` E45-run-a-push;
+  - `bf7f821` A24-pooled-realism;
+  - `dc7ca16` A29-all-seams, which contains A23, A25, A27, A28 and E46–E50.
+  - Conflicts were resolved by keeping both sides: `PUSH_UNITS` (e43–e48 entries), `UPDATES.md` and `JOB_LOG.md`.
+- **Full suite** (`scripts/e8_cpu_guard.py --cores 2 --tests`, `.venv`): 519 tests, OK (1 skipped).
+  - The same run under `.venv-t2i` has 31 import errors (matplotlib/skimage missing in that environment), unrelated to the merge.
+- **JOB_LOG:** 85 rows that still said "pending" were filled from their job logs: 82 matched "replicate_completed", and 3 E45 training jobs were confirmed by the saved models `big_all_s0–s2`.
+- **Final test-set results not recorded before** (1,024 prompts × 3 seeds; per-shard means; pooled realism in A24/A29 reports):
+  - **E46/E47, run A:**
+    - student + nudges: 55.3% in box, CLIP 0.995;
+    - background kept: 55.0%, 0.994;
+    - learned push only: 39.4%, 0.998;
+    - teacher matched fenced: 60.6%, 0.995;
+    - teacher matched fenced background kept: 62.6%, 0.995.
+  - **E48, run B:**
+    - box teacher: 67.1%, 0.904;
+    - student background kept: 75.3%, 0.979;
+    - no early nudges: 73.0%, 0.984.
+  - **E49, run B background kept:**
+    - no674: 67.1%, realism gap 3.75, background kept 0.68;
+    - no449: 72.8%, 3.93, 0.68;
+    - nolate: 61.9%, 3.66, 0.68.
+  - **E50, run B learned push only:** 58.6%, CLIP 0.994, realism gap 3.12, background kept 0.44.
+- **Not merged:** `E51-sphere-guided-teacher` (in progress), `M4-sd15-transfer-backend` and `W4-m1-results-writeup` (user to decide).
 
 ## 2026-12-04 — A29 border seams for all edit-region rows (registered)
 
@@ -180,6 +215,32 @@
 - **Verification:** `E46Tests` (teacher nudge schedule, look-ahead region, forward counts with and without anchoring; student step order and fence; network rule; parts and roots). Full suite 503 OK, 1 skipped.
 - **Jobs:** 9075862–9075874 (12 jobs; commit 4edf56d), held on E45 training job 9072544. About 10 GPU-h.
 
+## 2026-12-03 — A24 complete: pooled realism gap for every † row
+
+- **Branch:** `A24-pooled-realism`. `kid_pooled` uses the `kid_ci` point and interval method on the stored features. CPU, 41 min. The report is at `experiments/A24-pooled-realism/final-report/report.json`.
+- **Validation:** the E38 `kid-ci` points for plain student, self-guidance, run-B method and run-A box teacher were reproduced exactly (gaps ≤ 2e-15).
+- **Pooled realism gap (×10⁻³):**
+  - teacher_fenced 4.14; teacher_anchored 1.56; no later nudges (B) 3.33;
+  - run-A fenced teacher 0.54; run-A anchored teacher 0.44;
+  - run-A student 3.85; run-A anchored 3.88; run-A no later 3.57;
+  - run-B box teacher 12.27; run-B anchored student 3.95; run-B no early 3.36.
+- **Consequence:** the deck tables no longer need †. All realism values are now on one basis.
+
+## 2026-12-02 — E45 run-A push registered; data and training submitted
+
+- **Branch:** `E45-run-a-push`; spec at a5c7558. The user wants one consistent teacher: the student's push is learned from run A, the table's guided teacher (`window-1-0.30`, steps 6–10), instead of window 0.
+- **Design:**
+  - **Target:** teacher guided − unguided over steps 6–10, starting from the plain student's step-1 state (`example449` with `no_first_push`).
+  - **Inputs:** `pushnet.SECOND`, after student step 2.
+  - **Data:** 12,288 E31-pool prompts × 1 noise × 2 boxes.
+  - **Models:** `big` width, 3 seeds.
+- **Code:** `pushdata.OUT45`, `e45_shard_indices`, `no_first_push`; `run.py` `push --part e45-data-shard-K`; `pushnet --unit e45`.
+- **Verification:** `E45Tests` (part parsing and roots, shard partition and student rule, teacher started from the unpushed step-1 state with `WINDOW1`, output fields cover `SECOND`). Full suite 500 OK, 1 skipped.
+- **Jobs (commit 408db45):**
+  - data: 9072530–9072541 (about 7 GPU-h);
+  - training: 9072542–9072544, held until all data jobs finish (about 2 GPU-h).
+- **Estimate correction:** in chat I first said about 5–7 GPU-h for data with 2 noises. Measured E31 cost is about 1 s per example, so 1 noise was chosen to stay in that budget.
+- **Next:** the fit check against the continue rule, then a stage-4 spec for the test-set evaluation.
 ## 2026-12-02 — A22 complete: the background-anchored student keeps far more of its background (tuning rows)
 
 - **Branch:** `A22-anchored-student-background`. CPU only (stored images). The report is at `experiments/A22-anchored-student-background/final-report/report.json`.

@@ -30,6 +30,7 @@ from guidance_benchmark.pixart.student_response import formal
 UNIT = Path("experiments/M3-first-push-training-data")
 OUT = Path("results/M3-first-push-training-data")
 OUT2 = Path("results/E29-second-push-network/data")
+OUT45 = Path("results/E45-run-a-push/data")  # run-A (window 1) targets from the plain student's step-1 state
 SOURCE = Path("data/coco2017-annotations")
 
 
@@ -94,6 +95,16 @@ def student_replicate(index: int, shards: int = 6) -> int:
 def ext_shard_indices(shard: int, start: int = 4096, end: int = 12288, shards: int = 12) -> list[int]:
     """E31 extension: prompt i in [start, end) with i mod 12 = shard (all share student (shard mod 6) mod 3)."""
     return [i for i in range(start, end) if i % shards == shard]
+
+
+def e45_shard_indices(n: int, shard: int, shards: int = 12) -> list[int]:
+    """E45: all pool prompts, prompt i in shard i mod 12 (student replicate (i mod 6) mod 3, as in E31)."""
+    return [i for i in range(n) if i % shards == shard]
+
+
+def no_first_push(row: dict[str, Any], inp: dict[str, torch.Tensor]) -> torch.Tensor:
+    """E45: the plain student's step-1 state is used as is (zero first push)."""
+    return torch.zeros_like(inp["x674"])
 
 
 def ext_shard_replicate(shard: int) -> int:

@@ -1,0 +1,19 @@
+"""A24: store mapping for the pooled realism gap."""
+from __future__ import annotations
+import unittest
+from pathlib import Path
+from guidance_benchmark.pixart import kid_pooled as kp
+
+
+class KidPooledTests(unittest.TestCase):
+    def test_paths(self) -> None:
+        p = kp.feature_path("runa_push_p075", 1, 2, 123)
+        self.assertEqual(p, Path("results/E46-run-a-evaluation/confirm-replicate-1/shard-2/student/units/9209/123/runa_push_p075.features.npz"))
+        p = kp.feature_path("reference", 0, 3, 7)
+        self.assertEqual(p, Path("results/E38-clean-background-large-confirmation/confirm-replicate-0/shard-3/teacher/units/9203/7/reference.features.npz"))
+        self.assertTrue(str(kp.feature_path("tdm_plain", 2, 0, 1)).startswith("results/E38-"))
+        self.assertEqual(len(kp.STORES), 11)
+
+
+if __name__ == "__main__":
+    unittest.main()
