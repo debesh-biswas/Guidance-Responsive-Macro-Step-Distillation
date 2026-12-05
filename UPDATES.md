@@ -1,5 +1,16 @@
 # Project Updates
 
+## 2026-12-03 — A24 complete: pooled realism gap for every † row
+
+- **Branch:** `A24-pooled-realism`. `kid_pooled` uses the `kid_ci` point and interval method on the stored features. CPU, 41 min. The report is at `experiments/A24-pooled-realism/final-report/report.json`.
+- **Validation:** the E38 `kid-ci` points for plain student, self-guidance, run-B method and run-A box teacher were reproduced exactly (gaps ≤ 2e-15).
+- **Pooled realism gap (×10⁻³):**
+  - teacher_fenced 4.14; teacher_anchored 1.56; no later nudges (B) 3.33;
+  - run-A fenced teacher 0.54; run-A anchored teacher 0.44;
+  - run-A student 3.85; run-A anchored 3.88; run-A no later 3.57;
+  - run-B box teacher 12.27; run-B anchored student 3.95; run-B no early 3.36.
+- **Consequence:** the deck tables no longer need †. All realism values are now on one basis.
+
 ## 2026-12-02 — E45 run-A push registered; data and training submitted
 
 - **Branch:** `E45-run-a-push`; spec at a5c7558. The user wants one consistent teacher: the student's push is learned from run A, the table's guided teacher (`window-1-0.30`, steps 6–10), instead of window 0.
