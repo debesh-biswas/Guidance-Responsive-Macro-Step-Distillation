@@ -29,6 +29,15 @@ A29_METHODS = {  # method -> store; region = the method's own (A29 regions29.npz
     "teacher_runa_fenced": R / "E46-run-a-evaluation", "teacher_runa_anchored": R / "E46-run-a-evaluation",
 }
 REGION_OF = {"combo_full_n2_e030_p075_rboth_a224": "combo_full_n2_e030_p075_rmask", "runa_push_p075_anchor": "runa_push_p075"}  # same pipeline up to the region
+# E52/E53 students mark their edit region before the push network is used, so the region equals the box-guidance
+# student's with the same recipe (2 half nudges at 899 or none, then student attention at 674; run A: plain steps, 449).
+SPHERE_SEAMS = {
+    **{"sphb_" + m: (R / "E52-sphere-runb-push", r) for m, r in (
+        ("combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rmask"), ("combo_full_n2_e030_p075_rboth_a224", "combo_full_n2_e030_p075_rmask"),
+        ("combo_early_n2_e030_p075", "combo_full_n2_e030_p075_rmask"), ("combo_late_n2_e030_p075_rmask", "combo_late_n2_e030_p075_rmask"),
+        ("combo_full_n0_e030_p075", "combo_late_n2_e030_p075_rmask"))},
+    **{"spha_" + m: (R / "E53-sphere-runa-push", "runa_push_p075") for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate")},
+}
 WIDTH = 8
 
 
@@ -71,6 +80,8 @@ def main() -> None:
     ap.add_argument("--only", nargs="*", help="restrict to these methods")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
+    if a.a29:
+        methods.update(SPHERE_SEAMS)
     if a.only:
         methods = {m: v for m, v in methods.items() if m in a.only}
     base, name = (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
