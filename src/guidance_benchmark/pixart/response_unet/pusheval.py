@@ -89,7 +89,18 @@ RUNB_LATE = "combo_late_n2_e030_p075_rmask"  # E48: no 899 nudges
 E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
 E49_SKIP = {RUNB_ANCHOR + "_no674": (674,), RUNB_ANCHOR + "_no449": (449,), RUNB_ANCHOR + "_nolate": (674, 449)}  # E49: nudge sets dropped
 E49_METHODS = tuple(E49_SKIP)
-RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"  # E50: no nudges anywhere, learned push only
+RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"
+SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 494),
+                  "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
+E51_METHODS = tuple(f"teacher_dsg_{w}_g{g:03d}" for w in SPHERE_WINDOWS for g in (5, 10, 20)) + (TEACHER_RUNB_BOX,)
+
+
+def sphere_params(method: str) -> tuple[tuple[int, ...], float]:
+    """E51: 'teacher_dsg_w1_g010' -> (window times, guidance rate 0.10)."""
+    _, _, w, g = method.split("_")
+    if w not in SPHERE_WINDOWS or not g.startswith("g"):
+        raise ValueError("unregistered sphere teacher: " + method)
+    return SPHERE_WINDOWS[w], int(g[1:]) / 100  # E50: no nudges anywhere, learned push only
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -404,7 +415,40 @@ class PushEvalBackend(PushDataBackend):
         if hook is not None:
             hook(kind, label, t, x, clean, region, model)
 
+    def run_teacher_sphere(self, row: dict[str, Any], seed: int, count: dict[str, int], times: tuple[int, ...], gr: float) -> torch.Tensor:
+        """E51: the 20-step teacher (classifier-free guidance 4.5) whose re-noise direction at the window steps is bent
+        toward the box-energy gradient and kept on its sphere (DSG Eqs. 14-15, `wall.dsg_renoise`). gr = 0 is the
+        unguided teacher exactly."""
+        from guidance_benchmark.pixart.response_unet.wall import dsg_renoise
+
+        predict, objective, conditional, unconditional = self.functions(row)
+        x = self.noise(seed)
+        a = self.scheduler.alphas_cumprod.sqrt().to(x.device).float()
+        s = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).float()
+        clean = x
+        for t in range(899, -1, -45):
+            g = None
+            if gr > 0 and t in times:
+                with torch.enable_grad():
+                    v = x.detach().requires_grad_(True)
+                    g = torch.autograd.grad(objective(v, t), v)[0].float()
+                count["teacher_forwards"] += 1
+            with torch.no_grad():
+                cond, _ = conditional(x, t, False)
+                uncond = unconditional(x, t)
+                eps = uncond + 4.5 * (cond - uncond)
+                clean = (x - s[t].to(x.dtype) * eps) / a[t].to(x.dtype)
+                count["teacher_forwards"] += 2
+                if t - 45 >= 0:
+                    if g is None:
+                        x = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+                    else:
+                        x = dsg_renoise(clean, eps, g, a[t - 45], s[t - 45], gr).to(x.dtype)
+        return clean
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method.startswith("teacher_dsg_"):
+            return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):
             return self.run_runa_student(row, seed, count, late=method != RUNA_NOLATE, anchor=method == RUNA_ANCHOR)
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):

@@ -8,7 +8,12 @@
 
 - **Branch:** `E51-sphere-guided-teacher` (from `A29-all-seams`; stacked because the user deferred merging).
 - **What:** the spec registers stage 1a: a 9-setting tuning grid on E38 tuning set B, with fixed selection and go/no-go rules. Stages 1b and 2 run only if the rules say go; stage 2 gets its own spec.
-- **Code and runs:** none yet. The spec is to be reviewed by the user before implementation.
+- **Approval:** the user approved the spec ("Go ahead").
+- **Code:**
+  - `PushEvalBackend.run_teacher_sphere`: 20-step classifier-free-guidance teacher; at the window steps the re-noise uses `wall.dsg_renoise`; gr = 0 is exactly unguided.
+  - `pusheval.SPHERE_WINDOWS`, `sphere_params`, `E51_METHODS` (9 grid settings plus the run-B box teacher).
+  - `run.py`: part `e51-tune-B` (E38 tuning set B; teacher store E35 confirm-replicate-0, whose `original_guided` is the run-A arm: nudges at 674…494, checked).
+- **Tests:** E51Tests (zero rate is unguided; renoise stays on the sphere; names) plus test_push, test_trace and test_seams: OK.
 
 ## 2026-12-04 — A29 border seams for all edit-region rows (registered)
 

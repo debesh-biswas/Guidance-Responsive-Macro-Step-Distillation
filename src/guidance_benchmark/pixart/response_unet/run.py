@@ -58,6 +58,7 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a28": Path("experiments/A28-hydrant-full-trace"),
               "a25": Path("experiments/A25-edit-region-seams"),
               "a29": Path("experiments/A29-all-seams"),
+              "e51": Path("experiments/E51-sphere-guided-teacher"),
               "e44": Path("experiments/E44-early-nudges-push-only"),
               "e43": Path("experiments/E43-anchored-teacher"),
               "e46": Path("experiments/E46-run-a-evaluation"),
@@ -77,6 +78,8 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
+    if push == "e51-tune-B":
+        return unit, "tune", 0
     if push.startswith("e38-tune-") and push[-1] in E38_TUNE_SETS:
         return unit, "tune", "BCD".index(push[-1])
     if push.startswith("e38-confirm-") and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
@@ -496,6 +499,14 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         root, load(PUSH_UNITS["e38"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         pusheval.E38_NEW, scene=False,
+                    )
+                elif unit_p == "e51" and mode_p == "tune":
+                    t_root = Path("results") / PUSH_UNITS["e35"].name / f"confirm-replicate-{index}"
+                    t_store = Store(t_root / "teacher", dict(load(t_root / "resolved.json")["fingerprint"], scope="teacher"))
+                    result = pusheval.execute(
+                        root, load(PUSH_UNITS["e51"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
+                        pusheval.E51_METHODS, scene=False,
                     )
                 elif unit_p in ("a16", "a17", "a18", "a21", "a23", "a26", "a27", "a28"):
                     from guidance_benchmark.pixart.response_unet import trace as trace16

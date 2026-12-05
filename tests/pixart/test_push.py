@@ -987,3 +987,46 @@ class A29Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             regions.region_of(b, dict(), 0, "y")
         self.assertEqual(push_parts("a29-1"), ("a29", "matched", 1))
+
+
+class E51Tests(unittest.TestCase):
+    def backend(self):
+        from types import SimpleNamespace
+        b = object.__new__(pusheval.PushEvalBackend)
+        ac = torch.linspace(0.999, 0.01, 1000)
+        sched = SimpleNamespace(alphas_cumprod=ac)
+        sched.add_noise = lambda clean, eps, t: ac[t].sqrt().view(-1, 1, 1, 1) * clean + (1 - ac[t]).sqrt().view(-1, 1, 1, 1) * eps
+        b.scheduler = sched
+        b.noise = lambda seed: torch.ones(1, 4, 8, 8) * 0.5
+        objective = lambda v, t: (v * torch.arange(v.numel()).view_as(v)).sum() * 1e-3
+        cond = lambda x, t, active: (0.3 * x, None)
+        uncond = lambda x, t: 0.1 * x
+        b.functions = lambda row: (None, objective, cond, uncond)
+        return b
+
+    def count(self):
+        return dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+
+    def test_zero_rate_is_unguided_and_guidance_changes_path(self) -> None:
+        b = self.backend()
+        w = pusheval.SPHERE_WINDOWS["w1"]
+        plain = b.run_teacher_sphere({}, 0, self.count(), w, 0.0)
+        off = b.run_teacher_sphere({}, 0, self.count(), (), 0.2)
+        self.assertTrue(torch.equal(plain, off))
+        guided = b.run_teacher_sphere({}, 0, self.count(), w, 0.2)
+        self.assertFalse(torch.allclose(plain, guided))
+
+    def test_renoise_stays_on_sphere(self) -> None:
+        from guidance_benchmark.pixart.response_unet.wall import dsg_renoise
+        torch.manual_seed(0)
+        clean, eps, g = torch.randn(1, 4, 8, 8), torch.randn(1, 4, 8, 8), torch.randn(1, 4, 8, 8)
+        a, s = torch.tensor(0.7), torch.tensor(0.6)
+        out = dsg_renoise(clean, eps, g, a, s, 0.2)
+        self.assertAlmostEqual(float((out - a * clean).norm()), float((s * eps).norm()), places=4)
+
+    def test_names(self) -> None:
+        self.assertEqual(len(pusheval.E51_METHODS), 10)
+        self.assertEqual(pusheval.sphere_params("teacher_dsg_w01_g005"), (pusheval.SPHERE_WINDOWS["w01"], 0.05))
+        with self.assertRaises(ValueError):
+            pusheval.sphere_params("teacher_dsg_w2_g010")
+        self.assertEqual(push_parts("e51-tune-B"), ("e51", "tune", 0))
