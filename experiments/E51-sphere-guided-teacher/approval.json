@@ -1,12 +1,15 @@
 {
   "status": "approved_e51",
   "approved_utc": "2026-12-05",
-  "approval_text": "Go ahead.",
+  "approval_text": "Go ahead. | stage 1b: yes go ahead with step 1",
   "modes": [
-    "tune"
+    "tune",
+    "matched"
   ],
   "replicates": [
-    0
+    0,
+    1,
+    2
   ],
   "walltime_seconds": 10800,
   "requested_hrt": "24:00:00",
@@ -21,6 +24,6 @@
     "email": "dbeeby@bu.edu",
     "notifications": "bea"
   },
-  "note": "E51 stage 1a: one tuning job, 256 rows x 10 methods (about 1.5 GPU-h)",
+  "note": "stage 1a: 1 tuning job; stage 1b: 12 test-set jobs (2 sphere teachers)",
   "automatic_retries": false
 }

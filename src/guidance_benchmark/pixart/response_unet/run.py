@@ -86,7 +86,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
     if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace", "a26-trace", "a27-trace", "a28-trace"):
         return unit, "trace", -1
-    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-", "a29-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
+    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-", "a29-", "e51-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
     if push.startswith("e40-") and push.rsplit("-", 1)[1] in ("0", "1", "2"):
         return unit, "ladder", int(push.rsplit("-", 1)[1])
@@ -527,13 +527,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                     backend.replicate, backend.models = index, {}
                     result = (regions.run29 if unit_p == "a29" else regions.run)(root, backend, push_rows, index, shard_p)
-                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50"):
+                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
-                        ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,)}[unit_p]), scene=False,
+                        ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,), "e51": pusheval.E51_TEST}[unit_p]), scene=False,
                     )
                 elif unit_p == "e40":
                     cfg40 = load(PUSH_UNITS["e40"] / "config.json")

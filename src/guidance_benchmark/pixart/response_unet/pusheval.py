@@ -92,6 +92,7 @@ E49_METHODS = tuple(E49_SKIP)
 RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"
 SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 494),
                   "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
+E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
 E51_METHODS = tuple(f"teacher_dsg_{w}_g{g:03d}" for w in SPHERE_WINDOWS for g in (5, 10, 20)) + (TEACHER_RUNB_BOX,)
 
 

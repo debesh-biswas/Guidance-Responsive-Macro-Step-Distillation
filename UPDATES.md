@@ -5,6 +5,14 @@
 
 
 
+
+## 2026-12-05 — E51 stage 1b registered (user override)
+
+- **Decision:** the user chose to continue with a spherical teacher in each run's window, despite the no-go: steps 6–10 at gr 0.10 (`teacher_dsg_w1_g010`) and steps 1–5 at gr 0.05 (`teacher_dsg_w0_g005`). Both were picked from tuning rows only. Spec amendment added.
+- **Code:** `pusheval.E51_TEST`; `run.py` adds the `e51-K` matched parts on the E38 test rows. Test `E51StageBTests` added.
+- **Tests:** test_push, test_trace and test_seams OK.
+- **Next:** 12 jobs, then CPU pooled realism and background kept, then the user decides on stage 2.
+
 ## 2026-12-05 — E51 stage 1a result: no-go by the registered rule (close call)
 
 - **Job:** 9103601 (commit `d009af1`, 3,648 s) completed. Report: `results/E51-sphere-guided-teacher/tune-B-replicate-0/replicate-report.json`.

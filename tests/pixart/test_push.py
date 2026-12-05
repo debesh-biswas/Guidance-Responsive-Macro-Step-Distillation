@@ -1030,3 +1030,13 @@ class E51Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pusheval.sphere_params("teacher_dsg_w2_g010")
         self.assertEqual(push_parts("e51-tune-B"), ("e51", "tune", 0))
+
+
+class E51StageBTests(unittest.TestCase):
+    def test_parts_and_methods(self) -> None:
+        self.assertEqual(push_parts("e51-2"), ("e51", "matched", 2))
+        self.assertEqual(push_parts("e51-tune-B"), ("e51", "tune", 0))
+        for m in pusheval.E51_TEST:
+            self.assertIn(m, pusheval.E51_METHODS)
+        self.assertEqual(pusheval.sphere_params(pusheval.E51_TEST[0]), (pusheval.SPHERE_WINDOWS["w1"], 0.10))
+        self.assertEqual(pusheval.sphere_params(pusheval.E51_TEST[1]), (pusheval.SPHERE_WINDOWS["w0"], 0.05))

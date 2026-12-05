@@ -58,3 +58,17 @@ Stage 1a was a no-go, but steps 6–10 at gr 0.10 placed 77.0% and missed only t
 - **Cost:** one job, about 25 GPU-min.
 - **Afterwards:** if one passes, stage 1b (test set) then stage 2 as planned.
 - **Also worth considering:** a teacher that combines a mild spherical step with the edit-region fence, since fencing helped the box-guidance teacher's prompt match.
+
+## Amendment (2026-12-05): user override of the stage-1a no-go
+
+**User decision:** "I mean step 1-5 to 6-10 for spherical" and "yes go ahead with step 1". This proceeds with a spherical-constraint teacher in each run's window despite the registered no-go. Both settings were fixed from the tuning rows only, before any test-set run:
+- **Spherical run A (steps 6–10):** `teacher_dsg_w1_g010` (tuning: 77.0% in box, CLIP 0.942, KID 0.0061).
+- **Spherical run B (steps 1–5):** `teacher_dsg_w0_g005` (tuning: 66.8%, CLIP 0.940, KID 0.0064).
+
+Both miss the CLIP limit on the tuning rows by about 0.01. This is reported with every result, the same way the run-B box teacher's limit failure is.
+
+**Stage 1b (this amendment):**
+- **Run:** both teachers on the E38 test rows (1,024 × 3 seeds), parts `e51-K` (4 shards × 3 replicates = 12 jobs, both methods per job).
+- **Scoring:** as E46/E48, with pooled realism (A24 method) and per-image background kept added afterwards on CPU.
+- **Reported against:** the stored run-A and run-B box-guidance teachers on the same rows.
+- **Purpose:** descriptive. Whether to build training data (stage 2, about 50–70 GPU-h) is decided by the user after seeing these rows.
