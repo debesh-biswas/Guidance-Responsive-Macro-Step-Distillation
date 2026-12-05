@@ -59,6 +59,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a25": Path("experiments/A25-edit-region-seams"),
               "a29": Path("experiments/A29-all-seams"),
               "e51": Path("experiments/E51-sphere-guided-teacher"),
+              "e52": Path("experiments/E52-sphere-runb-push"),
+              "e53": Path("experiments/E53-sphere-runa-push"),
               "e44": Path("experiments/E44-early-nudges-push-only"),
               "e45": Path("experiments/E45-run-a-push"),
               "e43": Path("experiments/E43-anchored-teacher"),
@@ -75,7 +77,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "pilot", -1
     if push.startswith("m3-shard-"):
         return unit, "full", int(push.rsplit("-", 1)[1])
-    if push.startswith(("e29-data-shard-", "e31-data-shard-", "e45-data-shard-")):
+    if push.startswith(("e29-data-shard-", "e31-data-shard-", "e45-data-shard-", "e52-data-shard-", "e53-data-shard-")):
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
@@ -87,7 +89,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
     if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace", "a26-trace", "a27-trace", "a28-trace"):
         return unit, "trace", -1
-    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-", "a29-", "e51-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
+    if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-", "a29-", "e51-", "e52-", "e53-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
     if push.startswith("e40-") and push.rsplit("-", 1)[1] in ("0", "1", "2"):
         return unit, "ladder", int(push.rsplit("-", 1)[1])
@@ -116,6 +118,8 @@ def push_root(push: str, index: int) -> Path:
     if mode == "data":
         if unit == "e45":
             return pushdata.OUT45 / f"shard-{shard}"
+        if unit in ("e52", "e53"):
+            return (pushdata.OUT52 if unit == "e52" else pushdata.OUT53) / f"shard-{shard}"
         return pushdata.OUT / f"ext-shard-{shard}" if unit == "e31" else pushdata.OUT2 / f"shard-{shard}"
     if mode == "fresh":
         return Path("results") / PUSH_UNITS[unit].name / f"fresh-replicate-{index}"
@@ -308,7 +312,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                 unit_p, mode_p, shard_p = push_parts(push)
                 if unit_p == "m3" or mode_p == "data":
-                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p in ("e31", "e45") else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
+                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p in ("e31", "e45", "e52", "e53") else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
                     pool = pushdata.train_pool(n_pool)
                     if unit_p == "e31":
                         if [r["image_id"] for r in pool[:4096]] != [r["image_id"] for r in pushdata.train_pool(4096)]:
@@ -316,7 +320,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         if index != pushdata.ext_shard_replicate(shard_p):
                             raise ValueError("extension shard K must run with the replicate (K mod 6) mod 3 student")
                         push_indices = pushdata.ext_shard_indices(shard_p)
-                    elif unit_p == "e45":
+                    elif unit_p in ("e45", "e52", "e53"):
                         if index != pushdata.ext_shard_replicate(shard_p):
                             raise ValueError("E45 data shard K must run with the replicate (K mod 6) mod 3 student")
                         push_indices = pushdata.e45_shard_indices(n_pool, shard_p)
@@ -469,6 +473,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         _atomic_json(result["pilot"], root / "pilot-report.json")
                 elif mode_p == "data" and unit_p == "e31":
                     result = pushdata.build(root, push_indices, pool, backend, stop)
+                elif mode_p == "data" and unit_p in ("e52", "e53"):
+                    # spherical-constraint teacher targets (E51 settings); one noise, as E45
+                    backend.sphere_gr = 0.05 if unit_p == "e52" else 0.10
+                    if unit_p == "e52":
+                        result = pushdata.build(root, push_indices, pool, backend, stop, noises=(0,))
+                    else:
+                        result = pushdata.build(root, push_indices, pool, backend, stop, second=pushdata.no_first_push, noises=(0,))
                 elif mode_p == "data" and unit_p == "e45":
                     # run-A targets from the plain student's step-1 state: no first push, one noise
                     result = pushdata.build(root, push_indices, pool, backend, stop, second=pushdata.no_first_push, noises=(0,))
@@ -537,13 +548,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                     backend.replicate, backend.models = index, {}
                     result = (regions.run29 if unit_p == "a29" else regions.run)(root, backend, push_rows, index, shard_p)
-                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51"):
+                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51", "e52", "e53"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
-                        ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,), "e51": pusheval.E51_TEST}[unit_p]), scene=False,
+                        ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,), "e51": pusheval.E51_TEST, "e52": pusheval.E52_METHODS, "e53": pusheval.E53_METHODS}[unit_p]), scene=False,
                     )
                 elif unit_p == "e40":
                     cfg40 = load(PUSH_UNITS["e40"] / "config.json")

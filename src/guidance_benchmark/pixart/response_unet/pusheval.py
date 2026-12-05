@@ -80,6 +80,11 @@ TEACHER_RUNA_FENCED = "teacher_runa_fenced"  # E46: run-A timing (steps 6-10), f
 TEACHER_RUNA_ANCHORED = "teacher_runa_anchored"  # E46: as above, background anchored to an unguided teacher run
 RUNA_STUDENT = "runa_push_p075"  # E46: plain steps 1-2, run-A push x0.75 at 449, 2 fenced half nudges, steps 3-4
 E45_MODELS = Path("results/E45-run-a-push/models")
+E52_MODELS = Path("results/E52-sphere-runb-push/models")
+E53_MODELS = Path("results/E53-sphere-runa-push/models")
+E52_METHODS = tuple("sphb_" + m for m in ("combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075",
+                                          "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075"))  # run-B student recipe, E52 network
+E53_METHODS = tuple("spha_" + m for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate"))  # run-A recipe, E53 network
 E46_METHODS = (RUNA_STUDENT, TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED)
 RUNA_ANCHOR, RUNA_NOLATE = RUNA_STUDENT + "_anchor", RUNA_STUDENT + "_nolate"  # E47 variants
 E47_METHODS = (RUNA_ANCHOR, RUNA_NOLATE)
@@ -178,7 +183,7 @@ class PushEvalBackend(PushDataBackend):
         M = inp["M"] if masked or anchored else None
         self._frame("step", "Step 1", 674, inp["x674"])
         self._frame("region", "Mark edit region", 674, inp["x674"], region=inp.get("M"))
-        m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
+        m, scales = self.sphere_network(E52_MODELS, FIRST) if getattr(self, "sphere_net", None) == "b" else self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
         push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         if p["structure"] == "early":
             x = (inp["x674"] + p["scale"] * push).to(torch.float16)  # predict() already restricts the push to M
@@ -304,7 +309,20 @@ class PushEvalBackend(PushDataBackend):
                 raise AlgorithmFailure("nonfinite_sample")
         return clean
 
+    def sphere_network(self, root: Path, kind: dict[str, Any]) -> tuple[Any, dict[str, float]]:
+        """E52/E53: this replicate's spherical-teacher push; refuses a network that fails the E45 continue rule."""
+        key = str(root / f"big_all_s{self.replicate}")
+        if key not in self.models:
+            m, scales, meta = load_model(root / f"big_all_s{self.replicate}", kind)
+            fit = meta["fit"]
+            if not fit["net_cosine"]["mean"] > fit["scalar_nudge_cosine"]["mean"]:
+                raise AlgorithmFailure("sphere_continue_rule_failed")
+            self.models[key] = (m, scales)
+        return self.models[key]
+
     def runa_network(self) -> tuple[Any, dict[str, float]]:
+        if getattr(self, "sphere_net", None) == "a":
+            return self.sphere_network(E53_MODELS, SECOND)
         """E45 run-A push for this replicate; refuses a network that fails the E45 continue rule."""
         name = f"big_all_s{self.replicate}"
         key = str(E45_MODELS / name)
@@ -448,6 +466,12 @@ class PushEvalBackend(PushDataBackend):
         return clean
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method.startswith(("sphb_", "spha_")):  # E52/E53: same student recipe, spherical-teacher push network
+            self.sphere_net = method[3]
+            try:
+                return self.run_push(row, seed, method[5:], count)
+            finally:
+                self.sphere_net = None
         if method.startswith("teacher_dsg_"):
             return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):

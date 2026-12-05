@@ -7,6 +7,21 @@
 
 
 
+
+## 2026-12-05 — E52/E53 registered: push networks on the two spherical teachers
+
+- **Approval:** user, "do both, thats fine. queue all jobs, similar to what we did for the other method. no need to do animation jobs now".
+- **Units:**
+  - `experiments/E52-sphere-runb-push` (steps 1–5, gr 0.05; first-stage target at 674);
+  - `experiments/E53-sphere-runa-push` (steps 6–10, gr 0.10; E45-style target at 449 from the plain student's step-1 state).
+  - Both use the E45 data recipe (12,288 prompts × 1 noise × 2 boxes, 12 shards), `big` × 3 seeds, and the E45 continue rule.
+- **Code:**
+  - `PushDataBackend.sphere_advance`; `teacher_pair` uses it when `sphere_gr` is set;
+  - `pusheval`: E52/E53 models, `sphere_network` (continue rule enforced), `sphb_`/`spha_` method prefixes that reuse the run-B/run-A student recipes with the new networks;
+  - `run.py`: data and matched parts for e52/e53; `pushnet --unit e52/e53`.
+- **Tests:** E52E53Tests added. Full suite (`.venv`): 526 tests OK, 1 skipped.
+- **Next:** submit 2 × (12 data → 3 training → 12 evaluation) jobs, chained with holds.
+
 ## 2026-12-05 — E51 stage 1b result: spherical teachers on the test set
 
 - **Jobs:** 9104827–9104838 (commit `a1a655c`), all completed.
