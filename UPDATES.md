@@ -6,6 +6,27 @@
 
 
 
+
+## 2026-12-05 — E51 stage 1b result: spherical teachers on the test set
+
+- **Jobs:** 9104827–9104838 (commit `a1a655c`), all completed.
+- **Rows:** E38 test rows, 1,024 × 3 seeds.
+- **CPU summaries** in `results/E51-sphere-guided-teacher/summary/`:
+  - pooled realism (A24 method, 1,000 resamples; it reproduces the run-B box teacher at 12.27 vs the table's 12.3);
+  - per-image background kept vs the unguided teacher (A19/A20 method).
+
+| Teacher | In box | Prompt match | Realism gap (×10⁻³, 95% CI) | Background kept | Seconds |
+|---|---|---|---|---|---|
+| Box, run A (stored) | 66.0% | 0.983 | 1.8 | 0.51 | 1.27 |
+| Spherical, steps 6–10, gr 0.10 | 73.6% | 0.947 | 5.89 (5.37–6.78) | 0.48 | 1.18 |
+| Box, run B (stored) | 67.1% | 0.904 | 12.3 | 0.33 | 1.23 |
+| Spherical, steps 1–5, gr 0.05 | 66.5% | 0.939 | 7.18 (6.74–7.98) | 0.36 | 1.17 |
+
+- **Limits** (prompt match ≥ 0.95, realism gap ≤ 6.85):
+  - spherical steps 6–10 misses prompt match only, by 0.003;
+  - spherical steps 1–5 misses both, narrowly.
+- **Next:** the user decides whether to build training data for either (stage 2, about 50–70 GPU-h for both, half for one).
+
 ## 2026-12-05 — E51 stage 1b registered (user override)
 
 - **Decision:** the user chose to continue with a spherical teacher in each run's window, despite the no-go: steps 6–10 at gr 0.10 (`teacher_dsg_w1_g010`) and steps 1–5 at gr 0.05 (`teacher_dsg_w0_g005`). Both were picked from tuning rows only. Spec amendment added.

@@ -1088,15 +1088,15 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9092124|A29 regions, shard 3 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9092125|A29 regions, shard 3 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9103601|E51 stage 1a tuning: 9 spherical-constraint teacher settings plus the run-B box teacher on E38 tuning set B (256 rows), replicate 0; commit d009af1|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|3,648 s|completed; no-go by registered rule (best passing 61.7% < run A 69.5%)|
-|9104827|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104828|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104829|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104830|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104831|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104832|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104833|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104834|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104835|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104836|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104837|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
-|9104838|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
+|9104827|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104828|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104829|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104830|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104831|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104832|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104833|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104834|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104835|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104836|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104837|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104838|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
