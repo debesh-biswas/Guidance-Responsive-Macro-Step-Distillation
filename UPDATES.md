@@ -3,6 +3,13 @@
 
 
 
+
+## 2026-12-05 — E51 spherical-constraint teacher (spec only)
+
+- **Branch:** `E51-sphere-guided-teacher` (from `A29-all-seams`; stacked because the user deferred merging).
+- **What:** the spec registers stage 1a: a 9-setting tuning grid on E38 tuning set B, with fixed selection and go/no-go rules. Stages 1b and 2 run only if the rules say go; stage 2 gets its own spec.
+- **Code and runs:** none yet. The spec is to be reviewed by the user before implementation.
+
 ## 2026-12-04 — A29 border seams for all edit-region rows (registered)
 
 - **Branch:** `A29-all-seams`, which is A28 with `A25-edit-region-seams` merged in (conflicts in run.py, test_push.py and JOB_LOG resolved by keeping both sides).
