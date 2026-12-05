@@ -3,6 +3,35 @@
 
 
 
+
+## 2026-12-05 — Housekeeping: main brought up to date; missing records filled
+
+- **Merged into `main`** (worktree `.worktrees/main-merge`):
+  - `66ae677` E45-run-a-push;
+  - `bf7f821` A24-pooled-realism;
+  - `dc7ca16` A29-all-seams, which contains A23, A25, A27, A28 and E46–E50.
+  - Conflicts were resolved by keeping both sides: `PUSH_UNITS` (e43–e48 entries), `UPDATES.md` and `JOB_LOG.md`.
+- **Full suite** (`scripts/e8_cpu_guard.py --cores 2 --tests`, `.venv`): 519 tests, OK (1 skipped).
+  - The same run under `.venv-t2i` has 31 import errors (matplotlib/skimage missing in that environment), unrelated to the merge.
+- **JOB_LOG:** 85 rows that still said "pending" were filled from their job logs: 82 matched "replicate_completed", and 3 E45 training jobs were confirmed by the saved models `big_all_s0–s2`.
+- **Final test-set results not recorded before** (1,024 prompts × 3 seeds; per-shard means; pooled realism in A24/A29 reports):
+  - **E46/E47, run A:**
+    - student + nudges: 55.3% in box, CLIP 0.995;
+    - background kept: 55.0%, 0.994;
+    - learned push only: 39.4%, 0.998;
+    - teacher matched fenced: 60.6%, 0.995;
+    - teacher matched fenced background kept: 62.6%, 0.995.
+  - **E48, run B:**
+    - box teacher: 67.1%, 0.904;
+    - student background kept: 75.3%, 0.979;
+    - no early nudges: 73.0%, 0.984.
+  - **E49, run B background kept:**
+    - no674: 67.1%, realism gap 3.75, background kept 0.68;
+    - no449: 72.8%, 3.93, 0.68;
+    - nolate: 61.9%, 3.66, 0.68.
+  - **E50, run B learned push only:** 58.6%, CLIP 0.994, realism gap 3.12, background kept 0.44.
+- **Not merged:** `E51-sphere-guided-teacher` (in progress), `M4-sd15-transfer-backend` and `W4-m1-results-writeup` (user to decide).
+
 ## 2026-12-04 — A29 border seams for all edit-region rows (registered)
 
 - **Branch:** `A29-all-seams`, which is A28 with `A25-edit-region-seams` merged in (conflicts in run.py, test_push.py and JOB_LOG resolved by keeping both sides).
