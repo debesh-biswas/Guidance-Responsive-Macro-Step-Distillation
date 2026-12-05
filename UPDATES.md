@@ -4,6 +4,15 @@
 
 
 
+
+## 2026-12-05 — Housekeeping: job logs archived, worktrees cleaned, results index
+
+- **Job logs:** 192 SCC logs were copied from the worktrees to `runs/scc-logs/<worktree>/` (git-ignored), with counts verified.
+- **Worktrees:** 26 finished worktrees were removed. Kept: `E51-branch`, `E51-execution-*` and `main-merge`.
+- **Results index:** new `scripts/results_index.py` writes `docs/RESULTS_INDEX.md`, one row per `results/` folder with purpose, teacher guidance family, status and report.
+- **Housekeeping record:** `docs/HOUSEKEEPING.md`.
+- **Still open:** the user's loose files and the M4/W4 branches.
+
 ## 2026-12-05 — Housekeeping: main brought up to date; missing records filled
 
 - **Merged into `main`** (worktree `.worktrees/main-merge`):
