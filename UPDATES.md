@@ -9,6 +9,14 @@
 
 
 
+
+## 2026-12-05 — A30 spherical-teacher animation traces (registered) and deck renames
+
+- **Branch:** `A30-sphere-animation-traces` (from `E51-sphere-guided-teacher`).
+- **What:** traces 10 methods (2 spherical teachers, 3 run-A-recipe and 5 run-B-recipe students) on the polar bear and the fire hydrant. Spec: `experiments/A30-sphere-animation-traces/spec.md`.
+- **Code:** `run_teacher_sphere` emits frames (generation unchanged; tested); `trace.A30_ROWS`/`A30_METHODS`; part `a30-trace`. The GIF maker labels "sphere" frames "Step k, guided".
+- **Deck v38:** slides 19/21 retitled "Main results: run A/run B, spherical Gaussian constraint"; the teacher rows read "Teacher with spherical Gaussian constraint guidance (run A/B, steps …)".
+
 ## 2026-12-05 — E52/E53 results: students trained on the spherical teachers
 
 - **Jobs:** all 54 completed (commit `3d4f249`): 24 data, 6 training, 24 test-set student jobs.

@@ -245,6 +245,10 @@ def run(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int, methods
 
 A23_METHODS = ("teacher_runa_fenced", "teacher_runa_anchored", "teacher_anchored", "runa_push_p075", "runa_push_p075_anchor",
                "runa_push_p075_nolate", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask")
+A30_ROWS = (541911, 558436)  # A30: the deck's two animation prompts (polar bear, fire hydrant)
+A30_METHODS = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005", "spha_runa_push_p075", "spha_runa_push_p075_anchor", "spha_runa_push_p075_nolate",
+               "sphb_combo_full_n2_e030_p075_rmask", "sphb_combo_full_n2_e030_p075_rboth_a224", "sphb_combo_early_n2_e030_p075",
+               "sphb_combo_late_n2_e030_p075_rmask", "sphb_combo_full_n0_e030_p075")
 A27_ROWS = (558436,)  # fire hydrant: first of the 8 random A-vs-B grid prompts (seed 7), where run A duplicates the object
 A27_METHODS = ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate", "combo_full_n2_e030_p075_rmask",
                "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075", "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075")
