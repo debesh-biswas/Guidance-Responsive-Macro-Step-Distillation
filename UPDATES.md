@@ -10,6 +10,19 @@
 
 
 
+
+## 2026-12-05 — A30 result: spherical-teacher animations in the deck
+
+- **Job:** 9114253 (commit `4a1642e`, 208 s) completed.
+  - `all_match`: all 20 traced finals equal untraced runs.
+  - All 20 finals also equal the stored test-set images (E51/E52/E53; difference 0.0).
+- **GIFs:** `results/A30-sphere-animation-traces/gifs-tiny-{541911,558436}/`. Teacher GIFs label steps 6–10 (run A) or 1–5 (run B) "Step k, guided".
+- **Deck v38:**
+  - new slide 16 "Generation example 1: spherical Gaussian constraint" (polar bear);
+  - new slide 19 "Generation example 2: spherical Gaussian constraint" (fire hydrant);
+  - layout: teachers row (run A and run B windows), run-A row (3 students), run-B row (5 students), each slide after its example's student slide.
+  - GIFs were inserted via a temporarily link-shared Drive folder, which was trashed straight after.
+
 ## 2026-12-05 — A30 spherical-teacher animation traces (registered) and deck renames
 
 - **Branch:** `A30-sphere-animation-traces` (from `E51-sphere-guided-teacher`).
