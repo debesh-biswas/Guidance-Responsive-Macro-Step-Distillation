@@ -51,6 +51,7 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a18": Path("experiments/A18-table-teacher-trace"),
               "a21": Path("experiments/A21-fenced-teacher-trace"),
               "e44": Path("experiments/E44-early-nudges-push-only"),
+              "e45": Path("experiments/E45-run-a-push"),
               "e43": Path("experiments/E43-anchored-teacher")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
@@ -62,7 +63,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "pilot", -1
     if push.startswith("m3-shard-"):
         return unit, "full", int(push.rsplit("-", 1)[1])
-    if push.startswith("e29-data-shard-") or push.startswith("e31-data-shard-"):
+    if push.startswith(("e29-data-shard-", "e31-data-shard-", "e45-data-shard-")):
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
@@ -99,6 +100,8 @@ def push_root(push: str, index: int) -> Path:
     if unit == "m3":
         return pushdata.OUT / ("pilot" if mode == "pilot" else f"shard-{shard}")
     if mode == "data":
+        if unit == "e45":
+            return pushdata.OUT45 / f"shard-{shard}"
         return pushdata.OUT / f"ext-shard-{shard}" if unit == "e31" else pushdata.OUT2 / f"shard-{shard}"
     if mode == "fresh":
         return Path("results") / PUSH_UNITS[unit].name / f"fresh-replicate-{index}"
@@ -291,7 +294,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                 unit_p, mode_p, shard_p = push_parts(push)
                 if unit_p == "m3" or mode_p == "data":
-                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p == "e31" else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
+                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p in ("e31", "e45") else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
                     pool = pushdata.train_pool(n_pool)
                     if unit_p == "e31":
                         if [r["image_id"] for r in pool[:4096]] != [r["image_id"] for r in pushdata.train_pool(4096)]:
@@ -299,6 +302,10 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         if index != pushdata.ext_shard_replicate(shard_p):
                             raise ValueError("extension shard K must run with the replicate (K mod 6) mod 3 student")
                         push_indices = pushdata.ext_shard_indices(shard_p)
+                    elif unit_p == "e45":
+                        if index != pushdata.ext_shard_replicate(shard_p):
+                            raise ValueError("E45 data shard K must run with the replicate (K mod 6) mod 3 student")
+                        push_indices = pushdata.e45_shard_indices(n_pool, shard_p)
                     elif mode_p == "pilot":
                         if index != 0:
                             raise ValueError("M3 pilot runs on replicate 0")
@@ -448,6 +455,9 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         _atomic_json(result["pilot"], root / "pilot-report.json")
                 elif mode_p == "data" and unit_p == "e31":
                     result = pushdata.build(root, push_indices, pool, backend, stop)
+                elif mode_p == "data" and unit_p == "e45":
+                    # run-A targets from the plain student's step-1 state: no first push, one noise
+                    result = pushdata.build(root, push_indices, pool, backend, stop, second=pushdata.no_first_push, noises=(0,))
                 elif mode_p == "data":
                     m1_net, scales1, _ = pushnet.load_model(pusheval.E28_MODELS / pusheval.frozen_first(), pushnet.FIRST)
                     first = lambda row, inp: pushnet.predict(m1_net, scales1, pushnet.FIRST, "both", inp, backend.text[row["prompt"], row["category"]])

@@ -1,5 +1,20 @@
 # Project Updates
 
+## 2026-12-02 — E45 run-A push registered; data and training submitted
+
+- **Branch:** `E45-run-a-push`; spec at a5c7558. The user wants one consistent teacher: the student's push is learned from run A, the table's guided teacher (`window-1-0.30`, steps 6–10), instead of window 0.
+- **Design:**
+  - **Target:** teacher guided − unguided over steps 6–10, starting from the plain student's step-1 state (`example449` with `no_first_push`).
+  - **Inputs:** `pushnet.SECOND`, after student step 2.
+  - **Data:** 12,288 E31-pool prompts × 1 noise × 2 boxes.
+  - **Models:** `big` width, 3 seeds.
+- **Code:** `pushdata.OUT45`, `e45_shard_indices`, `no_first_push`; `run.py` `push --part e45-data-shard-K`; `pushnet --unit e45`.
+- **Verification:** `E45Tests` (part parsing and roots, shard partition and student rule, teacher started from the unpushed step-1 state with `WINDOW1`, output fields cover `SECOND`). Full suite 500 OK, 1 skipped.
+- **Jobs (commit 408db45):**
+  - data: 9072530–9072541 (about 7 GPU-h);
+  - training: 9072542–9072544, held until all data jobs finish (about 2 GPU-h).
+- **Estimate correction:** in chat I first said about 5–7 GPU-h for data with 2 noises. Measured E31 cost is about 1 s per example, so 1 noise was chosen to stay in that budget.
+- **Next:** the fit check against the continue rule, then a stage-4 spec for the test-set evaluation.
 ## 2026-12-02 — A22 complete: the background-anchored student keeps far more of its background (tuning rows)
 
 - **Branch:** `A22-anchored-student-background`. CPU only (stored images). The report is at `experiments/A22-anchored-student-background/final-report/report.json`.

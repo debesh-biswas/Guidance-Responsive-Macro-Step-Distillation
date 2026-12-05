@@ -945,3 +945,22 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9071212|E43 teacher_anchored, shard 3 replicate 1 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
 |9067983|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|—|cancelled while queued (priority had been lowered to -10 for A18/A21; users cannot raise it back); resubmitted as 9071215|
 |9071215|E43 teacher_anchored, shard 3 replicate 2 (E38 rows); commit d33227a, checkout .worktrees/E43-execution-d33227a|2026-12-02 (resubmission)|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|2026-12-02|replicate_completed|
+## E45 run-A push (branch E45-run-a-push)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9072530|E45 data shard 0 (prompts i mod 12 = 0; student replicate 0; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072531|E45 data shard 1 (prompts i mod 12 = 1; student replicate 1; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072532|E45 data shard 2 (prompts i mod 12 = 2; student replicate 2; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072533|E45 data shard 3 (prompts i mod 12 = 3; student replicate 0; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072534|E45 data shard 4 (prompts i mod 12 = 4; student replicate 1; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072535|E45 data shard 5 (prompts i mod 12 = 5; student replicate 2; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072536|E45 data shard 6 (prompts i mod 12 = 6; student replicate 0; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072537|E45 data shard 7 (prompts i mod 12 = 7; student replicate 1; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072538|E45 data shard 8 (prompts i mod 12 = 8; student replicate 2; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072539|E45 data shard 9 (prompts i mod 12 = 9; student replicate 0; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072540|E45 data shard 10 (prompts i mod 12 = 10; student replicate 1; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072541|E45 data shard 11 (prompts i mod 12 = 11; student replicate 2; run-A targets, 1 noise × 2 boxes); commit 408db45, checkout .worktrees/E45-execution-408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072542|E45 training big_all_s0 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072543|E45 training big_all_s1 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
+|9072544|E45 training big_all_s2 (second stage, run-A targets); held on 9072530–9072541; commit 408db45|2026-12-02|1 L40S /8 slots /4 workers /64GiB /h_rt 24h; mail bea|pending|pending|
