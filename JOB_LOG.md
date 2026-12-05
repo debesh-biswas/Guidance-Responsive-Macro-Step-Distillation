@@ -1087,3 +1087,4 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9092123|A29 regions, shard 3 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9092124|A29 regions, shard 3 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9092125|A29 regions, shard 3 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9103601|E51 stage 1a tuning: 9 spherical-constraint teacher settings plus the run-B box teacher on E38 tuning set B (256 rows), replicate 0; commit d009af1|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|pending|pending|
