@@ -4,6 +4,31 @@
 
 
 
+
+## 2026-12-05 — E51 stage 1a result: no-go by the registered rule (close call)
+
+- **Job:** 9103601 (commit `d009af1`, 3,648 s) completed. Report: `results/E51-sphere-guided-teacher/tune-B-replicate-0/replicate-report.json`.
+- **Rows:** E38 tuning set B, 256 rows, replicate 0.
+- **Limits:** CLIP ratio ≥ 0.95 and KID excess ≤ 0.00685.
+
+| Setting | In box | CLIP ratio | KID excess | Passes limits |
+|---|---|---|---|---|
+| Run-A box teacher (reference) | 69.5% | 0.976 | 0.0025 | yes |
+| Run-B box teacher | 67.2% | 0.899 | 0.0112 | no |
+| Steps 1–5, gr 0.05 | 66.8% | 0.940 | 0.0064 | no |
+| Steps 1–5, gr 0.10 | 52.3% | 0.820 | 0.0253 | no |
+| Steps 1–5, gr 0.20 | 11.3% | 0.680 | 0.0738 | no |
+| Steps 6–10, gr 0.05 | 61.7% | 0.996 | 0.0009 | yes |
+| Steps 6–10, gr 0.10 | 77.0% | 0.942 | 0.0061 | no (CLIP only) |
+| Steps 6–10, gr 0.20 | 69.1% | 0.830 | 0.0321 | no |
+| Steps 1–10, gr 0.05 | 82.0% | 0.912 | 0.0095 | no |
+| Steps 1–10, gr 0.10 | 75.4% | 0.821 | 0.0214 | no |
+| Steps 1–10, gr 0.20 | 33.6% | 0.710 | 0.0606 | no |
+
+- **Selection rule:** picks steps 6–10, gr 0.05 (61.7%, the only passing setting). That is below run A (69.5%), so **no-go**: stage 1b is not run. Recorded as a negative result.
+- **Close call:** steps 6–10 at gr 0.10 places 77.0% with KID within the limit, but CLIP 0.942 misses 0.95 by 0.008. With 256 rows the CLIP ratio has sampling noise.
+- **Possible follow-up:** any intermediate strength (e.g. gr 0.07) would be a new setting. It needs a spec amendment first, still on tuning rows only, with the same rule. Not done; the user decides.
+
 ## 2026-12-05 — E51 spherical-constraint teacher (spec only)
 
 - **Branch:** `E51-sphere-guided-teacher` (from `A29-all-seams`; stacked because the user deferred merging).
