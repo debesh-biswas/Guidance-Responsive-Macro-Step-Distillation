@@ -49,3 +49,12 @@ The same box energy as now: 1 − the share of the object word's cross-attention
 - **Stage 1a:** 256 rows × 12 methods × about 1.5 s, roughly 1.5 GPU-h in 2 jobs.
 - **Stage 1b:** about 5 GPU-h in 12 jobs.
 - **Stage 2:** if reached, about 25–35 GPU-h, registered and approved separately.
+
+## Follow-up noted for later (2026-12-05, not run)
+
+Stage 1a was a no-go, but steps 6–10 at gr 0.10 placed 77.0% and missed only the CLIP limit (0.942 vs 0.95). Suggested next try, which needs its own amendment and approval before running:
+- **Settings:** steps 6–10 only, gr ∈ {0.06, 0.07, 0.08}.
+- **Rows and rule:** the same E38 tuning set B and the same selection rule. Go only if a passing setting beats run A's 69.5%.
+- **Cost:** one job, about 25 GPU-min.
+- **Afterwards:** if one passes, stage 1b (test set) then stage 2 as planned.
+- **Also worth considering:** a teacher that combines a mild spherical step with the edit-region fence, since fencing helped the box-guidance teacher's prompt match.
