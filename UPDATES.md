@@ -5,6 +5,115 @@
 
 
 
+
+
+
+
+## 2026-12-05 — E52/E53 results: students trained on the spherical teachers
+
+- **Jobs:** all 54 completed (commit `3d4f249`): 24 data, 6 training, 24 test-set student jobs.
+- **Fit check:** all six networks pass the continue rule.
+  - E52 held-out cosine 0.655–0.659 vs scalar 0.440;
+  - E53 0.598–0.601 vs 0.154.
+- **Test set:** 1,024 × 3. In box / CLIP / realism gap ×10⁻³ (pooled) / background kept / border colour jump / edge ratio / seconds:
+
+| Student | In box | CLIP | Realism gap | Background kept | Colour jump | Edge ratio | Seconds |
+|---|---|---|---|---|---|---|---|
+| **Spherical steps 6–10 (run-A recipe, E53)** | | | | | | | |
+| + nudges | 66.4% | 0.987 | 5.69 | 0.64 | 0.79 | 0.915 | 0.39 |
+| background kept | 66.7% | 0.986 | 5.58 | 0.74 | 0.84 | 0.963 | 0.40 |
+| push only | 50.3% | 0.992 | 5.08 | 0.66 | 0.71 | 0.920 | 0.26 |
+| **Spherical steps 1–5 (run-B recipe, E52)** | | | | | | | |
+| + nudges | 74.0% | 0.984 | 2.91 | 0.36 | 3.65 | 0.623 | 0.65 |
+| background kept | 72.6% | 0.985 | 3.13 | 0.68 | 13.52 | 0.924 | 0.71 |
+| no later nudges | 61.4% | 0.993 | 2.73 | 0.37 | 3.06 | 0.672 | 0.41 |
+| no early nudges | 70.2% | 0.990 | 2.69 | 0.43 | 4.73 | 0.824 | 0.53 |
+| push only | 54.6% | 0.998 | 2.44 | 0.46 | 3.72 | 0.894 | 0.29 |
+
+- **Method notes:**
+  - Pooled realism uses the A24 method; it reproduces the box run-B background-kept student at 3.95.
+  - Seams use the box students' regions (identical, because the region is marked before the push); `seams.SPHERE_SEAMS`.
+- **Files:** summaries in `results/E52-sphere-runb-push/summary/` and `results/E53-sphere-runa-push/summary/`.
+- **Deck v38:** new slides 19 ("Main results: spherical teacher, steps 6–10") and 21 ("… steps 1–5"), each placed after the matching box-guidance table.
+- **Reading:**
+  - Steps 6–10: about +11 points in box over the box-guided run-A students, at a higher realism gap (5.1–5.7 vs 3.6–3.9).
+  - Steps 1–5: 3–4 points below the box-guided run-B students, with a lower realism gap (2.4–3.1 vs 3.6–4.0).
+
+## 2026-12-05 — E52/E53 registered: push networks on the two spherical teachers
+
+- **Approval:** user, "do both, thats fine. queue all jobs, similar to what we did for the other method. no need to do animation jobs now".
+- **Units:**
+  - `experiments/E52-sphere-runb-push` (steps 1–5, gr 0.05; first-stage target at 674);
+  - `experiments/E53-sphere-runa-push` (steps 6–10, gr 0.10; E45-style target at 449 from the plain student's step-1 state).
+  - Both use the E45 data recipe (12,288 prompts × 1 noise × 2 boxes, 12 shards), `big` × 3 seeds, and the E45 continue rule.
+- **Code:**
+  - `PushDataBackend.sphere_advance`; `teacher_pair` uses it when `sphere_gr` is set;
+  - `pusheval`: E52/E53 models, `sphere_network` (continue rule enforced), `sphb_`/`spha_` method prefixes that reuse the run-B/run-A student recipes with the new networks;
+  - `run.py`: data and matched parts for e52/e53; `pushnet --unit e52/e53`.
+- **Tests:** E52E53Tests added. Full suite (`.venv`): 526 tests OK, 1 skipped.
+- **Next:** submit 2 × (12 data → 3 training → 12 evaluation) jobs, chained with holds.
+
+## 2026-12-05 — E51 stage 1b result: spherical teachers on the test set
+
+- **Jobs:** 9104827–9104838 (commit `a1a655c`), all completed.
+- **Rows:** E38 test rows, 1,024 × 3 seeds.
+- **CPU summaries** in `results/E51-sphere-guided-teacher/summary/`:
+  - pooled realism (A24 method, 1,000 resamples; it reproduces the run-B box teacher at 12.27 vs the table's 12.3);
+  - per-image background kept vs the unguided teacher (A19/A20 method).
+
+| Teacher | In box | Prompt match | Realism gap (×10⁻³, 95% CI) | Background kept | Seconds |
+|---|---|---|---|---|---|
+| Box, run A (stored) | 66.0% | 0.983 | 1.8 | 0.51 | 1.27 |
+| Spherical, steps 6–10, gr 0.10 | 73.6% | 0.947 | 5.89 (5.37–6.78) | 0.48 | 1.18 |
+| Box, run B (stored) | 67.1% | 0.904 | 12.3 | 0.33 | 1.23 |
+| Spherical, steps 1–5, gr 0.05 | 66.5% | 0.939 | 7.18 (6.74–7.98) | 0.36 | 1.17 |
+
+- **Limits** (prompt match ≥ 0.95, realism gap ≤ 6.85):
+  - spherical steps 6–10 misses prompt match only, by 0.003;
+  - spherical steps 1–5 misses both, narrowly.
+- **Next:** the user decides whether to build training data for either (stage 2, about 50–70 GPU-h for both, half for one).
+
+## 2026-12-05 — E51 stage 1b registered (user override)
+
+- **Decision:** the user chose to continue with a spherical teacher in each run's window, despite the no-go: steps 6–10 at gr 0.10 (`teacher_dsg_w1_g010`) and steps 1–5 at gr 0.05 (`teacher_dsg_w0_g005`). Both were picked from tuning rows only. Spec amendment added.
+- **Code:** `pusheval.E51_TEST`; `run.py` adds the `e51-K` matched parts on the E38 test rows. Test `E51StageBTests` added.
+- **Tests:** test_push, test_trace and test_seams OK.
+- **Next:** 12 jobs, then CPU pooled realism and background kept, then the user decides on stage 2.
+
+## 2026-12-05 — E51 stage 1a result: no-go by the registered rule (close call)
+
+- **Job:** 9103601 (commit `d009af1`, 3,648 s) completed. Report: `results/E51-sphere-guided-teacher/tune-B-replicate-0/replicate-report.json`.
+- **Rows:** E38 tuning set B, 256 rows, replicate 0.
+- **Limits:** CLIP ratio ≥ 0.95 and KID excess ≤ 0.00685.
+
+| Setting | In box | CLIP ratio | KID excess | Passes limits |
+|---|---|---|---|---|
+| Run-A box teacher (reference) | 69.5% | 0.976 | 0.0025 | yes |
+| Run-B box teacher | 67.2% | 0.899 | 0.0112 | no |
+| Steps 1–5, gr 0.05 | 66.8% | 0.940 | 0.0064 | no |
+| Steps 1–5, gr 0.10 | 52.3% | 0.820 | 0.0253 | no |
+| Steps 1–5, gr 0.20 | 11.3% | 0.680 | 0.0738 | no |
+| Steps 6–10, gr 0.05 | 61.7% | 0.996 | 0.0009 | yes |
+| Steps 6–10, gr 0.10 | 77.0% | 0.942 | 0.0061 | no (CLIP only) |
+| Steps 6–10, gr 0.20 | 69.1% | 0.830 | 0.0321 | no |
+| Steps 1–10, gr 0.05 | 82.0% | 0.912 | 0.0095 | no |
+| Steps 1–10, gr 0.10 | 75.4% | 0.821 | 0.0214 | no |
+| Steps 1–10, gr 0.20 | 33.6% | 0.710 | 0.0606 | no |
+
+- **Selection rule:** picks steps 6–10, gr 0.05 (61.7%, the only passing setting). That is below run A (69.5%), so **no-go**: stage 1b is not run. Recorded as a negative result.
+- **Close call:** steps 6–10 at gr 0.10 places 77.0% with KID within the limit, but CLIP 0.942 misses 0.95 by 0.008. With 256 rows the CLIP ratio has sampling noise.
+- **Possible follow-up:** any intermediate strength (e.g. gr 0.07) would be a new setting. It needs a spec amendment first, still on tuning rows only, with the same rule. Not done; the user decides.
+
+## 2026-12-05 — E51 spherical-constraint teacher (spec only)
+
+- **Branch:** `E51-sphere-guided-teacher` (from `A29-all-seams`; stacked because the user deferred merging).
+- **What:** the spec registers stage 1a: a 9-setting tuning grid on E38 tuning set B, with fixed selection and go/no-go rules. Stages 1b and 2 run only if the rules say go; stage 2 gets its own spec.
+- **Approval:** the user approved the spec ("Go ahead").
+- **Code:**
+  - `PushEvalBackend.run_teacher_sphere`: 20-step classifier-free-guidance teacher; at the window steps the re-noise uses `wall.dsg_renoise`; gr = 0 is exactly unguided.
+  - `pusheval.SPHERE_WINDOWS`, `sphere_params`, `E51_METHODS` (9 grid settings plus the run-B box teacher).
+  - `run.py`: part `e51-tune-B` (E38 tuning set B; teacher store E35 confirm-replicate-0, whose `original_guided` is the run-A arm: nudges at 674…494, checked).
+- **Tests:** E51Tests (zero rate is unguided; renoise stays on the sphere; names) plus test_push, test_trace and test_seams: OK.
 ## 2026-12-05 — Housekeeping: job logs archived, worktrees cleaned, results index
 
 - **Job logs:** 192 SCC logs were copied from the worktrees to `runs/scc-logs/<worktree>/` (git-ignored), with counts verified.

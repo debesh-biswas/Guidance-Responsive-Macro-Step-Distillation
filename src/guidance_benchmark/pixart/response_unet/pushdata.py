@@ -30,7 +30,9 @@ from guidance_benchmark.pixart.student_response import formal
 UNIT = Path("experiments/M3-first-push-training-data")
 OUT = Path("results/M3-first-push-training-data")
 OUT2 = Path("results/E29-second-push-network/data")
-OUT45 = Path("results/E45-run-a-push/data")  # run-A (window 1) targets from the plain student's step-1 state
+OUT45 = Path("results/E45-run-a-push/data")
+OUT52 = Path("results/E52-sphere-runb-push/data")  # spherical-constraint teacher, steps 1-5 (gr 0.05): first-stage targets
+OUT53 = Path("results/E53-sphere-runa-push/data")  # spherical-constraint teacher, steps 6-10 (gr 0.10): run-A-style targets  # run-A (window 1) targets from the plain student's step-1 state
 SOURCE = Path("data/coco2017-annotations")
 
 
@@ -148,9 +150,47 @@ class PushDataBackend(HeadroomBackend):
         out.update(self._maps(row, x449, 449))
         return out
 
+    def sphere_advance(self, row: dict[str, Any], x: torch.Tensor, window: tuple[int, ...], gr: float) -> torch.Tensor:
+        """E52/E53: the E51 spherical-constraint teacher over `window` from x (gr = 0: unguided), ending at window[-1] - 45."""
+        from guidance_benchmark.pixart.response_unet.wall import dsg_renoise
+
+        _, objective, conditional, unconditional = self.functions(row)
+        a = self.scheduler.alphas_cumprod.sqrt().to(x.device).float()
+        s = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).float()
+        for t in window:
+            g = None
+            if gr > 0:
+                with torch.enable_grad():
+                    v = x.detach().requires_grad_(True)
+                    g = torch.autograd.grad(objective(v, t), v)[0].float()
+            with torch.no_grad():
+                cond, _ = conditional(x, t, False)
+                uncond = unconditional(x, t)
+                eps = uncond + 4.5 * (cond - uncond)
+                clean = (x - s[t].to(x.dtype) * eps) / a[t].to(x.dtype)
+                if g is None:
+                    x = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+                else:
+                    x = dsg_renoise(clean, eps, g, a[t - 45], s[t - 45], gr).to(x.dtype)
+        return x
+
     def teacher_pair(self, row: dict[str, Any], x: torch.Tensor, window: tuple[int, ...], unguided_key: tuple[Any, ...]) -> tuple[torch.Tensor, float, float]:
-        """(guided − unguided) over `window` from x, plus teacher box energy of both endpoints."""
+        """(guided − unguided) over `window` from x, plus teacher box energy of both endpoints.
+        With `sphere_gr` set (E52/E53), both runs use the spherical-constraint teacher loop (gr and 0)."""
         predict, objective, conditional, unconditional = self.functions(row)
+        gr = getattr(self, "sphere_gr", 0.0)
+        if gr > 0:
+            end = window[-1] - 45
+            if unguided_key not in self.extra_cache:
+                self.extra_cache[unguided_key] = dict(x=self.sphere_advance(row, x, window, 0.0).to(torch.float16))
+            u = self.extra_cache[unguided_key]["x"]
+            g = self.sphere_advance(row, x, window, gr).to(torch.float16)
+            with torch.no_grad():
+                eg, eu = float(objective(g, end)), float(objective(u, end))
+            d = g.float() - u.float()
+            if not torch.isfinite(d).all():
+                raise AlgorithmFailure("nonfinite_teacher_displacement")
+            return d, eg, eu
         options = dict(conditional=conditional, unconditional=unconditional)
         end = window[-1] - 45
         if unguided_key not in self.extra_cache:

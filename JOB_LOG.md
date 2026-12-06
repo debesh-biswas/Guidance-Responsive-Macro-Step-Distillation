@@ -1106,3 +1106,75 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9092123|A29 regions, shard 3 replicate 0; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9092124|A29 regions, shard 3 replicate 1; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
 |9092125|A29 regions, shard 3 replicate 2; commit b65e811|2026-12-04|1 L40S /8 slots /h_rt 2h; mail bea|about 15 min|completed|
+|9103601|E51 stage 1a tuning: 9 spherical-constraint teacher settings plus the run-B box teacher on E38 tuning set B (256 rows), replicate 0; commit d009af1|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|3,648 s|completed; no-go by registered rule (best passing 61.7% < run A 69.5%)|
+|9104827|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104828|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104829|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 0 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104830|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104831|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104832|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 1 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104833|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104834|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104835|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 2 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104836|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 0; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104837|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 1; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+|9104838|E51 stage 1b: spherical teachers (steps 6–10 gr 0.10; steps 1–5 gr 0.05) on E38 test rows, shard 3 replicate 2; commit a1a655c|2026-12-05|1 L40S /8 slots /h_rt 4h; mail bea|about 20–30 min|completed|
+
+## E52/E53 spherical-teacher push networks (branch E51-sphere-guided-teacher, commit 3d4f249)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9107555|E52 (spherical steps 1–5) data shard 0, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107556|E52 (spherical steps 1–5) data shard 1, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107557|E52 (spherical steps 1–5) data shard 2, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107558|E52 (spherical steps 1–5) data shard 3, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107559|E52 (spherical steps 1–5) data shard 4, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107560|E52 (spherical steps 1–5) data shard 5, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107561|E52 (spherical steps 1–5) data shard 6, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107562|E52 (spherical steps 1–5) data shard 7, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107563|E52 (spherical steps 1–5) data shard 8, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107564|E52 (spherical steps 1–5) data shard 9, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107565|E52 (spherical steps 1–5) data shard 10, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107566|E52 (spherical steps 1–5) data shard 11, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107567|E52 (spherical steps 1–5) training big_all_s0; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107568|E52 (spherical steps 1–5) training big_all_s1; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107569|E52 (spherical steps 1–5) training big_all_s2; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107570|E52 (spherical steps 1–5) students on test rows, shard 0 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107571|E52 (spherical steps 1–5) students on test rows, shard 0 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107572|E52 (spherical steps 1–5) students on test rows, shard 0 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107573|E52 (spherical steps 1–5) students on test rows, shard 1 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107574|E52 (spherical steps 1–5) students on test rows, shard 1 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107575|E52 (spherical steps 1–5) students on test rows, shard 1 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107576|E52 (spherical steps 1–5) students on test rows, shard 2 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107577|E52 (spherical steps 1–5) students on test rows, shard 2 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107578|E52 (spherical steps 1–5) students on test rows, shard 2 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107579|E52 (spherical steps 1–5) students on test rows, shard 3 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107580|E52 (spherical steps 1–5) students on test rows, shard 3 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107581|E52 (spherical steps 1–5) students on test rows, shard 3 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107582|E53 (spherical steps 6–10) data shard 0, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107583|E53 (spherical steps 6–10) data shard 1, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107584|E53 (spherical steps 6–10) data shard 2, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107585|E53 (spherical steps 6–10) data shard 3, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107586|E53 (spherical steps 6–10) data shard 4, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107587|E53 (spherical steps 6–10) data shard 5, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107588|E53 (spherical steps 6–10) data shard 6, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107589|E53 (spherical steps 6–10) data shard 7, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107590|E53 (spherical steps 6–10) data shard 8, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107591|E53 (spherical steps 6–10) data shard 9, student replicate 0; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107592|E53 (spherical steps 6–10) data shard 10, student replicate 1; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107593|E53 (spherical steps 6–10) data shard 11, student replicate 2; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107594|E53 (spherical steps 6–10) training big_all_s0; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107595|E53 (spherical steps 6–10) training big_all_s1; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107596|E53 (spherical steps 6–10) training big_all_s2; held on its 12 data jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107597|E53 (spherical steps 6–10) students on test rows, shard 0 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107598|E53 (spherical steps 6–10) students on test rows, shard 0 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107599|E53 (spherical steps 6–10) students on test rows, shard 0 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107600|E53 (spherical steps 6–10) students on test rows, shard 1 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107601|E53 (spherical steps 6–10) students on test rows, shard 1 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107602|E53 (spherical steps 6–10) students on test rows, shard 1 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107603|E53 (spherical steps 6–10) students on test rows, shard 2 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107604|E53 (spherical steps 6–10) students on test rows, shard 2 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107605|E53 (spherical steps 6–10) students on test rows, shard 2 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107606|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107607|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9107608|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|

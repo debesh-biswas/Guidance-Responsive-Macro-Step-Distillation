@@ -80,6 +80,11 @@ TEACHER_RUNA_FENCED = "teacher_runa_fenced"  # E46: run-A timing (steps 6-10), f
 TEACHER_RUNA_ANCHORED = "teacher_runa_anchored"  # E46: as above, background anchored to an unguided teacher run
 RUNA_STUDENT = "runa_push_p075"  # E46: plain steps 1-2, run-A push x0.75 at 449, 2 fenced half nudges, steps 3-4
 E45_MODELS = Path("results/E45-run-a-push/models")
+E52_MODELS = Path("results/E52-sphere-runb-push/models")
+E53_MODELS = Path("results/E53-sphere-runa-push/models")
+E52_METHODS = tuple("sphb_" + m for m in ("combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075",
+                                          "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075"))  # run-B student recipe, E52 network
+E53_METHODS = tuple("spha_" + m for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate"))  # run-A recipe, E53 network
 E46_METHODS = (RUNA_STUDENT, TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED)
 RUNA_ANCHOR, RUNA_NOLATE = RUNA_STUDENT + "_anchor", RUNA_STUDENT + "_nolate"  # E47 variants
 E47_METHODS = (RUNA_ANCHOR, RUNA_NOLATE)
@@ -89,7 +94,19 @@ RUNB_LATE = "combo_late_n2_e030_p075_rmask"  # E48: no 899 nudges
 E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
 E49_SKIP = {RUNB_ANCHOR + "_no674": (674,), RUNB_ANCHOR + "_no449": (449,), RUNB_ANCHOR + "_nolate": (674, 449)}  # E49: nudge sets dropped
 E49_METHODS = tuple(E49_SKIP)
-RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"  # E50: no nudges anywhere, learned push only
+RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"
+SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 494),
+                  "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
+E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
+E51_METHODS = tuple(f"teacher_dsg_{w}_g{g:03d}" for w in SPHERE_WINDOWS for g in (5, 10, 20)) + (TEACHER_RUNB_BOX,)
+
+
+def sphere_params(method: str) -> tuple[tuple[int, ...], float]:
+    """E51: 'teacher_dsg_w1_g010' -> (window times, guidance rate 0.10)."""
+    _, _, w, g = method.split("_")
+    if w not in SPHERE_WINDOWS or not g.startswith("g"):
+        raise ValueError("unregistered sphere teacher: " + method)
+    return SPHERE_WINDOWS[w], int(g[1:]) / 100  # E50: no nudges anywhere, learned push only
 ANCHOR_LAST = 224  # E43: background copied from the unguided teacher for every state at noise level >= this
 MATCHED_PUSH_ETA = 0.06 * 0.75  # push target strength per window-0 step x the method's push scale
 E35_GRID = tuple(b + ("" if r == "none" else "_r" + r) for b in E35_BASES for r in ("none", "mask", "anchor", "both"))
@@ -166,7 +183,7 @@ class PushEvalBackend(PushDataBackend):
         M = inp["M"] if masked or anchored else None
         self._frame("step", "Step 1", 674, inp["x674"])
         self._frame("region", "Mark edit region", 674, inp["x674"], region=inp.get("M"))
-        m, scales = self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
+        m, scales = self.sphere_network(E52_MODELS, FIRST) if getattr(self, "sphere_net", None) == "b" else self.push_model(E31_MODELS, f"big_all_s{self.replicate}", FIRST)
         push = predict(m, scales, FIRST, "both", inp, self.text[row["prompt"], row["category"]])
         if p["structure"] == "early":
             x = (inp["x674"] + p["scale"] * push).to(torch.float16)  # predict() already restricts the push to M
@@ -292,7 +309,20 @@ class PushEvalBackend(PushDataBackend):
                 raise AlgorithmFailure("nonfinite_sample")
         return clean
 
+    def sphere_network(self, root: Path, kind: dict[str, Any]) -> tuple[Any, dict[str, float]]:
+        """E52/E53: this replicate's spherical-teacher push; refuses a network that fails the E45 continue rule."""
+        key = str(root / f"big_all_s{self.replicate}")
+        if key not in self.models:
+            m, scales, meta = load_model(root / f"big_all_s{self.replicate}", kind)
+            fit = meta["fit"]
+            if not fit["net_cosine"]["mean"] > fit["scalar_nudge_cosine"]["mean"]:
+                raise AlgorithmFailure("sphere_continue_rule_failed")
+            self.models[key] = (m, scales)
+        return self.models[key]
+
     def runa_network(self) -> tuple[Any, dict[str, float]]:
+        if getattr(self, "sphere_net", None) == "a":
+            return self.sphere_network(E53_MODELS, SECOND)
         """E45 run-A push for this replicate; refuses a network that fails the E45 continue rule."""
         name = f"big_all_s{self.replicate}"
         key = str(E45_MODELS / name)
@@ -404,7 +434,46 @@ class PushEvalBackend(PushDataBackend):
         if hook is not None:
             hook(kind, label, t, x, clean, region, model)
 
+    def run_teacher_sphere(self, row: dict[str, Any], seed: int, count: dict[str, int], times: tuple[int, ...], gr: float) -> torch.Tensor:
+        """E51: the 20-step teacher (classifier-free guidance 4.5) whose re-noise direction at the window steps is bent
+        toward the box-energy gradient and kept on its sphere (DSG Eqs. 14-15, `wall.dsg_renoise`). gr = 0 is the
+        unguided teacher exactly."""
+        from guidance_benchmark.pixart.response_unet.wall import dsg_renoise
+
+        predict, objective, conditional, unconditional = self.functions(row)
+        x = self.noise(seed)
+        a = self.scheduler.alphas_cumprod.sqrt().to(x.device).float()
+        s = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).float()
+        clean = x
+        for t in range(899, -1, -45):
+            g = None
+            if gr > 0 and t in times:
+                with torch.enable_grad():
+                    v = x.detach().requires_grad_(True)
+                    g = torch.autograd.grad(objective(v, t), v)[0].float()
+                count["teacher_forwards"] += 1
+            with torch.no_grad():
+                cond, _ = conditional(x, t, False)
+                uncond = unconditional(x, t)
+                eps = uncond + 4.5 * (cond - uncond)
+                clean = (x - s[t].to(x.dtype) * eps) / a[t].to(x.dtype)
+                count["teacher_forwards"] += 2
+                if t - 45 >= 0:
+                    if g is None:
+                        x = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
+                    else:
+                        x = dsg_renoise(clean, eps, g, a[t - 45], s[t - 45], gr).to(x.dtype)
+        return clean
+
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method.startswith(("sphb_", "spha_")):  # E52/E53: same student recipe, spherical-teacher push network
+            self.sphere_net = method[3]
+            try:
+                return self.run_push(row, seed, method[5:], count)
+            finally:
+                self.sphere_net = None
+        if method.startswith("teacher_dsg_"):
+            return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):
             return self.run_runa_student(row, seed, count, late=method != RUNA_NOLATE, anchor=method == RUNA_ANCHOR)
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):

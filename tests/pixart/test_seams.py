@@ -33,3 +33,11 @@ class A29SeamTests(unittest.TestCase):
         from guidance_benchmark.pixart.response_unet import regions
         for m in seams.A29_METHODS:
             self.assertIn(seams.REGION_OF.get(m, m), regions.A29_METHODS)
+
+
+class SphereSeamTests(unittest.TestCase):
+    def test_region_keys_exist(self) -> None:
+        from guidance_benchmark.pixart.response_unet import regions
+        for m, (store, key) in seams.SPHERE_SEAMS.items():
+            self.assertIn(key, regions.A29_METHODS)
+            self.assertTrue(m.startswith(("sphb_", "spha_")))
