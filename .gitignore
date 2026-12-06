@@ -27,3 +27,6 @@ hf_cache/
 # Personal notes and local tool settings (kept out of git)
 notes/
 .codex/
+
+# Local knowledge graph (rebuilt by graphify hooks; kept out of git)
+graphify-out/

@@ -12,6 +12,16 @@
 
 
 
+
+## 2026-12-06 — DOC10: graphify section in AGENTS.md; graphify-out ignored
+
+- **Branch:** `DOC10-agents-graphify` (from `main`).
+- **What:**
+  - commits the user's own `AGENTS.md` addition (the "graphify" section: query the graph before searching code, `graphify update .` after code changes);
+  - adds `graphify-out/` to `.gitignore` at the user's request, so the generated graph stays local.
+- **Kept as its own branch at the user's request:** `M4-sd15-transfer-backend`.
+- **Verification:** documentation and ignore rules only, so no code changed and no tests were needed.
+
 ## 2026-12-06 — Housekeeping: spherical-constraint work merged, worktrees cleaned
 
 - **Merged into `main`:**
