@@ -38,6 +38,9 @@ SPHERE_SEAMS = {
         ("combo_full_n0_e030_p075", "combo_late_n2_e030_p075_rmask"))},
     **{"spha_" + m: (R / "E53-sphere-runa-push", "runa_push_p075") for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate")},
 }
+E54 = R / "E54-background-kept-teachers"
+E54_METHODS = ("teacher_runa_box_anchor", "teacher_runb_box_anchor", "teacher_dsg_w1_g010_anchor", "teacher_dsg_w0_g005_anchor",
+               "teacher_runa_matched")  # each with its own region (E54 regions54.npz), compared with the unguided teacher
 WIDTH = 8
 
 
@@ -78,13 +81,16 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=A25 / "seams.json")
     ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
     ap.add_argument("--only", nargs="*", help="restrict to these methods")
+    ap.add_argument("--e54", action="store_true", help="E54: the background-kept and matched run-A teachers")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
     if a.a29:
         methods.update(SPHERE_SEAMS)
+    if a.e54:
+        methods = {m: (E54, m) for m in E54_METHODS}
     if a.only:
         methods = {m: v for m, v in methods.items() if m in a.only}
-    base, name = (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
+    base, name = (E54, "regions54.npz") if a.e54 else (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
     records, skipped = [], {m: 0 for m in methods}
     for rep in range(3):
         for shard in range(4):
