@@ -11,6 +11,25 @@
 
 
 
+
+## 2026-12-06 — Housekeeping: spherical-constraint work merged, worktrees cleaned
+
+- **Merged into `main`:**
+  - `ed2ce91` E51-sphere-guided-teacher (E51 tuning/test teacher, E52/E53 data, networks and students, seam additions);
+  - `9e51ca0` A30-sphere-animation-traces.
+  - Both merged without conflicts.
+- **Full suite** (`scripts/e8_cpu_guard.py --cores 2 --tests`, `.venv`): 528 tests OK, 1 skipped.
+- **Logs:** 68 job logs from the E51/E52/A30 execution worktrees were copied to `runs/scc-logs/`, with counts verified.
+- **Worktrees:** 6 removed (4 execution, 2 branch-edit). The shared folders were checked intact afterwards.
+- **Results index:** `scripts/results_index.py` gains E52/E53/A30 and names families as in the deck; `docs/RESULTS_INDEX.md` has 50 rows.
+- **Deck v38 renames** (no new numbers):
+  - box-guidance results and generation slides now say "training-free layout control" (Chen et al., 2024);
+  - spherical slides say "spherical Gaussian constraint".
+- **Still open (user):**
+  - loose files in the project root;
+  - branches `M4-sd15-transfer-backend` and `W4-m1-results-writeup`;
+  - the main checkout itself is on `E50-run-b-push-only` with the user's uncommitted edits, so it was not switched.
+
 ## 2026-12-05 — A30 result: spherical-teacher animations in the deck
 
 - **Job:** 9114253 (commit `4a1642e`, 208 s) completed.
