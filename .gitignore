@@ -23,3 +23,7 @@ hf_cache/
 /third_party
 /.venv-t2i
 .venv-ia/
+
+# Personal notes and local tool settings (kept out of git)
+notes/
+.codex/

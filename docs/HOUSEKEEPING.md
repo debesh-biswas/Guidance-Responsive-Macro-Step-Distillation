@@ -18,6 +18,7 @@
   - 68 more job logs archived to `runs/scc-logs/`;
   - 6 more worktrees removed (only `main-merge` remains);
   - results index regenerated (50 rows), with method families renamed to the deck's names ("training-free layout control" / "spherical Gaussian constraint").
+- **Loose files (2026-12-06, user: "gitignored"):** the user's notes were moved into `notes/` (git-ignored): `context.md`, `conversation.md`, `presentation.md`, `survey.md`, `sidechat-md`, `research_notes/`, and the 2025-11 .pptx. `.codex/` (Codex hooks/skills, must stay at the root) is ignored in place. `graphify-out/` is unchanged.
 - **5. Open:** the user's loose files (needs the user's answer); `M4` and `W4` branches (needs the user's decision).
 
 ## Original plan (as written before the work)
