@@ -19,6 +19,9 @@
   - 6 more worktrees removed (only `main-merge` remains);
   - results index regenerated (50 rows), with method families renamed to the deck's names ("training-free layout control" / "spherical Gaussian constraint").
 - **Loose files (2026-12-06, user: "gitignored"):** the user's notes were moved into `notes/` (git-ignored): `context.md`, `conversation.md`, `presentation.md`, `survey.md`, `sidechat-md`, `research_notes/`, and the 2025-11 .pptx. `.codex/` (Codex hooks/skills, must stay at the root) is ignored in place. `graphify-out/` is unchanged.
+- **Old branches (2026-12-06, user: "leave first. delete old"):**
+  - `M4-sd15-transfer-backend` is kept unmerged. Its jobs all failed; it is the starting point for the SD 1.5 plan item.
+  - `W4-m1-results-writeup` was deleted (tip `21d583f`, recoverable from the reflog for a while).
 - **5. Open:** the user's loose files (needs the user's answer); `M4` and `W4` branches (needs the user's decision).
 
 ## Original plan (as written before the work)
