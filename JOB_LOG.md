@@ -1178,3 +1178,4 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9107606|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 0; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
 |9107607|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
 |9107608|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
+|9114253|A30 spherical-teacher animation traces (2 rows × 10 methods); commit 4a1642e|2026-12-05|1 L40S /8 slots /h_rt 2h; mail bea|208 s|completed; all finals match untraced runs and stored test images|

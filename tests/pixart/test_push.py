@@ -1117,3 +1117,25 @@ class E52E53Tests(unittest.TestCase):
         self.assertIn(("k",), b.extra_cache)
         u = b.sphere_advance({}, x, w, 0.0)
         self.assertTrue(torch.equal(u, b.sphere_advance({}, x, w, 0.0)))
+
+
+class A30Tests(unittest.TestCase):
+    def test_sphere_teacher_emits_frames_without_changing_output(self) -> None:
+        from guidance_benchmark.pixart.response_unet import trace
+        b = E51Tests().backend()
+        frames = []
+        w = pusheval.SPHERE_WINDOWS["w1"]
+        plain = b.run_teacher_sphere({}, 0, E51Tests().count(), w, 0.1)
+        b.frame_hook = lambda kind, label, t, x, clean, region, model: frames.append((kind, t, model))
+        try:
+            hooked = b.run_teacher_sphere({}, 0, E51Tests().count(), w, 0.1)
+        finally:
+            b.frame_hook = None
+        self.assertTrue(torch.equal(plain, hooked))
+        self.assertEqual(frames[0][0], "before")
+        self.assertEqual(sum(1 for f in frames if f[0] == "sphere"), 5)
+        self.assertEqual(len(frames), 21)
+        self.assertTrue(all(f[2] == "teacher" for f in frames))
+        self.assertEqual(push_parts("a30-trace"), ("a30", "trace", -1))
+        self.assertEqual(trace.A30_ROWS, (541911, 558436))
+        self.assertEqual(len(set(trace.A30_METHODS)), 10)

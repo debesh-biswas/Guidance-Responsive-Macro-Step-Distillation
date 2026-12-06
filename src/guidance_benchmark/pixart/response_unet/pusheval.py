@@ -445,6 +445,7 @@ class PushEvalBackend(PushDataBackend):
         a = self.scheduler.alphas_cumprod.sqrt().to(x.device).float()
         s = (1 - self.scheduler.alphas_cumprod).sqrt().to(x.device).float()
         clean = x
+        self._frame("before", "Start (noise)", 899, x, model="teacher")
         for t in range(899, -1, -45):
             g = None
             if gr > 0 and t in times:
@@ -458,6 +459,7 @@ class PushEvalBackend(PushDataBackend):
                 eps = uncond + 4.5 * (cond - uncond)
                 clean = (x - s[t].to(x.dtype) * eps) / a[t].to(x.dtype)
                 count["teacher_forwards"] += 2
+                self._frame("step" if g is None else "sphere", f"Teacher step {(899 - t) // 45 + 1}", t, x, clean=clean, model="teacher")
                 if t - 45 >= 0:
                     if g is None:
                         x = self.scheduler.add_noise(clean, eps, torch.full((1,), t - 45, device=x.device, dtype=torch.long)).to(x.dtype)
