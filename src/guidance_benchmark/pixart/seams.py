@@ -38,6 +38,8 @@ SPHERE_SEAMS = {
         ("combo_full_n0_e030_p075", "combo_late_n2_e030_p075_rmask"))},
     **{"spha_" + m: (R / "E53-sphere-runa-push", "runa_push_p075") for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate")},
 }
+E55 = R / "E55-copy-schedule-check"
+E55_METHODS = ("combo_full_n2_e030_p075_rboth", "combo_full_n2_e030_p075_rboth_c449")  # region marked before any copy = the method's (A29)
 WIDTH = 8
 
 
@@ -78,10 +80,13 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=A25 / "seams.json")
     ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
     ap.add_argument("--only", nargs="*", help="restrict to these methods")
+    ap.add_argument("--e55", action="store_true", help="E55: run-B background-copy schedules, with the method's A29 region")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
     if a.a29:
         methods.update(SPHERE_SEAMS)
+    if a.e55:
+        methods = {m: (E55, "combo_full_n2_e030_p075_rmask") for m in E55_METHODS}
     if a.only:
         methods = {m: v for m, v in methods.items() if m in a.only}
     base, name = (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")

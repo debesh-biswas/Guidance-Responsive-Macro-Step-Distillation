@@ -17,7 +17,9 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
     "runa_push_p075_anchor": "E47-run-a-student-variants", "runa_push_p075_nolate": "E47-run-a-student-variants",
     "teacher_runb_box": "E48-run-b-completion", "combo_full_n2_e030_p075_rboth_a224": "E48-run-b-completion",
     "combo_late_n2_e030_p075_rmask": "E48-run-b-completion",
+    "combo_full_n2_e030_p075_rboth": "E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449": "E55-copy-schedule-check",
 }
+A24_METHODS = tuple(m for m, u in STORES.items() if u != "E55-copy-schedule-check")  # the A24 report's rows (default)
 CHECK = ("tdm_plain", "tdm_m1_s899-674-449_n2_e060", "combo_full_n2_e030_p075_rmask", "original_guided")
 
 
@@ -44,13 +46,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--resamples", type=int, default=2000)
     ap.add_argument("--out", type=Path, default=Path("results/A24-pooled-realism/report.json"))
+    ap.add_argument("--methods", nargs="*", help="these stored methods (default: the A24 rows)")
     a = ap.parse_args()
     target = json.loads((E38 / "kid-ci/report.json").read_text())["kid"]
     check = excess_draws(features(CHECK), CHECK, 1, 19)["point"]
     gaps = {m: abs(check[m] - target[m]["point"]) for m in CHECK}
     if max(gaps.values()) > 1e-6:
         raise SystemExit(f"validation failed: {gaps}")
-    methods = tuple(STORES)
+    methods = tuple(a.methods or A24_METHODS)
     res = excess_draws(features(methods), methods, a.resamples, 19)
     out: dict[str, Any] = dict(validation_gaps=gaps, resamples=a.resamples, kid={})
     for m in methods:
