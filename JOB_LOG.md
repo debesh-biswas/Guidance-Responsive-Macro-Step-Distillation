@@ -1218,3 +1218,19 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
 |9137116|E59: box-guidance teacher on windows 2–6, 3–7, 4–8, 5–9 (+ run B) on E38 tuning set B, replicate 0; commit 1aacd5d; pending E57/E58 jobs set to priority -100 so this starts first|2026-12-07|1 L40S /8 slots /h_rt 3h; mail bea|pending|submitted|
+
+## E60 shifted-window students (branch E60-shifted-window-students, commit 55dc868, checkout .worktrees/E60-execution-55dc868)
+
+All jobs: 1 L40S /8 slots /h_rt 24h; mail bea; submitted 2026-12-07. Submitted in order D, E, C, B (same priority, FIFO).
+
+|Job(s)|Purpose|Hold|Outcome|
+|---|---|---|---|
+|9137473–9137484|data shards 0–11 (all four window targets per example; replicate (k mod 6) mod 3)|remaining E57 jobs 9134288–9134298|pending|
+|9137485–9137487|window D training, seeds 0–2|all data jobs|pending|
+|9137488–9137499|window D test set, replicates 0–2 × shards 0–3|D training of the same seed|pending|
+|9137500–9137502|window E training, seeds 0–2|all data jobs|pending|
+|9137503–9137514|window E test set|E training|pending|
+|9137515, 9137517, 9137518|window C training, seeds 0–2|all data jobs|pending|
+|9137519–9137530|window C test set|C training|pending|
+|9137531–9137533|window B training, seeds 0–2|all data jobs|pending|
+|9137534–9137545|window B test set|B training|pending|
