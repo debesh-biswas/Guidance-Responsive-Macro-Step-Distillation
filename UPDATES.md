@@ -13,6 +13,22 @@
 
 
 
+## 2026-12-06 — E55 result: fewer background copies do not remove the run-B seam
+
+- **Jobs:** 9130882–9130895 (commit `9303e3a`), all `replicate_completed`. Summaries in `results/E55-copy-schedule-check/summary/` (decision, background kept, pooled realism, seams).
+- **Seams note:** `seams --e55` looked up the wrong key in `regions29.npz`; the seams were computed instead with the A25 run-B region (`regions.npz` key `MB`, the same region these methods mark). To fix in code before merging.
+- **Test set, run-B full method, background copied from the plain student:**
+
+| Copies before step | In box | CLIP | Realism gap ×10⁻³ | Background kept | Colour jump | Edge ratio |
+|---|---|---|---|---|---|---|
+| none (the method) | 77% | 0.978 | – | – | 4.5 | 0.59 |
+| 2, 3, 4 (E48) | 75.3% | 0.979 | 3.95 | 0.68 | 15.4 | 0.91 |
+| 2, 3 | 75.1% | 0.983 | 3.83 | 0.55 | 14.3 | 0.90 |
+| 3 only | 76.8% | 0.982 | 4.12 | 0.54 | 14.1 | 0.86 |
+
+- **Reading:** the seam comes from copying at all (≈14 with one copy vs 4.5 without), not from the missing blend step; dropping copies only lowers background kept. One copy is as good as two on every measure.
+- **Decision (assistant's recommendation to the user):** level-7 rule = one copy, one step after G (run B before step 3, run A before step 4, self-guidance before step 3).
+
 ## 2026-12-06 — E55 registered: background-copy schedule check (run B)
 
 - **Branch:** `E55-copy-schedule-check`, from `main` (`b40e055`). E55 allocated. E54 (background-kept teachers) stays on its own branch until its results are recorded.
