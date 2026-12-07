@@ -1259,3 +1259,5 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9134314|E58: row 2c (both runs), shard 3 replicate 0; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
 |9134315|E58: row 2c (both runs), shard 3 replicate 1; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
 |9134316|E58: row 2c (both runs), shard 3 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+
+2026-12-07: E57 jobs 9134289–9134298 (queued, priority lowered to -100 for E59) were cancelled while queued and resubmitted at priority 0 with the same commit, checkout, parts and replicates, h_rt 4h: 9137547 (e57-0 r2), 9137548–9137550 (e57-1 r0–r2), 9137551–9137553 (e57-2 r0–r2), 9137554–9137556 (e57-3 r0–r2). E60 data jobs 9137473–9137484 now hold on 9134288 and these.
