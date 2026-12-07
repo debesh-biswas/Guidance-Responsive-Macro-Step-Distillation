@@ -19,9 +19,15 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
     "combo_late_n2_e030_p075_rmask": "E48-run-b-completion",
     **{m: "E54-background-kept-teachers" for m in ("teacher_runa_box_anchor", "teacher_runb_box_anchor", "teacher_dsg_w1_g010_anchor",
                                                   "teacher_dsg_w0_g005_anchor", "teacher_runa_matched")},
+    **{m: "E56-ladder-run-b" for m in ("ladB_2b", "ladB_3a", "ladB_3b", "ladB_3c", "ladB_4b", "ladB_4c", "ladB_5a", "ladB_5b", "ladB_5c",
+                                        "ladB_7_self", "ladB_7_2a", "ladB_7_2b", "ladB_7_3a", "ladB_7_3c", "ladB_7_4a", "ladB_7_4c", "ladB_7_5a", "ladB_7_5c")},
+    **{m: "E57-ladder-run-a" for m in ("ladA_2b", "ladA_3b", "ladA_3c", "ladA_4a", "ladA_4b", "ladA_4c", "ladA_5a", "ladA_5b", "ladA_5c", "ladA_6",
+                                        "ladA_7_2a", "ladA_7_2b", "ladA_7_3c", "ladA_7_4a", "ladA_7_4c", "ladA_7_5a", "ladA_7_5c", "ladA_7_6")},
+    **{m: "E58-whole-image-push" for m in ("ladB_2c", "ladA_2c")},
     "combo_full_n2_e030_p075_rboth": "E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449": "E55-copy-schedule-check",
 }
-A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check"))  # the A24 report's rows (default)
+A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check", "E56-ladder-run-b",
+                                                              "E57-ladder-run-a", "E58-whole-image-push"))  # the A24 report's rows (default)
 CHECK = ("tdm_plain", "tdm_m1_s899-674-449_n2_e060", "combo_full_n2_e030_p075_rmask", "original_guided")
 
 

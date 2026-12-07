@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-07 — E56/E57/E58 registered: every missing ablation-ladder row
+
+- **Branch:** `E56-ablation-ladder`, from `main` (`ed0a7d2`, after merging E54 and E55). E56, E57 and E58 allocated together (one request, one ladder).
+- **Approval:** user, "Queue runs for everything that is missing."
+- **Units:**
+  - E56: 18 run-B rows (levels 2–5 and level 7, one background copy before step 3);
+  - E57: 18 run-A rows (levels 2–6 and level 7, one copy before step 4);
+  - E58: whole-image push networks (6 training jobs, region = whole image) and row 2c for both runs.
+- **Code:** `pusheval.E56_ROWS/E57_ROWS/E58_METHODS`; `run_runa_student(pre, g, after, push_scale, copy_at)` (defaults reproduce E46/E47); `run_whole_push`; `pushnet.whole_image` and `--unit e58`; `run.py` e56/e57/e58 parts, in-job regions (`regions56/57.npz`) and `push-aggregate`; `seams --store/--regions`; `kid_pooled` stores.
+- **Tests:** `E56E58LadderTests` (E46 recipe unchanged by the defaults; ladder options; one copy before step 4 with a rebuilt plain path; names, parts, dispatch; whole-image data). Full suite under the two-core guard: 540 tests OK (1 skipped).
+- **Next:** submit 12 + 12 + 6 + 12 jobs; CPU summaries; refill the ablation results tables.
+
 ## 2026-12-06 — E55 result: fewer background copies do not remove the run-B seam
 
 - **Jobs:** 9130882–9130895 (commit `9303e3a`), all `replicate_completed`. Summaries in `results/E55-copy-schedule-check/summary/` (decision, background kept, pooled realism, seams).

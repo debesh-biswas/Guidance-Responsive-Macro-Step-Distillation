@@ -1223,3 +1223,82 @@ class E55Tests(unittest.TestCase):
         self.assertEqual(seams.E55_METHODS, pusheval.E55_METHODS)
         self.assertTrue(all(kid_pooled.STORES[m] == "E55-copy-schedule-check" for m in pusheval.E55_METHODS))
         self.assertEqual(len(kid_pooled.A24_METHODS), 11)  # the A24 default is unchanged
+
+
+class E56E58LadderTests(unittest.TestCase):
+    def runa_backend(self):
+        """Run-A student with stand-in model calls: steps scale the state, nudges add a constant, the push adds ones."""
+        b = object.__new__(pusheval.PushEvalBackend)
+        b.frame_hook, b.text = None, {("p", "c"): {}}
+        b.noise = lambda seed: torch.ones(1, 4, 8, 8)
+        b.student = None
+        b.calls = []
+        b.student_step = lambda row, x, t, st, count: (b.calls.append(("step", t)), (x.float() * 0.9 + 0.01).to(torch.float16))[1]
+        b.nudge_n = lambda row, x, t, n, eta, count: (b.calls.append(("nudge", t, n, eta)), (x.float() + eta).to(torch.float16))[1]
+        M = torch.zeros(1, 1, 8, 8); M[..., :4] = 1
+        b.inputs449 = lambda row, x: dict(x449=x.float(), M=M)
+        b.runa_network = lambda: (None, None)
+        return b, M
+
+    def go(self, b, **kw):
+        orig = pusheval.predict
+        pusheval.predict = lambda *a, **k: torch.ones(1, 4, 8, 8)
+        try:
+            return b.run_runa_student({"prompt": "p", "category": "c"}, 0, dict(student_forwards=0, student_backwards=0), **kw)
+        finally:
+            pusheval.predict = orig
+
+    def test_defaults_keep_the_e46_recipe(self) -> None:
+        b, M = self.runa_backend()
+        self.go(b)
+        self.assertEqual(b.calls, [("step", 899), ("step", 674), ("nudge", 449, 2, 0.03), ("step", 449), ("step", 224)])
+
+    def test_ladder_options(self) -> None:
+        b, M = self.runa_backend()
+        self.go(b, **pusheval.E57_ROWS["ladA_6"])
+        self.assertEqual(b.calls, [("step", 899), ("nudge", 674, 2, 0.03), ("step", 674), ("nudge", 449, 2, 0.03), ("step", 449),
+                                   ("nudge", 224, 2, 0.03), ("step", 224)])
+        steps = [c for c in b.calls if c[0] == "nudge"]
+        self.assertEqual([c[1] for c in steps], [674, 449, 224])
+        b2, _ = self.runa_backend()
+        out_push = self.go(b2, **pusheval.E57_ROWS["ladA_3c"])
+        b3, _ = self.runa_backend()
+        out_none = self.go(b3, **pusheval.E57_ROWS["ladA_2b"])  # no push: differs from the pushed row
+        self.assertFalse(torch.allclose(out_push.float(), out_none.float()))
+
+    def test_one_copy_before_step_4_and_plain_path_with_pre_nudges(self) -> None:
+        b, M = self.runa_backend()
+        out = self.go(b, **pusheval.E57_ROWS["ladA_7_5a"])
+        # the plain path is rebuilt from the noise (2 extra steps) and advanced once; outside M the result equals it after step 4
+        self.assertEqual([c for c in b.calls if c[0] == "step"].count(("step", 899)), 2)
+        b2, _ = self.runa_backend()
+        plain = torch.ones(1, 4, 8, 8)
+        for _ in range(3):
+            plain = (plain * 0.9 + 0.01)
+        expect_out = (plain * 0.9 + 0.01)
+        self.assertTrue(torch.allclose(out.float()[..., 4:], expect_out[..., 4:], atol=2e-3))
+
+    def test_names_parts_and_dispatch(self) -> None:
+        self.assertEqual(len(pusheval.E56_METHODS), 18)
+        self.assertEqual(len(pusheval.E57_METHODS), 18)
+        for p, u in (("e56-1", "e56"), ("e57-3", "e57"), ("e58-0", "e58")):
+            self.assertEqual(push_parts(p), (u, "matched", int(p[-1])))
+        for recipe, skip, copy in pusheval.E56_ROWS.values():
+            pusheval.parse_combo(recipe)
+            self.assertTrue(set(skip) <= {449} and set(copy) <= {449})
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        orig = pusheval.PushEvalBackend._run_combo
+        pusheval.PushEvalBackend._run_combo = lambda self, row, seed, method, count, anchor224=False, skip=(), copy_at=(674, 449): (seen.append((method, skip, copy_at)), torch.zeros(1))[1]
+        try:
+            b.run_push({}, 0, "ladB_7_3a", {})
+            b.run_push({}, 0, "ladB_3b", {})
+        finally:
+            pusheval.PushEvalBackend._run_combo = orig
+        self.assertEqual(seen, [("combo_late_n2_e030_p075_rboth", (449,), (449,)), ("combo_late_n2_e030_p075", (449,), (674, 449))])
+
+    def test_whole_image_training_data(self) -> None:
+        data = dict(images={"M": np.zeros((2, 1, 4, 4), np.float16), "x674": np.ones((2, 4, 4, 4), np.float16)}, d=np.ones((2, 4, 4, 4)))
+        w = pushnet.whole_image(data)
+        self.assertTrue((w["images"]["M"] == 1).all() and (data["images"]["M"] == 0).all())
+        self.assertIs(w["images"]["x674"], data["images"]["x674"])
