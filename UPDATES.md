@@ -13,6 +13,14 @@
 
 
 
+## 2026-12-07 — E59 registered: teacher on shifted guidance windows
+
+- **Branch:** `E59-shifted-teacher-windows`, from `main` (`ed0a7d2`). E59 allocated. E56–E58 jobs keep running on their own branch.
+- **Approval:** user, "Can we run them quickly? 2 to 6, 3 to 7, 4 to 8, and 5 to 9 … before the other jobs".
+- **What:** box-guidance teacher, one 0.06 nudge before each step of windows 2–6, 3–7, 4–8, 5–9 (+ run-B teacher), on E38 tuning set B, replicate 0. Decision rule in the spec (≥ +3 points over the run-A teacher and both quality limits).
+- **Code:** `pusheval.E59_METHODS`, `box_window`, `run_teacher_runb_box(times=)`; `run.py` `e59-tune-B`. Test `E59Tests`.
+- **Next:** 1 job, queued ahead of the pending ladder jobs.
+
 ## 2026-12-06 — E55 result: fewer background copies do not remove the run-B seam
 
 - **Jobs:** 9130882–9130895 (commit `9303e3a`), all `replicate_completed`. Summaries in `results/E55-copy-schedule-check/summary/` (decision, background kept, pooled realism, seams).

@@ -68,7 +68,7 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e46": Path("experiments/E46-run-a-evaluation"),
               "e47": Path("experiments/E47-run-a-student-variants"),
               "e48": Path("experiments/E48-run-b-completion"), "e54": Path("experiments/E54-background-kept-teachers"),
-              "e55": Path("experiments/E55-copy-schedule-check")}
+              "e55": Path("experiments/E55-copy-schedule-check"), "e59": Path("experiments/E59-shifted-teacher-windows")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
 
@@ -83,7 +83,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
-    if push == "e51-tune-B":
+    if push in ("e51-tune-B", "e59-tune-B"):
         return unit, "tune", 0
     if push.startswith("e38-tune-") and push[-1] in E38_TUNE_SETS:
         return unit, "tune", "BCD".index(push[-1])
@@ -523,13 +523,13 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         pusheval.E38_NEW, scene=False,
                     )
-                elif unit_p == "e51" and mode_p == "tune":
+                elif unit_p in ("e51", "e59") and mode_p == "tune":
                     t_root = Path("results") / PUSH_UNITS["e35"].name / f"confirm-replicate-{index}"
                     t_store = Store(t_root / "teacher", dict(load(t_root / "resolved.json")["fingerprint"], scope="teacher"))
                     result = pusheval.execute(
-                        root, load(PUSH_UNITS["e51"] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
+                        root, load(PUSH_UNITS[unit_p] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
-                        pusheval.E51_METHODS, scene=False,
+                        pusheval.E51_METHODS if unit_p == "e51" else pusheval.E59_METHODS, scene=False,
                     )
                 elif unit_p in ("a16", "a17", "a18", "a21", "a23", "a26", "a27", "a28", "a30"):
                     from guidance_benchmark.pixart.response_unet import trace as trace16
