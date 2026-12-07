@@ -13,6 +13,35 @@
 
 
 
+## 2026-12-07 — E57 results: window F (old run A) ablation ladder, 18 rows
+
+- **Jobs:** 9134287, 9134288 and resubmitted 9137547–9137556, all completed (no traceback). Commit `cda1510`. E38 test rows, 1,024 × 3.
+- **Summaries:** `results/E57-ladder-run-a/summary/`, same commands as E56 (`push-aggregate --unit e57`, `seams` with `regions57.npz`, `kid_pooled`, `bg_paired`).
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `ladA_2b`: 21.4% / 1.001 / 2.4 / 0.73 / 0.1 / 1.02
+  - `ladA_3b`: 55.7% / 0.995 / 3.7 / 0.67 / -0.1 / 0.96
+  - `ladA_3c`: 58.6% / 0.992 / 4.5 / 0.67 / 0.2 / 0.98
+  - `ladA_4a`: 56.8% / 0.993 / 4.0 / 0.68 / 0.1 / 0.96
+  - `ladA_4b`: 56.7% / 0.993 / 3.6 / 0.65 / -0.0 / 0.93
+  - `ladA_4c`: 60.3% / 0.987 / 5.4 / 0.66 / 0.3 / 0.96
+  - `ladA_5a`: 61.7% / 0.995 / 3.5 / 0.53 / 1.0 / 0.90
+  - `ladA_5b`: 62.0% / 0.995 / 3.3 / 0.52 / 1.0 / 0.89
+  - `ladA_5c`: 66.0% / 0.989 / 4.1 / 0.47 / 1.7 / 0.84
+  - `ladA_6`: 63.4% / 0.993 / 3.6 / 0.53 / 1.1 / 0.89
+  - `ladA_7_2a`: 39.2% / 0.996 / 3.6 / 0.79 / -0.1 / 0.99
+  - `ladA_7_2b`: 21.1% / 1.000 / 2.6 / 0.85 / -0.1 / 1.01
+  - `ladA_7_3c`: 58.9% / 0.991 / 4.6 / 0.76 / 0.1 / 0.99
+  - `ladA_7_4a`: 57.6% / 0.992 / 4.0 / 0.77 / 0.0 / 0.97
+  - `ladA_7_4c`: 60.4% / 0.986 / 5.4 / 0.75 / 0.2 / 0.97
+  - `ladA_7_5a`: 60.8% / 0.993 / 4.0 / 0.74 / 1.0 / 0.94
+  - `ladA_7_5c`: 65.8% / 0.987 / 5.0 / 0.73 / 2.0 / 0.91
+  - `ladA_7_6`: 62.6% / 0.991 / 4.2 / 0.73 / 1.1 / 0.93
+- **Reading:**
+  - The full method (6) reaches 63.4%, vs 55.3% for push + 2 half nudges (3-i) and 62.8% for standard self-guidance.
+  - Nudges before G help most (5-iii 66.0%).
+  - Keeping the background (level 7) leaves no visible seam (colour jump ≤ 2) and raises background kept to about 0.73–0.85.
+- **Not run by design:** self-guidance with the background kept for window F (the level-7 self-guidance row uses window A's region only).
+
 ## 2026-12-07 — E56 results: window A (old run B) ablation ladder, 18 rows
 
 - **Jobs:** 9134275–9134286, all completed (no traceback). Commit `cda1510`. Test set: E38 rows, 1,024 prompts × 3 replicates.
