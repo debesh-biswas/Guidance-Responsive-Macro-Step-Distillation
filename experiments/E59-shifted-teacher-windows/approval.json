@@ -1,0 +1,27 @@
+{
+  "status": "approved_e59",
+  "approved_utc": "2026-12-07",
+  "approval_text": "Can we run them quickly? 2 to 6, 3 to 7, 4 to 8, and 5 to 9. And can we do it right now before the other jobs?",
+  "modes": [
+    "tune",
+    "matched"
+  ],
+  "replicates": [
+    0
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "1 job: 5 teacher windows on E38 tuning set B (256 rows), replicate 0; ~1 GPU-hour",
+  "automatic_retries": false
+}

@@ -1212,3 +1212,9 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9130893|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
 |9130894|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
 |9130895|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+
+## E59 shifted teacher windows (branch E59-shifted-teacher-windows, commit 1aacd5d)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9137116|E59: box-guidance teacher on windows 2–6, 3–7, 4–8, 5–9 (+ run B) on E38 tuning set B, replicate 0; commit 1aacd5d; pending E57/E58 jobs set to priority -100 so this starts first|2026-12-07|1 L40S /8 slots /h_rt 3h; mail bea|pending|submitted|

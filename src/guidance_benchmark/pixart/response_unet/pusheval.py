@@ -102,6 +102,16 @@ SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 49
                   "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
 E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
 E51_METHODS = tuple(f"teacher_dsg_{w}_g{g:03d}" for w in SPHERE_WINDOWS for g in (5, 10, 20)) + (TEACHER_RUNB_BOX,)
+# E59: box-guidance teacher on shifted windows (one 0.06 whole-image nudge before each teacher step a..a+4)
+E59_METHODS = tuple(f"teacher_box_s{a}_{a + 4}" for a in (2, 3, 4, 5)) + (TEACHER_RUNB_BOX,)
+
+
+def box_window(method: str) -> tuple[int, ...]:
+    """'teacher_box_s3_7' -> the timesteps of teacher steps 3..7 (step k is t = 899 - 45 (k - 1))."""
+    a, b = (int(v) for v in method[len("teacher_box_s"):].split("_"))
+    if not (1 <= a <= b <= 20):
+        raise ValueError("unregistered teacher window: " + method)
+    return tuple(899 - 45 * (k - 1) for k in range(a, b + 1))
 # E54: the plain-guided teachers with their background kept -> (guided steps, box nudge strength, spherical rate)
 E54_ANCHOR = {"teacher_runa_box_anchor": (SPHERE_WINDOWS["w1"], 0.06, 0.0), "teacher_runb_box_anchor": (SPHERE_WINDOWS["w0"], 0.06, 0.0),
               "teacher_dsg_w1_g010_anchor": (SPHERE_WINDOWS["w1"], 0.0, 0.10), "teacher_dsg_w0_g005_anchor": (SPHERE_WINDOWS["w0"], 0.0, 0.05)}
@@ -229,14 +239,16 @@ class PushEvalBackend(PushDataBackend):
             self._frame("anchor", "Background copied back", 224, x, region=M)
         return self.student_step(row, x, 224, self.student, count)
 
-    def run_teacher_runb_box(self, row: dict[str, Any], seed: int, count: dict[str, int]) -> torch.Tensor:
-        """E48: the teacher with run-B box guidance alone (E10 arm window-0-0.30): one 0.06 nudge before each of steps 1-5."""
+    def run_teacher_runb_box(self, row: dict[str, Any], seed: int, count: dict[str, int], times: tuple[int, ...] | None = None) -> torch.Tensor:
+        """E48: the teacher with run-B box guidance alone (E10 arm window-0-0.30): one 0.06 nudge before each of steps 1-5.
+        E59: `times` = another window (shifted teacher steps), same nudge."""
         from guidance_benchmark.pixart.layout.guidance import sample_path
         from guidance_benchmark.pixart.response_unet.oracle import WINDOW0
 
+        times = WINDOW0 if times is None else times
         _, objective, conditional, unconditional = self.functions(row)
-        clean, meta = sample_path(self.noise(seed), self.scheduler, conditional, unconditional, objective, WINDOW0, 0.06)
-        count["teacher_forwards"] += 2 * 20 + len(WINDOW0)
+        clean, meta = sample_path(self.noise(seed), self.scheduler, conditional, unconditional, objective, times, 0.06)
+        count["teacher_forwards"] += 2 * 20 + len(times)
         if not torch.isfinite(clean).all():
             raise AlgorithmFailure("nonfinite_sample")
         return clean
@@ -569,6 +581,8 @@ class PushEvalBackend(PushDataBackend):
             return self.run_teacher_plain_anchor(row, seed, count, times, eta=eta, gr=gr)
         if method == TEACHER_RUNA_MATCHED:
             return self.run_teacher_runa(row, seed, count, fence=False)
+        if method.startswith("teacher_box_s"):
+            return self.run_teacher_runb_box(row, seed, count, times=box_window(method))
         if method.startswith("teacher_dsg_"):
             return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):

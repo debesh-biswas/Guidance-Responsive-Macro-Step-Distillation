@@ -1223,3 +1223,18 @@ class E55Tests(unittest.TestCase):
         self.assertEqual(seams.E55_METHODS, pusheval.E55_METHODS)
         self.assertTrue(all(kid_pooled.STORES[m] == "E55-copy-schedule-check" for m in pusheval.E55_METHODS))
         self.assertEqual(len(kid_pooled.A24_METHODS), 11)  # the A24 default is unchanged
+
+
+class E59Tests(unittest.TestCase):
+    def test_windows_parts_and_dispatch(self) -> None:
+        self.assertEqual(pusheval.box_window("teacher_box_s1_5"), (899, 854, 809, 764, 719))  # = run B
+        self.assertEqual(pusheval.box_window("teacher_box_s3_7"), (809, 764, 719, 674, 629))
+        self.assertEqual(len(pusheval.E59_METHODS), 5)
+        self.assertEqual(push_parts("e59-tune-B"), ("e59", "tune", 0))
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        b.run_teacher_runb_box = lambda row, seed, count, times=None: (seen.append(times), torch.zeros(1))[1]
+        b.run_push({}, 0, "teacher_box_s4_8", {})
+        self.assertEqual(seen, [(764, 719, 674, 629, 584)])
+        with self.assertRaises(ValueError):
+            pusheval.box_window("teacher_box_s0_4")
