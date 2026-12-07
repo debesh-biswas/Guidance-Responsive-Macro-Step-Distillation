@@ -95,6 +95,9 @@ E48_METHODS = (TEACHER_RUNB_BOX, RUNB_ANCHOR, RUNB_LATE)
 E49_SKIP = {RUNB_ANCHOR + "_no674": (674,), RUNB_ANCHOR + "_no449": (449,), RUNB_ANCHOR + "_nolate": (674, 449)}  # E49: nudge sets dropped
 E49_METHODS = tuple(E49_SKIP)
 RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"
+# E55: background-copy schedule for the run-B full method (copies before steps 2 and 3; before step 3 only)
+E55_COPY = {"combo_full_n2_e030_p075_rboth": (674, 449), "combo_full_n2_e030_p075_rboth_c449": (449,)}
+E55_METHODS = tuple(E55_COPY)
 SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 494),
                   "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
 E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
@@ -169,7 +172,8 @@ class PushEvalBackend(PushDataBackend):
                 self.student = tdm
         return self._run_combo(row, seed, method, count)
 
-    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int], anchor224: bool = False, skip: tuple[int, ...] = ()) -> torch.Tensor:
+    def _run_combo(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int], anchor224: bool = False, skip: tuple[int, ...] = (),
+                   copy_at: tuple[int, ...] = (674, 449)) -> torch.Tensor:
         """E32/E34/E35: E31 push (× scale) at 674 plus n M1-style nudges (η) before 674 and 449; `full` also nudges at 899 first.
 
         E35 region options use the edit region M of the pushed path: `mask` multiplies each 674/449 nudge's change by M;
@@ -212,8 +216,9 @@ class PushEvalBackend(PushDataBackend):
                 if p["n"] > 0:
                     self._frame("half_fenced" if masked else "half", "2 half nudges, region only" if masked else "2 half nudges, whole image", t, y, region=M)
             if anchored:
-                y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
-                self._frame("anchor", "Background copied back", t, y, region=M)
+                if t in copy_at:  # E55: the copy can be skipped at a step; the plain path still advances
+                    y = (M * y.float() + (1 - M) * plain.float()).to(torch.float16)
+                    self._frame("anchor", "Background copied back", t, y, region=M)
                 if t == 674:
                     plain = self.student_step(row, plain, 674, self.student, count)
             x = self.student_step(row, y, t, self.student, count)
@@ -570,6 +575,8 @@ class PushEvalBackend(PushDataBackend):
             return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
         if method == TEACHER_RUNB_BOX:
             return self.run_teacher_runb_box(row, seed, count)
+        if method in E55_COPY and method != "combo_full_n2_e030_p075_rboth":
+            return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, copy_at=E55_COPY[method])
         if method == RUNB_ANCHOR:
             return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, anchor224=True)
         if method in E49_SKIP:

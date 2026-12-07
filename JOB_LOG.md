@@ -1196,3 +1196,19 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9122728|E54: 5 teacher rows on E38 test rows, shard 3 replicate 0, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
 |9122729|E54: 5 teacher rows on E38 test rows, shard 3 replicate 1, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
 |9122730|E54: 5 teacher rows on E38 test rows, shard 3 replicate 2, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+## E55 background-copy schedule check (branch E55-copy-schedule-check, commit 9303e3a)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9130882|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 0 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130883|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 0 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130884|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 0 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130885|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 1 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130886|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 1 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130888|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 1 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130889|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 2 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130890|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 2 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130891|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 2 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130893|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130894|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+|9130895|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|

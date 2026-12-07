@@ -1203,3 +1203,23 @@ class E54Tests(unittest.TestCase):
         from guidance_benchmark.pixart import kid_pooled, seams
         self.assertEqual(seams.E54_METHODS, pusheval.E54_METHODS)
         self.assertTrue(all(kid_pooled.STORES[m] == "E54-background-kept-teachers" for m in pusheval.E54_METHODS))
+
+class E55Tests(unittest.TestCase):
+    def test_parts_and_dispatch(self) -> None:
+        self.assertEqual(push_parts("e55-2"), ("e55", "matched", 2))
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        orig = pusheval.PushEvalBackend._run_combo
+        pusheval.PushEvalBackend._run_combo = lambda self, row, seed, method, count, anchor224=False, skip=(), copy_at=(674, 449): (seen.append((method, copy_at, anchor224)), torch.zeros(1))[1]
+        try:
+            b.run_push({}, 0, "combo_full_n2_e030_p075_rboth_c449", {})
+        finally:
+            pusheval.PushEvalBackend._run_combo = orig
+        self.assertEqual(seen, [("combo_full_n2_e030_p075_rboth", (449,), False)])
+        self.assertEqual(pusheval.E55_COPY["combo_full_n2_e030_p075_rboth"], (674, 449))
+
+    def test_cpu_summaries_know_e55(self) -> None:
+        from guidance_benchmark.pixart import kid_pooled, seams
+        self.assertEqual(seams.E55_METHODS, pusheval.E55_METHODS)
+        self.assertTrue(all(kid_pooled.STORES[m] == "E55-copy-schedule-check" for m in pusheval.E55_METHODS))
+        self.assertEqual(len(kid_pooled.A24_METHODS), 11)  # the A24 default is unchanged

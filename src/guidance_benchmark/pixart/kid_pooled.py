@@ -19,8 +19,9 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
     "combo_late_n2_e030_p075_rmask": "E48-run-b-completion",
     **{m: "E54-background-kept-teachers" for m in ("teacher_runa_box_anchor", "teacher_runb_box_anchor", "teacher_dsg_w1_g010_anchor",
                                                   "teacher_dsg_w0_g005_anchor", "teacher_runa_matched")},
+    "combo_full_n2_e030_p075_rboth": "E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449": "E55-copy-schedule-check",
 }
-A24_METHODS = tuple(m for m, u in STORES.items() if u != "E54-background-kept-teachers")  # the A24 report's rows (default)
+A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check"))  # the A24 report's rows (default)
 CHECK = ("tdm_plain", "tdm_m1_s899-674-449_n2_e060", "combo_full_n2_e030_p075_rmask", "original_guided")
 
 
@@ -47,7 +48,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--resamples", type=int, default=2000)
     ap.add_argument("--out", type=Path, default=Path("results/A24-pooled-realism/report.json"))
-    ap.add_argument("--methods", nargs="*", help="E54: these stored methods (default: the A24 rows)")
+    ap.add_argument("--methods", nargs="*", help="these stored methods (default: the A24 rows)")
     a = ap.parse_args()
     target = json.loads((E38 / "kid-ci/report.json").read_text())["kid"]
     check = excess_draws(features(CHECK), CHECK, 1, 19)["point"]

@@ -41,6 +41,8 @@ SPHERE_SEAMS = {
 E54 = R / "E54-background-kept-teachers"
 E54_METHODS = ("teacher_runa_box_anchor", "teacher_runb_box_anchor", "teacher_dsg_w1_g010_anchor", "teacher_dsg_w0_g005_anchor",
                "teacher_runa_matched")  # each with its own region (E54 regions54.npz), compared with the unguided teacher
+E55 = R / "E55-copy-schedule-check"
+E55_METHODS = ("combo_full_n2_e030_p075_rboth", "combo_full_n2_e030_p075_rboth_c449")  # region marked before any copy = the method's (A25 MB)
 WIDTH = 8
 
 
@@ -82,12 +84,15 @@ def main() -> None:
     ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
     ap.add_argument("--only", nargs="*", help="restrict to these methods")
     ap.add_argument("--e54", action="store_true", help="E54: the background-kept and matched run-A teachers")
+    ap.add_argument("--e55", action="store_true", help="E55: run-B background-copy schedules, with the method's A29 region")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
     if a.a29:
         methods.update(SPHERE_SEAMS)
     if a.e54:
         methods = {m: (E54, m) for m in E54_METHODS}
+    if a.e55:
+        methods = {m: (E55, "MB") for m in E55_METHODS}  # A25 regions.npz: MB = the run-B method region
     if a.only:
         methods = {m: v for m, v in methods.items() if m in a.only}
     base, name = (E54, "regions54.npz") if a.e54 else (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
