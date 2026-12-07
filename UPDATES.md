@@ -13,6 +13,39 @@
 
 
 
+## 2026-12-06 — E54 result: background-kept plain teachers and the run-A matched teacher
+
+- **Jobs:** 9122719–9122730 (commit `f731252`), all `replicate_completed`; regions saved (`regions54.npz`).
+- **Summaries** (`results/E54-background-kept-teachers/summary/`): `aggregate_push("e54")` (decide41 per method), background kept vs the unguided teacher, `seams --e54`, pooled realism (`kid_pooled --methods`, 1,000 resamples).
+- **Test set (1,024 × 3).** In box / CLIP / realism gap ×10⁻³ / background kept / colour jump / edge ratio / seconds:
+
+| Teacher | In box | CLIP | Realism | Bg kept | Colour jump | Edge ratio | s |
+|---|---|---|---|---|---|---|---|
+| Box guidance, run A, background kept | 63.7% | 0.994 | 0.59 | 0.79 | 0.3 | 1.00 | 1.93 |
+| Box guidance, run B, background kept | 68.0% | 0.980 | 2.25 | 0.69 | 12.1 | 0.92 | 1.92 |
+| Spherical steps 6–10, background kept | 71.8% | 0.983 | 2.21 | 0.77 | 0.7 | 0.97 | 1.88 |
+| Spherical steps 1–5, background kept | 65.1% | 0.988 | 1.21 | 0.71 | 9.2 | 0.95 | 1.88 |
+| Run-A matched, whole-image nudges | 63.8% | 0.991 | 1.03 | 0.55 | 1.6 | 0.84 | 1.36 |
+
+- **Reading:** keeping the background brings every plain-guided teacher inside both quality limits (the run-B box teacher goes from CLIP 0.904 / realism 12.3 to 0.980 / 2.25) at a small placement cost for run A (66.0 → 63.7) and a gain for run B (67.1 → 68.0). The run-B teachers keep a strong border seam (12.1, 9.2) even with 4 free blending steps, the same pattern as the run-B students.
+- **Fix:** `push-aggregate` now accepts `--unit e54`.
+- **Next:** merge.
+
+## 2026-12-06 — E54 registered: background-kept plain teachers and the run-A matched teacher (whole image)
+
+- **Branch:** `E54-background-kept-teachers`, from `main` (`b40e055`). E54 allocated.
+- **Approval:** user, "yes go ahead, run them. also save these two tables somewhere in notes". The ablation grid (✓ / to be added / not recommended) is in the user's git-ignored `notes/ablation-grid.md`.
+- **Rows added** (spec in `experiments/E54-background-kept-teachers/spec.md`):
+  - background kept for the 4 plain-guided teachers: box guidance run A and run B, spherical steps 6–10 and steps 1–5;
+  - the run-A matched teacher with its steps 6–10 nudges on the whole image.
+- **Decision recorded:** the run-B region comes from an unguided look-ahead to step 6, and the copy applies from step 1 (E43 rule). This replaces the step-6-onward copy floated in discussion, so the new row differs from the existing matched, fenced, background-kept row only in the guidance.
+- **Code:**
+  - `pusheval`: `E54_ANCHOR`, `E54_METHODS`, `region_at`, `run_teacher_plain_anchor`; `run_teacher_runa(fence=False)`;
+  - `run.py`: `e54-K` parts; the same job saves each method's region (`regions54.npz`, via `regions.run29(methods=, name=)`); `push-aggregate --unit e54`;
+  - `kid_pooled --methods` (the A24 default rows are unchanged); `seams --e54`.
+- **Tests:** `E54Tests` (with the copy off, output equals `sample_path` and `run_teacher_sphere` exactly; a full region changes nothing; an empty region gives the unguided teacher; region levels 674 and 449; dispatch). Full suite under the two-core guard: 533 tests, 1 skipped, all OK after updating the A24 store-count test.
+- **Next:** 12 jobs (4 shards × 3 replicates), then CPU summaries, then table rows.
+
 ## 2026-12-06 — DOC10: graphify section in AGENTS.md; graphify-out ignored
 
 - **Branch:** `DOC10-agents-graphify` (from `main`).

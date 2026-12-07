@@ -1139,3 +1139,67 @@ class A30Tests(unittest.TestCase):
         self.assertEqual(push_parts("a30-trace"), ("a30", "trace", -1))
         self.assertEqual(trace.A30_ROWS, (541911, 558436))
         self.assertEqual(len(set(trace.A30_METHODS)), 10)
+
+
+class E54Tests(unittest.TestCase):
+    def backend(self, region: torch.Tensor | None = None):
+        b = E51Tests().backend()
+        b.frame_hook = None
+        b.region_at = lambda row, state, t: torch.ones(1, 1, 8, 8) * 0.5 if region is None else region
+        return b
+
+    def count(self):
+        return dict(student_forwards=0, student_backwards=0, teacher_forwards=0)
+
+    def test_without_anchor_equals_the_plain_guided_teachers(self) -> None:
+        from guidance_benchmark.pixart.layout.guidance import sample_path
+        b = self.backend()
+        _, obj, cond, uncond = b.functions({})
+        for m in ("teacher_runa_box_anchor", "teacher_runb_box_anchor"):
+            times, eta, _ = pusheval.E54_ANCHOR[m]
+            ref, _ = sample_path(b.noise(0), b.scheduler, cond, uncond, obj, times, eta)
+            self.assertTrue(torch.equal(b.run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta, anchor=False), ref))
+        for m in ("teacher_dsg_w1_g010_anchor", "teacher_dsg_w0_g005_anchor"):
+            times, _, gr = pusheval.E54_ANCHOR[m]
+            ref = b.run_teacher_sphere({}, 0, self.count(), times, gr)
+            self.assertTrue(torch.equal(b.run_teacher_plain_anchor({}, 0, self.count(), times, gr=gr, anchor=False), ref))
+
+    def test_full_region_changes_nothing_and_empty_region_is_unguided(self) -> None:
+        times, eta, _ = pusheval.E54_ANCHOR["teacher_runb_box_anchor"]
+        free = self.backend().run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta, anchor=False)
+        full = self.backend(torch.ones(1, 1, 8, 8)).run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta)
+        self.assertTrue(torch.allclose(full, free))
+        unguided = self.backend().run_teacher_plain_anchor({}, 0, self.count(), times, eta=0.0, anchor=False)
+        empty = self.backend(torch.zeros(1, 1, 8, 8)).run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta)
+        self.assertTrue(torch.allclose(empty, unguided))
+        half = self.backend().run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta)
+        self.assertFalse(torch.allclose(half, free))
+
+    def test_region_frame_and_look_ahead_level(self) -> None:
+        for m, level in (("teacher_runb_box_anchor", 674), ("teacher_runa_box_anchor", 449)):
+            b, seen = self.backend(), []
+            b.region_at = lambda row, state, t: (seen.append(t), torch.ones(1, 1, 8, 8))[1]
+            frames = []
+            b.frame_hook = lambda kind, label, t, *a: frames.append(kind)
+            times, eta, gr = pusheval.E54_ANCHOR[m]
+            b.run_teacher_plain_anchor({}, 0, self.count(), times, eta=eta, gr=gr)
+            self.assertEqual(seen, [level])
+            self.assertEqual(frames[:2], ["before", "region"])
+
+    def test_dispatch_names_and_parts(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        b.run_teacher_plain_anchor = lambda row, seed, count, times, eta, gr: (seen.append((times, eta, gr)), torch.zeros(1))[1]
+        b.run_teacher_runa = lambda row, seed, count, anchor=False, fence=True: (seen.append(("runa", anchor, fence)), torch.zeros(1))[1]
+        for m in pusheval.E54_METHODS:
+            b.run_push({}, 0, m, {})
+        self.assertEqual(seen[:4], list(pusheval.E54_ANCHOR.values()))
+        self.assertEqual(seen[4], ("runa", False, False))
+        self.assertEqual(push_parts("e54-3"), ("e54", "matched", 3))
+        with self.assertRaises(ValueError):
+            pusheval.PushEvalBackend.run_teacher_runa(b, {}, 0, {}, anchor=True, fence=False)
+
+    def test_cpu_summaries_know_every_e54_method(self) -> None:
+        from guidance_benchmark.pixart import kid_pooled, seams
+        self.assertEqual(seams.E54_METHODS, pusheval.E54_METHODS)
+        self.assertTrue(all(kid_pooled.STORES[m] == "E54-background-kept-teachers" for m in pusheval.E54_METHODS))

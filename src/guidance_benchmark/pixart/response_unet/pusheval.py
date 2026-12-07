@@ -99,6 +99,11 @@ SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 49
                   "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
 E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
 E51_METHODS = tuple(f"teacher_dsg_{w}_g{g:03d}" for w in SPHERE_WINDOWS for g in (5, 10, 20)) + (TEACHER_RUNB_BOX,)
+# E54: the plain-guided teachers with their background kept -> (guided steps, box nudge strength, spherical rate)
+E54_ANCHOR = {"teacher_runa_box_anchor": (SPHERE_WINDOWS["w1"], 0.06, 0.0), "teacher_runb_box_anchor": (SPHERE_WINDOWS["w0"], 0.06, 0.0),
+              "teacher_dsg_w1_g010_anchor": (SPHERE_WINDOWS["w1"], 0.0, 0.10), "teacher_dsg_w0_g005_anchor": (SPHERE_WINDOWS["w0"], 0.0, 0.05)}
+TEACHER_RUNA_MATCHED = "teacher_runa_matched"  # E54: run-A matched teacher, steps 6-10 nudges on the whole image
+E54_METHODS = (*E54_ANCHOR, TEACHER_RUNA_MATCHED)
 
 
 def sphere_params(method: str) -> tuple[tuple[int, ...], float]:
@@ -367,11 +372,86 @@ class PushEvalBackend(PushDataBackend):
                 self._frame("step", "Step 3", 224, x)
         return x
 
-    def run_teacher_runa(self, row: dict[str, Any], seed: int, count: dict[str, int], anchor: bool = False) -> torch.Tensor:
+    def region_at(self, row: dict[str, Any], state: torch.Tensor, t: int) -> torch.Tensor:
+        """Project edit region of the teacher's object attention at noise level t, plus the box (1x1x64x64)."""
+        from guidance_benchmark.pixart.layout.guidance import box_mask
+        from guidance_benchmark.pixart.response_unet.anchored import edit_region
+
+        box64 = box_mask(row["box_xyxy_512"], grid=64).reshape(64, 64).numpy()
+        return torch.from_numpy(edit_region(self.attention_map(row, state, t), box64)).to(state.device)[None, None]
+
+    def run_teacher_plain_anchor(self, row: dict[str, Any], seed: int, count: dict[str, int], times: tuple[int, ...],
+                                 eta: float = 0.0, gr: float = 0.0, anchor: bool = True) -> torch.Tensor:
+        """E54: a plain-guided teacher (one whole-image box nudge of strength eta before each step in `times`, as
+        `sample_path`; or the spherical constraint at rate gr, as `run_teacher_sphere`) with its background kept.
+
+        The unguided teacher from the same noise is run first. M = edit region of its object attention at the level just
+        after the guided steps (674 for steps 1-5, 449 for steps 6-10), as the E42/E43 and E46 look-aheads. After each
+        guided-path step whose new noise level is >= ANCHOR_LAST, the state outside M is copied from the unguided path;
+        the last steps run free (E43 rule). anchor=False gives exactly the plain-guided teacher (tested)."""
+        from guidance_benchmark.pixart.layout.guidance import nudge
+        from guidance_benchmark.pixart.response_unet.wall import dsg_renoise
+
+        _, objective, conditional, unconditional = self.functions(row)
+        z = self.noise(seed)
+        a = self.scheduler.alphas_cumprod.sqrt().to(z.device).float()
+        s = (1 - self.scheduler.alphas_cumprod).sqrt().to(z.device).float()
+
+        def step(x: torch.Tensor, t: int, g: torch.Tensor | None, active: bool) -> tuple[torch.Tensor, torch.Tensor]:
+            with torch.no_grad():
+                cond, _ = conditional(x, t, active)
+                eps = unconditional(x, t)
+                eps = eps + 4.5 * (cond - eps)
+                clean = (x - s[t].to(x.dtype) * eps) / a[t].to(x.dtype)
+                count["teacher_forwards"] += 2
+                if t - 45 < 0:
+                    return clean, clean
+                if g is None:
+                    return self.scheduler.add_noise(clean, eps, torch.full((len(x),), t - 45, device=x.device, dtype=torch.long)).to(x.dtype), clean
+                return dsg_renoise(clean, eps, g, a[t - 45], s[t - 45], gr).to(x.dtype), clean
+
+        M, plain = None, {}
+        self._frame("before", "Start (noise)", 899, z, model="teacher")
+        if anchor:
+            u, t_region = z.clone(), times[-1] - 45
+            plain[899] = u
+            for t in range(899, ANCHOR_LAST, -45):
+                u, _ = step(u, t, None, False)
+                plain[t - 45] = u
+            M = self.region_at(row, plain[t_region], t_region)
+            self._frame("region", "Mark edit region (unguided look-ahead)", t_region, z, region=M, model="teacher")
+        x, clean = z.clone(), z
+        for n, t in enumerate(range(899, -1, -45), 1):
+            g = None
+            if t in times and eta > 0:
+                x, info = nudge(x, lambda v: objective(v, t), eta)
+                count["teacher_forwards"] += 1
+                count["teacher_backwards"] = count.get("teacher_backwards", 0) + info["backwards"]
+            if t in times and gr > 0:
+                with torch.enable_grad():
+                    v = x.detach().requires_grad_(True)
+                    g = torch.autograd.grad(objective(v, t), v)[0].float()
+                count["teacher_forwards"] += 1
+            x, clean = step(x, t, g, t in times and eta > 0)
+            if M is not None and t - 45 >= ANCHOR_LAST:
+                u = plain[t - 45]
+                x = (u.float() + M * (x.float() - u.float())).to(x.dtype)
+                self._frame("step", f"Step {n}, background kept", t, clean=clean, region=M, model="teacher")
+            else:
+                self._frame("step", f"Step {n}", t, clean=clean, region=M, model="teacher")
+            if not torch.isfinite(clean).all():
+                raise AlgorithmFailure("nonfinite_sample")
+        return clean
+
+    def run_teacher_runa(self, row: dict[str, Any], seed: int, count: dict[str, int], anchor: bool = False, fence: bool = True) -> torch.Tensor:
         """E46 run-A matched teacher: steps 1-5 unguided; at 674 M from an unguided look-ahead to 449 (teacher attention at 449);
         one nudge (0.045) before each of steps 6-10 and 2 half nudges (0.03) at 449, all kept inside M.
         anchor: an unguided teacher run from the 674 state goes alongside, and the state outside M is copied from it
-        after every step whose new noise level is >= ANCHOR_LAST."""
+        after every step whose new noise level is >= ANCHOR_LAST.
+        E54 fence=False (as E41 for run B): the steps 6-10 nudges act on the whole image; M is marked at 449 from the
+        teacher's own attention, and only the 2 half nudges there are kept inside it."""
+        if anchor and not fence:
+            raise ValueError("the anchored run-A teacher is fenced")
         from guidance_benchmark.pixart.layout.guidance import box_mask, nudge
         from guidance_benchmark.pixart.response_unet.anchored import edit_region
         from guidance_benchmark.pixart.response_unet.oracle import WINDOW1
@@ -393,12 +473,12 @@ class PushEvalBackend(PushDataBackend):
             y, info = nudge(v, lambda w: objective(w, t), eta)
             count["teacher_forwards"] += 1
             count["teacher_backwards"] = count.get("teacher_backwards", 0) + info["backwards"]
-            return (v.float() + M * (y.float() - v.float())).to(v.dtype)
+            return y if M is None else (v.float() + M * (y.float() - v.float())).to(v.dtype)
 
         clean = None
         self._frame("before", "Start (noise)", 899, x, model="teacher")
         for n, t in enumerate(range(899, -1, -45), 1):
-            if t == 674:
+            if t == 674 and fence:
                 y = x
                 with torch.no_grad():
                     for tp in WINDOW1:
@@ -410,8 +490,11 @@ class PushEvalBackend(PushDataBackend):
                     u = x.clone()
             if t in WINDOW1:
                 x = fenced(x, t, MATCHED_PUSH_ETA)
-                self._frame("nudge_fenced", "Nudge, region only", t, x, region=M, model="teacher")
+                self._frame("nudge_fenced" if fence else "nudge", "Nudge, region only" if fence else "Guidance nudge", t, x, region=M, model="teacher")
             if t == 449:
+                if not fence:
+                    M = self.region_at(row, x, 449)
+                    self._frame("region", "Mark edit region", t, x, region=M, model="teacher")
                 for _ in range(2):
                     x = fenced(x, t, 0.03)
                 self._frame("half_fenced", "2 half nudges, region only", t, x, region=M, model="teacher")
@@ -474,10 +557,15 @@ class PushEvalBackend(PushDataBackend):
                 return self.run_push(row, seed, method[5:], count)
             finally:
                 self.sphere_net = None
-        if method.startswith("teacher_dsg_"):
-            return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (RUNA_STUDENT, RUNA_ANCHOR, RUNA_NOLATE):
             return self.run_runa_student(row, seed, count, late=method != RUNA_NOLATE, anchor=method == RUNA_ANCHOR)
+        if method in E54_ANCHOR:  # before the teacher_dsg_ prefix: these names carry an _anchor suffix
+            times, eta, gr = E54_ANCHOR[method]
+            return self.run_teacher_plain_anchor(row, seed, count, times, eta=eta, gr=gr)
+        if method == TEACHER_RUNA_MATCHED:
+            return self.run_teacher_runa(row, seed, count, fence=False)
+        if method.startswith("teacher_dsg_"):
+            return self.run_teacher_sphere(row, seed, count, *sphere_params(method))
         if method in (TEACHER_RUNA_FENCED, TEACHER_RUNA_ANCHORED):
             return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
         if method == TEACHER_RUNB_BOX:

@@ -1179,3 +1179,20 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9107607|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 1; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
 |9107608|E53 (spherical steps 6–10) students on test rows, shard 3 replicate 2; held on its 3 training jobs; commit 3d4f249|2026-12-05|1 L40S /8 slots /h_rt 24h; mail bea|see runs/scc-logs|completed|
 |9114253|A30 spherical-teacher animation traces (2 rows × 10 methods); commit 4a1642e|2026-12-05|1 L40S /8 slots /h_rt 2h; mail bea|208 s|completed; all finals match untraced runs and stored test images|
+
+## E54 background-kept plain teachers and run-A matched teacher (branch E54-background-kept-teachers, commit f731252)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9122719|E54: 5 teacher rows on E38 test rows, shard 0 replicate 0, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122720|E54: 5 teacher rows on E38 test rows, shard 0 replicate 1, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122721|E54: 5 teacher rows on E38 test rows, shard 0 replicate 2, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122722|E54: 5 teacher rows on E38 test rows, shard 1 replicate 0, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122723|E54: 5 teacher rows on E38 test rows, shard 1 replicate 1, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122724|E54: 5 teacher rows on E38 test rows, shard 1 replicate 2, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122725|E54: 5 teacher rows on E38 test rows, shard 2 replicate 0, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122726|E54: 5 teacher rows on E38 test rows, shard 2 replicate 1, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122727|E54: 5 teacher rows on E38 test rows, shard 2 replicate 2, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122728|E54: 5 teacher rows on E38 test rows, shard 3 replicate 0, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122729|E54: 5 teacher rows on E38 test rows, shard 3 replicate 1, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9122730|E54: 5 teacher rows on E38 test rows, shard 3 replicate 2, plus regions for seams; commit f731252|2026-12-06|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|

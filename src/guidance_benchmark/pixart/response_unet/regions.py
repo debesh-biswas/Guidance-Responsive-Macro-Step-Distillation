@@ -80,15 +80,18 @@ def region_of(be: Any, row: dict[str, Any], seed: int, method: str) -> np.ndarra
     return got["M"][0, 0].float().cpu().numpy()
 
 
-def run29(root: Path, be: Any, rows: list[dict[str, Any]], rep: int, shard: int) -> dict[str, Any]:
-    out: dict[str, list[np.ndarray]] = {m: [] for m in A29_METHODS}
+def run29(root: Path, be: Any, rows: list[dict[str, Any]], rep: int, shard: int, methods: dict[str, Path] | None = None,
+          name: str = "regions29.npz") -> dict[str, Any]:
+    """A29 (E54: other methods and file name): each method's own edit region, keyed by method name."""
+    methods = A29_METHODS if methods is None else methods
+    out: dict[str, list[np.ndarray]] = {m: [] for m in methods}
     ids = []
     for row in rows:
-        for m, store in A29_METHODS.items():
+        for m, store in methods.items():
             g = stored(store, rep, shard, row["image_id"], m)
             noise_for(be, g)
             out[m].append(region_of(be, row, int(g["noise_seed"]), m))
         ids.append(int(row["image_id"]))
     root.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(root / "regions29.npz", ids=np.array(ids), **{m: np.stack(v).astype(np.float16) for m, v in out.items()})
+    np.savez_compressed(root / name, ids=np.array(ids), **{m: np.stack(v).astype(np.float16) for m, v in out.items()})
     return dict(status="replicate_completed", replicate=rep, shard=shard, rows=len(ids), noise_verified=True)
