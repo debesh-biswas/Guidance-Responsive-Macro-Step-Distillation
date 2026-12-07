@@ -1167,7 +1167,7 @@ def main() -> None:
     pp.add_argument("--replicate", type=int, required=True, choices=(0, 1, 2))
     pp.add_argument("--expected-commit", required=True)
     pa = sub.add_parser("push-aggregate")
-    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm", "e36", "e36-final", "e37", "e37-final", "e38", "e38-final", "e39a-final", "e39b-final", "e40-final", "e41", "e42", "e43", "e44"))
+    pa.add_argument("--unit", required=True, choices=("m3", "e28", "e29", "e30", "e31", "e32", "e33", "e34", "e34-fresh", "e35", "e35-confirm", "e36", "e36-final", "e37", "e37-final", "e38", "e38-final", "e39a-final", "e39b-final", "e40-final", "e41", "e42", "e43", "e44", "e55"))
     a27.add_argument("--output", type=Path, default=BASE27 / "report.json")
     a26.add_argument("--output", type=Path, default=BASE26 / "report.json")
     a25.add_argument("--output", type=Path, default=BASE25 / "report.json")

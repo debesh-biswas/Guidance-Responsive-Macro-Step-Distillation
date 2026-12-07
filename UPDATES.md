@@ -16,7 +16,7 @@
 ## 2026-12-06 — E55 result: fewer background copies do not remove the run-B seam
 
 - **Jobs:** 9130882–9130895 (commit `9303e3a`), all `replicate_completed`. Summaries in `results/E55-copy-schedule-check/summary/` (decision, background kept, pooled realism, seams).
-- **Seams note:** `seams --e55` looked up the wrong key in `regions29.npz`; the seams were computed instead with the A25 run-B region (`regions.npz` key `MB`, the same region these methods mark). To fix in code before merging.
+- **Seams note:** `seams --e55` first looked up the wrong key; fixed to the A25 run-B region (`regions.npz` key `MB`, the region these methods mark), which is what the reported seams used. `push-aggregate` now accepts `--unit e55`.
 - **Test set, run-B full method, background copied from the plain student:**
 
 | Copies before step | In box | CLIP | Realism gap ×10⁻³ | Background kept | Colour jump | Edge ratio |
