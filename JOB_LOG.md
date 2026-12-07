@@ -1212,3 +1212,50 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9130893|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 0; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
 |9130894|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 1; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
 |9130895|E55: run-B copy schedules (before 2+3; before 3) on E38 test rows, shard 3 replicate 2; commit 9303e3a|2026-12-06|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted|
+
+## E56/E57/E58 ablation-ladder rows (branch E56-ablation-ladder, commit cda1510)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9134275|E56: 18 run-B ladder rows + regions, shard 0 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134276|E56: 18 run-B ladder rows + regions, shard 0 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134277|E56: 18 run-B ladder rows + regions, shard 0 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134278|E56: 18 run-B ladder rows + regions, shard 1 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134279|E56: 18 run-B ladder rows + regions, shard 1 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134280|E56: 18 run-B ladder rows + regions, shard 1 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134281|E56: 18 run-B ladder rows + regions, shard 2 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134282|E56: 18 run-B ladder rows + regions, shard 2 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134283|E56: 18 run-B ladder rows + regions, shard 2 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134284|E56: 18 run-B ladder rows + regions, shard 3 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134285|E56: 18 run-B ladder rows + regions, shard 3 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134286|E56: 18 run-B ladder rows + regions, shard 3 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134287|E57: 18 run-A ladder rows + regions, shard 0 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134288|E57: 18 run-A ladder rows + regions, shard 0 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134289|E57: 18 run-A ladder rows + regions, shard 0 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134290|E57: 18 run-A ladder rows + regions, shard 1 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134291|E57: 18 run-A ladder rows + regions, shard 1 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134292|E57: 18 run-A ladder rows + regions, shard 1 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134293|E57: 18 run-A ladder rows + regions, shard 2 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134294|E57: 18 run-A ladder rows + regions, shard 2 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134295|E57: 18 run-A ladder rows + regions, shard 2 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134296|E57: 18 run-A ladder rows + regions, shard 3 replicate 0; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134297|E57: 18 run-A ladder rows + regions, shard 3 replicate 1; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134298|E57: 18 run-A ladder rows + regions, shard 3 replicate 2; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134299|E58 training whole_b_s0 (first stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134300|E58 training whole_b_s1 (first stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134301|E58 training whole_b_s2 (first stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134302|E58 training whole_a_s0 (second stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134303|E58 training whole_a_s1 (second stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134304|E58 training whole_a_s2 (second stage, region = whole image); commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 4h; mail bea|pending|submitted|
+|9134305|E58: row 2c (both runs), shard 0 replicate 0; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134306|E58: row 2c (both runs), shard 0 replicate 1; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134307|E58: row 2c (both runs), shard 0 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134308|E58: row 2c (both runs), shard 1 replicate 0; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134309|E58: row 2c (both runs), shard 1 replicate 1; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134310|E58: row 2c (both runs), shard 1 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134311|E58: row 2c (both runs), shard 2 replicate 0; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134312|E58: row 2c (both runs), shard 2 replicate 1; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134313|E58: row 2c (both runs), shard 2 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134314|E58: row 2c (both runs), shard 3 replicate 0; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134315|E58: row 2c (both runs), shard 3 replicate 1; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
+|9134316|E58: row 2c (both runs), shard 3 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
