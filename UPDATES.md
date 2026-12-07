@@ -13,6 +13,36 @@
 
 
 
+## 2026-12-07 — E56 results: window A (old run B) ablation ladder, 18 rows
+
+- **Jobs:** 9134275–9134286, all completed (no traceback). Commit `cda1510`. Test set: E38 rows, 1,024 prompts × 3 replicates.
+- **Summaries** (`results/E56-ladder-run-b/summary/`, CPU, 4 cores):
+  - `push-aggregate --unit e56`: `decision.json`. Each row's own numbers are under `teacher_matched`; `method` is the fixed comparison row (the full method).
+  - `seams --store … --regions regions56.npz`;
+  - `kid_pooled --methods` (1,000 resamples);
+  - `bg_paired --extra-own tdm_plain`, one per row.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `ladB_2b`: 34.6% / 1.001 / 2.3 / 0.49 / 1.3 / 0.95
+  - `ladB_3a`: 70.9% / 0.986 / 3.4 / 0.42 / 5.7 / 0.78
+  - `ladB_3b`: 71.5% / 0.985 / 3.5 / 0.40 / 5.0 / 0.73
+  - `ladB_3c`: 72.7% / 0.980 / 4.1 / 0.41 / 6.3 / 0.73
+  - `ladB_4b`: 74.8% / 0.981 / 3.2 / 0.39 / 4.9 / 0.70
+  - `ladB_4c`: 74.4% / 0.972 / 4.6 / 0.40 / 6.3 / 0.71
+  - `ladB_5a`: 74.5% / 0.983 / 3.5 / 0.35 / 4.5 / 0.60
+  - `ladB_5b`: 75.5% / 0.978 / 3.8 / 0.33 / 3.8 / 0.55
+  - `ladB_5c`: 75.3% / 0.964 / 5.0 / 0.31 / 4.1 / 0.44
+  - `ladB_7_self`: 61.1% / 0.989 / 3.6 / 0.57 / 7.9 / 0.86
+  - `ladB_7_2a`: 59.9% / 0.993 / 3.2 / 0.54 / 9.0 / 0.95
+  - `ladB_7_2b`: 34.6% / 1.001 / 2.4 / 0.62 / 0.4 / 1.00
+  - `ladB_7_3a`: 71.5% / 0.986 / 3.4 / 0.53 / 10.9 / 0.92
+  - `ladB_7_3c`: 72.5% / 0.982 / 4.2 / 0.52 / 12.4 / 0.89
+  - `ladB_7_4a`: 73.9% / 0.984 / 3.5 / 0.52 / 11.1 / 0.90
+  - `ladB_7_4c`: 75.3% / 0.975 / 4.8 / 0.51 / 12.5 / 0.86
+  - `ladB_7_5a`: 73.4% / 0.984 / 3.8 / 0.54 / 13.8 / 0.87
+  - `ladB_7_5c`: 73.7% / 0.979 / 5.3 / 0.55 / 16.7 / 0.81
+- **Naming:** the decks call these window A rows; old "3a" etc. are shown as 3-i etc.
+- **Next:** E57 (window F) summaries when its jobs finish; E60 data build follows E57.
+
 ## 2026-12-07 — E56/E57/E58 registered: every missing ablation-ladder row
 
 - **Branch:** `E56-ablation-ladder`, from `main` (`ed0a7d2`, after merging E54 and E55). E56, E57 and E58 allocated together (one request, one ladder).
