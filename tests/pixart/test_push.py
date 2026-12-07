@@ -1302,3 +1302,18 @@ class E60Tests(unittest.TestCase):
             data = pushnet.load_examples([root], pushnet.SECOND, "d_D")
             self.assertEqual(float(data["d"].max()), 2.0)
             self.assertEqual(len(data["d"]), 2)
+
+
+class E60SubmitTests(unittest.TestCase):
+    def test_approval_soft_stop_and_window_flag(self) -> None:
+        from guidance_benchmark.pixart.response_unet import run
+        from guidance_benchmark.pixart.response_unet.core import config
+        base = config()
+        plan = run.check_approval(0, base, "e60")  # must accept the base config, as every job checks
+        self.assertEqual(plan["status"], "approved_e60")
+        e60 = json.loads(Path("experiments/E60-shifted-window-students/config.json").read_text())
+        self.assertEqual(run.soft_stop_for("e60-data-shard-3", base), e60["soft_stop_seconds"])
+        self.assertEqual(run.soft_stop_for("e60-D-1", base), base["soft_stop_seconds"])
+        self.assertEqual(run.soft_stop_for(None, base), base["soft_stop_seconds"])
+        script = Path("scripts/active/run_push_scc.sh").read_text()
+        self.assertIn('${PUSH_WINDOW:+--window "$PUSH_WINDOW"}', script)

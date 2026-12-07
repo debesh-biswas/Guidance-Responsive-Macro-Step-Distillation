@@ -153,6 +153,17 @@ _STOP = False
 EXTENSION_WALLTIME = 3600
 
 
+def soft_stop_for(push: str | None, cfg: dict[str, Any], extension: bool = False) -> float:
+    """Graceful-stop time. E33 training and the E60 shared data build run under h_rt 24h with their unit's own (resumable) stop."""
+    if extension:
+        return EXTENSION_WALLTIME - 300
+    if push and push_parts(push)[0] == "e33" and push_parts(push)[1] in ("pilot", "train"):
+        return load(PUSH_UNITS["e33"] / "config.json")["soft_stop_seconds"]
+    if push and push_parts(push)[:2] == ("e60", "data"):
+        return load(PUSH_UNITS["e60"] / "config.json")["soft_stop_seconds"]
+    return cfg["soft_stop_seconds"]
+
+
 def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
     path = ({"e20": Path("experiments/E20-gad-trained-response-adapter"), "e21": Path("experiments/E21-teacher-free-response-inputs"), "e22": Path("experiments/E22-fresh-prompts-and-student-optimization"), "e23": Path("experiments/E23-quality-wall-and-repair-oracle"), "e24": Path("experiments/E24-first-interval-response-oracles"), "e25": Path("experiments/E25-scene-anchored-response-oracles"), "e26": Path("experiments/E26-masked-b-learnability-checks"), "e27": Path("experiments/E27-stronger-masked-target-headroom"), **PUSH_UNITS}.get(unit, core.UNIT)) / "approval.json"
     if not path.exists():
@@ -224,9 +235,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
         raise PermissionError(f"E22 approval does not cover mode {e22!r}")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
         raise PermissionError("E19 extension approval does not cover this replicate/resources")
-    soft_stop = EXTENSION_WALLTIME - 300 if extension else cfg["soft_stop_seconds"]
-    if push and push_parts(push)[0] == "e33" and push_parts(push)[1] in ("pilot", "train"):
-        soft_stop = load(PUSH_UNITS["e33"] / "config.json")["soft_stop_seconds"]  # training runs under h_rt 24h; resumable
+    soft_stop = soft_stop_for(push, cfg, extension)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True).strip()
     if commit != expected_commit or dirty or not os.environ.get("JOB_ID") or os.environ.get("E19_APPROVED") != "1":

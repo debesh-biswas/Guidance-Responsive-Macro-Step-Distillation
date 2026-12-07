@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-07 — E60 fix: first submission failed at start-up; resubmitted
+
+- **What failed:** all 72 E60 jobs (9137473–9137545) exited within 3 s (no GPU work):
+  - data and test jobs: `check_approval` compares the approval walltime with the base config (10,800 s); E60's approval said 43,200;
+  - training jobs: the job script had no way to pass `--window`.
+- **Fix:**
+  - approval `walltime_seconds` set to 10,800;
+  - new `run.soft_stop_for` gives the E60 data build its own config soft stop (42,600 s) under h_rt 24h, as E33 training already did;
+  - `run_push_scc.sh` passes `PUSH_WINDOW`.
+- **Tests:** `E60SubmitTests` runs the real approval check against the base config. Full suite: 541 OK (1 skipped).
+- **Resubmitted:** same order (data, then D, E, C, B), no hold needed (E57 finished). Job IDs in `JOB_LOG.md`.
+
 ## 2026-12-07 — E60 registered: learned-push students for shifted windows B, C, D, E
 
 - **Branch:** `E60-shifted-window-students`, from `main` `028ac45`. E59 was merged there as `028ac45`. E60 allocated.

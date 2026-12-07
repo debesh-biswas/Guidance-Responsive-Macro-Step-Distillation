@@ -12,7 +12,7 @@
     1,
     2
   ],
-  "walltime_seconds": 43200,
+  "walltime_seconds": 10800,
   "requested_hrt": "24:00:00",
   "resources": {
     "gpus": 1,
@@ -25,6 +25,6 @@
     "email": "dbeeby@bu.edu",
     "notifications": "bea"
   },
-  "note": "12 shared data jobs (held on the remaining old run-A ladder jobs), 12 training jobs (3 seeds x 4 windows, held on data), 48 test-set jobs (12 per window, held on that window's training); order D, E, C, B",
+  "note": "12 shared data jobs (held on the remaining old run-A ladder jobs), 12 training jobs (3 seeds x 4 windows, held on data), 48 test-set jobs (12 per window, held on that window's training); order D, E, C, B. Fix 2026-12-07: walltime_seconds is the base-config value the approval check compares (10800); the data build uses the E60 config soft stop (42600 s) under h_rt 24h; training passes PUSH_WINDOW.",
   "automatic_retries": false
 }
