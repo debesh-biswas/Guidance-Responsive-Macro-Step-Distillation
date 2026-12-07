@@ -13,6 +13,19 @@
 
 
 
+## 2026-12-07 — E60 registered: learned-push students for shifted windows B, C, D, E
+
+- **Branch:** `E60-shifted-window-students`, from `main` `028ac45`. E59 was merged there as `028ac45`. E60 allocated.
+- **Approval:** user, 2026-12-07: queue the new windows after the remaining old run-A jobs; build the data once; train B, C, D, E; learned-push results; order D, E, C, B.
+- **Naming (user):** A = steps 1–5 (old run B), B = 2–6, C = 3–7, D = 4–8, E = 5–9, F = 6–10 (old run A).
+- **Code:**
+  - `pushdata`: `WINDOWS60`, `TO449`, `OUT60`, `window_targets` (one shared unguided teacher path, one guided branch per window), `example60`, and `build(make=)`;
+  - `pushnet`: `load_examples(target=)` and `--unit e60 --window W`;
+  - `pusheval`: `E60_MODELS`, `E60_METHODS`, the `winW_` prefix, and `runa_network` for the window net;
+  - `run.py`: `e60-data-shard-K`, `e60-W-K`, roots `results/E60-shifted-window-students/W/...`.
+- **Tests:** `E60Tests`. Full suite: 540 tests, OK (1 skipped).
+- **Compute:** about 55 GPU-h (12 data, 12 training, 48 evaluation jobs). Holds and order are in the spec.
+
 ## 2026-12-07 — E59 result: teacher window steps 4–8 passes the rule
 
 - **Job:** 9137116 (commit `1aacd5d`, 2,101 s), completed. Report `results/E59-shifted-teacher-windows/tune-B-replicate-0/replicate-report.json`.

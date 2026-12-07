@@ -1,0 +1,30 @@
+{
+  "status": "approved_e60",
+  "approved_utc": "2026-12-07",
+  "approval_text": "after old run A ... remaining jobs ... finish, queue jobs for the new names ... do all of the remaining runs, at least train the network ... data building is done once ... train the network for B, C, D, and E ... just do like the learn push ones ... Prioritize run D first, and then E, and then C",
+  "modes": [
+    "data",
+    "train",
+    "matched"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 43200,
+  "requested_hrt": "24:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "12 shared data jobs (held on the remaining old run-A ladder jobs), 12 training jobs (3 seeds x 4 windows, held on data), 48 test-set jobs (12 per window, held on that window's training); order D, E, C, B",
+  "automatic_retries": false
+}

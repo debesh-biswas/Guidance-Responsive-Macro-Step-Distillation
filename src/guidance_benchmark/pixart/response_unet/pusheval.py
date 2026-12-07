@@ -82,6 +82,10 @@ RUNA_STUDENT = "runa_push_p075"  # E46: plain steps 1-2, run-A push x0.75 at 449
 E45_MODELS = Path("results/E45-run-a-push/models")
 E52_MODELS = Path("results/E52-sphere-runb-push/models")
 E53_MODELS = Path("results/E53-sphere-runa-push/models")
+E60_MODELS = Path("results/E60-shifted-window-students/models")  # one folder per shifted window (B-E), big_all_s0..2 inside
+# E60: per shifted window, its learned push with and without the two fenced half nudges (the run-A student recipe), and its teacher
+E60_METHODS = {w: (f"win{w}_runa_push_p075", f"win{w}_runa_push_p075_nolate", f"teacher_box_s{a}_{a + 4}")
+               for w, a in (("B", 2), ("C", 3), ("D", 4), ("E", 5))}
 E52_METHODS = tuple("sphb_" + m for m in ("combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth_a224", "combo_early_n2_e030_p075",
                                           "combo_late_n2_e030_p075_rmask", "combo_full_n0_e030_p075"))  # run-B student recipe, E52 network
 E53_METHODS = tuple("spha_" + m for m in ("runa_push_p075", "runa_push_p075_anchor", "runa_push_p075_nolate"))  # run-A recipe, E53 network
@@ -343,6 +347,8 @@ class PushEvalBackend(PushDataBackend):
         return self.models[key]
 
     def runa_network(self) -> tuple[Any, dict[str, float]]:
+        if getattr(self, "window_net", None):  # E60: the shifted window's own push network (same continue rule)
+            return self.sphere_network(E60_MODELS / self.window_net, SECOND)
         if getattr(self, "sphere_net", None) == "a":
             return self.sphere_network(E53_MODELS, SECOND)
         """E45 run-A push for this replicate; refuses a network that fails the E45 continue rule."""
@@ -568,6 +574,12 @@ class PushEvalBackend(PushDataBackend):
         return clean
 
     def run_push(self, row: dict[str, Any], seed: int, method: str, count: dict[str, int]) -> torch.Tensor:
+        if method[:3] == "win" and method[3:4] in ("B", "C", "D", "E") and method[4:5] == "_":  # E60: run-A recipe, shifted-window network
+            self.window_net = method[3]
+            try:
+                return self.run_push(row, seed, method[5:], count)
+            finally:
+                self.window_net = None
         if method.startswith(("sphb_", "spha_")):  # E52/E53: same student recipe, spherical-teacher push network
             self.sphere_net = method[3]
             try:

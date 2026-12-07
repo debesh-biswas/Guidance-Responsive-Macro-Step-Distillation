@@ -1238,3 +1238,67 @@ class E59Tests(unittest.TestCase):
         self.assertEqual(seen, [(764, 719, 674, 629, 584)])
         with self.assertRaises(ValueError):
             pusheval.box_window("teacher_box_s0_4")
+
+
+class E60Tests(unittest.TestCase):
+    def backend(self):
+        from types import SimpleNamespace
+        b = object.__new__(pushdata.PushDataBackend)
+        ac = torch.linspace(0.999, 0.01, 1000)
+        sched = SimpleNamespace(alphas_cumprod=ac)
+        sched.add_noise = lambda clean, eps, t: ac[t].sqrt().view(-1, 1, 1, 1) * clean + (1 - ac[t]).sqrt().view(-1, 1, 1, 1) * eps
+        b.scheduler = sched
+        obj = lambda v, t: (v * torch.arange(v.numel()).view_as(v)).sum() * 1e-3
+        b.functions = lambda row: (None, obj, lambda x, t, a: (0.3 * x, None), lambda x, t: 0.1 * x)
+        return b, obj
+
+    def test_shared_unguided_path_matches_separate_runs(self) -> None:
+        from guidance_benchmark.pixart.response.trajectory import advance
+        b, obj = self.backend()
+        z = torch.ones(1, 4, 8, 8) * 0.5
+        opts = dict(conditional=lambda x, t, a: (0.3 * x, None), unconditional=lambda x, t: 0.1 * x)
+        targets, eu = b.window_targets({}, z)
+        self.assertEqual(sorted(targets), ["B", "C", "D", "E"])
+        with torch.no_grad():
+            u, _ = advance(z, b.scheduler, None, pushdata.TO449, obj, **opts)
+        self.assertAlmostEqual(eu, float(obj(u.to(torch.float16), 449)), places=4)
+        g, _ = advance(z, b.scheduler, None, pushdata.TO449, obj, (764, 719, 674, 629, 584), 0.06, **opts)  # window D = steps 4-8
+        d_ref = g.to(torch.float16).float() - u.to(torch.float16).float()
+        self.assertTrue(torch.allclose(targets["D"][0], d_ref, atol=1e-3))
+        for name, (d, _) in targets.items():
+            self.assertTrue(torch.isfinite(d).all())
+            self.assertGreater(float(d.abs().max()), 0.0, name)
+
+    def test_parts_roots_and_methods(self) -> None:
+        self.assertEqual(push_parts("e60-data-shard-3"), ("e60", "data", 3))
+        self.assertEqual(push_root("e60-data-shard-3", 0), pushdata.OUT60 / "shard-3")
+        self.assertEqual(push_parts("e60-D-2"), ("e60", "matched", 2))
+        self.assertEqual(push_root("e60-D-2", 1), Path("results/E60-shifted-window-students/D/confirm-replicate-1/shard-2"))
+        with self.assertRaises(ValueError):
+            push_parts("e60-A-0")
+        self.assertEqual(pushdata.TO449[-1] - 45, 449)
+        for w, a in pushdata.WINDOWS60.items():
+            teacher = pusheval.E60_METHODS[w][2]
+            self.assertEqual(pusheval.box_window(teacher), pushdata.TO449[a - 1:a + 4])
+
+    def test_prefix_routes_to_run_a_recipe_with_window_network(self) -> None:
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        b.run_runa_student = lambda row, seed, count, late=True, anchor=False: (seen.append((late, b.window_net)), torch.zeros(1))[1]
+        b.run_push({}, 0, "winD_runa_push_p075", {})
+        b.run_push({}, 0, "winE_runa_push_p075_nolate", {})
+        self.assertEqual(seen, [(True, "D"), (False, "E")])
+        self.assertIsNone(b.window_net)
+
+    def test_loader_reads_the_named_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "prompts").mkdir()
+            ex = {k: np.zeros((2, 4, 64, 64), np.float16) for k in ("x449", "clean")}
+            ex.update({k: np.zeros((2, 64, 64), np.float16) for k in ("attention", "box", "M")})
+            ex["nudge449"] = np.zeros((2, 4, 64, 64), np.float32)
+            np.savez(root / "prompts" / "00000.npz", **ex, d_B=np.ones((2, 4, 64, 64), np.float16), d_D=2 * np.ones((2, 4, 64, 64), np.float16),
+                     meta=np.zeros((2, 6)), text=np.zeros((120, 8), np.float16), text_mask=np.ones(120, np.int8), object_tokens=np.zeros(120, np.int8), index=np.int64(0))
+            data = pushnet.load_examples([root], pushnet.SECOND, "d_D")
+            self.assertEqual(float(data["d"].max()), 2.0)
+            self.assertEqual(len(data["d"]), 2)
