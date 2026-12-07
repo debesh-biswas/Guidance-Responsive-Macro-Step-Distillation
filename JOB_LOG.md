@@ -1234,3 +1234,19 @@ All jobs: 1 L40S /8 slots /h_rt 24h; mail bea; submitted 2026-12-07. Submitted i
 |9137519–9137530|window C test set|C training|pending|
 |9137531–9137533|window B training, seeds 0–2|all data jobs|pending|
 |9137534–9137545|window B test set|B training|pending|
+
+### E60 resubmission (commit 3b5bd4c, checkout .worktrees/E60-execution-3b5bd4c), 2026-12-07
+
+First submission 9137473–9137545: all 72 exited at start-up (approval walltime check; missing --window), no GPU work. Resubmitted, same resources:
+
+|Job(s)|Purpose|Hold|Outcome|
+|---|---|---|---|
+|9141116–9141127|data shards 0–11|–|pending|
+|9141128–9141130|window D training, seeds 0–2|all data|pending|
+|9141131–9141142|window D test set|D training (same seed)|pending|
+|9141143–9141145|window E training|all data|pending|
+|9141146–9141157|window E test set|E training|pending|
+|9141158–9141160|window C training|all data|pending|
+|9141161–9141172|window C test set|C training|pending|
+|9141173–9141175|window B training|all data|pending|
+|9141176–9141187|window B test set|B training|pending|
