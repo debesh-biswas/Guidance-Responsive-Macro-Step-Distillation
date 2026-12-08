@@ -13,6 +13,19 @@
 
 
 
+## 2026-12-08 — Housekeeping: old result folders deleted (user-approved)
+
+- **Deleted** (git-ignored runtime artifacts; summaries and numbers stay in this log and the experiment folders):
+  - `results/E39-completeness-checks`, `E40-matched-latency-quality`, `E22-fresh-prompts-and-student-optimization`;
+  - `results/E33-outcome-trained-push`, `E32-network-plus-m1`, `E34-softened-combination`.
+- **Disk:** free space on `/projectnb` went from 21 GB to 58 GB.
+- **Kept on purpose:**
+  - `E14` and `E19`: every push job reads them at start-up;
+  - E12 student checkpoints, E38 references, E31/E45/E60 networks, ladder stores E56/E57/E60;
+  - E52/E53 spherical data: for later work, at the user's request;
+  - M3 and E45 training data: for the held whole-image push.
+- **Regenerating:** rerun the deleted units' jobs from their recorded commits. The E22-, E33- and E34-only run modes will fail until then.
+
 ## 2026-12-07 — E60 fix: first submission failed at start-up; resubmitted
 
 - **What failed:** all 72 E60 jobs (9137473–9137545) exited within 3 s (no GPU work):
