@@ -13,6 +13,74 @@
 
 
 
+## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
+
+- **Jobs:** 9141116–9141187 (commit `3b5bd4c`), all completed, no traceback:
+  - data: 12 shards × 1,024 prompts, about 2 h each;
+  - 12 networks (all pass the E45 continue rule; the evaluation refuses a failing one);
+  - 48 test jobs.
+- **Summaries** (`results/E60-shifted-window-students/summary/`):
+  - `kid_pooled --methods` (E60 rows added to `STORES`; the A24 default is unchanged);
+  - `bg_paired` (students vs `tdm_plain`, teachers vs `original`);
+  - `table.json`.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept):
+  - `winB_runa_push_p075`: 66.0% / 0.981 / 6.2 / 0.59
+  - `winB_runa_push_p075_nolate`: 46.2% / 0.984 / 6.5 / 0.60
+  - `teacher_box_s2_6`: 71.2% / 0.931 / 8.8 / 0.35
+  - `winC_runa_push_p075`: 65.4% / 0.987 / 5.8 / 0.61
+  - `winC_runa_push_p075_nolate`: 47.3% / 0.989 / 5.6 / 0.63
+  - `teacher_box_s3_7`: 73.4% / 0.948 / 5.9 / 0.38
+  - `winD_runa_push_p075`: 61.6% / 0.990 / 4.8 / 0.64
+  - `winD_runa_push_p075_nolate`: 42.0% / 0.994 / 4.6 / 0.66
+  - `teacher_box_s4_8`: 72.0% / 0.966 / 3.8 / 0.42
+  - `winE_runa_push_p075`: 58.2% / 0.994 / 4.0 / 0.67
+  - `winE_runa_push_p075_nolate`: 39.9% / 0.997 / 3.7 / 0.69
+  - `teacher_box_s5_9`: 70.1% / 0.975 / 2.5 / 0.46
+- **Reading** (descriptive, as registered):
+  - Student push + nudges falls steadily from B to E (66.0, 65.4, 61.6, 58.2), between window A (70.9) and window F (55.3).
+  - Every B–E student is below its own teacher by 5–12 points; window A's student is above its teacher.
+  - Later windows keep prompt match, realism and background better.
+  - D's teacher on the test set: 72.0% in box, CLIP 0.966, KID 3.8 ×10⁻³ (passes both limits), consistent with the E59 tuning pick.
+- **Deck:** ablation deck "Students for each window" slide filled.
+
+## 2026-12-08 — Housekeeping: old result folders deleted (user-approved)
+
+- **Deleted** (git-ignored runtime artifacts; summaries and numbers stay in this log and the experiment folders):
+  - `results/E39-completeness-checks`, `E40-matched-latency-quality`, `E22-fresh-prompts-and-student-optimization`;
+  - `results/E33-outcome-trained-push`, `E32-network-plus-m1`, `E34-softened-combination`.
+- **Disk:** free space on `/projectnb` went from 21 GB to 58 GB.
+- **Kept on purpose:**
+  - `E14` and `E19`: every push job reads them at start-up;
+  - E12 student checkpoints, E38 references, E31/E45/E60 networks, ladder stores E56/E57/E60;
+  - E52/E53 spherical data: for later work, at the user's request;
+  - M3 and E45 training data: for the held whole-image push.
+- **Regenerating:** rerun the deleted units' jobs from their recorded commits. The E22-, E33- and E34-only run modes will fail until then.
+
+## 2026-12-07 — E60 fix: first submission failed at start-up; resubmitted
+
+- **What failed:** all 72 E60 jobs (9137473–9137545) exited within 3 s (no GPU work):
+  - data and test jobs: `check_approval` compares the approval walltime with the base config (10,800 s); E60's approval said 43,200;
+  - training jobs: the job script had no way to pass `--window`.
+- **Fix:**
+  - approval `walltime_seconds` set to 10,800;
+  - new `run.soft_stop_for` gives the E60 data build its own config soft stop (42,600 s) under h_rt 24h, as E33 training already did;
+  - `run_push_scc.sh` passes `PUSH_WINDOW`.
+- **Tests:** `E60SubmitTests` runs the real approval check against the base config. Full suite: 541 OK (1 skipped).
+- **Resubmitted:** same order (data, then D, E, C, B), no hold needed (E57 finished). Job IDs in `JOB_LOG.md`.
+
+## 2026-12-07 — E60 registered: learned-push students for shifted windows B, C, D, E
+
+- **Branch:** `E60-shifted-window-students`, from `main` `028ac45`. E59 was merged there as `028ac45`. E60 allocated.
+- **Approval:** user, 2026-12-07: queue the new windows after the remaining old run-A jobs; build the data once; train B, C, D, E; learned-push results; order D, E, C, B.
+- **Naming (user):** A = steps 1–5 (old run B), B = 2–6, C = 3–7, D = 4–8, E = 5–9, F = 6–10 (old run A).
+- **Code:**
+  - `pushdata`: `WINDOWS60`, `TO449`, `OUT60`, `window_targets` (one shared unguided teacher path, one guided branch per window), `example60`, and `build(make=)`;
+  - `pushnet`: `load_examples(target=)` and `--unit e60 --window W`;
+  - `pusheval`: `E60_MODELS`, `E60_METHODS`, the `winW_` prefix, and `runa_network` for the window net;
+  - `run.py`: `e60-data-shard-K`, `e60-W-K`, roots `results/E60-shifted-window-students/W/...`.
+- **Tests:** `E60Tests`. Full suite: 540 tests, OK (1 skipped).
+- **Compute:** about 55 GPU-h (12 data, 12 training, 48 evaluation jobs). Holds and order are in the spec.
+
 ## 2026-12-07 — E59 result: teacher window steps 4–8 passes the rule
 
 - **Job:** 9137116 (commit `1aacd5d`, 2,101 s), completed. Report `results/E59-shifted-teacher-windows/tune-B-replicate-0/replicate-report.json`.

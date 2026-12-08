@@ -34,6 +34,6 @@ case "$PUSH_MODE" in
   train)
     : "${PUSH_STAGE:?first or second}"
     : "${PUSH_RUNS:?name:fraction:seed:variant list}"
-    exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.response_unet.pushnet -- --stage "$PUSH_STAGE" --runs "$PUSH_RUNS" --expected-commit "$E19_COMMIT" ${PUSH_UNIT:+--unit "$PUSH_UNIT"} ;;
+    exec .venv-t2i/bin/python scripts/e8_cpu_guard.py --cores 4 --module guidance_benchmark.pixart.response_unet.pushnet -- --stage "$PUSH_STAGE" --runs "$PUSH_RUNS" --expected-commit "$E19_COMMIT" ${PUSH_UNIT:+--unit "$PUSH_UNIT"} ${PUSH_WINDOW:+--window "$PUSH_WINDOW"} ;;
   *) echo "bad PUSH_MODE" >&2; exit 2 ;;
 esac

@@ -70,7 +70,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e48": Path("experiments/E48-run-b-completion"), "e54": Path("experiments/E54-background-kept-teachers"),
               "e55": Path("experiments/E55-copy-schedule-check"), "e56": Path("experiments/E56-ladder-run-b"),
               "e57": Path("experiments/E57-ladder-run-a"), "e58": Path("experiments/E58-whole-image-push"),
-              "e59": Path("experiments/E59-shifted-teacher-windows")}
+              "e59": Path("experiments/E59-shifted-teacher-windows"),
+              "e60": Path("experiments/E60-shifted-window-students")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
 
@@ -81,10 +82,12 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "pilot", -1
     if push.startswith("m3-shard-"):
         return unit, "full", int(push.rsplit("-", 1)[1])
-    if push.startswith(("e29-data-shard-", "e31-data-shard-", "e45-data-shard-", "e52-data-shard-", "e53-data-shard-")):
+    if push.startswith(("e29-data-shard-", "e31-data-shard-", "e45-data-shard-", "e52-data-shard-", "e53-data-shard-", "e60-data-shard-")):
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
+    if push.startswith("e60-") and len(push.split("-")) == 3 and push.split("-")[1] in ("B", "C", "D", "E") and push[-1] in "0123":
+        return unit, "matched", int(push[-1])  # e60-<window>-<shard>
     if push in ("e51-tune-B", "e59-tune-B"):
         return unit, "tune", 0
     if push.startswith("e38-tune-") and push[-1] in E38_TUNE_SETS:
@@ -122,6 +125,8 @@ def push_root(push: str, index: int) -> Path:
     if mode == "data":
         if unit == "e45":
             return pushdata.OUT45 / f"shard-{shard}"
+        if unit == "e60":
+            return pushdata.OUT60 / f"shard-{shard}"
         if unit in ("e52", "e53"):
             return (pushdata.OUT52 if unit == "e52" else pushdata.OUT53) / f"shard-{shard}"
         return pushdata.OUT / f"ext-shard-{shard}" if unit == "e31" else pushdata.OUT2 / f"shard-{shard}"
@@ -133,6 +138,8 @@ def push_root(push: str, index: int) -> Path:
         return Path("results") / PUSH_UNITS[unit].name / f"tune-{'BCD'[shard]}-replicate-{index}"
     if mode == "trace":
         return Path("results") / PUSH_UNITS[unit].name
+    if mode == "matched" and unit == "e60":
+        return Path("results") / PUSH_UNITS[unit].name / push.split("-")[1] / f"confirm-replicate-{index}" / f"shard-{shard}"
     if mode == "matched":
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}" / f"shard-{shard}"
     if mode == "ladder":
@@ -146,6 +153,17 @@ def push_root(push: str, index: int) -> Path:
     return Path("results") / PUSH_UNITS[unit].name / f"replicate-{index}"
 _STOP = False
 EXTENSION_WALLTIME = 3600
+
+
+def soft_stop_for(push: str | None, cfg: dict[str, Any], extension: bool = False) -> float:
+    """Graceful-stop time. E33 training and the E60 shared data build run under h_rt 24h with their unit's own (resumable) stop."""
+    if extension:
+        return EXTENSION_WALLTIME - 300
+    if push and push_parts(push)[0] == "e33" and push_parts(push)[1] in ("pilot", "train"):
+        return load(PUSH_UNITS["e33"] / "config.json")["soft_stop_seconds"]
+    if push and push_parts(push)[:2] == ("e60", "data"):
+        return load(PUSH_UNITS["e60"] / "config.json")["soft_stop_seconds"]
+    return cfg["soft_stop_seconds"]
 
 
 def check_approval(index: int, cfg: dict[str, Any], unit: str = "e19") -> dict[str, Any]:
@@ -219,9 +237,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
         raise PermissionError(f"E22 approval does not cover mode {e22!r}")
     if extension and plan.get("extension", {}).get("walltime_seconds") != EXTENSION_WALLTIME or extension and index not in plan["extension"].get("replicates", []):
         raise PermissionError("E19 extension approval does not cover this replicate/resources")
-    soft_stop = EXTENSION_WALLTIME - 300 if extension else cfg["soft_stop_seconds"]
-    if push and push_parts(push)[0] == "e33" and push_parts(push)[1] in ("pilot", "train"):
-        soft_stop = load(PUSH_UNITS["e33"] / "config.json")["soft_stop_seconds"]  # training runs under h_rt 24h; resumable
+    soft_stop = soft_stop_for(push, cfg, extension)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], text=True).strip()
     if commit != expected_commit or dirty or not os.environ.get("JOB_ID") or os.environ.get("E19_APPROVED") != "1":
@@ -316,7 +332,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                 unit_p, mode_p, shard_p = push_parts(push)
                 if unit_p == "m3" or mode_p == "data":
-                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p in ("e31", "e45", "e52", "e53") else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
+                    n_pool = load(PUSH_UNITS["e31"] / "config.json")["n_pool"] if unit_p in ("e31", "e45", "e52", "e53", "e60") else load(PUSH_UNITS["m3"] / "config.json")["n_prompts"]
                     pool = pushdata.train_pool(n_pool)
                     if unit_p == "e31":
                         if [r["image_id"] for r in pool[:4096]] != [r["image_id"] for r in pushdata.train_pool(4096)]:
@@ -324,7 +340,7 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         if index != pushdata.ext_shard_replicate(shard_p):
                             raise ValueError("extension shard K must run with the replicate (K mod 6) mod 3 student")
                         push_indices = pushdata.ext_shard_indices(shard_p)
-                    elif unit_p in ("e45", "e52", "e53"):
+                    elif unit_p in ("e45", "e52", "e53", "e60"):
                         if index != pushdata.ext_shard_replicate(shard_p):
                             raise ValueError("E45 data shard K must run with the replicate (K mod 6) mod 3 student")
                         push_indices = pushdata.e45_shard_indices(n_pool, shard_p)
@@ -484,6 +500,9 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         result = pushdata.build(root, push_indices, pool, backend, stop, noises=(0,))
                     else:
                         result = pushdata.build(root, push_indices, pool, backend, stop, second=pushdata.no_first_push, noises=(0,))
+                elif mode_p == "data" and unit_p == "e60":
+                    # all four shifted-window targets from one shared unguided teacher path; inputs after 2 plain student steps; one noise
+                    result = pushdata.build(root, push_indices, pool, backend, stop, noises=(0,), make=backend.example60)
                 elif mode_p == "data" and unit_p == "e45":
                     # run-A targets from the plain student's step-1 state: no first push, one noise
                     result = pushdata.build(root, push_indices, pool, backend, stop, second=pushdata.no_first_push, noises=(0,))
@@ -554,14 +573,14 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
 
                     backend.replicate, backend.models = index, {}
                     result = (regions.run29 if unit_p == "a29" else regions.run)(root, backend, push_rows, index, shard_p)
-                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51", "e52", "e53", "e54", "e55", "e56", "e57", "e58"):
+                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51", "e52", "e53", "e54", "e55", "e56", "e57", "e58", "e60"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,), "e51": pusheval.E51_TEST, "e52": pusheval.E52_METHODS, "e53": pusheval.E53_METHODS, "e54": pusheval.E54_METHODS, "e55": pusheval.E55_METHODS, "e56": pusheval.E56_METHODS, "e57": pusheval.E57_METHODS,
-                          "e58": pusheval.E58_METHODS}[unit_p]), scene=False,
+                          "e58": pusheval.E58_METHODS, "e60": pusheval.E60_METHODS.get(push.split("-")[1], ())}[unit_p]), scene=False,
                     )
                     if unit_p in ("e56", "e57") and result.get("status") == "replicate_completed":  # each row's own region, for the seams
                         from guidance_benchmark.pixart.response_unet import regions

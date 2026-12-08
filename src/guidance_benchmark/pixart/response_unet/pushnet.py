@@ -103,8 +103,8 @@ class PushNet(nn.Module):
 
 # ---------- data ----------
 
-def load_examples(roots: list[Path], kind: dict[str, Any]) -> dict[str, Any]:
-    """Flatten per-prompt files into examples; text kept per prompt (indexed)."""
+def load_examples(roots: list[Path], kind: dict[str, Any], target: str = "d") -> dict[str, Any]:
+    """Flatten per-prompt files into examples; text kept per prompt (indexed). `target`: the file key of the push target (E60: d_B ... d_E)."""
     fields = kind["fields"]
     images, d, meta, pidx, idx = {f: [] for f in fields}, [], [], [], []
     text, tmask, obj_tokens = [], [], []
@@ -115,11 +115,11 @@ def load_examples(roots: list[Path], kind: dict[str, Any]) -> dict[str, Any]:
             text.append(z["text"])
             tmask.append(z["text_mask"])
             obj_tokens.append(z["object_tokens"])
-            for e in range(len(z["d"])):
+            for e in range(len(z[target])):
                 for k in fields:
                     a = z[k][e]
                     images[k].append(a if a.ndim == 3 else a[None])
-                d.append(z["d"][e])
+                d.append(z[target][e])
                 meta.append(z["meta"][e])
                 pidx.append(p)
                 idx.append(int(z["index"]))
@@ -332,7 +332,8 @@ def main() -> None:
     ap.add_argument("--stage", choices=("first", "second"), required=True)
     ap.add_argument("--runs", required=True, help="'+'-separated list of name:fraction:seed:variant (qsub -v splits on commas)")
     ap.add_argument("--expected-commit", required=True)
-    ap.add_argument("--unit", choices=("e28", "e29", "e31", "e45", "e52", "e53", "e58"), default=None, help="default: e28 for first, e29 for second")
+    ap.add_argument("--unit", choices=("e28", "e29", "e31", "e45", "e52", "e53", "e58", "e60"), default=None, help="default: e28 for first, e29 for second")
+    ap.add_argument("--window", choices=("B", "C", "D", "E"), default=None, help="E60: which shifted teacher window's target to train on")
     args = ap.parse_args()
     from guidance_benchmark.pixart.response_unet import pushdata
     from guidance_benchmark.pixart.student_response.formal import load
@@ -340,7 +341,7 @@ def main() -> None:
     unit_tag = args.unit or ("e28" if args.stage == "first" else "e29")
     unit = Path({"e28": "experiments/E28-first-push-network", "e29": "experiments/E29-second-push-network", "e31": "experiments/E31-larger-push-network",
                  "e45": "experiments/E45-run-a-push", "e52": "experiments/E52-sphere-runb-push",
-                 "e53": "experiments/E53-sphere-runa-push", "e58": "experiments/E58-whole-image-push"}[unit_tag])
+                 "e53": "experiments/E53-sphere-runa-push", "e58": "experiments/E58-whole-image-push", "e60": "experiments/E60-shifted-window-students"}[unit_tag])
     approval = load(unit / "approval.json")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if commit != args.expected_commit or approval.get("status") != f"approved_{unit.name[:3].lower()}" or "train" not in approval.get("modes", []):
@@ -361,10 +362,17 @@ def main() -> None:
         roots += [pushdata.OUT / f"ext-shard-{k}" for k in range(cfg["ext_shards"])]
     if unit_tag == "e58" and args.stage == "second":
         roots = [pushdata.OUT45 / f"shard-{k}" for k in range(cfg["data_shards"])]
-    data = load_examples(roots, kind)
+    target, out = "d", Path(f"results/{unit.name}/models")
+    if unit_tag == "e60":
+        if args.stage != "second" or args.window is None:
+            raise ValueError("E60 trains a second-stage (449) push for one window: --stage second --window B|C|D|E")
+        roots = [pushdata.OUT60 / f"shard-{k}" for k in range(cfg["data_shards"])]
+        target, out = "d_" + args.window, out / args.window
+    elif args.window is not None:
+        raise ValueError("--window is only for E60")
+    data = load_examples(roots, kind, target)
     if unit_tag == "e58":
         data = whole_image(data)
-    out = Path(f"results/{unit.name}/models")
     for name, fraction, seed, variant, width, scope in parse_runs(args.runs):
         if (out / name / "model.pt").exists():
             continue

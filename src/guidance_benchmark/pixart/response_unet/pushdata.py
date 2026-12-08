@@ -32,6 +32,9 @@ OUT = Path("results/M3-first-push-training-data")
 OUT2 = Path("results/E29-second-push-network/data")
 OUT45 = Path("results/E45-run-a-push/data")
 OUT52 = Path("results/E52-sphere-runb-push/data")  # spherical-constraint teacher, steps 1-5 (gr 0.05): first-stage targets
+OUT60 = Path("results/E60-shifted-window-students/data")  # shifted teacher windows B-E, all targets at 449 in one file
+WINDOWS60 = {"B": 2, "C": 3, "D": 4, "E": 5}  # window name -> first teacher step (window = steps a..a+4)
+TO449 = tuple(899 - 45 * (k - 1) for k in range(1, 11))  # teacher steps 1-10, ending at noise level 449
 OUT53 = Path("results/E53-sphere-runa-push/data")  # spherical-constraint teacher, steps 6-10 (gr 0.10): run-A-style targets  # run-A (window 1) targets from the plain student's step-1 state
 SOURCE = Path("data/coco2017-annotations")
 
@@ -216,6 +219,48 @@ class PushDataBackend(HeadroomBackend):
         out.update({k: f16(inp[k][0]) for k in ("attention", "box", "M")})
         return dict(out, d=f16(d), energy_guided=np.float32(eg), energy_unguided=np.float32(eu))
 
+    def window_targets(self, row: dict[str, Any], z: torch.Tensor, windows: dict[str, int] = WINDOWS60) -> tuple[dict[str, tuple[torch.Tensor, float]], float]:
+        """E60: one unguided teacher path from the noise through steps 1-10 (to 449), shared by every window; each window
+        branches from it at its first step, nudges (0.06) before each of its 5 steps, and continues unguided to 449.
+        Returns {window: (guided - unguided at 449, guided box energy)} and the unguided box energy."""
+        predict, objective, conditional, unconditional = self.functions(row)
+        options = dict(conditional=conditional, unconditional=unconditional)
+        states, x = {}, z
+        for t in TO449:
+            states[t] = x
+            x, _ = _no_grad_advance(x, self.scheduler, predict, (t,), objective, **options)
+        u = x.to(torch.float16)
+        out = {}
+        for name, a in windows.items():
+            times = TO449[a - 1:]
+            g, _ = advance(states[times[0]], self.scheduler, predict, times, objective, times[:5], 0.06, **options)
+            g = g.to(torch.float16)
+            with torch.no_grad():
+                eg = float(objective(g, 449))
+            d = g.float() - u.float()
+            if not torch.isfinite(d).all():
+                raise AlgorithmFailure("nonfinite_teacher_displacement")
+            out[name] = (d, eg)
+        with torch.no_grad():
+            eu = float(objective(u, 449))
+        return out, eu
+
+    def example60(self, row: dict[str, Any], seed: int) -> dict[str, np.ndarray]:
+        """E60: network inputs after two plain student steps (as E45); one target per shifted window (d_B ... d_E)."""
+        z = self.noise(seed)
+        with torch.no_grad():
+            xs = self.step(z, self.forward(row, z, 899, False)[0], 899).to(torch.float16)
+            x449 = self.step(xs, self.forward(row, xs, 674, False)[0], 674)
+        i449 = self.inputs449(row, x449)
+        targets, eu = self.window_targets(row, z)
+        out = {k: f16(i449[k]) for k in ("x449", "clean")}
+        out["nudge449"] = f32(i449["nudge449"])
+        out.update({k: f16(i449[k][0]) for k in ("attention", "box", "M")})
+        for name, (d, eg) in targets.items():
+            out["d_" + name] = f16(d)
+            out["energy_guided_" + name] = np.float32(eg)
+        return dict(out, energy_unguided=np.float32(eu))
+
     def example449(self, row: dict[str, Any], seed: int, first: Callable[[dict[str, Any], dict[str, torch.Tensor]], torch.Tensor]) -> dict[str, np.ndarray]:
         """E29: first-network-corrected 674 state → student step → d2 from the corrected state; M at 449."""
         z = self.noise(seed)
@@ -229,6 +274,11 @@ class PushDataBackend(HeadroomBackend):
         out["nudge449"] = f32(i449["nudge449"])
         out.update({k: f16(i449[k][0]) for k in ("attention", "box", "M")})
         return dict(out, d=f16(d2), energy_guided=np.float32(eg), energy_unguided=np.float32(eu))
+
+
+def _no_grad_advance(*args: Any, **kwargs: Any) -> tuple[torch.Tensor, dict[str, Any]]:
+    with torch.no_grad():
+        return advance(*args, **kwargs)
 
 
 def f32(v: Any) -> np.ndarray:
@@ -260,7 +310,8 @@ def stack(examples: list[dict[str, np.ndarray]]) -> dict[str, np.ndarray]:
 
 
 def build(root: Path, indices: list[int], pool: list[dict[str, Any]], backend: Any, stop: Callable[[], bool],
-          second: Callable[[dict[str, Any], torch.Tensor], torch.Tensor] | None = None, noises: tuple[int, ...] = (0, 1)) -> dict[str, Any]:
+          second: Callable[[dict[str, Any], torch.Tensor], torch.Tensor] | None = None, noises: tuple[int, ...] = (0, 1),
+          make: Callable[[dict[str, Any], int], dict[str, np.ndarray]] | None = None) -> dict[str, Any]:
     """Per prompt: noises × {real, alternative} examples (+ T5 tokens once). `second` switches to E29 data."""
     (root / "prompts").mkdir(parents=True, exist_ok=True)
     timings = []
@@ -279,7 +330,7 @@ def build(root: Path, indices: list[int], pool: list[dict[str, Any]], backend: A
             seed = noise_seed("m3_train", k, row)
             for box, is_alt in boxes:
                 rb = dict(row, box_xyxy_512=box)
-                e = backend.example(rb, seed) if second is None else backend.example449(rb, seed, second)
+                e = make(rb, seed) if make is not None else backend.example(rb, seed) if second is None else backend.example449(rb, seed, second)
                 ex.append(e)
                 meta.append((k, is_alt, seed, *box))
         text = backend.text[row["prompt"], row["category"]]

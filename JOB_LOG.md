@@ -1266,3 +1266,35 @@ Execution commit `c21fb8a1d59d0138784a79d0b8f303999115f38e` in immutable `/proje
 |9134316|E58: row 2c (both runs), shard 3 replicate 2; held on 9134299–9134304; commit cda1510|2026-12-07|1 L40S /8 slots /h_rt 2h; mail bea|pending|submitted (held)|
 
 2026-12-07: E57 jobs 9134289–9134298 (queued, priority lowered to -100 for E59) were cancelled while queued and resubmitted at priority 0 with the same commit, checkout, parts and replicates, h_rt 4h: 9137547 (e57-0 r2), 9137548–9137550 (e57-1 r0–r2), 9137551–9137553 (e57-2 r0–r2), 9137554–9137556 (e57-3 r0–r2). E60 data jobs 9137473–9137484 now hold on 9134288 and these.
+
+## E60 shifted-window students (branch E60-shifted-window-students, commit 55dc868, checkout .worktrees/E60-execution-55dc868)
+
+All jobs: 1 L40S /8 slots /h_rt 24h; mail bea; submitted 2026-12-07. Submitted in order D, E, C, B (same priority, FIFO).
+
+|Job(s)|Purpose|Hold|Outcome|
+|---|---|---|---|
+|9137473–9137484|data shards 0–11 (all four window targets per example; replicate (k mod 6) mod 3)|remaining E57 jobs 9134288–9134298|pending|
+|9137485–9137487|window D training, seeds 0–2|all data jobs|pending|
+|9137488–9137499|window D test set, replicates 0–2 × shards 0–3|D training of the same seed|pending|
+|9137500–9137502|window E training, seeds 0–2|all data jobs|pending|
+|9137503–9137514|window E test set|E training|pending|
+|9137515, 9137517, 9137518|window C training, seeds 0–2|all data jobs|pending|
+|9137519–9137530|window C test set|C training|pending|
+|9137531–9137533|window B training, seeds 0–2|all data jobs|pending|
+|9137534–9137545|window B test set|B training|pending|
+
+### E60 resubmission (commit 3b5bd4c, checkout .worktrees/E60-execution-3b5bd4c), 2026-12-07
+
+First submission 9137473–9137545: all 72 exited at start-up (approval walltime check; missing --window), no GPU work. Resubmitted, same resources:
+
+|Job(s)|Purpose|Hold|Outcome|
+|---|---|---|---|
+|9141116–9141127|data shards 0–11|–|pending|
+|9141128–9141130|window D training, seeds 0–2|all data|pending|
+|9141131–9141142|window D test set|D training (same seed)|pending|
+|9141143–9141145|window E training|all data|pending|
+|9141146–9141157|window E test set|E training|pending|
+|9141158–9141160|window C training|all data|pending|
+|9141161–9141172|window C test set|C training|pending|
+|9141173–9141175|window B training|all data|pending|
+|9141176–9141187|window B test set|B training|pending|
