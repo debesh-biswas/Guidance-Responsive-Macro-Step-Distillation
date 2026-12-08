@@ -84,6 +84,8 @@ def main() -> None:
     ap.add_argument("--a29", action="store_true", help="A29: every region method, each with its own region")
     ap.add_argument("--only", nargs="*", help="restrict to these methods")
     ap.add_argument("--e54", action="store_true", help="E54: the background-kept and matched run-A teachers")
+    ap.add_argument("--store", type=Path, help="E56/E57: results folder whose rows have their own regions file (--regions)")
+    ap.add_argument("--regions", help="E56/E57: regions file name inside --store, e.g. regions56.npz (keys = method names)")
     ap.add_argument("--e55", action="store_true", help="E55: run-B background-copy schedules, with the method's A29 region")
     a = ap.parse_args()
     methods = {m: (st, REGION_OF.get(m, m)) for m, st in A29_METHODS.items()} if a.a29 else METHODS
@@ -93,9 +95,11 @@ def main() -> None:
         methods = {m: (E54, m) for m in E54_METHODS}
     if a.e55:
         methods = {m: (E55, "MB") for m in E55_METHODS}  # A25 regions.npz: MB = the run-B method region
-    if a.only:
+    if a.store:
+        methods = {m: (a.store, m) for m in (a.only or [])}
+    if a.only and not a.store:
         methods = {m: v for m, v in methods.items() if m in a.only}
-    base, name = (E54, "regions54.npz") if a.e54 else (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
+    base, name = (a.store, a.regions) if a.store else (E54, "regions54.npz") if a.e54 else (A29, "regions29.npz") if a.a29 else (A25, "regions.npz")
     records, skipped = [], {m: 0 for m in methods}
     for rep in range(3):
         for shard in range(4):

@@ -28,6 +28,76 @@
 - **What:** box-guidance teacher, one 0.06 nudge before each step of windows 2–6, 3–7, 4–8, 5–9 (+ run-B teacher), on E38 tuning set B, replicate 0. Decision rule in the spec (≥ +3 points over the run-A teacher and both quality limits).
 - **Code:** `pusheval.E59_METHODS`, `box_window`, `run_teacher_runb_box(times=)`; `run.py` `e59-tune-B`. Test `E59Tests`.
 - **Next:** 1 job, queued ahead of the pending ladder jobs.
+## 2026-12-07 — E57 results: window F (old run A) ablation ladder, 18 rows
+
+- **Jobs:** 9134287, 9134288 and resubmitted 9137547–9137556, all completed (no traceback). Commit `cda1510`. E38 test rows, 1,024 × 3.
+- **Summaries:** `results/E57-ladder-run-a/summary/`, same commands as E56 (`push-aggregate --unit e57`, `seams` with `regions57.npz`, `kid_pooled`, `bg_paired`).
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `ladA_2b`: 21.4% / 1.001 / 2.4 / 0.73 / 0.1 / 1.02
+  - `ladA_3b`: 55.7% / 0.995 / 3.7 / 0.67 / -0.1 / 0.96
+  - `ladA_3c`: 58.6% / 0.992 / 4.5 / 0.67 / 0.2 / 0.98
+  - `ladA_4a`: 56.8% / 0.993 / 4.0 / 0.68 / 0.1 / 0.96
+  - `ladA_4b`: 56.7% / 0.993 / 3.6 / 0.65 / -0.0 / 0.93
+  - `ladA_4c`: 60.3% / 0.987 / 5.4 / 0.66 / 0.3 / 0.96
+  - `ladA_5a`: 61.7% / 0.995 / 3.5 / 0.53 / 1.0 / 0.90
+  - `ladA_5b`: 62.0% / 0.995 / 3.3 / 0.52 / 1.0 / 0.89
+  - `ladA_5c`: 66.0% / 0.989 / 4.1 / 0.47 / 1.7 / 0.84
+  - `ladA_6`: 63.4% / 0.993 / 3.6 / 0.53 / 1.1 / 0.89
+  - `ladA_7_2a`: 39.2% / 0.996 / 3.6 / 0.79 / -0.1 / 0.99
+  - `ladA_7_2b`: 21.1% / 1.000 / 2.6 / 0.85 / -0.1 / 1.01
+  - `ladA_7_3c`: 58.9% / 0.991 / 4.6 / 0.76 / 0.1 / 0.99
+  - `ladA_7_4a`: 57.6% / 0.992 / 4.0 / 0.77 / 0.0 / 0.97
+  - `ladA_7_4c`: 60.4% / 0.986 / 5.4 / 0.75 / 0.2 / 0.97
+  - `ladA_7_5a`: 60.8% / 0.993 / 4.0 / 0.74 / 1.0 / 0.94
+  - `ladA_7_5c`: 65.8% / 0.987 / 5.0 / 0.73 / 2.0 / 0.91
+  - `ladA_7_6`: 62.6% / 0.991 / 4.2 / 0.73 / 1.1 / 0.93
+- **Reading:**
+  - The full method (6) reaches 63.4%, vs 55.3% for push + 2 half nudges (3-i) and 62.8% for standard self-guidance.
+  - Nudges before G help most (5-iii 66.0%).
+  - Keeping the background (level 7) leaves no visible seam (colour jump ≤ 2) and raises background kept to about 0.73–0.85.
+- **Not run by design:** self-guidance with the background kept for window F (the level-7 self-guidance row uses window A's region only).
+
+## 2026-12-07 — E56 results: window A (old run B) ablation ladder, 18 rows
+
+- **Jobs:** 9134275–9134286, all completed (no traceback). Commit `cda1510`. Test set: E38 rows, 1,024 prompts × 3 replicates.
+- **Summaries** (`results/E56-ladder-run-b/summary/`, CPU, 4 cores):
+  - `push-aggregate --unit e56`: `decision.json`. Each row's own numbers are under `teacher_matched`; `method` is the fixed comparison row (the full method).
+  - `seams --store … --regions regions56.npz`;
+  - `kid_pooled --methods` (1,000 resamples);
+  - `bg_paired --extra-own tdm_plain`, one per row.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `ladB_2b`: 34.6% / 1.001 / 2.3 / 0.49 / 1.3 / 0.95
+  - `ladB_3a`: 70.9% / 0.986 / 3.4 / 0.42 / 5.7 / 0.78
+  - `ladB_3b`: 71.5% / 0.985 / 3.5 / 0.40 / 5.0 / 0.73
+  - `ladB_3c`: 72.7% / 0.980 / 4.1 / 0.41 / 6.3 / 0.73
+  - `ladB_4b`: 74.8% / 0.981 / 3.2 / 0.39 / 4.9 / 0.70
+  - `ladB_4c`: 74.4% / 0.972 / 4.6 / 0.40 / 6.3 / 0.71
+  - `ladB_5a`: 74.5% / 0.983 / 3.5 / 0.35 / 4.5 / 0.60
+  - `ladB_5b`: 75.5% / 0.978 / 3.8 / 0.33 / 3.8 / 0.55
+  - `ladB_5c`: 75.3% / 0.964 / 5.0 / 0.31 / 4.1 / 0.44
+  - `ladB_7_self`: 61.1% / 0.989 / 3.6 / 0.57 / 7.9 / 0.86
+  - `ladB_7_2a`: 59.9% / 0.993 / 3.2 / 0.54 / 9.0 / 0.95
+  - `ladB_7_2b`: 34.6% / 1.001 / 2.4 / 0.62 / 0.4 / 1.00
+  - `ladB_7_3a`: 71.5% / 0.986 / 3.4 / 0.53 / 10.9 / 0.92
+  - `ladB_7_3c`: 72.5% / 0.982 / 4.2 / 0.52 / 12.4 / 0.89
+  - `ladB_7_4a`: 73.9% / 0.984 / 3.5 / 0.52 / 11.1 / 0.90
+  - `ladB_7_4c`: 75.3% / 0.975 / 4.8 / 0.51 / 12.5 / 0.86
+  - `ladB_7_5a`: 73.4% / 0.984 / 3.8 / 0.54 / 13.8 / 0.87
+  - `ladB_7_5c`: 73.7% / 0.979 / 5.3 / 0.55 / 16.7 / 0.81
+- **Naming:** the decks call these window A rows; old "3a" etc. are shown as 3-i etc.
+- **Next:** E57 (window F) summaries when its jobs finish; E60 data build follows E57.
+
+## 2026-12-07 — E56/E57/E58 registered: every missing ablation-ladder row
+
+- **Branch:** `E56-ablation-ladder`, from `main` (`ed0a7d2`, after merging E54 and E55). E56, E57 and E58 allocated together (one request, one ladder).
+- **Approval:** user, "Queue runs for everything that is missing."
+- **Units:**
+  - E56: 18 run-B rows (levels 2–5 and level 7, one background copy before step 3);
+  - E57: 18 run-A rows (levels 2–6 and level 7, one copy before step 4);
+  - E58: whole-image push networks (6 training jobs, region = whole image) and row 2c for both runs.
+- **Code:** `pusheval.E56_ROWS/E57_ROWS/E58_METHODS`; `run_runa_student(pre, g, after, push_scale, copy_at)` (defaults reproduce E46/E47); `run_whole_push`; `pushnet.whole_image` and `--unit e58`; `run.py` e56/e57/e58 parts, in-job regions (`regions56/57.npz`) and `push-aggregate`; `seams --store/--regions`; `kid_pooled` stores.
+- **Tests:** `E56E58LadderTests` (E46 recipe unchanged by the defaults; ladder options; one copy before step 4 with a rebuilt plain path; names, parts, dispatch; whole-image data). Full suite under the two-core guard: 540 tests OK (1 skipped).
+- **Next:** submit 12 + 12 + 6 + 12 jobs; CPU summaries; refill the ablation results tables.
 
 ## 2026-12-06 — E55 result: fewer background copies do not remove the run-B seam
 

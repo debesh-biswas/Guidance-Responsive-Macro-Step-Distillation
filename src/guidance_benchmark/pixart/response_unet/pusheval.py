@@ -98,6 +98,55 @@ RUNB_PUSH_ONLY = "combo_full_n0_e030_p075"
 # E55: background-copy schedule for the run-B full method (copies before steps 2 and 3; before step 3 only)
 E55_COPY = {"combo_full_n2_e030_p075_rboth": (674, 449), "combo_full_n2_e030_p075_rboth_c449": (449,)}
 E55_METHODS = tuple(E55_COPY)
+# E56: run-B ablation-ladder rows -> (combination recipe, nudge sets dropped, background copied before). G = after step 1.
+E56_ROWS = {
+    "ladB_2b": ("combo_late_n2_e060_p000", (449,), ()),          # 2 full whole-image nudges at G, no push
+    "ladB_3a": ("combo_late_n2_e030_p075_rmask", (449,), ()),
+    "ladB_3b": ("combo_late_n2_e030_p075", (449,), ()),
+    "ladB_3c": ("combo_late_n2_e060_p075_rmask", (449,), ()),
+    "ladB_4b": ("combo_late_n2_e030_p075", (), ()),
+    "ladB_4c": ("combo_late_n2_e060_p075_rmask", (), ()),
+    "ladB_5a": ("combo_full_n2_e030_p075_rmask", (449,), ()),
+    "ladB_5b": ("combo_full_n2_e030_p075", (449,), ()),
+    "ladB_5c": ("combo_full_n2_e060_p075_rmask", (449,), ()),
+    # level 7: one background copy, one step after G (before step 3)
+    "ladB_7_self": ("combo_full_n2_e060_p000_ranchor", (), (449,)),  # standard self-guidance + region after step 1
+    "ladB_7_2a": ("combo_late_n0_e030_p075_ranchor", (), (449,)),
+    "ladB_7_2b": ("combo_late_n2_e060_p000_ranchor", (449,), (449,)),
+    "ladB_7_3a": ("combo_late_n2_e030_p075_rboth", (449,), (449,)),
+    "ladB_7_3c": ("combo_late_n2_e060_p075_rboth", (449,), (449,)),
+    "ladB_7_4a": ("combo_late_n2_e030_p075_rboth", (), (449,)),
+    "ladB_7_4c": ("combo_late_n2_e060_p075_rboth", (), (449,)),
+    "ladB_7_5a": ("combo_full_n2_e030_p075_rboth", (449,), (449,)),
+    "ladB_7_5c": ("combo_full_n2_e060_p075_rboth", (449,), (449,)),
+}
+E56_METHODS = tuple(E56_ROWS)
+# E57: run-A ablation-ladder rows -> run_runa_student arguments. G = after step 2; level 7 copies once, before step 4.
+_H, _F = 0.03, 0.06
+E57_ROWS = {
+    "ladA_2b": dict(push_scale=0.0, g=(2, _F, False)),
+    "ladA_3b": dict(g=(2, _H, False)),
+    "ladA_3c": dict(g=(2, _F, True)),
+    "ladA_4a": dict(g=(2, _H, True), after=(2, _H, True)),
+    "ladA_4b": dict(g=(2, _H, False), after=(2, _H, False)),
+    "ladA_4c": dict(g=(2, _F, True), after=(2, _F, True)),
+    "ladA_5a": dict(pre=(2, _H), g=(2, _H, True)),
+    "ladA_5b": dict(pre=(2, _H), g=(2, _H, False)),
+    "ladA_5c": dict(pre=(2, _F), g=(2, _F, True)),
+    "ladA_6": dict(pre=(2, _H), g=(2, _H, True), after=(2, _H, True)),
+    "ladA_7_2a": dict(g=None, anchor=True, copy_at=(224,)),
+    "ladA_7_2b": dict(push_scale=0.0, g=(2, _F, False), anchor=True, copy_at=(224,)),
+    "ladA_7_3c": dict(g=(2, _F, True), anchor=True, copy_at=(224,)),
+    "ladA_7_4a": dict(g=(2, _H, True), after=(2, _H, True), anchor=True, copy_at=(224,)),
+    "ladA_7_4c": dict(g=(2, _F, True), after=(2, _F, True), anchor=True, copy_at=(224,)),
+    "ladA_7_5a": dict(pre=(2, _H), g=(2, _H, True), anchor=True, copy_at=(224,)),
+    "ladA_7_5c": dict(pre=(2, _F), g=(2, _F, True), anchor=True, copy_at=(224,)),
+    "ladA_7_6": dict(pre=(2, _H), g=(2, _H, True), after=(2, _H, True), anchor=True, copy_at=(224,)),
+}
+E57_METHODS = tuple(E57_ROWS)
+# E58: learned push trained on the whole image (no edit region), both runs
+E58_MODELS = Path("results/E58-whole-image-push/models")
+E58_METHODS = ("ladB_2c", "ladA_2c")
 SPHERE_WINDOWS = {"w0": (899, 854, 809, 764, 719), "w1": (674, 629, 584, 539, 494),
                   "w01": (899, 854, 809, 764, 719, 674, 629, 584, 539, 494)}  # E51: teacher steps 1-5, 6-10, 1-10
 E51_TEST = ("teacher_dsg_w1_g010", "teacher_dsg_w0_g005")  # E51 stage 1b (user override): spherical run A / run B
@@ -356,38 +405,89 @@ class PushEvalBackend(PushDataBackend):
             self.models[key] = (m, scales)
         return self.models[key]
 
-    def run_runa_student(self, row: dict[str, Any], seed: int, count: dict[str, int], late: bool = True, anchor: bool = False) -> torch.Tensor:
+    def run_runa_student(self, row: dict[str, Any], seed: int, count: dict[str, int], late: bool = True, anchor: bool = False,
+                         pre: tuple[int, float] | None = None, g: Any = "default", after: tuple[int, float, bool] | None = None,
+                         push_scale: float = 0.75, copy_at: tuple[int, ...] = (449, 224)) -> torch.Tensor:
         """E46 `runa_push_p075`: plain 899 and 674 steps; run-A push x0.75 at 449; 2 half nudges fenced once per pair; 449 and 224 steps.
-        E47: late=False drops the half nudges; anchor=True copies the plain path outside M before the 449 and 224 steps."""
+        E47: late=False drops the half nudges; anchor=True copies the plain path outside M before the 449 and 224 steps.
+        E57 (ablation ladder; the defaults reproduce E46/E47 exactly): `pre` = (n, eta) whole-image nudges before step 2;
+        `g` = (n, eta, region_only) nudges at the guidance point after the push (None: none); `after` = (n, eta, region_only)
+        nudges before step 4; `push_scale` 0 = no push; `copy_at` = levels before whose step the background is copied
+        (only with anchor). With `pre`, the plain path is the plain student from the same noise, not the pushed path's step-2 state."""
+        if g == "default":
+            g = (2, 0.03, True) if late else None
         x = self.noise(seed)
         self._frame("before", "Start (noise)", 899, x)
         for k, t in ((1, 899), (2, 674)):
+            if t == 674 and pre:
+                x = self.nudge_n(row, x, 674, pre[0], pre[1], count)
+                self._frame("half" if pre[1] < 0.05 else "full", "2 half nudges, whole image" if pre[1] < 0.05 else "2 full nudges, whole image", 674, x)
             x = self.student_step(row, x, t, self.student, count)
             self._frame("step", f"Step {k}", t - 225, x)
         inp = self.inputs449(row, x)
         self._frame("region", "Mark edit region", 449, inp["x449"], region=inp["M"])
         count["student_backwards"] += 1
-        m, scales = self.runa_network()
-        push = predict(m, scales, SECOND, "both", inp, self.text[row["prompt"], row["category"]])
-        x = (inp["x449"] + 0.75 * push).to(torch.float16)
-        self._frame("push", "Learned push", 449, x, region=inp["M"])
-        if late:
-            y = self.nudge_n(row, x, 449, 2, 0.03, count)
-            x = (x.float() + inp["M"] * (y.float() - x.float())).to(torch.float16)
-            self._frame("half_fenced", "2 half nudges, region only", 449, x, region=inp["M"])
+        x = inp["x449"].to(torch.float16)
+        if push_scale:
+            m, scales = self.runa_network()
+            push = predict(m, scales, SECOND, "both", inp, self.text[row["prompt"], row["category"]])
+            x = (inp["x449"] + push_scale * push).to(torch.float16)
+            self._frame("push", "Learned push", 449, x, region=inp["M"])
         M = inp["M"]
-        plain = inp["x449"].to(torch.float16)
+
+        def nudges(x: torch.Tensor, t: int, spec: tuple[int, float, bool]) -> torch.Tensor:
+            y = self.nudge_n(row, x, t, spec[0], spec[1], count)
+            if spec[2]:
+                y = (x.float() + M * (y.float() - x.float())).to(torch.float16)
+            half = spec[1] < 0.05
+            self._frame(("half" if half else "full") + ("_fenced" if spec[2] else ""),
+                        f"2 {'half' if half else 'full'} nudges, {'region only' if spec[2] else 'whole image'}", t, y, region=M)
+            return y
+
+        if g:
+            x = nudges(x, 449, g)
+        if pre and anchor:
+            plain = self.noise(seed)
+            for t in (899, 674):
+                plain = self.student_step(row, plain, t, self.student, count)
+        else:
+            plain = inp["x449"].to(torch.float16)
         for t in (449, 224):
+            if t == 224 and after:
+                x = nudges(x, 224, after)
             if anchor:
-                x = (plain.float() + M * (x.float() - plain.float())).to(torch.float16)
-                if t == 224:  # at 449 the copy changes nothing (push and nudges are inside M)
-                    self._frame("anchor", "Background copied back", t, x, region=M)
+                if t in copy_at:
+                    x = (plain.float() + M * (x.float() - plain.float())).to(torch.float16)
+                    if t == 224 or pre:  # at 449 the copy changes nothing unless the background was changed before G
+                        self._frame("anchor", "Background copied back", t, x, region=M)
                 if t == 449:
                     plain = self.student_step(row, plain, 449, self.student, count)
             x = self.student_step(row, x, t, self.student, count)
             if t == 449:
                 self._frame("step", "Step 3", 224, x)
         return x
+
+    def run_whole_push(self, row: dict[str, Any], seed: int, count: dict[str, int], run: str) -> torch.Tensor:
+        """E58 2c: the learned push trained with the edit region set to the whole image, added (x0.75) after step 1 (run B)
+        or step 2 (run A) with no edit region, then the remaining plain student steps."""
+        text = self.text[row["prompt"], row["category"]]
+        z = self.noise(seed)
+        self._frame("before", "Start (noise)", 899, z)
+        if run == "B":
+            inp = self.inputs674(row, z)
+            kind, key, t0, rest = FIRST, "x674", 674, (674, 449, 224)
+        else:
+            x = z
+            for t in (899, 674):
+                x = self.student_step(row, x, t, self.student, count)
+            inp = self.inputs449(row, x)
+            kind, key, t0, rest = SECOND, "x449", 449, (449, 224)
+        count["student_backwards"] += 1
+        whole = dict(inp, M=torch.ones_like(inp["M"]))
+        m, scales = self.push_model(E58_MODELS, f"whole_{run.lower()}_s{self.replicate}", kind)
+        x = (inp[key] + 0.75 * predict(m, scales, kind, "both", whole, text)).to(torch.float16)
+        self._frame("push", "Learned push, whole image", t0, x)
+        return self.finish(row, x, rest, count)
 
     def region_at(self, row: dict[str, Any], state: torch.Tensor, t: int) -> torch.Tensor:
         """Project edit region of the teacher's object attention at noise level t, plus the box (1x1x64x64)."""
@@ -589,6 +689,13 @@ class PushEvalBackend(PushDataBackend):
             return self.run_teacher_runa(row, seed, count, anchor=method == TEACHER_RUNA_ANCHORED)
         if method == TEACHER_RUNB_BOX:
             return self.run_teacher_runb_box(row, seed, count)
+        if method in E56_ROWS:
+            recipe, skip, copy = E56_ROWS[method]
+            return self._run_combo(row, seed, recipe, count, skip=skip, copy_at=copy or (674, 449))
+        if method in E57_ROWS:
+            return self.run_runa_student(row, seed, count, **E57_ROWS[method])
+        if method in E58_METHODS:
+            return self.run_whole_push(row, seed, count, run=method[3])
         if method in E55_COPY and method != "combo_full_n2_e030_p075_rboth":
             return self._run_combo(row, seed, "combo_full_n2_e030_p075_rboth", count, copy_at=E55_COPY[method])
         if method == RUNB_ANCHOR:

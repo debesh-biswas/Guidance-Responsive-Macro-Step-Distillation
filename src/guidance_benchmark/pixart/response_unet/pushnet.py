@@ -127,6 +127,13 @@ def load_examples(roots: list[Path], kind: dict[str, Any]) -> dict[str, Any]:
                 index=np.array(idx), text=np.stack(text), text_mask=np.stack(tmask), object_tokens=np.stack(obj_tokens))
 
 
+def whole_image(data: dict[str, Any]) -> dict[str, Any]:
+    """E58: the edit region becomes the whole image, so the target, loss and reconstruction cover every pixel
+    (the region input channel is all ones, as it is at generation). Same examples as the E31/E45 networks."""
+    images = dict(data["images"], M=np.ones_like(data["images"]["M"]))
+    return dict(data, images=images)
+
+
 def object_embedding(text: torch.Tensor, tokens: torch.Tensor) -> torch.Tensor:
     w = tokens.float()
     return (text.float() * w[:, :, None]).sum(1) / w.sum(1, keepdim=True).clamp_min(1)
@@ -325,7 +332,7 @@ def main() -> None:
     ap.add_argument("--stage", choices=("first", "second"), required=True)
     ap.add_argument("--runs", required=True, help="'+'-separated list of name:fraction:seed:variant (qsub -v splits on commas)")
     ap.add_argument("--expected-commit", required=True)
-    ap.add_argument("--unit", choices=("e28", "e29", "e31", "e45", "e52", "e53"), default=None, help="default: e28 for first, e29 for second")
+    ap.add_argument("--unit", choices=("e28", "e29", "e31", "e45", "e52", "e53", "e58"), default=None, help="default: e28 for first, e29 for second")
     args = ap.parse_args()
     from guidance_benchmark.pixart.response_unet import pushdata
     from guidance_benchmark.pixart.student_response.formal import load
@@ -333,7 +340,7 @@ def main() -> None:
     unit_tag = args.unit or ("e28" if args.stage == "first" else "e29")
     unit = Path({"e28": "experiments/E28-first-push-network", "e29": "experiments/E29-second-push-network", "e31": "experiments/E31-larger-push-network",
                  "e45": "experiments/E45-run-a-push", "e52": "experiments/E52-sphere-runb-push",
-                 "e53": "experiments/E53-sphere-runa-push"}[unit_tag])
+                 "e53": "experiments/E53-sphere-runa-push", "e58": "experiments/E58-whole-image-push"}[unit_tag])
     approval = load(unit / "approval.json")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if commit != args.expected_commit or approval.get("status") != f"approved_{unit.name[:3].lower()}" or "train" not in approval.get("modes", []):
@@ -350,9 +357,13 @@ def main() -> None:
         if args.stage != ("first" if unit_tag == "e52" else "second"):
             raise ValueError("E52 trains a first-stage push, E53 a second-stage (run-A) push")
         roots = [(pushdata.OUT52 if unit_tag == "e52" else pushdata.OUT53) / f"shard-{k}" for k in range(cfg["data_shards"])]
-    if unit_tag == "e31":
+    if unit_tag in ("e31", "e58") and args.stage == "first":
         roots += [pushdata.OUT / f"ext-shard-{k}" for k in range(cfg["ext_shards"])]
+    if unit_tag == "e58" and args.stage == "second":
+        roots = [pushdata.OUT45 / f"shard-{k}" for k in range(cfg["data_shards"])]
     data = load_examples(roots, kind)
+    if unit_tag == "e58":
+        data = whole_image(data)
     out = Path(f"results/{unit.name}/models")
     for name, fraction, seed, variant, width, scope in parse_runs(args.runs):
         if (out / name / "model.pt").exists():

@@ -1,0 +1,29 @@
+{
+  "status": "approved_e58",
+  "approved_utc": "2026-12-07",
+  "approval_text": "Queue runs for everything that is missing.",
+  "modes": [
+    "train",
+    "matched"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "04:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "6 training jobs (3 seeds x 2 runs) on the stored E31/E45 examples with the region set to the whole image; then 12 test-set jobs (2c for both runs) held on them",
+  "automatic_retries": false
+}
