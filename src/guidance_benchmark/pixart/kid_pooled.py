@@ -20,8 +20,11 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
     **{m: "E54-background-kept-teachers" for m in ("teacher_runa_box_anchor", "teacher_runb_box_anchor", "teacher_dsg_w1_g010_anchor",
                                                   "teacher_dsg_w0_g005_anchor", "teacher_runa_matched")},
     "combo_full_n2_e030_p075_rboth": "E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449": "E55-copy-schedule-check",
+    # E60: each shifted window's learned-push students and its teacher, one folder per window
+    **{m: f"E60-shifted-window-students/{w}" for w, a in (("B", 2), ("C", 3), ("D", 4), ("E", 5))
+       for m in (f"win{w}_runa_push_p075", f"win{w}_runa_push_p075_nolate", f"teacher_box_s{a}_{a + 4}")},
 }
-A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check"))  # the A24 report's rows (default)
+A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check") and not u.startswith("E60-"))  # the A24 report's rows (default)
 CHECK = ("tdm_plain", "tdm_m1_s899-674-449_n2_e060", "combo_full_n2_e030_p075_rmask", "original_guided")
 
 

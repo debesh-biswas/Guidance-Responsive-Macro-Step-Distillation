@@ -13,6 +13,36 @@
 
 
 
+## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
+
+- **Jobs:** 9141116–9141187 (commit `3b5bd4c`), all completed, no traceback:
+  - data: 12 shards × 1,024 prompts, about 2 h each;
+  - 12 networks (all pass the E45 continue rule; the evaluation refuses a failing one);
+  - 48 test jobs.
+- **Summaries** (`results/E60-shifted-window-students/summary/`):
+  - `kid_pooled --methods` (E60 rows added to `STORES`; the A24 default is unchanged);
+  - `bg_paired` (students vs `tdm_plain`, teachers vs `original`);
+  - `table.json`.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept):
+  - `winB_runa_push_p075`: 66.0% / 0.981 / 6.2 / 0.59
+  - `winB_runa_push_p075_nolate`: 46.2% / 0.984 / 6.5 / 0.60
+  - `teacher_box_s2_6`: 71.2% / 0.931 / 8.8 / 0.35
+  - `winC_runa_push_p075`: 65.4% / 0.987 / 5.8 / 0.61
+  - `winC_runa_push_p075_nolate`: 47.3% / 0.989 / 5.6 / 0.63
+  - `teacher_box_s3_7`: 73.4% / 0.948 / 5.9 / 0.38
+  - `winD_runa_push_p075`: 61.6% / 0.990 / 4.8 / 0.64
+  - `winD_runa_push_p075_nolate`: 42.0% / 0.994 / 4.6 / 0.66
+  - `teacher_box_s4_8`: 72.0% / 0.966 / 3.8 / 0.42
+  - `winE_runa_push_p075`: 58.2% / 0.994 / 4.0 / 0.67
+  - `winE_runa_push_p075_nolate`: 39.9% / 0.997 / 3.7 / 0.69
+  - `teacher_box_s5_9`: 70.1% / 0.975 / 2.5 / 0.46
+- **Reading** (descriptive, as registered):
+  - Student push + nudges falls steadily from B to E (66.0, 65.4, 61.6, 58.2), between window A (70.9) and window F (55.3).
+  - Every B–E student is below its own teacher by 5–12 points; window A's student is above its teacher.
+  - Later windows keep prompt match, realism and background better.
+  - D's teacher on the test set: 72.0% in box, CLIP 0.966, KID 3.8 ×10⁻³ (passes both limits), consistent with the E59 tuning pick.
+- **Deck:** ablation deck "Students for each window" slide filled.
+
 ## 2026-12-08 — Housekeeping: old result folders deleted (user-approved)
 
 - **Deleted** (git-ignored runtime artifacts; summaries and numbers stay in this log and the experiment folders):
