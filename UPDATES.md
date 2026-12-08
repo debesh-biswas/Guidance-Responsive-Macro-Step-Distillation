@@ -13,6 +13,17 @@
 
 
 
+## 2026-12-08 — Merges, whole-image push dropped, E61 registered (window D full ladder)
+
+- **Merged into `main`:**
+  - `a5f2d30` E56-ablation-ladder (window A/F ladders, results);
+  - `9a9df4f` E60-shifted-window-students.
+  - Conflicts in run.py, pushnet.py, kid_pooled.py and the logs were resolved by keeping both sides. Full suite: 546 OK, 1 skipped.
+- **E58 (whole-image push) dropped** at the user's request: 18 held jobs (9134299–9134316) deleted unrun. No result.
+- **E61 (branch `E61-window-ladders`):** full ladder for window D, 17 new rows.
+  - Code: `pusheval.LAD_SHARED`, `LAD_EXTRA`, `E61_METHODS`; `run.py` `e61-W-K`, regions `regions61.npz`. Test `E61Tests`.
+  - Jobs split between projects cs599bg and bu-mlb (the user is a member of both; a dry-run qsub verified both).
+
 ## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
 
 - **Jobs:** 9141116–9141187 (commit `3b5bd4c`), all completed, no traceback:

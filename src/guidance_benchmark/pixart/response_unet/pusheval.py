@@ -148,6 +148,11 @@ E57_ROWS = {
     "ladA_7_6": dict(pre=(2, _H), g=(2, _H, True), after=(2, _H, True), anchor=True, copy_at=(224,)),
 }
 E57_METHODS = tuple(E57_ROWS)
+# E61: the window-F ladder rows run with a shifted window's own push network (prefix winW_). Rows without a push
+# (2-ii, 7·2-ii) do not depend on the network, so they are shared with window F and not rerun.
+LAD_SHARED = ("ladA_2b", "ladA_7_2b")
+LAD_EXTRA = {"ladA_7_3a": dict(anchor=True, copy_at=(224,))}  # 3-i with one background copy (window F has it from E47)
+E61_METHODS = {w: tuple(f"win{w}_{m}" for m in (*E57_ROWS, *LAD_EXTRA) if m not in LAD_SHARED) for w in ("B", "C", "D", "E")}
 # E58: learned push trained on the whole image (no edit region), both runs
 E58_MODELS = Path("results/E58-whole-image-push/models")
 E58_METHODS = ("ladB_2c", "ladA_2c")
@@ -704,8 +709,8 @@ class PushEvalBackend(PushDataBackend):
         if method in E56_ROWS:
             recipe, skip, copy = E56_ROWS[method]
             return self._run_combo(row, seed, recipe, count, skip=skip, copy_at=copy or (674, 449))
-        if method in E57_ROWS:
-            return self.run_runa_student(row, seed, count, **E57_ROWS[method])
+        if method in E57_ROWS or method in LAD_EXTRA:
+            return self.run_runa_student(row, seed, count, **{**E57_ROWS, **LAD_EXTRA}[method])
         if method in E58_METHODS:
             return self.run_whole_push(row, seed, count, run=method[3])
         if method in E55_COPY and method != "combo_full_n2_e030_p075_rboth":

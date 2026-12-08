@@ -1395,3 +1395,21 @@ class E60SubmitTests(unittest.TestCase):
         self.assertEqual(run.soft_stop_for(None, base), base["soft_stop_seconds"])
         script = Path("scripts/active/run_push_scc.sh").read_text()
         self.assertIn('${PUSH_WINDOW:+--window "$PUSH_WINDOW"}', script)
+
+
+class E61Tests(unittest.TestCase):
+    def test_window_ladder_rows_parts_and_dispatch(self) -> None:
+        d = pusheval.E61_METHODS["D"]
+        self.assertEqual(len(d), 17)  # 18 window-F rows - 2 shared (no push) + 7·3-i
+        self.assertNotIn("winD_ladA_2b", d)
+        self.assertIn("winD_ladA_7_3a", d)
+        self.assertEqual(push_parts("e61-D-2"), ("e61", "matched", 2))
+        self.assertEqual(push_root("e61-D-2", 1), Path("results/E61-window-ladders/D/confirm-replicate-1/shard-2"))
+        b = object.__new__(pusheval.PushEvalBackend)
+        seen = []
+        b.run_runa_student = lambda row, seed, count, **kw: (seen.append((b.window_net, kw)), torch.zeros(1))[1]
+        b.run_push({}, 0, "winD_ladA_6", {})
+        b.run_push({}, 0, "winD_ladA_7_3a", {})
+        self.assertEqual(seen[0], ("D", pusheval.E57_ROWS["ladA_6"]))
+        self.assertEqual(seen[1], ("D", dict(anchor=True, copy_at=(224,))))
+        self.assertIsNone(b.window_net)

@@ -1,0 +1,28 @@
+{
+  "status": "approved_e61",
+  "approved_utc": "2026-12-08",
+  "approval_text": "lets run full ladder for d first. also ... bu-mlb project? ... gpu jobs there also and here also",
+  "modes": [
+    "matched"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "04:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg | bu-mlb",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "window D: 12 jobs (3 replicates x 4 shards), 17 rows each; split between projects cs599bg and bu-mlb",
+  "automatic_retries": false
+}
