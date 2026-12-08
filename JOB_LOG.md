@@ -1298,3 +1298,22 @@ First submission 9137473–9137545: all 72 exited at start-up (approval walltime
 |9141161–9141172|window C test set|C training|pending|
 |9141173–9141175|window B training|all data|pending|
 |9141176–9141187|window B test set|B training|pending|
+
+## E61 window D full ladder (branch E61-window-ladders, commit 345afae, checkout .worktrees/E61-execution-345afae)
+
+All: 1 L40S /8 slots /h_rt 3h; mail bea; submitted 2026-12-08. Projects alternate.
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9167873|e61-D-0 r0|cs599bg|pending|
+|9167874|e61-D-1 r0|bu-mlb|pending|
+|9167875|e61-D-2 r0|cs599bg|pending|
+|9167876|e61-D-3 r0|bu-mlb|pending|
+|9167877|e61-D-0 r1|cs599bg|pending|
+|9167878|e61-D-1 r1|bu-mlb|pending|
+|9167879|e61-D-2 r1|cs599bg|pending|
+|9167880|e61-D-3 r1|bu-mlb|pending|
+|9167881|e61-D-0 r2|cs599bg|pending|
+|9167882|e61-D-1 r2|bu-mlb|pending|
+|9167883|e61-D-2 r2|cs599bg|pending|
+|9167884|e61-D-3 r2|bu-mlb|pending|
