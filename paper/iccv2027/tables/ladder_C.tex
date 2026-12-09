@@ -6,25 +6,25 @@
 \toprule
  & \multicolumn{5}{c}{Components} & \multicolumn{5}{c}{Window C (teacher steps 3--7)} \\
 \cmidrule(lr){2-6} \cmidrule(l){7-11}
-Row & Push & At $G$ & Before $G$ & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
+Row & Push & At g.p. & Before g.p. & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
 \midrule
 No push (nudges only)$^\dagger$ &  & full &  &  &  & 21.4\pmsmall{2.1} & 1.001\pmsmall{0.003} & 2.4\pmsmall{0.2} & 0.73\pmsmall{0.00} & 0.1 \\
 Push only & \checkmark &  &  &  &  & 47.3\pmsmall{2.4} & 0.989\pmsmall{0.004} & 5.6\pmsmall{0.6} & 0.63\pmsmall{0.01} & -- \\
 \midrule
-+ half nudges at $G$ & \checkmark & half &  &  &  & 65.4\pmsmall{2.2} & 0.987\pmsmall{0.004} & 5.8\pmsmall{0.6} & 0.61\pmsmall{0.01} & -- \\
-+ half nudges at $G$, whole image & \checkmark & half$^w$ &  &  &  & -- & -- & -- & -- & -- \\
-+ full nudges at $G$ & \checkmark & full &  &  &  & -- & -- & -- & -- & -- \\
++ half nudges at guidance point & \checkmark & half &  &  &  & 65.4\pmsmall{2.2} & 0.987\pmsmall{0.004} & 5.8\pmsmall{0.6} & 0.61\pmsmall{0.01} & -- \\
++ half nudges at g.p., whole image & \checkmark & half$^w$ &  &  &  & 67.1\pmsmall{3.2} & 0.989\pmsmall{0.009} & -- & -- & -- \\
++ full nudges at guidance point & \checkmark & full &  &  &  & 70.7\pmsmall{3.1} & 0.982\pmsmall{0.009} & -- & -- & -- \\
 \midrule
-+ half at $G$ + half after & \checkmark & half &  & half &  & -- & -- & -- & -- & -- \\
-+ half at $G$ + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & -- & -- & -- & -- & -- \\
-+ full at $G$ + full after & \checkmark & full &  & full &  & -- & -- & -- & -- & -- \\
++ half at g.p. + half after & \checkmark & half &  & half &  & 67.4\pmsmall{3.2} & 0.987\pmsmall{0.010} & -- & -- & -- \\
++ half at g.p. + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 68.3\pmsmall{3.1} & 0.986\pmsmall{0.010} & -- & -- & -- \\
++ full at g.p. + full after & \checkmark & full &  & full &  & 72.3\pmsmall{3.0} & 0.976\pmsmall{0.008} & -- & -- & -- \\
 \midrule
-+ half before $G$ + half at $G$ & \checkmark & half & half &  &  & -- & -- & -- & -- & -- \\
-+ half before $G$ + half at $G$, whole image & \checkmark & half$^w$ & half &  &  & -- & -- & -- & -- & -- \\
-+ full before $G$ + full at $G$ & \checkmark & full & full &  &  & -- & -- & -- & -- & -- \\
++ half before + half at g.p. & \checkmark & half & half &  &  & 68.8\pmsmall{3.2} & 0.989\pmsmall{0.006} & -- & -- & -- \\
++ half before + half at g.p., whole image & \checkmark & half$^w$ & half &  &  & 69.3\pmsmall{3.2} & 0.988\pmsmall{0.006} & -- & -- & -- \\
++ full before + full at g.p. & \checkmark & full & full &  &  & 71.2\pmsmall{3.0} & 0.982\pmsmall{0.004} & -- & -- & -- \\
 \midrule
-Full recipe (before + at + after) & \checkmark & half & half & half &  & -- & -- & -- & -- & -- \\
-Full recipe + background copy & \checkmark & half & half & half & \checkmark & -- & -- & -- & -- & -- \\
+Full recipe (before + at + after) & \checkmark & half & half & half &  & 70.5\pmsmall{3.2} & 0.986\pmsmall{0.005} & -- & -- & -- \\
+Full recipe + background copy & \checkmark & half & half & half & \checkmark & 69.5\pmsmall{3.2} & 0.984\pmsmall{0.006} & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \caption{Ablation for window C; same rows and columns as the window D ablation table in the main paper.}

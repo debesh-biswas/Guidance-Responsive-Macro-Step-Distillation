@@ -17,7 +17,7 @@ Applying the teacher's recipe to a 4-step student reaches \Nsselfinbox\% of obje
 
 We ask whether the \emph{effect} of the teacher's guidance can be learned.
 Concretely, we train a network that, given the student's state at one point of its trajectory, the box, the prompt and the student's own attention, predicts how the teacher's guided run would differ from its unguided run over a window of teacher steps.
-At inference the student takes its normal steps; at one \emph{guidance point} $G$ it adds the predicted change, the \emph{\ours}, restricted to an edit region around the object, plus a few small nudges.
+At inference the student takes its normal steps; at one \emph{guidance point} (a student step boundary) it adds the predicted change, the \emph{\ours}, restricted to an edit region around the object, plus a few small nudges.
 The teacher is only used offline, to make training targets.
 
 Our contributions are:

@@ -126,9 +126,6 @@ def main_table() -> dict:
         "t_F": row(E38, "original_guided", KID38, A19),
         "s_plain": row(E38, "tdm_plain", KID38, None),
         "s_self": row(E38, "tdm_m1_s899-674-449_n2_e060", KID38, A19),
-        "A_3": row("E56-ladder-run-b", "ladB_3a", e56k, bgdir(e56s, "ladB_3a")),
-        "D_3": row("E60-shifted-window-students/D", "winD_runa_push_p075", e60k, bgdir(e60s, "winD_runa_push_p075")),
-        "F_3": row("E46-run-a-evaluation", "runa_push_p075", A24, "E46-run-a-evaluation/paired-background-runa_push_p075/report.json"),
         "A_6": row(E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
         "D_6": row("E61-window-ladders/D", "winD_ladA_6", e61k, bgdir(e61s, "winD_ladA_6")),
         "F_6": row("E57-ladder-run-a", "ladA_6", e57k, bgdir(e57s, "ladA_6")),
@@ -136,25 +133,27 @@ def main_table() -> dict:
     label = {
         "t_none": "No guidance", "t_A": "Box guidance, window A", "t_D": "Box guidance, window D", "t_F": "Box guidance, window F",
         "s_plain": "No guidance", "s_self": "Direct box guidance on the student",
-        "A_3": "Learned push + nudges at $G$, window A", "D_3": "Learned push + nudges at $G$, window D",
-        "F_3": "Learned push + nudges at $G$, window F",
-        "A_6": "Full recipe, window A", "D_6": "Full recipe, window D", "F_6": "Full recipe, window F",
+        "A_6": "Ours, window A", "D_6": "Ours, window D", "F_6": "Ours, window F",
     }
     groups = {"t_none": "\\textit{Teacher, 20 steps}", "s_plain": "\\textit{Student, 4 steps, training-free}",
-              "A_3": "\\textit{Student, 4 steps, learned push (ours)}"}
-    student = ["s_self", "A_3", "D_3", "F_3", "A_6", "D_6", "F_6"]
+              "A_6": "\\textit{Student, 4 steps, learned push + nudges (ours, full method)}"}
+    student = ["s_self", "A_6", "D_6", "F_6"]
     # bold best / underline second among guided students, per column
     cols = {"inbox": 1, "clip": 1, "kid": -1, "bg": 1}
     marks = {}
     for c, d in cols.items():
-        vals = sorted(((rows[k][c][0] * d, k) for k in student if rows[k][c]), reverse=True)
-        if vals:
-            marks[(vals[0][1], c)] = "\\textbf"
-        if len(vals) > 1:
-            marks[(vals[1][1], c)] = "\\underline"
+        fmt = {"inbox": ".1f", "clip": ".3f", "kid": ".1f", "bg": ".2f"}[c]
+        vals = [(round(rows[k][c][0], 3 if c == "clip" else 1 if c in ("inbox", "kid") else 2) * d, k) for k in student if rows[k][c]]
+        ranks = sorted({v for v, _ in vals}, reverse=True)
+        for v, k in vals:  # ties at the shown precision share the mark
+            if v == ranks[0]:
+                marks[(k, c)] = "\\textbf"
+            elif len(ranks) > 1 and v == ranks[1]:
+                marks[(k, c)] = "\\underline"
 
     def cell(k, c, fmt, ref=None):
-        s = pm(rows[k][c], fmt, ref)
+        v = rows[k][c]
+        s = pm(v if c == "inbox" or v is None else v[0], fmt, ref)
         w = marks.get((k, c))
         if w and "\\pmsmall" in s:
             main, rest = s.split("\\pmsmall", 1)
@@ -189,7 +188,7 @@ Method & Steps & In box (\\%) $\\uparrow$ & Prompt match $\\uparrow$ & Realism g
 \\bottomrule
 \\end{{tabular}}
 \\caption{{\\textbf{{Main results}} on 1{{,}}024 COCO val2017 prompts $\\times$ 3 seeds. $\\pm$: half-width of the 95\\% interval.
-Bold / underline: best / second best among guided students. Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
+$\\pm$ on objects in box only (other intervals in the appendix). Bold / underline: best / second best among guided students (ties share the mark). Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
 \\label{{tab:main}}
 \\end{{table*}}
 """
@@ -203,15 +202,15 @@ CHK = "\\checkmark"
 LADDER = [
     ("No push (nudges only)", "", "full", "", "", "", "2b"),
     ("Push only", CHK, "", "", "", "", "2a"),
-    ("+ half nudges at $G$", CHK, "half", "", "", "", "3a"),
-    ("+ half nudges at $G$, whole image", CHK, "half$^w$", "", "", "", "3b"),
-    ("+ full nudges at $G$", CHK, "full", "", "", "", "3c"),
-    ("+ half at $G$ + half after", CHK, "half", "", "half", "", "4a"),
-    ("+ half at $G$ + half after, whole image", CHK, "half$^w$", "", "half$^w$", "", "4b"),
-    ("+ full at $G$ + full after", CHK, "full", "", "full", "", "4c"),
-    ("+ half before $G$ + half at $G$", CHK, "half", "half", "", "", "5a"),
-    ("+ half before $G$ + half at $G$, whole image", CHK, "half$^w$", "half", "", "", "5b"),
-    ("+ full before $G$ + full at $G$", CHK, "full", "full", "", "", "5c"),
+    ("+ half nudges at guidance point", CHK, "half", "", "", "", "3a"),
+    ("+ half nudges at g.p., whole image", CHK, "half$^w$", "", "", "", "3b"),
+    ("+ full nudges at guidance point", CHK, "full", "", "", "", "3c"),
+    ("+ half at g.p. + half after", CHK, "half", "", "half", "", "4a"),
+    ("+ half at g.p. + half after, whole image", CHK, "half$^w$", "", "half$^w$", "", "4b"),
+    ("+ full at g.p. + full after", CHK, "full", "", "full", "", "4c"),
+    ("+ half before + half at g.p.", CHK, "half", "half", "", "", "5a"),
+    ("+ half before + half at g.p., whole image", CHK, "half$^w$", "half", "", "", "5b"),
+    ("+ full before + full at g.p.", CHK, "full", "full", "", "", "5c"),
     ("Full recipe (before + at + after)", CHK, "half", "half", "half", "", "6"),
     ("Full recipe + background copy", CHK, "half", "half", "half", CHK, "76"),
 ]
@@ -239,7 +238,7 @@ def ladder_methods(window: str) -> dict[str, tuple]:
     if window == "A":
         e56k, e56s, e56x = src_e("E56-ladder-run-b")
         m = {k: ("E56-ladder-run-b", f"ladB_{k}", e56k, e56s, e56x) for k in ("2b", "3a", "3b", "3c", "4b", "4c", "5a", "5b", "5c")}
-        m["2a"] = ("E50-run-b-push-only", "combo_full_n0_e030_p075", None, None, None)
+        m["2a"] = ("E50-run-b-push-only", "combo_full_n0_e030_p075", "E50-run-b-push-only/summary/pooled-realism.json", "E50-run-b-push-only/summary/background-kept-combo_full_n0_e030_p075", None)
         m["4a"] = ("E48-run-b-completion", "combo_late_n2_e030_p075_rmask", A24, "E48-run-b-completion/paired-background-combo_late_n2_e030_p075_rmask", None)
         m["6"] = (E38, "combo_full_n2_e030_p075_rmask", KID38, None, None)
         m["76"] = ("E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449", "E55-copy-schedule-check/summary/pooled-realism.json",
@@ -278,7 +277,7 @@ def ladder_table(window: str, steps: str, name: str, caption: str, star: bool) -
 \\toprule
  & \\multicolumn{{5}}{{c}}{{Components}} & \\multicolumn{{5}}{{c}}{{Window {window} (teacher steps {steps})}} \\\\
 \\cmidrule(lr){{2-6}} \\cmidrule(l){{7-11}}
-Row & Push & At $G$ & Before $G$ & After & Copy & In box $\\uparrow$ & Prompt $\\uparrow$ & Realism $\\downarrow$ & Backgr. $\\uparrow$ & Seam $\\downarrow$ \\\\
+Row & Push & At g.p. & Before g.p. & After & Copy & In box $\\uparrow$ & Prompt $\\uparrow$ & Realism $\\downarrow$ & Backgr. $\\uparrow$ & Seam $\\downarrow$ \\\\
 \\midrule
 {chr(10).join(lines)}
 \\bottomrule
@@ -336,6 +335,44 @@ def window_sweep() -> None:
     fig.legend(h, l, frameon=False, fontsize=7, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.06))
     fig.savefig(OUT / "figures/window_sweep.pdf", bbox_inches="tight")
     plt.close(fig)
+
+
+def ablation_adf() -> None:
+    """Main-paper ablation: one component added per row, windows A, D and F side by side (in box, prompt, realism)."""
+    C = CHK
+    L = [("No push (nudges only)", "", C, "", "", "", "2b"), ("Push only", C, "", "", "", "", "2a"),
+         ("+ nudges at the guidance point", C, C, "", "", "", "3a"), ("+ nudges after the next step", C, C, C, "", "", "4a"),
+         ("+ nudges before (full method)", C, C, C, C, "", "6"), ("+ background copy", C, C, C, C, C, "76")]
+    srcs = {w: ladder_methods(w) for w in "ADF"}
+    lines, vals = [], {}
+    for lab, p_, g, a_, b_, c_, k in L:
+        cells = [lab, p_, g, a_, b_, c_]
+        for w in "ADF":
+            unit, m, ks, bs, xs = srcs[w][k]
+            r = dict(inbox=inbox(unit, m), clip=clip(unit, m), kid=kid(ks, m))
+            vals[(w, k)] = r["inbox"][0] if r["inbox"] else None
+            cells += [pm(r["inbox"], ".1f"), pm(r["clip"][0] if r["clip"] else None, ".3f"), pm(r["kid"][0] if r["kid"] else None, ".1f")]
+        lines.append(" & ".join(cells) + " \\\\")
+    tex = f"""\\begin{{table*}}[t]
+\\centering
+\\small
+\\setlength{{\\tabcolsep}}{{3pt}}
+\\begin{{tabular}}{{@{{}}lccccc|ccc|ccc|ccc@{{}}}}
+\\toprule
+ & & \\multicolumn{{3}}{{c}}{{Nudges}} & & \\multicolumn{{3}}{{c}}{{Window A (steps 1--5)}} & \\multicolumn{{3}}{{c}}{{Window D (steps 4--8)}} & \\multicolumn{{3}}{{c}}{{Window F (steps 6--10)}} \\\\
+\\cmidrule(lr){{3-5}} \\cmidrule(lr){{7-9}} \\cmidrule(lr){{10-12}} \\cmidrule(l){{13-15}}
+Row & Push & at & after & before & Copy & In box & Prompt & Realism & In box & Prompt & Realism & In box & Prompt & Realism \\\\
+\\midrule
+{chr(10).join(lines)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{What each part adds}}, one component per row (first row: no push, as a control). ``at'' / ``after'' / ``before'': two half nudges at the guidance point (inside the edit region), after the next student step (inside the region) and just before the guidance point (whole image); the no-push row uses two full nudges. In box: objects in box (\\%, 95\\% interval); Prompt: prompt match; Realism: realism gap ($\\times10^{{-3}}$). Every row and every window, with background kept and seams, is in the appendix.}}
+\\label{{tab:ablation}}
+\\end{{table*}}
+"""
+    (OUT / "tables/ablation_adf.tex").write_text(tex)
+    name = {"2b": "NoPush", "2a": "PushOnly", "3a": "AtGP", "4a": "After", "6": "Full", "76": "Copy"}
+    return "\n".join(f"\\newcommand{{\\Nab{w}{name[k]}}}{{{v:.1f}}}" for (w, k), v in vals.items() if v is not None)
 
 
 def copy_schedule_table() -> None:
@@ -414,12 +451,14 @@ if __name__ == "__main__":
     mac.append(f"\\newcommand{{\\NDcopyseam}}{{{d['76']['seam']:.1f}}}")
     mac.append(f"\\newcommand{{\\NDcopybg}}{{{d['76']['bg'][0]:.2f}}}")
     (OUT / "tables/numbers.tex").write_text("% generated by scripts/make_tables.py\n" + "\n".join(mac) + "\n")
-    ladder_table("D", "4--8", "ladder_D", "\\textbf{Ablation for window D} (one change per row). $^w$: nudges on the whole image "
+    ladder_table("D", "4--8", "ladder_D", "\\textbf{Ablation for window D} (one change per row; g.p.: guidance point, the moment the push is added). $^w$: nudges on the whole image "
                  "instead of the edit region. $^\\dagger$: no push, so identical for every window that guides after student step 2. "
                  "Prompt: prompt match; Realism: realism gap ($\\times10^{-3}$); Backgr.: background kept; Seam: border colour jump.", star=True)
     for w, st in (("A", "1--5"), ("B", "2--6"), ("C", "3--7"), ("E", "5--9"), ("F", "6--10")):
         ladder_table(w, st, f"ladder_{w}", f"Ablation for window {w}; same rows and columns as the window D ablation table in the main paper.", star=True)
     window_sweep()
+    with open(OUT / "tables/numbers.tex", "a") as f:
+        f.write(ablation_adf() + "\n")
     copy_schedule_table()
     tuning_windows_table()
     print("ok")

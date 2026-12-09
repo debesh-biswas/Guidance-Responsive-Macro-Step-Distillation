@@ -23,7 +23,7 @@ The unguided teacher and student; the teacher with box guidance on each window; 
 \subsection{Main results}
 \cref{tab:main} compares the methods.
 Direct guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box.
-The learned push with nudges at $G$ reaches \NAPushinbox\% for window A at the same realism, and the full recipe reaches \NAFullinbox\%, above every guided teacher.
+Our full method reaches \NAFullinbox\% for window A, above every guided teacher, at prompt match and realism close to direct guidance.
 For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for direct guidance) at slightly higher prompt match.
 \TODO{Qualitative figure: same prompts across methods.}
 
@@ -44,12 +44,12 @@ We attribute this to the guidance point: windows B--F are pushed after student s
 
 \subsection{Ablation}
 \label{sec:ablation}
-\input{tables/ladder_D}
-\cref{tab:ladder_D} adds one component at a time for window D; the supplementary gives the same ladder for every window.
-Without a push, nudges alone reach 21.4\%, and the push alone 42.0\%; together they reach \NDPushinbox\%, so neither part works without the other.
-Full rather than half nudges add 4--5 points at a small cost in realism, and nudges just before $G$ give the best single configuration (\NDbestinbox\%).
-Copying the background back costs window D no placement (\NDcopyinbox\%) and leaves a small seam (border colour jump \NDcopyseam) while raising background kept to \NDcopybg.
-\TODO{Replace the hand-written 21.4 / 42.0 and 4--5 with generated macros.}
+\input{tables/ablation_adf}
+\cref{tab:ablation} adds one component at a time for windows A, D and F; every row of every window is in the appendix.
+Neither part works alone: without a push, nudges place \NabFNoPush--\NabANoPush\% of objects; the push alone places \NabFPushOnly--\NabAPushOnly\%; together, at the guidance point, they reach \NabFAtGP--\NabAAtGP\%.
+Nudges after the next step add a little in every window; nudges just before the guidance point add more, most for window F (\NabFAfter\% to \NabFFull\%) and window A (\NabAAfter\% to \NabAFull\%).
+Prompt match stays near 1 and the realism gap stays within its quality limit in every row.
+Copying the background back costs no placement (window D: \NabDFull\% to \NabDCopy\%); its effect on the background and the seams it leaves are analysed in the appendix.
 
 \subsection{Limitations}
 The push is learned per window and per student; a new teacher, student or guidance energy needs new training data, which costs \TODO{GPU-hours}.

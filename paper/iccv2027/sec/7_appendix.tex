@@ -2,8 +2,8 @@
 \section{Recipes in detail}
 \label{sec:supp_flows}
 \cref{fig:flows12,fig:flows34,fig:flows57} draw every row of the ablation as the exact sequence of operations the student runs.
-Window A guides after student step 1; windows B--F guide after student step 2, so their flows have one plain step first.
-Nudges come in pairs: half ($\eta{=}0.03$) or full ($\eta{=}0.06$), on the edit region or on the whole image; before $G$ no region exists yet, so nudges there act on the whole image.
+Window A's guidance point is after student step 1; for windows B--F it is after student step 2, so their flows have one plain step first.
+Nudges come in pairs: half ($\eta{=}0.03$) or full ($\eta{=}0.06$), on the edit region or on the whole image; before the guidance point no region exists yet, so nudges there act on the whole image.
 
 \begin{figure*}[p]
 \centering
@@ -14,22 +14,23 @@ Nudges come in pairs: half ($\eta{=}0.03$) or full ($\eta{=}0.06$), on the edit 
 \begin{figure*}[p]
 \centering
 \includegraphics[width=\linewidth]{figures/flows_levels_3_4.pdf}
-\caption{\textbf{Levels 3--4: push with nudges at $G$, then also after the next step.}}
+\caption{\textbf{Levels 3--4: push with nudges at the guidance point, then also after the next step.}}
 \label{fig:flows34}
 \end{figure*}
 \begin{figure*}[p]
 \centering
 \includegraphics[width=\linewidth]{figures/flows_levels_5_7.pdf}
-\caption{\textbf{Levels 5--7: nudges before $G$, the full method (level 6), and the background copy (level 7).}}
+\caption{\textbf{Levels 5--7: nudges before the guidance point, the full method (level 6), and the background copy (level 7).}}
 \label{fig:flows57}
 \end{figure*}
 
 \section{Ablation ladders for every window}
 \label{sec:supp_ladders}
-\cref{sec:ablation} details window D.
+\cref{sec:ablation} compares windows A, D and F row by row; \cref{tab:ladder_D} gives every row for window D.
 The same rows for the other five windows follow; ``--'' marks a result not available for that window.
 \TODO{Windows B, C and E are still running; regenerate with \texttt{scripts/make\_tables.py} when they finish.}
 
+\input{tables/ladder_D}
 \input{tables/ladder_A}
 \input{tables/ladder_B}
 \input{tables/ladder_C}

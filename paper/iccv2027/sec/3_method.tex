@@ -1,72 +1,138 @@
 \section{Method}
 \label{sec:method}
 
+\subsection{Background: backward guidance}
+\label{sec:backward}
+Training-free layout control~\cite{chen2024training} steers a text-to-image diffusion model towards a box $B$ for a chosen object word through the model's own cross-attention.
+Let $A_{u}$ be the cross-attention of image location $u$ to the object word.
+Chen \etal define the energy
+\begin{equation}
+E_{\text{Chen}} = \Big(1 - \frac{\sum_{u\in B} A_{u}}{\sum_{u} A_{u}}\Big)^{2},
+\label{eq:chen_energy}
+\end{equation}
+which is low when the word's attention falls inside the box, and, before a denoising step, update the noisy latent by gradient descent on it,
+\begin{equation}
+z_t \leftarrow z_t - \sigma_t^2\, \eta\, \nabla_{z_t} E_{\text{Chen}},
+\label{eq:chen_update}
+\end{equation}
+summing the energy over selected attention layers, with $\sigma_t^2=(1-\alpha_t)/\alpha_t$ and a strength $\eta$.
+Generation alternates such updates with ordinary denoising steps (\emph{backward guidance}).
+
+\subsection{Our adapted nudge}
+\label{sec:nudge}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/recipe_main.pdf}
-\caption{\textbf{Student recipes.} The unguided student, direct student guidance, and our full method. Window A pushes after student step 1; windows B--F push after step 2, one plain step later. Nudges come in pairs (half: $\eta{=}0.03$, full: $\eta{=}0.06$); dashed boxes act only inside the edit region. Every ablation level is drawn in the appendix.}
-\label{fig:method}
+\includegraphics[width=\linewidth]{figures/box_guidance_nudge.pdf}
+\caption{\textbf{One box-guidance nudge.} The model reads the latent with the prompt; the object word's attention gives the box energy; one gradient step lowers it, optionally only inside the edit region (\cref{sec:region}); then the model takes its normal step. The box is given only to the guidance, never to the model.}
+\label{fig:nudge}
 \end{figure*}
 
-\subsection{Preliminaries}
-\paragraph{Teacher and student.}
-The teacher is PixArt-$\alpha$~\cite{chen2024pixart} at $512{\times}512$, sampled in 20 steps at noise levels $t_k = 899 - 45(k-1)$, $k=1,\dots,20$, with classifier-free guidance~\cite{ho2022classifier} scale 4.5.
-The student is a 4-step model distilled from the same teacher with trajectory distribution matching~\cite{luo2025tdm}; it steps at $t\in\{899,674,449,224\}$, so student step $s$ spans teacher steps $5s{-}4$ to $5s$.
-Both are frozen throughout.
-
-\paragraph{Box energy and backward guidance.}
-Given an object word and a box $B$, let $A(z_t)$ be that word's cross-attention map, averaged over heads and layers.
-The box energy is the share of attention outside the box,
+We use the same mechanism with two changes (\cref{fig:nudge}).
+First, $A$ is the object word's attention averaged over all heads and layers of the transformer, and the energy is the outside share itself,
 \begin{equation}
-E(z_t) = 1 - \frac{\sum_{p\in B} A_p(z_t)}{\sum_p A_p(z_t)} .
+E(z_t) = 1 - \frac{\sum_{u\in B} A_{u}(z_t)}{\sum_{u} A_{u}(z_t)} .
+\label{eq:energy}
 \end{equation}
-A \emph{nudge} is a normalised gradient step,
+Since $\nabla E_{\text{Chen}} = 2E\,\nabla E$, the square only rescales the gradient; with the normalisation below it has no effect on the update.
+Second, we normalise the step so that its size does not depend on the noise level or on the gradient's magnitude:
 \begin{equation}
-z_t \leftarrow z_t - \eta\, \mathrm{RMS}(z_t)\, \frac{\nabla_{z} E(z_t)}{\mathrm{RMS}(\nabla_{z} E(z_t))},
+z_t \leftarrow z_t - \eta\, \mathrm{RMS}(z_t)\, \frac{\nabla_{z_t} E}{\mathrm{RMS}(\nabla_{z_t} E)} .
 \label{eq:nudge}
 \end{equation}
-with $\eta = 0.06$ (\emph{full}) or $0.03$ (\emph{half}).
-This is the backward guidance of training-free layout control~\cite{chen2024training}.
-The teacher applies one full nudge before each step of a guidance window.
+Every \emph{nudge} therefore moves the latent by a fixed fraction $\eta$ of its own size, so one strength means the same thing at every step and for both teacher and student; we use $\eta = 0.06$ (\emph{full}) and $0.03$ (\emph{half}).
+A \emph{region-only} nudge keeps the change inside an edit region $M$ (\cref{sec:region}), applying $M\odot\Delta$ instead of the full update $\Delta$.
+The teacher applies one full nudge before each step of a \emph{guidance window} (\cref{alg:teacher}).
 
-\subsection{Guidance windows and the guidance point}
+\begin{algorithm}[t]
+\caption{Teacher with box guidance on a window}
+\label{alg:teacher}
+\begin{algorithmic}[1]
+\Require noise $z_{t_1}$, prompt, object word, box $B$, window start $a$, strength $\eta$
+\For{$k = 1$ to $20$}
+  \If{$a \le k \le a+4$}
+    \State $E \gets$ box energy of $z_{t_k}$ (\cref{eq:energy})
+    \State $z_{t_k} \gets z_{t_k} - \eta\,\mathrm{RMS}(z_{t_k})\,\nabla E / \mathrm{RMS}(\nabla E)$ \Comment{nudge}
+  \EndIf
+  \State $z_{t_{k+1}} \gets \textsc{TeacherStep}(z_{t_k})$ \Comment{guidance scale 4.5}
+\EndFor
+\State \Return image decoded from $z_{t_{21}}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Teacher, student and guidance windows}
 \label{sec:windows}
-We call window A--F the teacher guidance applied to teacher steps $a$ to $a{+}4$ for $a = 1,\dots,6$ (A: steps 1--5, D: 4--8, F: 6--10).
+The teacher is PixArt-$\alpha$~\cite{chen2024pixart} at $512{\times}512$, sampled in 20 steps at noise levels $t_k = 899 - 45(k-1)$, with classifier-free guidance~\cite{ho2022classifier} scale 4.5.
+The student is a 4-step model distilled from it with trajectory distribution matching~\cite{luo2025tdm}, stepping at $t\in\{899,674,449,224\}$, so student step $s$ covers teacher steps $5s{-}4$ to $5s$.
+Both are frozen.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/teacher_windows_results.pdf}
 \caption{\textbf{Teacher guidance windows A--F.} Each window guides five consecutive teacher steps (orange), starting one step later than the previous one. Right: teacher results on the 256 tuning prompts (one seed) used to choose the window before testing; window D is the only one that places at least 3 points more objects than F while passing both quality limits (prompt match $\ge 0.95$, realism gap $\le 6.85$).}
 \label{fig:windows_schematic}
 \end{figure*}
-The student receives the learned push at its \emph{guidance point} $G$: the student step boundary at which the window's guidance has finished.
-Window A ends with student step 1, so $G$ is after step 1 ($t{=}674$); windows B--F end within student step 2, so $G$ is after step 2 ($t{=}449$).
 
-\subsection{Learned push}
-\paragraph{Target.}
-For a training prompt, box and noise, we run the frozen teacher twice over the window, once unguided and once with the window's nudges, and continue both unguided to the student's guidance point.
-The training target is the difference of the two teacher states at $G$,
-\begin{equation}
-d = z^{\text{guided}}_{G} - z^{\text{unguided}}_{G}.
-\end{equation}
-For windows that start before the student's step-1 state the teacher starts from the noise; window F starts from the student's own state at $t{=}674$.
-For windows B--E one shared unguided teacher run serves all four windows; each window branches from it at its first guided step.
-\TODO{Check that this description matches all windows in the final version.}
+Window A--F guides teacher steps $a$ to $a{+}4$ for $a = 1,\dots,6$ (\cref{fig:windows_schematic}).
+The student receives the learned push at its \emph{guidance point}: the student step boundary at which the window's guidance has finished.
+For window A this is after student step 1 ($t{=}674$); windows B--F end inside student step 2, so their guidance point is after step 2 ($t{=}449$).
 
-\paragraph{Network.}
-The push network is a U-Net~\cite{ronneberger2015unet} (49M parameters) whose inputs are computed from the student alone at $G$: its latent, its clean estimate, its own box-energy gradient, the object's attention map, the box mask and an edit region $M$ (below).
-The prompt enters through cross-attention to the T5 tokens at the bottleneck and FiLM~\cite{perez2018film} modulation from the object-token embedding.
-The network predicts a unit-RMS direction at $32{\times}32$ and a scalar log size; the push is $\hat d = M \odot \mathrm{up}(\text{direction}) \cdot \text{size}$.
-It is trained with a direction (cosine) loss inside $M$ plus a log-size loss on 12{,}288 COCO train2017 captions, each with its real box and one alternative box at a random position, so the network must respond to the box.
-\TODO{Training details: optimiser, epochs, held-out selection, compute; one network per student seed.}
+\subsection{Edit region and learned push}
+\label{sec:region}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/edit_region_push.pdf}
+\caption{\textbf{Edit region and learned push.} Top: the edit region is built from the object's attention and the box. Middle: the training target is the difference between the teacher's guided and unguided runs from the same noise, prompt and box. Bottom: at generation the push network predicts this difference from the student alone.}
+\label{fig:region_push}
+\end{figure*}
 
 \paragraph{Edit region.}
-$M$ contains the pixels where the object's attention exceeds half its maximum, together with the box, grown and softened.
-Restricting the push and the nudges to $M$ keeps the rest of the image close to the unguided student.
+$M$ keeps the latent pixels where the object's attention is at least half its maximum, adds the box, grows the result by 4 latent pixels and softens its edge (\cref{fig:region_push}, top).
+It confines the push and every region-only nudge to the object and its surroundings.
 
-\subsection{Inference recipe}
+\paragraph{Training target.}
+For a training prompt, box and noise, the frozen teacher runs the window twice, once with its nudges and once without, and both continue unguided to the student's guidance point.
+The target is the difference of the two teacher latents there, $d = z^{\text{guided}} - z^{\text{unguided}}$.
+For windows A--E the teacher starts from the noise; window F starts from the student's own latent after step 1, where its window begins.
+For windows B--E, one shared unguided teacher run serves all four windows; each window branches from it at its first guided step.
+
+\paragraph{Push network.}
+A U-Net~\cite{ronneberger2015unet} with 49M parameters predicts $d$ from quantities the student computes itself at the guidance point: its latent, its clean estimate, its own box-energy gradient, the object's attention map, the box mask and $M$.
+The prompt enters through cross-attention to the T5 tokens at the bottleneck and FiLM~\cite{perez2018film} modulation by the object-token embedding.
+The network predicts a unit-RMS direction at $32{\times}32$ and a scalar log size; the push is $\hat d = M \odot \mathrm{up}(\text{direction})\cdot\text{size}$.
+It is trained with a cosine loss on the direction inside $M$ and a squared error on the log size, on 12{,}288 COCO train2017 captions, each with its real box and one alternative box at another position, so that the push must follow the box.
+
+\subsection{Inference}
 \label{sec:recipe}
-The student takes its usual four steps.
-At $G$ it marks $M$, adds $0.75\,\hat d$, and applies two half nudges inside $M$ (\cref{eq:nudge}).
-The full recipe adds two half nudges on the whole image just before $G$ and two half nudges inside $M$ after the next step.
-Optionally, the student's unguided background is copied back outside $M$ once, one step after $G$ (\emph{background copy}).
-\cref{sec:ablation} measures each component.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/recipe_main.pdf}
+\caption{\textbf{Student recipes.} The unguided student, direct student guidance, and our full method, for window A (push after student step 1) and windows B--F (one plain step first, push after step 2). Dashed boxes act only inside the edit region. Every ablation level is drawn in the appendix.}
+\label{fig:method}
+\end{figure*}
+
+The student takes its usual four steps and, at the guidance point, adds the learned push with a few small nudges around it (\cref{fig:method}, \cref{alg:student}).
+The full method uses two half nudges on the whole image just before the guidance point, the push scaled by 0.75 with two half region-only nudges at the guidance point, and two half region-only nudges after the next student step.
+Optionally, the unguided student's background is copied back outside $M$ once, one step after the guidance point.
+\cref{sec:ablation} measures every component.
+
+\begin{algorithm}[t]
+\caption{Student with the learned push (full method)}
+\label{alg:student}
+\begin{algorithmic}[1]
+\Require noise $z$, prompt, object word, box $B$, push network $f$, guidance point after student step $g$
+\For{$s = 1$ to $4$}
+  \If{$s = g$}
+    \State apply 2 half nudges to $z$ (whole image)
+  \EndIf
+  \State $z \gets \textsc{StudentStep}_s(z)$
+  \If{$s = g$} \Comment{guidance point}
+    \State $M \gets$ edit region from the object's attention and $B$
+    \State $z \gets z + 0.75\, f(z, M, \dots)$ \Comment{learned push}
+    \State apply 2 half nudges to $z$ inside $M$
+  \ElsIf{$s = g + 1$}
+    \State apply 2 half nudges to $z$ inside $M$
+  \EndIf
+\EndFor
+\State \Return image decoded from $z$
+\end{algorithmic}
+\end{algorithm}

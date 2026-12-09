@@ -6,22 +6,22 @@
 \toprule
  & \multicolumn{5}{c}{Components} & \multicolumn{5}{c}{Window A (teacher steps 1--5)} \\
 \cmidrule(lr){2-6} \cmidrule(l){7-11}
-Row & Push & At $G$ & Before $G$ & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
+Row & Push & At g.p. & Before g.p. & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
 \midrule
 No push (nudges only) &  & full &  &  &  & 34.6\pmsmall{2.4} & 1.001\pmsmall{0.003} & 2.3\pmsmall{0.2} & 0.49\pmsmall{0.01} & 1.3 \\
-Push only & \checkmark &  &  &  &  & 58.6\pmsmall{2.3} & 0.994\pmsmall{0.004} & -- & -- & -- \\
+Push only & \checkmark &  &  &  &  & 58.6\pmsmall{2.3} & 0.994\pmsmall{0.004} & 3.1\pmsmall{0.3} & 0.44\pmsmall{0.01} & -- \\
 \midrule
-+ half nudges at $G$ & \checkmark & half &  &  &  & 70.9\pmsmall{2.2} & 0.986\pmsmall{0.004} & 3.4\pmsmall{0.3} & 0.42\pmsmall{0.01} & 5.7 \\
-+ half nudges at $G$, whole image & \checkmark & half$^w$ &  &  &  & 71.5\pmsmall{2.2} & 0.985\pmsmall{0.004} & 3.5\pmsmall{0.3} & 0.40\pmsmall{0.01} & 5.0 \\
-+ full nudges at $G$ & \checkmark & full &  &  &  & 72.7\pmsmall{2.1} & 0.980\pmsmall{0.005} & 4.1\pmsmall{0.4} & 0.41\pmsmall{0.01} & 6.3 \\
++ half nudges at guidance point & \checkmark & half &  &  &  & 70.9\pmsmall{2.2} & 0.986\pmsmall{0.004} & 3.4\pmsmall{0.3} & 0.42\pmsmall{0.01} & 5.7 \\
++ half nudges at g.p., whole image & \checkmark & half$^w$ &  &  &  & 71.5\pmsmall{2.2} & 0.985\pmsmall{0.004} & 3.5\pmsmall{0.3} & 0.40\pmsmall{0.01} & 5.0 \\
++ full nudges at guidance point & \checkmark & full &  &  &  & 72.7\pmsmall{2.1} & 0.980\pmsmall{0.005} & 4.1\pmsmall{0.4} & 0.41\pmsmall{0.01} & 6.3 \\
 \midrule
-+ half at $G$ + half after & \checkmark & half &  & half &  & 73.0\pmsmall{2.2} & 0.984\pmsmall{0.004} & 3.4\pmsmall{0.3} & 0.42\pmsmall{0.01} & -- \\
-+ half at $G$ + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 74.8\pmsmall{2.2} & 0.981\pmsmall{0.004} & 3.2\pmsmall{0.3} & 0.39\pmsmall{0.01} & 4.9 \\
-+ full at $G$ + full after & \checkmark & full &  & full &  & 74.4\pmsmall{2.2} & 0.972\pmsmall{0.004} & 4.6\pmsmall{0.5} & 0.40\pmsmall{0.01} & 6.3 \\
++ half at g.p. + half after & \checkmark & half &  & half &  & 73.0\pmsmall{2.2} & 0.984\pmsmall{0.004} & 3.4\pmsmall{0.3} & 0.42\pmsmall{0.01} & -- \\
++ half at g.p. + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 74.8\pmsmall{2.2} & 0.981\pmsmall{0.004} & 3.2\pmsmall{0.3} & 0.39\pmsmall{0.01} & 4.9 \\
++ full at g.p. + full after & \checkmark & full &  & full &  & 74.4\pmsmall{2.2} & 0.972\pmsmall{0.004} & 4.6\pmsmall{0.5} & 0.40\pmsmall{0.01} & 6.3 \\
 \midrule
-+ half before $G$ + half at $G$ & \checkmark & half & half &  &  & 74.5\pmsmall{2.2} & 0.983\pmsmall{0.005} & 3.5\pmsmall{0.3} & 0.35\pmsmall{0.01} & 4.5 \\
-+ half before $G$ + half at $G$, whole image & \checkmark & half$^w$ & half &  &  & 75.5\pmsmall{2.1} & 0.978\pmsmall{0.005} & 3.8\pmsmall{0.4} & 0.33\pmsmall{0.01} & 3.8 \\
-+ full before $G$ + full at $G$ & \checkmark & full & full &  &  & 75.3\pmsmall{2.1} & 0.964\pmsmall{0.005} & 5.0\pmsmall{0.5} & 0.31\pmsmall{0.01} & 4.1 \\
++ half before + half at g.p. & \checkmark & half & half &  &  & 74.5\pmsmall{2.2} & 0.983\pmsmall{0.005} & 3.5\pmsmall{0.3} & 0.35\pmsmall{0.01} & 4.5 \\
++ half before + half at g.p., whole image & \checkmark & half$^w$ & half &  &  & 75.5\pmsmall{2.1} & 0.978\pmsmall{0.005} & 3.8\pmsmall{0.4} & 0.33\pmsmall{0.01} & 3.8 \\
++ full before + full at g.p. & \checkmark & full & full &  &  & 75.3\pmsmall{2.1} & 0.964\pmsmall{0.005} & 5.0\pmsmall{0.5} & 0.31\pmsmall{0.01} & 4.1 \\
 \midrule
 Full recipe (before + at + after) & \checkmark & half & half & half &  & 77.1\pmsmall{2.1} & 0.979\pmsmall{0.005} & 3.6\pmsmall{0.4} & -- & -- \\
 Full recipe + background copy & \checkmark & half & half & half & \checkmark & 76.8\pmsmall{2.1} & 0.982\pmsmall{0.004} & 4.1\pmsmall{0.5} & 0.54\pmsmall{0.01} & 14.1 \\

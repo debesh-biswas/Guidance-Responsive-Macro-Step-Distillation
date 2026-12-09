@@ -13,6 +13,28 @@
 
 
 
+## 2026-12-09 — W5: method rewritten around backward guidance; slide figures; simplified tables
+
+- **Method:**
+  - States Chen et al.'s backward guidance (squared energy, step σ_t²η∇E).
+  - States our adaptation: unsquared energy, whose gradient direction is identical after normalisation, and an RMS-normalised step.
+  - Adds Algorithm 1 (teacher window guidance) and Algorithm 2 (student with the learned push).
+  - "G" is written out as "guidance point" everywhere.
+- **Figures (vector PDF, deck style, `scripts/deck_figures.py`):**
+  - box-guidance nudge (main deck slide 9);
+  - edit region and learned push (slide 10);
+  - teacher windows with tuning results;
+  - student recipes;
+  - level flows (appendix).
+- **Tables:**
+  - Table 1 has 9 rows, ± on objects in box only, and ties share the mark.
+  - New main ablation: windows A, D and F side by side, each with objects in box, prompt match and realism.
+  - The window D full ladder moved to the appendix.
+- **New summaries:**
+  - E50 (window A push only): pooled realism 3.12 ×10⁻³ and background kept, in `results/E50-run-b-push-only/summary/`.
+  - `kid_pooled` gains that row (A24 default unchanged; test updated).
+- **Not done:** the user chose the adapted nudge for now; running Chen et al.'s exact update as a teacher baseline is deferred.
+
 ## 2026-12-09 — W5 registered: ICCV 2027 paper draft
 
 - **Branch:** `W5-iccv-draft`, from `main`. User asked to start the paper (target ICCV 2027; the call is not out yet).
