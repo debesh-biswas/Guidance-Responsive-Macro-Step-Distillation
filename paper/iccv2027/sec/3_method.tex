@@ -3,8 +3,8 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/method_overview.pdf}
-\caption{\textbf{Overview.} (a) The frozen teacher runs a guidance window with and without nudges; the difference at the student's guidance point $G$ is the training target. (b) A U-Net predicts that difference from the student's own state. (c) At inference the 4-step student adds the predicted push inside an edit region at $G$, with a few small nudges.}
+\includegraphics[width=\linewidth]{figures/recipe_main.pdf}
+\caption{\textbf{Student recipes.} The unguided student, direct student guidance, and our full method. Window A pushes after student step 1; windows B--F push after step 2, one plain step later. Nudges come in pairs (half: $\eta{=}0.03$, full: $\eta{=}0.06$); dashed boxes act only inside the edit region. Every ablation level is drawn in the appendix.}
 \label{fig:method}
 \end{figure*}
 
@@ -32,12 +32,12 @@ The teacher applies one full nudge before each step of a guidance window.
 \subsection{Guidance windows and the guidance point}
 \label{sec:windows}
 We call window A--F the teacher guidance applied to teacher steps $a$ to $a{+}4$ for $a = 1,\dots,6$ (A: steps 1--5, D: 4--8, F: 6--10).
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/teacher_windows.pdf}
-\caption{\textbf{Guidance windows.} Orange: teacher steps that receive a nudge. Dashed lines: the student's four steps.}
+\includegraphics[width=\linewidth]{figures/teacher_windows_results.pdf}
+\caption{\textbf{Teacher guidance windows A--F.} Each window guides five consecutive teacher steps (orange), starting one step later than the previous one. Right: teacher results on the 256 tuning prompts (one seed) used to choose the window before testing; window D is the only one that places at least 3 points more objects than F while passing both quality limits (prompt match $\ge 0.95$, realism gap $\le 6.85$).}
 \label{fig:windows_schematic}
-\end{figure}
+\end{figure*}
 The student receives the learned push at its \emph{guidance point} $G$: the student step boundary at which the window's guidance has finished.
 Window A ends with student step 1, so $G$ is after step 1 ($t{=}674$); windows B--F end within student step 2, so $G$ is after step 2 ($t{=}449$).
 
