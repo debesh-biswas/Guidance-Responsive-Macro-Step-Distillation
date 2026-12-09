@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Background copy & In box & Prompt & Realism & Backgr. & Seam \\
+\midrule
+No copy & 77.1\pmsmall{2.1} & 0.979\pmsmall{0.005} & 3.6\pmsmall{0.4} & 0.35\pmsmall{0.01} & 4.5 \\
+Before step 3 (used) & 76.8\pmsmall{2.1} & 0.982\pmsmall{0.004} & 4.1\pmsmall{0.5} & 0.54\pmsmall{0.01} & 14.1 \\
+Before steps 2 and 3 & 75.1\pmsmall{2.1} & 0.983\pmsmall{0.005} & 3.8\pmsmall{0.4} & 0.55\pmsmall{0.01} & 14.3 \\
+Before steps 2, 3 and 4 & 75.3\pmsmall{2.1} & 0.979\pmsmall{0.004} & 4.0\pmsmall{0.4} & 0.68\pmsmall{0.01} & 15.4 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Copy schedule} for the window A full recipe. Copying more often keeps more background (0.54 to 0.68) but does not shrink the seam (border colour jump 14.1--15.4 for every schedule, against 4.5 without copying) and leaves placement unchanged within the intervals; the seam comes from copying at all.}
+\label{tab:copy}
+\end{table}

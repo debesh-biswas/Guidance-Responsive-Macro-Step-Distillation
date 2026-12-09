@@ -338,6 +338,66 @@ def window_sweep() -> None:
     plt.close(fig)
 
 
+def copy_schedule_table() -> None:
+    e55 = "E55-copy-schedule-check"
+    rows = [("No copy", E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
+            ("Before step 3 (used)", e55, "combo_full_n2_e030_p075_rboth_c449", f"{e55}/summary/pooled-realism.json", f"{e55}/summary/background-kept-combo_full_n2_e030_p075_rboth_c449/report.json"),
+            ("Before steps 2 and 3", e55, "combo_full_n2_e030_p075_rboth", f"{e55}/summary/pooled-realism.json", f"{e55}/summary/background-kept-combo_full_n2_e030_p075_rboth/report.json"),
+            ("Before steps 2, 3 and 4", "E48-run-b-completion", "combo_full_n2_e030_p075_rboth_a224", A24, "E48-run-b-completion/paired-background-combo_full_n2_e030_p075_rboth_a224/report.json")]
+    lines, rs = [], []
+    for lab, unit, m, ks, bs in rows:
+        r = row(unit, m, ks, bs, f"{e55}/summary/seams.json")
+        rs.append(r)
+        lines.append(" & ".join([lab, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"), pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(r["seam"], ".1f")]) + " \\\\")
+    tex = f"""\\begin{{table}}[t]
+\\centering
+\\small
+\\setlength{{\\tabcolsep}}{{3pt}}
+\\begin{{tabular}}{{@{{}}lccccc@{{}}}}
+\\toprule
+Background copy & In box & Prompt & Realism & Backgr. & Seam \\\\
+\\midrule
+{chr(10).join(lines)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{Copy schedule}} for the window A full recipe. Copying more often keeps more background ({rs[1]['bg'][0]:.2f} to {rs[3]['bg'][0]:.2f}) but does not shrink the seam (border colour jump {min(r['seam'] for r in rs[1:]):.1f}--{max(r['seam'] for r in rs[1:]):.1f} for every schedule, against {rs[0]['seam']:.1f} without copying) and leaves placement unchanged within the intervals; the seam comes from copying at all.}}
+\\label{{tab:copy}}
+\\end{{table}}
+"""
+    (OUT / "tables/copy_schedule.tex").write_text(tex)
+
+
+def tuning_windows_table() -> None:
+    f = R / "E59-shifted-teacher-windows/tune-B-replicate-0/replicate-report.json"
+    r = json.load(open(f))
+    def stat(m):
+        ps = _section(r, m)
+        return 100 * np.mean(np.array(ps["per_image_iou"]) >= 0.5), ps["clip_ratio"], ps["kid_excess"] * 1e3
+    rows = [("A", "1--5", "teacher_runb_box")] + [(w, f"{a}--{a + 4}", f"teacher_box_s{a}_{a + 4}") for w, a in (("B", 2), ("C", 3), ("D", 4), ("E", 5))] + [("F", "6--10", "original_guided")]
+    lines = []
+    for w, st, m in rows:
+        ib, c, k = stat(m)
+        ok = "yes" if c >= 0.95 and k <= 6.848151475780859 else "no"
+        lines.append(f"{w} & {st} & {ib:.1f} & {c:.3f} & {k:.1f} & {ok} \\\\")
+    ib, c, k = stat("original")
+    lines.append(f"none & -- & {ib:.1f} & 1 (ref.) & 0 (ref.) & -- \\\\")
+    tex = f"""\\begin{{table}}[t]
+\\centering
+\\small
+\\begin{{tabular}}{{@{{}}llcccc@{{}}}}
+\\toprule
+Window & Steps & In box & Prompt & Realism & Passes \\\\
+\\midrule
+{chr(10).join(lines)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{Window selection on the tuning prompts}} (256 prompts, one seed; teacher only). The rule, fixed before the run: at least 3 points more objects in box than window F while passing both quality limits. Only D qualifies.}}
+\\label{{tab:tuning}}
+\\end{{table}}
+"""
+    (OUT / "tables/tuning_windows.tex").write_text(tex)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT / "tables", exist_ok=True)
     os.makedirs(OUT / "figures", exist_ok=True)
@@ -360,4 +420,6 @@ if __name__ == "__main__":
     for w, st in (("A", "1--5"), ("B", "2--6"), ("C", "3--7"), ("E", "5--9"), ("F", "6--10")):
         ladder_table(w, st, f"ladder_{w}", f"Ablation for window {w}; same rows and columns as the window D ablation table in the main paper.", star=True)
     window_sweep()
+    copy_schedule_table()
+    tuning_windows_table()
     print("ok")

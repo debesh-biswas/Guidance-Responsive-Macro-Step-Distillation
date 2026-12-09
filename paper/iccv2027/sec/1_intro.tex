@@ -1,12 +1,12 @@
 \section{Introduction}
 \label{sec:intro}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\figplaceholder{TODO teaser: one prompt + box; columns = 4-step student (no guidance), direct student guidance, learned push (ours), 20-step guided teacher. Boxes drawn on every image.}{4.2cm}
-\caption{\TODO{Teaser caption.} A learned push carries the effect of a 20-step teacher's layout guidance into a 4-step student.}
+\includegraphics[width=\linewidth]{figures/qual_grid.pdf}
+\caption{\textbf{Learned push on a 4-step student.} Dashed: target box. Prompts drawn at random from the test set (fixed seed, first seed of each prompt); no selection by outcome.}
 \label{fig:teaser}
-\end{figure}
+\end{figure*}
 
 Text-to-image diffusion models can be steered towards a spatial layout without any training: training-free layout control~\cite{chen2024training} measures how much of an object word's cross-attention falls inside a target box and, before selected denoising steps, takes a small gradient step on the latent that moves attention into the box.
 This \emph{backward guidance} works because a 20--50 step sampler gives it many steps, each correcting a little.
