@@ -3,8 +3,8 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 %%%%%%%%% PAPER TYPE  - PLEASE UPDATE FOR FINAL VERSION
-% \usepackage{iccv}              % To produce the CAMERA-READY version
-\usepackage[review]{iccv}      % To produce the REVIEW version
+\usepackage[pagenumbers]{iccv} % non-anonymous working draft (switch to [review] for submission)
+% \usepackage[review]{iccv}      % REVIEW version (anonymous)
 % \usepackage[pagenumbers]{iccv} % To force page numbers, e.g. for an arXiv version
 
 % Import additional packages in the preamble file, before hyperref
@@ -30,7 +30,8 @@
 \title{Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students}
 
 %%%%%%%%% AUTHORS - PLEASE UPDATE
-\author{Anonymous ICCV submission}
+\author{Debesh Biswas\\
+Boston University}
 
 \begin{document}
 \maketitle
@@ -46,6 +47,10 @@
     \bibliographystyle{ieeenat_fullname}
     \bibliography{main}
 }
+
+\clearpage
+\appendix
+\input{sec/7_appendix}
 
 
 \end{document}
