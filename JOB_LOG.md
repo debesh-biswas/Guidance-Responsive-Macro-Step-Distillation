@@ -1400,3 +1400,37 @@ First E/C/B submission (9178510–9178545): 1 job completed (e61-E-1 r0); the re
 |9182558|e61-B-1 r2|cs599bg|pending|
 |9182559|e61-B-2 r2|bu-mlb|pending|
 |9182560|e61-B-3 r2|bu-mlb|pending|
+
+### E61 second resubmission, 2026-12-09 (commit e8ece4f)
+
+The first resubmission failed at admission: incomplete folders were still claimed by the failed jobs. As with earlier units, those 27 folders were renamed to <root>-failed-<job> (kept), and 9 complete slices were left untouched. Failed logs are in runs/failed-admit/.
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9188268|e61-B-0 r0|bu-mlb|pending|
+|9188269|e61-B-1 r0|bu-mlb|pending|
+|9188270|e61-B-2 r0|cs599bg|pending|
+|9188271|e61-B-3 r0|bu-mlb|pending|
+|9188272|e61-B-0 r1|bu-mlb|pending|
+|9188273|e61-B-2 r1|cs599bg|pending|
+|9188274|e61-B-3 r1|bu-mlb|pending|
+|9188275|e61-B-0 r2|bu-mlb|pending|
+|9188276|e61-B-2 r2|cs599bg|pending|
+|9188277|e61-C-0 r0|bu-mlb|pending|
+|9188278|e61-C-1 r0|bu-mlb|pending|
+|9188279|e61-C-2 r0|cs599bg|pending|
+|9188280|e61-C-3 r0|bu-mlb|pending|
+|9188281|e61-C-0 r1|bu-mlb|pending|
+|9188282|e61-C-1 r1|cs599bg|pending|
+|9188283|e61-C-2 r1|bu-mlb|pending|
+|9188284|e61-C-3 r1|bu-mlb|pending|
+|9188285|e61-C-0 r2|cs599bg|pending|
+|9188286|e61-C-1 r2|bu-mlb|pending|
+|9188287|e61-C-2 r2|bu-mlb|pending|
+|9188288|e61-C-3 r2|cs599bg|pending|
+|9188289|e61-E-0 r0|bu-mlb|pending|
+|9188290|e61-E-2 r0|bu-mlb|pending|
+|9188291|e61-E-2 r1|cs599bg|pending|
+|9188292|e61-E-0 r2|bu-mlb|pending|
+|9188293|e61-E-2 r2|bu-mlb|pending|
+|9188294|e61-E-3 r2|cs599bg|pending|
