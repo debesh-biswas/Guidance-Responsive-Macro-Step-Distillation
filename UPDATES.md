@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-09 — Disk quota: results moved to bu-mlb storage; E61 E/C/B resubmitted
+
+- **Failure:**
+  - `/projectnb/cs599bg` reached 1,044 / 1,000 GB (this user 372 GB; another member 447 GB).
+  - 34 of the 35 failed E/C/B ladder jobs hit "Disk quota exceeded"; the other could not open its log file. Only `e61-E-1 r0` completed.
+- **Storage move** (nothing deleted):
+  - `results/E61-window-ladders`, `results/E52-sphere-runb-push` and `results/E53-sphere-runa-push` were copied to `/projectnb/bu-mlb/dbeeby/grmd-results/`. File counts were verified equal before the originals were removed.
+  - Each is replaced by a symlink, so the code paths are unchanged.
+  - cs599bg is now at 992 GB. New E61 images are written to bu-mlb, which has about 600 GB free.
+- **Resubmitted:** 35 jobs (24 bu-mlb, 11 cs599bg), same commit `e8ece4f`. Failed logs are in the worktree's `runs/failed-quota/`.
+- **Risk:** cs599bg has only about 8 GB of headroom; another member's writes could fill it again.
+
 ## 2026-12-09 — E61 window D ladder: summaries
 
 - **Summaries** (`results/E61-window-ladders/summary/D/`): seams (`regions61.npz`), pooled realism, background kept, `table.json`.
