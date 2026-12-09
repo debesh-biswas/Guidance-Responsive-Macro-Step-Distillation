@@ -13,6 +13,33 @@
 
 
 
+## 2026-12-09 — E61 window D ladder: summaries
+
+- **Summaries** (`results/E61-window-ladders/summary/D/`): seams (`regions61.npz`), pooled realism, background kept, `table.json`.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `winD_ladA_3b`: 62.6% / 0.990 / 4.6 / 0.62 / 1.2 / 0.92
+  - `winD_ladA_3c`: 66.0% / 0.988 / 5.4 / 0.63 / 1.3 / 0.94
+  - `winD_ladA_4a`: 63.9% / 0.989 / 4.8 / 0.64 / 1.3 / 0.92
+  - `winD_ladA_4b`: 63.8% / 0.987 / 4.5 / 0.61 / 1.2 / 0.89
+  - `winD_ladA_4c`: 67.3% / 0.982 / 6.4 / 0.62 / 1.4 / 0.92
+  - `winD_ladA_5a`: 64.3% / 0.989 / 4.0 / 0.52 / 2.4 / 0.86
+  - `winD_ladA_5b`: 64.4% / 0.989 / 3.8 / 0.51 / 2.3 / 0.84
+  - `winD_ladA_5c`: 69.0% / 0.983 / 4.7 / 0.46 / 3.0 / 0.79
+  - `winD_ladA_6`: 66.1% / 0.987 / 4.0 / 0.51 / 2.4 / 0.85
+  - `winD_ladA_7_2a`: 42.4% / 0.991 / 4.5 / 0.74 / 2.1 / 0.95
+  - `winD_ladA_7_3c`: 65.0% / 0.986 / 5.4 / 0.72 / 2.4 / 0.96
+  - `winD_ladA_7_4a`: 64.3% / 0.987 / 4.8 / 0.73 / 2.3 / 0.95
+  - `winD_ladA_7_4c`: 67.4% / 0.980 / 6.4 / 0.72 / 2.5 / 0.94
+  - `winD_ladA_7_5a`: 64.4% / 0.987 / 4.7 / 0.72 / 3.8 / 0.91
+  - `winD_ladA_7_5c`: 67.5% / 0.982 / 5.7 / 0.72 / 5.1 / 0.88
+  - `winD_ladA_7_6`: 66.0% / 0.986 / 4.8 / 0.72 / 3.9 / 0.90
+  - `winD_ladA_7_3a`: 61.0% / 0.989 / 4.8 / 0.73 / 2.2 / 0.96
+- **Full method (6) with 95% intervals:** in box 66.1 [63.8, 68.4], CLIP 0.987 ± 0.004, KID 4.0 [3.7, 4.6], background 0.51 [0.50, 0.52] (`notes/ablation-figures/cis.py`).
+- **Reading:**
+  - D's best row is 5-iii (full nudges before G and at G): 69.0, above its full method.
+  - Keeping the background costs D no placement (66.1 → 66.0) and leaves a small seam (colour jump 3.9).
+- **Deck:** the paper-style main and ablation slides now include window D.
+
 ## 2026-12-08 — E61: window D ladder done; ladders for E, C, B submitted
 
 - **Window D:** 9167873–9167884 all completed, no traceback. 6 jobs ran under cs599bg (csgpu and l40s nodes), 6 under bu-mlb (ece and l40s nodes), 65–79 min each. Summaries running.
