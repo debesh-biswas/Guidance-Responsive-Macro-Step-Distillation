@@ -1358,3 +1358,45 @@ All: 1 L40S /8 slots /h_rt 3h; mail bea; submitted 2026-12-08. Projects alternat
 |9178543|e61-B-1 r2|bu-mlb|pending|
 |9178544|e61-B-2 r2|cs599bg|pending|
 |9178545|e61-B-3 r2|bu-mlb|pending|
+
+### E61 E, C, B resubmission after disk-quota failure, 2026-12-09 (same commit e8ece4f)
+
+First E/C/B submission (9178510–9178545): 1 job completed (e61-E-1 r0); the rest failed when /projectnb/cs599bg hit its 1,000 GB quota (logs moved to runs/failed-quota/). E61, E52 and E53 results were moved to /projectnb/bu-mlb/dbeeby/grmd-results/ with links back. Resubmitted, about 2/3 on bu-mlb:
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9182526|e61-E-0 r0|bu-mlb|pending|
+|9182527|e61-E-2 r0|bu-mlb|pending|
+|9182528|e61-E-3 r0|cs599bg|pending|
+|9182529|e61-E-0 r1|bu-mlb|pending|
+|9182530|e61-E-1 r1|bu-mlb|pending|
+|9182531|e61-E-2 r1|cs599bg|pending|
+|9182532|e61-E-3 r1|bu-mlb|pending|
+|9182533|e61-E-0 r2|bu-mlb|pending|
+|9182534|e61-E-1 r2|cs599bg|pending|
+|9182535|e61-E-2 r2|bu-mlb|pending|
+|9182536|e61-E-3 r2|bu-mlb|pending|
+|9182537|e61-C-0 r0|cs599bg|pending|
+|9182538|e61-C-1 r0|bu-mlb|pending|
+|9182539|e61-C-2 r0|bu-mlb|pending|
+|9182540|e61-C-3 r0|cs599bg|pending|
+|9182541|e61-C-0 r1|bu-mlb|pending|
+|9182542|e61-C-1 r1|bu-mlb|pending|
+|9182543|e61-C-2 r1|cs599bg|pending|
+|9182544|e61-C-3 r1|bu-mlb|pending|
+|9182545|e61-C-0 r2|bu-mlb|pending|
+|9182546|e61-C-1 r2|cs599bg|pending|
+|9182547|e61-C-2 r2|bu-mlb|pending|
+|9182548|e61-C-3 r2|bu-mlb|pending|
+|9182549|e61-B-0 r0|cs599bg|pending|
+|9182550|e61-B-1 r0|bu-mlb|pending|
+|9182551|e61-B-2 r0|bu-mlb|pending|
+|9182552|e61-B-3 r0|cs599bg|pending|
+|9182553|e61-B-0 r1|bu-mlb|pending|
+|9182554|e61-B-1 r1|bu-mlb|pending|
+|9182555|e61-B-2 r1|cs599bg|pending|
+|9182556|e61-B-3 r1|bu-mlb|pending|
+|9182557|e61-B-0 r2|bu-mlb|pending|
+|9182558|e61-B-1 r2|cs599bg|pending|
+|9182559|e61-B-2 r2|bu-mlb|pending|
+|9182560|e61-B-3 r2|bu-mlb|pending|
