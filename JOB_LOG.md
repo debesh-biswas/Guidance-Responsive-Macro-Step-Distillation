@@ -1317,3 +1317,44 @@ All: 1 L40S /8 slots /h_rt 3h; mail bea; submitted 2026-12-08. Projects alternat
 |9167882|e61-D-1 r2|bu-mlb|pending|
 |9167883|e61-D-2 r2|cs599bg|pending|
 |9167884|e61-D-3 r2|bu-mlb|pending|
+
+### E61 extension: windows E, C, B (commit e8ece4f, checkout .worktrees/E61-execution-e8ece4f), 2026-12-08
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9178510|e61-E-0 r0|cs599bg|pending|
+|9178511|e61-E-1 r0|bu-mlb|pending|
+|9178512|e61-E-2 r0|cs599bg|pending|
+|9178513|e61-E-3 r0|bu-mlb|pending|
+|9178514|e61-E-0 r1|cs599bg|pending|
+|9178515|e61-E-1 r1|bu-mlb|pending|
+|9178516|e61-E-2 r1|cs599bg|pending|
+|9178517|e61-E-3 r1|bu-mlb|pending|
+|9178518|e61-E-0 r2|cs599bg|pending|
+|9178519|e61-E-1 r2|bu-mlb|pending|
+|9178520|e61-E-2 r2|cs599bg|pending|
+|9178521|e61-E-3 r2|bu-mlb|pending|
+|9178522|e61-C-0 r0|cs599bg|pending|
+|9178523|e61-C-1 r0|bu-mlb|pending|
+|9178524|e61-C-2 r0|cs599bg|pending|
+|9178525|e61-C-3 r0|bu-mlb|pending|
+|9178526|e61-C-0 r1|cs599bg|pending|
+|9178527|e61-C-1 r1|bu-mlb|pending|
+|9178528|e61-C-2 r1|cs599bg|pending|
+|9178529|e61-C-3 r1|bu-mlb|pending|
+|9178530|e61-C-0 r2|cs599bg|pending|
+|9178531|e61-C-1 r2|bu-mlb|pending|
+|9178532|e61-C-2 r2|cs599bg|pending|
+|9178533|e61-C-3 r2|bu-mlb|pending|
+|9178534|e61-B-0 r0|cs599bg|pending|
+|9178535|e61-B-1 r0|bu-mlb|pending|
+|9178536|e61-B-2 r0|cs599bg|pending|
+|9178537|e61-B-3 r0|bu-mlb|pending|
+|9178538|e61-B-0 r1|cs599bg|pending|
+|9178539|e61-B-1 r1|bu-mlb|pending|
+|9178540|e61-B-2 r1|cs599bg|pending|
+|9178541|e61-B-3 r1|bu-mlb|pending|
+|9178542|e61-B-0 r2|cs599bg|pending|
+|9178543|e61-B-1 r2|bu-mlb|pending|
+|9178544|e61-B-2 r2|cs599bg|pending|
+|9178545|e61-B-3 r2|bu-mlb|pending|
