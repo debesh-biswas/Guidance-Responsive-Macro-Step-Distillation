@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Components} & \multicolumn{5}{c}{Window E (teacher steps 5--9)} \\
+\cmidrule(lr){2-6} \cmidrule(l){7-11}
+Row & Push & At $G$ & Before $G$ & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
+\midrule
+No push (nudges only)$^\dagger$ &  & full &  &  &  & 21.4\pmsmall{2.1} & 1.001\pmsmall{0.003} & 2.4\pmsmall{0.2} & 0.73\pmsmall{0.00} & 0.1 \\
+Push only & \checkmark &  &  &  &  & 39.9\pmsmall{2.4} & 0.997\pmsmall{0.004} & 3.7\pmsmall{0.3} & 0.69\pmsmall{0.01} & -- \\
+\midrule
++ half nudges at $G$ & \checkmark & half &  &  &  & 58.2\pmsmall{2.3} & 0.994\pmsmall{0.004} & 4.0\pmsmall{0.4} & 0.67\pmsmall{0.01} & -- \\
++ half nudges at $G$, whole image & \checkmark & half$^w$ &  &  &  & 59.6\pmsmall{2.9} & 0.992\pmsmall{0.007} & -- & -- & -- \\
++ full nudges at $G$ & \checkmark & full &  &  &  & 62.3\pmsmall{3.1} & 0.989\pmsmall{0.006} & -- & -- & -- \\
+\midrule
++ half at $G$ + half after & \checkmark & half &  & half &  & 60.8\pmsmall{3.1} & 0.990\pmsmall{0.007} & -- & -- & -- \\
++ half at $G$ + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 61.8\pmsmall{3.0} & 0.990\pmsmall{0.006} & -- & -- & -- \\
++ full at $G$ + full after & \checkmark & full &  & full &  & 63.9\pmsmall{3.0} & 0.984\pmsmall{0.007} & -- & -- & -- \\
+\midrule
++ half before $G$ + half at $G$ & \checkmark & half & half &  &  & 63.3\pmsmall{3.0} & 0.991\pmsmall{0.005} & -- & -- & -- \\
++ half before $G$ + half at $G$, whole image & \checkmark & half$^w$ & half &  &  & 63.7\pmsmall{2.9} & 0.990\pmsmall{0.005} & -- & -- & -- \\
++ full before $G$ + full at $G$ & \checkmark & full & full &  &  & 67.2\pmsmall{3.0} & 0.985\pmsmall{0.005} & -- & -- & -- \\
+\midrule
+Full recipe (before + at + after) & \checkmark & half & half & half &  & 65.0\pmsmall{2.9} & 0.989\pmsmall{0.005} & -- & -- & -- \\
+Full recipe + background copy & \checkmark & half & half & half & \checkmark & 62.9\pmsmall{2.8} & 0.987\pmsmall{0.006} & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Ablation for window E; same rows and columns as the window D ablation table in the main paper.}
+\label{tab:ladder_E}
+\end{table*}

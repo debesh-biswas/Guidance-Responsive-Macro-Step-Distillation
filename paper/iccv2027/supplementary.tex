@@ -1,0 +1,61 @@
+% ICCV 2025 Paper Template
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE  - PLEASE UPDATE FOR FINAL VERSION
+% \usepackage{iccv}              % To produce the CAMERA-READY version
+\usepackage[review]{iccv}      % To produce the REVIEW version
+% \usepackage[pagenumbers]{iccv} % To force page numbers, e.g. for an arXiv version
+
+% Import additional packages in the preamble file, before hyperref
+\input{preamble}
+\input{tables/numbers}
+
+% It is strongly recommended to use hyperref, especially for the review version.
+% hyperref with option pagebackref eases the reviewers' job.
+% Please disable hyperref *only* if you encounter grave issues, 
+% e.g. with the file validation for the camera-ready version.
+%
+% If you comment hyperref and then uncomment it, you should delete *.aux before re-running LaTeX.
+% (Or just hit 'q' on the first LaTeX run, let it finish, and you should be clear).
+\definecolor{iccvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=iccvblue]{hyperref}
+
+%%%%%%%%% PAPER ID  - PLEASE UPDATE
+\def\paperID{*****}
+\def\confName{ICCV}
+\def\confYear{2027}
+\title{Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students\\[2pt]\large Supplementary Material}
+\author{Anonymous ICCV submission}
+
+\begin{document}
+\maketitle
+\appendix
+
+\section{Ablation ladders for every window}
+\label{sec:supp_ladders}
+The main paper details window D (\cref{tab:ladder_D} there).
+The same rows for the other five windows follow; ``--'' marks results not available for that window.
+\TODO{B, C, E ladders are still running; regenerate with scripts/make_tables.py when they finish.}
+
+\input{tables/ladder_A}
+\input{tables/ladder_B}
+\input{tables/ladder_C}
+\input{tables/ladder_E}
+\input{tables/ladder_F}
+
+\section{Implementation details}
+\TODO{Push-network architecture and training (optimiser, epochs, held-out selection), data-generation cost, compute, seeds.}
+
+\section{Metric details}
+\TODO{Detector settings, CLIP ratio, KID pooling, background SSIM mask, border seam measures (colour jump, edge ratio), bootstrap procedure.}
+
+\section{Background copy and seams}
+\TODO{Copy schedule check: one copy is as good as three; seams come from copying at all.}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+\end{document}

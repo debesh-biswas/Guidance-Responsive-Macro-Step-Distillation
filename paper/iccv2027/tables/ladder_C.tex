@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Components} & \multicolumn{5}{c}{Window C (teacher steps 3--7)} \\
+\cmidrule(lr){2-6} \cmidrule(l){7-11}
+Row & Push & At $G$ & Before $G$ & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
+\midrule
+No push (nudges only)$^\dagger$ &  & full &  &  &  & 21.4\pmsmall{2.1} & 1.001\pmsmall{0.003} & 2.4\pmsmall{0.2} & 0.73\pmsmall{0.00} & 0.1 \\
+Push only & \checkmark &  &  &  &  & 47.3\pmsmall{2.4} & 0.989\pmsmall{0.004} & 5.6\pmsmall{0.6} & 0.63\pmsmall{0.01} & -- \\
+\midrule
++ half nudges at $G$ & \checkmark & half &  &  &  & 65.4\pmsmall{2.2} & 0.987\pmsmall{0.004} & 5.8\pmsmall{0.6} & 0.61\pmsmall{0.01} & -- \\
++ half nudges at $G$, whole image & \checkmark & half$^w$ &  &  &  & -- & -- & -- & -- & -- \\
++ full nudges at $G$ & \checkmark & full &  &  &  & -- & -- & -- & -- & -- \\
+\midrule
++ half at $G$ + half after & \checkmark & half &  & half &  & -- & -- & -- & -- & -- \\
++ half at $G$ + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & -- & -- & -- & -- & -- \\
++ full at $G$ + full after & \checkmark & full &  & full &  & -- & -- & -- & -- & -- \\
+\midrule
++ half before $G$ + half at $G$ & \checkmark & half & half &  &  & -- & -- & -- & -- & -- \\
++ half before $G$ + half at $G$, whole image & \checkmark & half$^w$ & half &  &  & -- & -- & -- & -- & -- \\
++ full before $G$ + full at $G$ & \checkmark & full & full &  &  & -- & -- & -- & -- & -- \\
+\midrule
+Full recipe (before + at + after) & \checkmark & half & half & half &  & -- & -- & -- & -- & -- \\
+Full recipe + background copy & \checkmark & half & half & half & \checkmark & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Ablation for window C; same rows and columns as the window D ablation table in the main paper.}
+\label{tab:ladder_C}
+\end{table*}

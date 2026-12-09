@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-09 — W5 registered: ICCV 2027 paper draft
+
+- **Branch:** `W5-iccv-draft`, from `main`. User asked to start the paper (target ICCV 2027; the call is not out yet).
+- **Format:** ICCV 2025 rules: 8 pages plus references, double-blind, official kit. The kit is in `paper/iccv2027/`.
+- **Framing agreed with the user:**
+  - Main paper: windows A, D and F, plus a "when to guide" A–F analysis.
+  - Detailed ablation ladder for window D in the main paper; the other ladders in the supplementary.
+  - AI-use statement left as a placeholder; figures are placeholders except the window sweep.
+- **All numbers generated:** `paper/iccv2027/scripts/make_tables.py` writes the tables, `numbers.tex` and `window_sweep.pdf` from `results/`.
+- **Verification:** no local compile (SCC TeX Live lacks `silence`/`cleveref`; downloading a standalone engine was not permitted). Static checks passed: all cites in the bib, all refs labelled, number macros defined, braces and environments balanced.
+- **Next:** the user compiles on Overleaf and reviews the framing; fill the TODOs; regenerate when the B/C/E ladders finish.
+
 ## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
 
 - **Jobs:** 9141116–9141187 (commit `3b5bd4c`), all completed, no traceback:

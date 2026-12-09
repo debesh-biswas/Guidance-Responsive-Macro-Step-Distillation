@@ -1,0 +1,363 @@
+"""Generate every number in the paper's tables and figures from the stored results (run from the repository root).
+
+Writes paper/iccv2027/tables/*.tex and paper/iccv2027/figures/*.pdf. Numbers in the paper are never typed by hand.
+Intervals are 95%: objects in box by bootstrap over prompts (a prompt's three seeds kept together); prompt match from the
+12 shard x seed runs; realism (pooled KID excess) and background kept from their stored bootstrap reports.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+
+R = Path("results")
+OUT = Path("paper/iccv2027")
+E38 = "E38-clean-background-large-confirmation"
+
+
+def _reports(unit: str):
+    return sorted(glob.glob(str(R / unit / "confirm-replicate-*/shard-*/replicate-report.json")))
+
+
+def _section(r: dict, m: str) -> dict:
+    return (r["methods"] if m in r["methods"] else r["teacher"])[m]["per_seed"][0]
+
+
+def inbox(unit: str, m: str, n: int = 2000) -> tuple[float, float] | None:
+    per: dict[int, list[bool]] = {}
+    for f in _reports(unit):
+        r = json.load(open(f))
+        if m not in r["methods"] and m not in r.get("teacher", {}):
+            return None
+        for i, v in zip(r["row_ids"], _section(r, m)["per_image_iou"]):
+            per.setdefault(i, []).append(v >= 0.5)
+    if not per:
+        return None
+    hits = np.array([sum(v) for v in per.values()])
+    cnt = np.array([len(v) for v in per.values()])
+    idx = np.random.default_rng(0).integers(0, len(hits), (n, len(hits)))
+    boot = hits[idx].sum(1) / cnt[idx].sum(1)
+    return 100 * hits.sum() / cnt.sum(), 100 * (np.percentile(boot, 97.5) - np.percentile(boot, 2.5)) / 2
+
+
+def clip(unit: str, m: str) -> tuple[float, float] | None:
+    v = [_section(json.load(open(f)), m)["clip_ratio"] for f in _reports(unit)]
+    if not v:
+        return None
+    v = np.array(v)
+    return float(v.mean()), float(1.96 * v.std(ddof=1) / np.sqrt(len(v)))
+
+
+def seconds(unit: str, m: str) -> float | None:
+    v = [_section(json.load(open(f)), m).get("generation_seconds_mean") for f in _reports(unit)]
+    v = [x for x in v if x is not None]
+    return float(np.mean(v)) if v else None
+
+
+def kid(src: str | None, m: str) -> tuple[float, float] | None:
+    if not src or not (R / src).exists():
+        return None
+    d = json.load(open(R / src))
+    d = d.get("kid", d)
+    if m not in d:
+        return None
+    d = d[m]
+    return d["point"] * 1e3, (d["upper95"] - d["lower95"]) * 1e3 / 2
+
+
+def bg(src: str | None, m: str) -> tuple[float, float] | None:
+    if not src or not (R / src).exists():
+        return None
+    d = json.load(open(R / src))["summary"].get(f"ssim_own/{m}")
+    return None if d is None else (d["mean"], (d["upper95"] - d["lower95"]) / 2)
+
+
+def seam(src: str | None, m: str) -> float | None:
+    if not src or not (R / src).exists():
+        return None
+    d = json.load(open(R / src))["summary"].get(f"colour_step/{m}")
+    return None if d is None else d["mean"]
+
+
+def pm(v, fmt: str, ref: str | None = None) -> str:
+    if ref:
+        return ref
+    if v is None:
+        return "--"
+    if isinstance(v, tuple):
+        return f"{v[0]:{fmt}}\\pmsmall{{{v[1]:{fmt}}}}"
+    return f"{v:{fmt}}"
+
+
+# ------------------------------------------------------------------ sources
+A24 = "A24-pooled-realism/report.json"
+A19 = "A19-paired-background-check/report.json"
+KID38 = E38 + "/kid-ci/report.json"
+
+
+def src_e(unit: str, w: str | None = None) -> tuple[str, str, str]:
+    """(pooled realism, background dir prefix, seams) for the summarised ladder/window units."""
+    s = f"{unit}/summary" + (f"/{w}" if w else "")
+    return f"{s}/pooled-realism.json", s, f"{s}/seams.json"
+
+
+def row(unit: str, m: str, kid_src: str | None, bg_src: str | None, seam_src: str | None = None) -> dict:
+    return dict(inbox=inbox(unit, m), clip=clip(unit, m), kid=kid(kid_src, m), bg=bg(bg_src, m), seam=seam(seam_src, m),
+                sec=seconds(unit, m))
+
+
+def bgdir(prefix: str, m: str) -> str:
+    return f"{prefix}/background-kept-{m}/report.json"
+
+
+# ------------------------------------------------------------------ main table
+def main_table() -> dict:
+    e60k, e60s, _ = src_e("E60-shifted-window-students")
+    e56k, e56s, e56x = src_e("E56-ladder-run-b")
+    e57k, e57s, e57x = src_e("E57-ladder-run-a")
+    e61k, e61s, e61x = src_e("E61-window-ladders", "D")
+    rows = {
+        "t_none": row(E38, "original", None, None),
+        "t_A": row("E48-run-b-completion", "teacher_runb_box", A24, "E48-run-b-completion/paired-background-teacher_runb_box/report.json"),
+        "t_D": row("E60-shifted-window-students/D", "teacher_box_s4_8", e60k, bgdir(e60s, "teacher_box_s4_8")),
+        "t_F": row(E38, "original_guided", KID38, A19),
+        "s_plain": row(E38, "tdm_plain", KID38, None),
+        "s_self": row(E38, "tdm_m1_s899-674-449_n2_e060", KID38, A19),
+        "A_3": row("E56-ladder-run-b", "ladB_3a", e56k, bgdir(e56s, "ladB_3a")),
+        "D_3": row("E60-shifted-window-students/D", "winD_runa_push_p075", e60k, bgdir(e60s, "winD_runa_push_p075")),
+        "F_3": row("E46-run-a-evaluation", "runa_push_p075", A24, "E46-run-a-evaluation/paired-background-runa_push_p075/report.json"),
+        "A_6": row(E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
+        "D_6": row("E61-window-ladders/D", "winD_ladA_6", e61k, bgdir(e61s, "winD_ladA_6")),
+        "F_6": row("E57-ladder-run-a", "ladA_6", e57k, bgdir(e57s, "ladA_6")),
+    }
+    label = {
+        "t_none": "No guidance", "t_A": "Box guidance, window A", "t_D": "Box guidance, window D", "t_F": "Box guidance, window F",
+        "s_plain": "No guidance", "s_self": "Direct box guidance on the student",
+        "A_3": "Learned push + nudges at $G$, window A", "D_3": "Learned push + nudges at $G$, window D",
+        "F_3": "Learned push + nudges at $G$, window F",
+        "A_6": "Full recipe, window A", "D_6": "Full recipe, window D", "F_6": "Full recipe, window F",
+    }
+    groups = {"t_none": "\\textit{Teacher, 20 steps}", "s_plain": "\\textit{Student, 4 steps, training-free}",
+              "A_3": "\\textit{Student, 4 steps, learned push (ours)}"}
+    student = ["s_self", "A_3", "D_3", "F_3", "A_6", "D_6", "F_6"]
+    # bold best / underline second among guided students, per column
+    cols = {"inbox": 1, "clip": 1, "kid": -1, "bg": 1}
+    marks = {}
+    for c, d in cols.items():
+        vals = sorted(((rows[k][c][0] * d, k) for k in student if rows[k][c]), reverse=True)
+        if vals:
+            marks[(vals[0][1], c)] = "\\textbf"
+        if len(vals) > 1:
+            marks[(vals[1][1], c)] = "\\underline"
+
+    def cell(k, c, fmt, ref=None):
+        s = pm(rows[k][c], fmt, ref)
+        w = marks.get((k, c))
+        if w and "\\pmsmall" in s:
+            main, rest = s.split("\\pmsmall", 1)
+            return f"{w}{{{main}}}\\pmsmall{rest}"
+        return f"{w}{{{s}}}" if w else s
+
+    lines = []
+    for k in rows:
+        if k in groups:
+            lines.append(f"\\multicolumn{{7}}{{l}}{{{groups[k]}}} \\\\")
+        steps = "20" if k.startswith("t_") else "4"
+        ref = k == "t_none"
+        lines.append(" & ".join([
+            "\\quad " + label[k], steps, cell(k, "inbox", ".1f"),
+            cell(k, "clip", ".3f", "1 (ref.)" if ref else None),
+            cell(k, "kid", ".1f", "0 (ref.)" if ref else None),
+            cell(k, "bg", ".2f", "1 (ref.)" if ref or k == "s_plain" else None),
+            pm(rows[k]["sec"], ".2f"),
+        ]) + " \\\\")
+        if k in ("t_F", "s_self"):
+            lines.append("\\midrule")
+    body = "\n".join(lines)
+    tex = f"""\\begin{{table*}}[t]
+\\centering
+\\small
+\\setlength{{\\tabcolsep}}{{5pt}}
+\\begin{{tabular}}{{@{{}}lcccccc@{{}}}}
+\\toprule
+Method & Steps & In box (\\%) $\\uparrow$ & Prompt match $\\uparrow$ & Realism gap ($\\times10^{{-3}}$) $\\downarrow$ & Background kept $\\uparrow$ & Sec./image \\\\
+\\midrule
+{body}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{Main results}} on 1{{,}}024 COCO val2017 prompts $\\times$ 3 seeds. $\\pm$: half-width of the 95\\% interval.
+Bold / underline: best / second best among guided students. Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
+\\label{{tab:main}}
+\\end{{table*}}
+"""
+    (OUT / "tables/main.tex").write_text(tex)
+    return rows
+
+
+# ------------------------------------------------------------------ ladder tables
+CHK = "\\checkmark"
+# (label, push, at G, before G, after, copy, method-key)
+LADDER = [
+    ("No push (nudges only)", "", "full", "", "", "", "2b"),
+    ("Push only", CHK, "", "", "", "", "2a"),
+    ("+ half nudges at $G$", CHK, "half", "", "", "", "3a"),
+    ("+ half nudges at $G$, whole image", CHK, "half$^w$", "", "", "", "3b"),
+    ("+ full nudges at $G$", CHK, "full", "", "", "", "3c"),
+    ("+ half at $G$ + half after", CHK, "half", "", "half", "", "4a"),
+    ("+ half at $G$ + half after, whole image", CHK, "half$^w$", "", "half$^w$", "", "4b"),
+    ("+ full at $G$ + full after", CHK, "full", "", "full", "", "4c"),
+    ("+ half before $G$ + half at $G$", CHK, "half", "half", "", "", "5a"),
+    ("+ half before $G$ + half at $G$, whole image", CHK, "half$^w$", "half", "", "", "5b"),
+    ("+ full before $G$ + full at $G$", CHK, "full", "full", "", "", "5c"),
+    ("Full recipe (before + at + after)", CHK, "half", "half", "half", "", "6"),
+    ("Full recipe + background copy", CHK, "half", "half", "half", CHK, "76"),
+]
+
+
+def ladder_methods(window: str) -> dict[str, tuple]:
+    """method key -> (unit, method, kid src, bg dir prefix, seams src)."""
+    if window == "D":
+        e61k, e61s, e61x = src_e("E61-window-ladders", "D")
+        e60k, e60s, _ = src_e("E60-shifted-window-students")
+        e57k, e57s, e57x = src_e("E57-ladder-run-a")
+        m = {k: ("E61-window-ladders/D", f"winD_ladA_{k}", e61k, e61s, e61x) for k in ("3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
+        m["76"] = ("E61-window-ladders/D", "winD_ladA_7_6", e61k, e61s, e61x)
+        m["2a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075_nolate", e60k, e60s, None)
+        m["3a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075", e60k, e60s, None)
+        m["2b"] = ("E57-ladder-run-a", "ladA_2b", e57k, e57s, e57x)  # no push: identical for every window with G after step 2
+        return m
+    if window == "F":
+        e57k, e57s, e57x = src_e("E57-ladder-run-a")
+        m = {k: ("E57-ladder-run-a", f"ladA_{k}", e57k, e57s, e57x) for k in ("2b", "3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
+        m["76"] = ("E57-ladder-run-a", "ladA_7_6", e57k, e57s, e57x)
+        m["2a"] = ("E47-run-a-student-variants", "runa_push_p075_nolate", A24, "E47-run-a-student-variants/paired-background-runa_push_p075_nolate", None)
+        m["3a"] = ("E46-run-a-evaluation", "runa_push_p075", A24, "E46-run-a-evaluation/paired-background-runa_push_p075", None)
+        return m
+    if window == "A":
+        e56k, e56s, e56x = src_e("E56-ladder-run-b")
+        m = {k: ("E56-ladder-run-b", f"ladB_{k}", e56k, e56s, e56x) for k in ("2b", "3a", "3b", "3c", "4b", "4c", "5a", "5b", "5c")}
+        m["2a"] = ("E50-run-b-push-only", "combo_full_n0_e030_p075", None, None, None)
+        m["4a"] = ("E48-run-b-completion", "combo_late_n2_e030_p075_rmask", A24, "E48-run-b-completion/paired-background-combo_late_n2_e030_p075_rmask", None)
+        m["6"] = (E38, "combo_full_n2_e030_p075_rmask", KID38, None, None)
+        m["76"] = ("E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449", "E55-copy-schedule-check/summary/pooled-realism.json",
+                   "E55-copy-schedule-check/summary", "E55-copy-schedule-check/summary/seams.json")
+        return m
+    e61k, e61s, e61x = src_e("E61-window-ladders", window)
+    e60k, e60s, _ = src_e("E60-shifted-window-students")
+    e57k, e57s, e57x = src_e("E57-ladder-run-a")
+    m = {k: (f"E61-window-ladders/{window}", f"win{window}_ladA_{k}", e61k, e61s, e61x) for k in ("3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
+    m["76"] = (f"E61-window-ladders/{window}", f"win{window}_ladA_7_6", e61k, e61s, e61x)
+    m["2a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075_nolate", e60k, e60s, None)
+    m["3a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075", e60k, e60s, None)
+    m["2b"] = ("E57-ladder-run-a", "ladA_2b", e57k, e57s, e57x)
+    return m
+
+
+def ladder_table(window: str, steps: str, name: str, caption: str, star: bool) -> None:
+    src = ladder_methods(window)
+    lines = []
+    for lab, push, atg, before, after, copy, key in LADDER:
+        unit, m, ks, bs, xs = src[key]
+        ok = bool(_reports(unit)) and inbox(unit, m) is not None
+        bpath = (bs + "/report.json" if (R / bs / "report.json").exists() else bgdir(bs, m)) if bs else None
+        r = row(unit, m, ks, bpath, xs) if ok else dict(inbox=None, clip=None, kid=None, bg=None, seam=None)
+        lab2 = lab + ("$^\\dagger$" if key == "2b" and window != "A" else "")
+        lines.append(" & ".join([lab2, push, atg, before, after, copy, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"),
+                                 pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(r["seam"], ".1f")]) + " \\\\")
+        if key in ("2a", "3c", "4c", "5c"):
+            lines.append("\\midrule")
+    env = "table*" if star else "table"
+    tex = f"""\\begin{{{env}}}[t]
+\\centering
+\\small
+\\setlength{{\\tabcolsep}}{{3.5pt}}
+\\begin{{tabular}}{{@{{}}lccccccccccc@{{}}}}
+\\toprule
+ & \\multicolumn{{5}}{{c}}{{Components}} & \\multicolumn{{5}}{{c}}{{Window {window} (teacher steps {steps})}} \\\\
+\\cmidrule(lr){{2-6}} \\cmidrule(l){{7-11}}
+Row & Push & At $G$ & Before $G$ & After & Copy & In box $\\uparrow$ & Prompt $\\uparrow$ & Realism $\\downarrow$ & Backgr. $\\uparrow$ & Seam $\\downarrow$ \\\\
+\\midrule
+{chr(10).join(lines)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{{caption}}}
+\\label{{tab:{name}}}
+\\end{{{env}}}
+"""
+    (OUT / f"tables/{name}.tex").write_text(tex)
+
+
+# ------------------------------------------------------------------ window sweep figure
+def window_sweep() -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    T = {"A": ("E48-run-b-completion", "teacher_runb_box"), "F": (E38, "original_guided")}
+    S3 = {"A": ("E56-ladder-run-b", "ladB_3a"), "F": ("E46-run-a-evaluation", "runa_push_p075")}
+    S2 = {"A": ("E50-run-b-push-only", "combo_full_n0_e030_p075"), "F": ("E47-run-a-student-variants", "runa_push_p075_nolate")}
+    for w, a in (("B", 2), ("C", 3), ("D", 4), ("E", 5)):
+        T[w] = (f"E60-shifted-window-students/{w}", f"teacher_box_s{a}_{a + 4}")
+        S3[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075")
+        S2[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075_nolate")
+    W = list("ABCDEF")
+    series = {}
+    for name, src in (("t", T), ("s3", S3), ("s2", S2)):
+        series[name] = [inbox(*src[w]) for w in W]
+        series[name + "_clip"] = [clip(*src[w]) for w in W]
+    json.dump({k: v for k, v in series.items()}, open(OUT / "figures/window_sweep.json", "w"), indent=1, default=float)
+    plt.rcParams.update({"font.family": "serif", "font.size": 8})
+    fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.2), gridspec_kw=dict(wspace=0.32))
+    x = np.arange(6)
+    cols = {"t": "#257de0", "s3": "#f47230", "s2": "#00b894"}
+    labs = {"t": "Teacher (20 steps)", "s3": "Student: push + nudges", "s2": "Student: push only"}
+    marks = {"t": "o", "s3": "s", "s2": "^"}
+    for k in ("t", "s3", "s2"):
+        y = np.array([v[0] for v in series[k]]); e = np.array([v[1] for v in series[k]])
+        axs[0].fill_between(x, y - e, y + e, color=cols[k], alpha=0.15, lw=0)
+        axs[0].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
+    for k in ("t", "s3"):
+        y = np.array([v[0] for v in series[k + "_clip"]])
+        axs[1].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
+    axs[1].axhline(0.95, color="#666666", lw=0.8, ls="--")
+    axs[1].text(0.05, 0.952, "quality limit", color="#666666", fontsize=7)
+    axs[0].set_ylabel("Objects in box (%)")
+    axs[1].set_ylabel("Prompt match")
+    for ax in axs:
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"{w}\n{a}–{a + 4}" for w, a in zip(W, range(1, 7))])
+        ax.set_xlabel("Guidance window (teacher steps)")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#eeeeee", lw=0.6)
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=7, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.06))
+    fig.savefig(OUT / "figures/window_sweep.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT / "tables", exist_ok=True)
+    os.makedirs(OUT / "figures", exist_ok=True)
+    rows = main_table()
+    mac = []
+    for k, r in rows.items():
+        kk = k.replace("_", "").replace("3", "Push").replace("6", "Full")
+        for c, fmt in (("inbox", ".1f"), ("clip", ".3f"), ("kid", ".1f"), ("bg", ".2f")):
+            if r[c]:
+                mac.append(f"\\newcommand{{\\N{kk}{c}}}{{{r[c][0]:{fmt}}}}")
+    d = {k: row(*v[:2], v[2], bgdir(v[3], v[1]) if v[3] else None, v[4]) for k, v in ladder_methods("D").items() if k in ("5c", "76")}
+    mac.append(f"\\newcommand{{\\NDbestinbox}}{{{d['5c']['inbox'][0]:.1f}}}")
+    mac.append(f"\\newcommand{{\\NDcopyinbox}}{{{d['76']['inbox'][0]:.1f}}}")
+    mac.append(f"\\newcommand{{\\NDcopyseam}}{{{d['76']['seam']:.1f}}}")
+    mac.append(f"\\newcommand{{\\NDcopybg}}{{{d['76']['bg'][0]:.2f}}}")
+    (OUT / "tables/numbers.tex").write_text("% generated by scripts/make_tables.py\n" + "\n".join(mac) + "\n")
+    ladder_table("D", "4--8", "ladder_D", "\\textbf{Ablation for window D} (one change per row). $^w$: nudges on the whole image "
+                 "instead of the edit region. $^\\dagger$: no push, so identical for every window that guides after student step 2. "
+                 "Prompt: prompt match; Realism: realism gap ($\\times10^{-3}$); Backgr.: background kept; Seam: border colour jump.", star=True)
+    for w, st in (("A", "1--5"), ("B", "2--6"), ("C", "3--7"), ("E", "5--9"), ("F", "6--10")):
+        ladder_table(w, st, f"ladder_{w}", f"Ablation for window {w}; same rows and columns as the window D ablation table in the main paper.", star=True)
+    window_sweep()
+    print("ok")

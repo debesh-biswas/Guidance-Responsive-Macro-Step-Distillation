@@ -1,0 +1,21 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Training-free spatial control.}
+Guidance at sampling time steers a pretrained diffusion model with gradients of an external or internal objective~\cite{dhariwal2021diffusion,bansal2023universal,epstein2023diffusion}.
+For layout, cross-attention between image tokens and object words gives a differentiable handle: training-free layout control~\cite{chen2024training} and BoxDiff~\cite{xie2023boxdiff} move attention into boxes, and Attend-and-Excite~\cite{chefer2023attend} strengthens neglected tokens.
+These methods assume many sampling steps; we study what happens when only four remain.
+
+\paragraph{Trained spatial control.}
+GLIGEN~\cite{li2023gligen} and ControlNet~\cite{zhang2023adding} add trainable conditioning for boxes or spatial maps.
+They require training (or re-training) a conditioning branch per base model, and a distilled student would need its own.
+Our network is trained once from the teacher's guidance and leaves the student frozen.
+
+\paragraph{Few-step distillation.}
+Progressive distillation~\cite{salimans2022progressive}, consistency models~\cite{song2023consistency,luo2023lcm}, distribution matching~\cite{yin2024dmd} and adversarial distillation~\cite{sauer2023adversarial} reduce sampling to a handful of steps.
+We use a 4-step student distilled from PixArt-$\alpha$~\cite{chen2024pixart} with trajectory distribution matching~\cite{luo2025tdm}.
+Meng~\etal~\cite{meng2023distillation} distil classifier-free guidance~\cite{ho2022classifier} into the student itself; we instead keep the student fixed and learn the response to a guidance that changes per prompt and per box.
+
+\paragraph{Keeping the background.}
+Blended latent diffusion~\cite{avrahami2023blended} and RePaint~\cite{lugmayr2022repaint} preserve content outside a mask by copying it back during sampling.
+We evaluate the same copy-back as an optional last component and measure the seams it leaves.
