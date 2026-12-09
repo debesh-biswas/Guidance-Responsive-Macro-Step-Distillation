@@ -13,6 +13,13 @@
 
 
 
+## 2026-12-08 — E61: window D ladder done; ladders for E, C, B submitted
+
+- **Window D:** 9167873–9167884 all completed, no traceback. 6 jobs ran under cs599bg (csgpu and l40s nodes), 6 under bu-mlb (ece and l40s nodes), 65–79 min each. Summaries running.
+- **First objects-in-box numbers for D:** 3-i 61.6, 3-iii 66.0, 4-iii 67.3, 5-iii 69.0 (best), 6 66.1, 7·6 66.0. D sits between A and F on every row.
+- **`kid_pooled`:** E61 rows added (A24 default unchanged; test updated).
+- **Extension:** windows E, C, B, 36 jobs, alternating projects. IDs in `JOB_LOG.md`.
+
 ## 2026-12-08 — Merges, whole-image push dropped, E61 registered (window D full ladder)
 
 - **Merged into `main`:**

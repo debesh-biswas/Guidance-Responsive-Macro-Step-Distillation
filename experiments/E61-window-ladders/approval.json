@@ -1,7 +1,7 @@
 {
   "status": "approved_e61",
   "approved_utc": "2026-12-08",
-  "approval_text": "lets run full ladder for d first. also ... bu-mlb project? ... gpu jobs there also and here also",
+  "approval_text": "lets run full ladder for d first. also ... bu-mlb project? ... gpu jobs there also and here also | 2026-12-08: Then lets do ladder for all remaining. Split between two. Should finish overnight",
   "modes": [
     "matched"
   ],
@@ -23,6 +23,6 @@
     "email": "dbeeby@bu.edu",
     "notifications": "bea"
   },
-  "note": "window D: 12 jobs (3 replicates x 4 shards), 17 rows each; split between projects cs599bg and bu-mlb",
+  "note": "window D (12 jobs) then E, C, B (36 jobs); 17 rows each; jobs alternate between projects cs599bg and bu-mlb",
   "automatic_retries": false
 }

@@ -20,6 +20,9 @@
   "soft_stop_seconds": 10200,
   "teacher_guidance": "training-free layout control, run A (teacher steps 6-10)",
   "windows": [
-    "D"
+    "D",
+    "E",
+    "C",
+    "B"
   ]
 }

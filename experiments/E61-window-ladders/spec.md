@@ -27,3 +27,7 @@ This unit is descriptive; no decision rule. It reports how each ladder step beha
 12 jobs × about 75 min (E57 measured 74–78 min), 1 L40S each, h_rt 3 h, mail bea. **About 15 GPU-h.**
 
 The jobs are split between projects `cs599bg` and `bu-mlb` (user-approved). The project used for each job is recorded in `JOB_LOG.md`.
+
+## Extension (2026-12-08, user: "lets do ladder for all remaining. Split between two")
+
+Windows E, C and B get the same 17 rows with their own networks (`E61_METHODS[w]`), the same rows and measures, 12 jobs each, submitted in the order E, C, B. That's 36 jobs, about 45 GPU-h. Projects alternate as for D.
