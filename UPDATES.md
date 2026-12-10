@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-09 — E61: window E region files rebuilt (regions-only jobs)
+
+- **Ladders done:** B, C and E finished; all 36 slices are complete.
+  - Node failures: two `scc-513` jobs and one `scc-504` job had no visible GPU (`torch.cuda.is_available()` false). Their folders were moved aside and the jobs resubmitted on other nodes.
+- **Problem:** 4 window E slices (r0 s3, r1 s1, r1 s3, r2 s1) have an empty `regions61.npz`, written while cs599bg was over quota. Images and other measures are intact; only the border seams need the regions.
+- **Fix:**
+  - New push part `e61r-W-K` rebuilds a slice's edit regions from its stored generations (`regions.run29`, no new images) into `results/E61-window-ladders/regions-fix/...`.
+  - The rebuilt files are then copied over the empty ones.
+  - Approval: `experiments/E61-window-ladders/regions-fix/`.
+  - Test `E61RegionsFixTests`; full suite 548 OK (1 skipped).
+- **Storage:** E56, E57 and E60 results moved to bu-mlb (copied, verified, linked back).
+
 ## 2026-12-09 — Disk quota: results moved to bu-mlb storage; E61 E/C/B resubmitted
 
 - **Failure:**

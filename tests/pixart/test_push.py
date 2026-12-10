@@ -1413,3 +1413,9 @@ class E61Tests(unittest.TestCase):
         self.assertEqual(seen[0], ("D", pusheval.E57_ROWS["ladA_6"]))
         self.assertEqual(seen[1], ("D", dict(anchor=True, copy_at=(224,))))
         self.assertIsNone(b.window_net)
+
+
+class E61RegionsFixTests(unittest.TestCase):
+    def test_parts_and_root(self) -> None:
+        self.assertEqual(push_parts("e61r-E-3"), ("e61r", "matched", 3))
+        self.assertEqual(push_root("e61r-E-3", 0), Path("results/E61-window-ladders/regions-fix/E/confirm-replicate-0/shard-3"))
