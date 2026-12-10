@@ -224,23 +224,23 @@ def ladder_methods(window: str) -> dict[str, tuple]:
         e57k, e57s, e57x = src_e("E57-ladder-run-a")
         m = {k: ("E61-window-ladders/D", f"winD_ladA_{k}", e61k, e61s, e61x) for k in ("3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
         m["76"] = ("E61-window-ladders/D", "winD_ladA_7_6", e61k, e61s, e61x)
-        m["2a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075_nolate", e60k, e60s, None)
-        m["3a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075", e60k, e60s, None)
+        m["2a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075_nolate", e60k, e60s, "E60-shifted-window-students/summary/seams-D.json")
+        m["3a"] = ("E60-shifted-window-students/D", "winD_runa_push_p075", e60k, e60s, "E60-shifted-window-students/summary/seams-D.json")
         m["2b"] = ("E57-ladder-run-a", "ladA_2b", e57k, e57s, e57x)  # no push: identical for every window with G after step 2
         return m
     if window == "F":
         e57k, e57s, e57x = src_e("E57-ladder-run-a")
         m = {k: ("E57-ladder-run-a", f"ladA_{k}", e57k, e57s, e57x) for k in ("2b", "3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
         m["76"] = ("E57-ladder-run-a", "ladA_7_6", e57k, e57s, e57x)
-        m["2a"] = ("E47-run-a-student-variants", "runa_push_p075_nolate", A24, "E47-run-a-student-variants/paired-background-runa_push_p075_nolate", None)
-        m["3a"] = ("E46-run-a-evaluation", "runa_push_p075", A24, "E46-run-a-evaluation/paired-background-runa_push_p075", None)
+        m["2a"] = ("E47-run-a-student-variants", "runa_push_p075_nolate", A24, "E47-run-a-student-variants/paired-background-runa_push_p075_nolate", "A29-all-seams/seams.json")
+        m["3a"] = ("E46-run-a-evaluation", "runa_push_p075", A24, "E46-run-a-evaluation/paired-background-runa_push_p075", "A29-all-seams/seams.json")
         return m
     if window == "A":
         e56k, e56s, e56x = src_e("E56-ladder-run-b")
         m = {k: ("E56-ladder-run-b", f"ladB_{k}", e56k, e56s, e56x) for k in ("2b", "3a", "3b", "3c", "4b", "4c", "5a", "5b", "5c")}
-        m["2a"] = ("E50-run-b-push-only", "combo_full_n0_e030_p075", "E50-run-b-push-only/summary/pooled-realism.json", "E50-run-b-push-only/summary/background-kept-combo_full_n0_e030_p075", None)
-        m["4a"] = ("E48-run-b-completion", "combo_late_n2_e030_p075_rmask", A24, "E48-run-b-completion/paired-background-combo_late_n2_e030_p075_rmask", None)
-        m["6"] = (E38, "combo_full_n2_e030_p075_rmask", KID38, None, None)
+        m["2a"] = ("E50-run-b-push-only", "combo_full_n0_e030_p075", "E50-run-b-push-only/summary/pooled-realism.json", "E50-run-b-push-only/summary/background-kept-combo_full_n0_e030_p075", "E50-run-b-push-only/summary/seams.json")
+        m["4a"] = ("E48-run-b-completion", "combo_late_n2_e030_p075_rmask", A24, "E48-run-b-completion/paired-background-combo_late_n2_e030_p075_rmask", "A29-all-seams/seams.json")
+        m["6"] = (E38, "combo_full_n2_e030_p075_rmask", KID38, None, "A29-all-seams/seams.json")
         m["76"] = ("E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449", "E55-copy-schedule-check/summary/pooled-realism.json",
                    "E55-copy-schedule-check/summary", "E55-copy-schedule-check/summary/seams.json")
         return m
@@ -249,8 +249,8 @@ def ladder_methods(window: str) -> dict[str, tuple]:
     e57k, e57s, e57x = src_e("E57-ladder-run-a")
     m = {k: (f"E61-window-ladders/{window}", f"win{window}_ladA_{k}", e61k, e61s, e61x) for k in ("3b", "3c", "4a", "4b", "4c", "5a", "5b", "5c", "6")}
     m["76"] = (f"E61-window-ladders/{window}", f"win{window}_ladA_7_6", e61k, e61s, e61x)
-    m["2a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075_nolate", e60k, e60s, None)
-    m["3a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075", e60k, e60s, None)
+    m["2a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075_nolate", e60k, e60s, f"E60-shifted-window-students/summary/seams-{window}.json")
+    m["3a"] = (f"E60-shifted-window-students/{window}", f"win{window}_runa_push_p075", e60k, e60s, f"E60-shifted-window-students/summary/seams-{window}.json")
     m["2b"] = ("E57-ladder-run-a", "ladA_2b", e57k, e57s, e57x)
     return m
 
