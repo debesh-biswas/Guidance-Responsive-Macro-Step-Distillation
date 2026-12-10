@@ -318,7 +318,7 @@ def window_sweep() -> None:
         y = np.array([v[0] for v in series[k]]); e = np.array([v[1] for v in series[k]])
         axs[0].fill_between(x, y - e, y + e, color=cols[k], alpha=0.15, lw=0)
         axs[0].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
-    for k in ("t", "s3"):
+    for k in ("t", "s3", "s2"):
         y = np.array([v[0] for v in series[k + "_clip"]])
         axs[1].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
     axs[1].axhline(0.95, color="#666666", lw=0.8, ls="--")
