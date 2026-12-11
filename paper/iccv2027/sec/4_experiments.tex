@@ -1,0 +1,57 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+\paragraph{Data.}
+Test prompts are 1{,}024 COCO val2017 captions~\cite{lin2014microsoft} that name exactly one category occurring once in the image; the target box is that object's box (area 5--50\% of the image), rescaled to $512{\times}512$.
+Each prompt is generated with three seeds (three independently distilled students and noises), 3{,}072 images per method.
+Guidance windows were chosen on a separate set of 256 tuning prompts; training prompts come from train2017 and never overlap.
+
+\paragraph{Metrics.}
+\emph{Objects in box}: the share of images where an RT-DETR detector~\cite{zhao2024detrs} finds the named object with IoU $\ge 0.5$ to the box.
+\emph{Prompt match}: CLIP~\cite{radford2021learning} image--text score relative to the unguided teacher on the same prompt.
+\emph{Realism gap}: KID~\cite{binkowski2018demystifying} of Inception features~\cite{szegedy2016rethinking} relative to the unguided teacher, pooled over all images ($\times10^{-3}$).
+\emph{Background kept}: SSIM outside the box to the unguided version of the same model and noise.
+We report 95\% intervals: bootstrap over prompts for objects in box, keeping a prompt's seeds together; the spread over the 12 shard${\times}$seed runs for prompt match; and bootstrap for realism and background.
+We use the quality limits fixed before the study: prompt match $\ge 0.95$ and realism gap $\le 6.85$.
+
+\paragraph{Baselines.}
+The unguided teacher and student; the teacher with box guidance on each window; and \emph{direct student guidance}, which applies two full nudges before each of the student's first three steps.
+
+\input{tables/main}
+
+\subsection{Main results}
+\cref{tab:main} compares the methods.
+Direct guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box.
+Our full method reaches \NAFullinbox\% for window A, above every guided teacher, at prompt match and realism close to direct guidance.
+For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for direct guidance) at slightly higher prompt match.
+\TODO{Qualitative figure: same prompts across methods.}
+
+\subsection{When to guide}
+\label{sec:when}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/window_sweep.pdf}
+\caption{\textbf{When to guide.} Teacher guidance on windows A--F (teacher steps $a$ to $a{+}4$) and the students learned from each window. Shaded: 95\% intervals. Right: prompt match with the quality limit.}
+\label{fig:windows}
+\end{figure*}
+
+\cref{fig:windows} slides the teacher's guidance window from steps 1--5 (A) to 6--10 (F).
+The teacher places most objects with middle windows (\NtDinbox\% for D) and its prompt match rises steadily with later windows: early windows move objects aggressively but drift away from the prompt (A: \NtAclip), while late windows stay faithful but move less.
+D is the earliest window whose teacher passes both quality limits, chosen on the tuning prompts before testing.
+Students follow a different curve: they track early windows best and fall steadily from A to F, with every window after A losing 5--12 points against its own teacher.
+We attribute this to the guidance point: windows B--F are pushed after student step 2, when much of the layout is already fixed. \TODO{Discuss / verify this explanation.}
+
+\subsection{Ablation}
+\label{sec:ablation}
+\input{tables/ablation_adf}
+\cref{tab:ablation} adds one component at a time for windows A, D and F; every row of every window is in the appendix.
+Neither part works alone: without a push, nudges place \NabFNoPush--\NabANoPush\% of objects; the push alone places \NabFPushOnly--\NabAPushOnly\%; together, at the guidance point, they reach \NabFAtGP--\NabAAtGP\%.
+Nudges after the next step add a little in every window; nudges just before the guidance point add more, most for window F (\NabFAfter\% to \NabFFull\%) and window A (\NabAAfter\% to \NabAFull\%).
+Prompt match stays near 1 and the realism gap stays within its quality limit in every row.
+Copying the background back costs no placement (window D: \NabDFull\% to \NabDCopy\%); its effect on the background and the seams it leaves are analysed in the appendix.
+
+\subsection{Limitations}
+The push is learned per window and per student; a new teacher, student or guidance energy needs new training data, which costs \TODO{GPU-hours}.
+Students lose part of their teacher's placement for windows after A.
+We evaluate one object per prompt on COCO; multiple objects and other layout energies are future work.

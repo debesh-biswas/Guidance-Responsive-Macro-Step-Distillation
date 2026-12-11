@@ -13,6 +13,15 @@
 
 
 
+## 2026-12-11 — W5 merged as a draft checkpoint (paper not finished)
+
+- **Status:** checkpoint merge of `W5-iccv-draft` so the next unit starts from one main; the paper is not finished. Further paper work goes on a new W branch.
+- **Contents:** `paper/iccv2027/` (ICCV 2027 draft, non-anonymous; appendix in the main PDF; generated tables and figures), seam sources for push-only and early ladder rows in `make_tables.py`, push-only line in the prompt-match panel, `kid_pooled` E50 push-only store.
+- **Merge conflicts resolved:** `kid_pooled.A24_METHODS` excludes E60, E61 and E50 stores (default A24 rows unchanged, 11); `STORES` count 137 (+ 12 E60, + 68 E61, + E50).
+- **Not yet in the paper:** the main method switched to the background-copy version (user decision 2026-12-11), the seam column in Table 1, all-window Table 2, generation-strip figures (A31), Chen et al.'s exact update as a baseline (deferred), the AI-use statement (placeholder). Paper LaTeX is not compiled here (cluster TeX Live too old); static checks only.
+- **Verification:** `scripts/e8_cpu_guard.py --cores 2 --tests`: 548 tests OK (1 skipped).
+- **Next:** A31 generation-strip traces (window D), then a W unit to update the paper.
+
 ## 2026-12-11 — E61 done: ladders for windows B, C, E summarised; missing seams filled; ready to merge
 
 - **Status:** complete. All 36 B/C/E slices finished (job outcomes in `JOB_LOG.md`); summaries for every window are in `results/E61-window-ladders/summary/{B,C,D,E}/` (seams, pooled realism, background kept).
@@ -107,6 +116,39 @@
 - **E61 (branch `E61-window-ladders`):** full ladder for window D, 17 new rows.
   - Code: `pusheval.LAD_SHARED`, `LAD_EXTRA`, `E61_METHODS`; `run.py` `e61-W-K`, regions `regions61.npz`. Test `E61Tests`.
   - Jobs split between projects cs599bg and bu-mlb (the user is a member of both; a dry-run qsub verified both).
+## 2026-12-09 — W5: method rewritten around backward guidance; slide figures; simplified tables
+
+- **Method:**
+  - States Chen et al.'s backward guidance (squared energy, step σ_t²η∇E).
+  - States our adaptation: unsquared energy, whose gradient direction is identical after normalisation, and an RMS-normalised step.
+  - Adds Algorithm 1 (teacher window guidance) and Algorithm 2 (student with the learned push).
+  - "G" is written out as "guidance point" everywhere.
+- **Figures (vector PDF, deck style, `scripts/deck_figures.py`):**
+  - box-guidance nudge (main deck slide 9);
+  - edit region and learned push (slide 10);
+  - teacher windows with tuning results;
+  - student recipes;
+  - level flows (appendix).
+- **Tables:**
+  - Table 1 has 9 rows, ± on objects in box only, and ties share the mark.
+  - New main ablation: windows A, D and F side by side, each with objects in box, prompt match and realism.
+  - The window D full ladder moved to the appendix.
+- **New summaries:**
+  - E50 (window A push only): pooled realism 3.12 ×10⁻³ and background kept, in `results/E50-run-b-push-only/summary/`.
+  - `kid_pooled` gains that row (A24 default unchanged; test updated).
+- **Not done:** the user chose the adapted nudge for now; running Chen et al.'s exact update as a teacher baseline is deferred.
+
+## 2026-12-09 — W5 registered: ICCV 2027 paper draft
+
+- **Branch:** `W5-iccv-draft`, from `main`. User asked to start the paper (target ICCV 2027; the call is not out yet).
+- **Format:** ICCV 2025 rules: 8 pages plus references, double-blind, official kit. The kit is in `paper/iccv2027/`.
+- **Framing agreed with the user:**
+  - Main paper: windows A, D and F, plus a "when to guide" A–F analysis.
+  - Detailed ablation ladder for window D in the main paper; the other ladders in the supplementary.
+  - AI-use statement left as a placeholder; figures are placeholders except the window sweep.
+- **All numbers generated:** `paper/iccv2027/scripts/make_tables.py` writes the tables, `numbers.tex` and `window_sweep.pdf` from `results/`.
+- **Verification:** no local compile (SCC TeX Live lacks `silence`/`cleveref`; downloading a standalone engine was not permitted). Static checks passed: all cites in the bib, all refs labelled, number macros defined, braces and environments balanced.
+- **Next:** the user compiles on Overleaf and reviews the framing; fill the TODOs; regenerate when the B/C/E ladders finish.
 
 ## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
 

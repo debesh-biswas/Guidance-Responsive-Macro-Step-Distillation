@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc|ccc|ccc|ccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Nudges} & & \multicolumn{3}{c}{Window A (steps 1--5)} & \multicolumn{3}{c}{Window D (steps 4--8)} & \multicolumn{3}{c}{Window F (steps 6--10)} \\
+\cmidrule(lr){3-5} \cmidrule(lr){7-9} \cmidrule(lr){10-12} \cmidrule(l){13-15}
+Row & Push & at & after & before & Copy & In box & Prompt & Realism & In box & Prompt & Realism & In box & Prompt & Realism \\
+\midrule
+No push (nudges only) &  & \checkmark &  &  &  & 34.6\pmsmall{2.4} & 1.001 & 2.3 & 21.3\pmsmall{2.1} & 1.001 & 2.4 & 21.3\pmsmall{2.1} & 1.001 & 2.4 \\
+Push only & \checkmark &  &  &  &  & 58.6\pmsmall{2.3} & 0.994 & 3.1 & 42.0\pmsmall{2.4} & 0.994 & 4.6 & 39.4\pmsmall{2.4} & 0.998 & 3.6 \\
++ nudges at the guidance point & \checkmark & \checkmark &  &  &  & 70.9\pmsmall{2.2} & 0.986 & 3.4 & 61.6\pmsmall{2.3} & 0.990 & 4.8 & 55.3\pmsmall{2.4} & 0.995 & 3.9 \\
++ nudges after the next step & \checkmark & \checkmark & \checkmark &  &  & 73.0\pmsmall{2.2} & 0.984 & 3.4 & 63.9\pmsmall{2.2} & 0.989 & 4.8 & 57.3\pmsmall{2.4} & 0.993 & 4.0 \\
++ nudges before (full method) & \checkmark & \checkmark & \checkmark & \checkmark &  & 77.1\pmsmall{2.1} & 0.979 & 3.6 & 66.1\pmsmall{2.3} & 0.987 & 4.0 & 63.8\pmsmall{2.3} & 0.993 & 3.6 \\
++ background copy & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & 76.8\pmsmall{2.1} & 0.982 & 4.1 & 66.0\pmsmall{2.3} & 0.986 & 4.8 & 63.0\pmsmall{2.3} & 0.991 & 4.2 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{What each part adds}, one component per row (first row: no push, as a control). ``at'' / ``after'' / ``before'': two half nudges at the guidance point (inside the edit region), after the next student step (inside the region) and just before the guidance point (whole image); the no-push row uses two full nudges. In box: objects in box (\%, 95\% interval); Prompt: prompt match; Realism: realism gap ($\times10^{-3}$). Every row and every window, with background kept and seams, is in the appendix.}
+\label{tab:ablation}
+\end{table*}

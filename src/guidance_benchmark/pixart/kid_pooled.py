@@ -25,6 +25,7 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
                                         "ladA_7_2a", "ladA_7_2b", "ladA_7_3c", "ladA_7_4a", "ladA_7_4c", "ladA_7_5a", "ladA_7_5c", "ladA_7_6")},
     **{m: "E58-whole-image-push" for m in ("ladB_2c", "ladA_2c")},
     "combo_full_n2_e030_p075_rboth": "E55-copy-schedule-check", "combo_full_n2_e030_p075_rboth_c449": "E55-copy-schedule-check",
+    "combo_full_n0_e030_p075": "E50-run-b-push-only",  # window A push only (paper ablation)
     # E60: each shifted window's learned-push students and its teacher, one folder per window
     **{m: f"E60-shifted-window-students/{w}" for w, a in (("B", 2), ("C", 3), ("D", 4), ("E", 5))
        for m in (f"win{w}_runa_push_p075", f"win{w}_runa_push_p075_nolate", f"teacher_box_s{a}_{a + 4}")},
@@ -34,7 +35,7 @@ STORES = {  # method -> unit results directory holding it on the E38 rows (stude
                  "ladA_7_2a", "ladA_7_3c", "ladA_7_4a", "ladA_7_4c", "ladA_7_5a", "ladA_7_5c", "ladA_7_6", "ladA_7_3a")},
 }
 A24_METHODS = tuple(m for m, u in STORES.items() if u not in ("E54-background-kept-teachers", "E55-copy-schedule-check", "E56-ladder-run-b",
-                                                              "E57-ladder-run-a", "E58-whole-image-push") and not u.startswith(("E60-", "E61-")))  # the A24 report's rows (default)
+                                                              "E57-ladder-run-a", "E58-whole-image-push") and not u.startswith(("E60-", "E61-")) and u != "E50-run-b-push-only")  # the A24 report's rows (default)
 CHECK = ("tdm_plain", "tdm_m1_s899-674-449_n2_e060", "combo_full_n2_e030_p075_rmask", "original_guided")
 
 

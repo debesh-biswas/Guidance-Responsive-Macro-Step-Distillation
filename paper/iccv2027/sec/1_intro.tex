@@ -1,0 +1,29 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[t]
+\centering
+\figplaceholder{TODO teaser: example images (student, direct guidance, ours, guided teacher) with boxes. Examples to be re-selected.}{4.0cm}
+\caption{\TODO{Teaser caption.}}
+\label{fig:teaser}
+\end{figure*}
+
+Text-to-image diffusion models can be steered towards a spatial layout without any training: training-free layout control~\cite{chen2024training} measures how much of an object word's cross-attention falls inside a target box and, before selected denoising steps, takes a small gradient step on the latent that moves attention into the box.
+This \emph{backward guidance} works because a 20--50 step sampler gives it many steps, each correcting a little.
+
+Distilled few-step students~\cite{salimans2022progressive,song2023consistency,luo2023lcm,yin2024dmd,luo2025tdm} are what most users run.
+They remove exactly what backward guidance relies on: with four steps, each step jumps a quarter of the trajectory, and the student was never trained to respond to small latent nudges.
+Applying the teacher's recipe to a 4-step student reaches \Nsselfinbox\% of objects in their box (\cref{tab:main}), clearly below the \NtAinbox--\NtDinbox\% that the 20-step teacher reaches.
+
+We ask whether the \emph{effect} of the teacher's guidance can be learned.
+Concretely, we train a network that, given the student's state at one point of its trajectory, the box, the prompt and the student's own attention, predicts how the teacher's guided run would differ from its unguided run over a window of teacher steps.
+At inference the student takes its normal steps; at one \emph{guidance point} (a student step boundary) it adds the predicted change, the \emph{\ours}, restricted to an edit region around the object, plus a few small nudges.
+The teacher is only used offline, to make training targets.
+
+Our contributions are:
+\begin{itemize}
+\item A \textbf{learned push} that transfers training-free layout guidance from a 20-step teacher into a 4-step student without fine-tuning the student (\cref{sec:method}).
+On 1{,}024 COCO prompts it raises objects in box from \Nsselfinbox\% (direct student guidance) to \NAFullinbox\%, above the guided teacher, at matched prompt fidelity and realism (\cref{tab:main}).
+\item A study of \textbf{when to guide}: sliding the teacher's guidance window over six positions (A--F) exposes a trade-off between placement and fidelity, identifies a window (D) whose teacher is strongest within quality limits, and shows that students follow early windows best (\cref{sec:when}).
+\item A \textbf{component-by-component ablation} of the inference recipe for every window (\cref{sec:ablation} and supplementary).
+\end{itemize}

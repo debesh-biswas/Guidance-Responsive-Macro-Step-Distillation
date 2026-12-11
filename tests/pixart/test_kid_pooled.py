@@ -13,7 +13,7 @@ class KidPooledTests(unittest.TestCase):
         self.assertEqual(p, Path("results/E38-clean-background-large-confirmation/confirm-replicate-0/shard-3/teacher/units/9203/7/reference.features.npz"))
         self.assertTrue(str(kp.feature_path("tdm_plain", 2, 0, 1)).startswith("results/E38-"))
         self.assertEqual(len(kp.A24_METHODS), 11)  # the A24 default is unchanged by E54 and E55
-        self.assertEqual(len(kp.STORES), 136)  # + 12 E60 rows + 68 E61 rows (4 windows x 17)
+        self.assertEqual(len(kp.STORES), 137)  # + 12 E60 rows + 68 E61 rows (4 windows x 17) + E50 push only
 
 
 if __name__ == "__main__":

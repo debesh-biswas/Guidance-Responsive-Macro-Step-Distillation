@@ -1,0 +1,89 @@
+% Appendix (same content as the separate supplementary file used for submission)
+\section{Recipes in detail}
+\label{sec:supp_flows}
+\cref{fig:flows12,fig:flows34,fig:flows57} draw every row of the ablation as the exact sequence of operations the student runs.
+Window A's guidance point is after student step 1; for windows B--F it is after student step 2, so their flows have one plain step first.
+Nudges come in pairs: half ($\eta{=}0.03$) or full ($\eta{=}0.06$), on the edit region or on the whole image; before the guidance point no region exists yet, so nudges there act on the whole image.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/flows_levels_1_2.pdf}
+\caption{\textbf{Levels 1--2: references and one guidance point.} Left: window A; right: windows B--F.}
+\label{fig:flows12}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/flows_levels_3_4.pdf}
+\caption{\textbf{Levels 3--4: push with nudges at the guidance point, then also after the next step.}}
+\label{fig:flows34}
+\end{figure*}
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\linewidth]{figures/flows_levels_5_7.pdf}
+\caption{\textbf{Levels 5--7: nudges before the guidance point, the full method (level 6), and the background copy (level 7).}}
+\label{fig:flows57}
+\end{figure*}
+
+\section{Ablation ladders for every window}
+\label{sec:supp_ladders}
+\cref{sec:ablation} compares windows A, D and F row by row; \cref{tab:ladder_D} gives every row for window D.
+The same rows for the other five windows follow; ``--'' marks a result not available for that window.
+\TODO{Windows B, C and E are still running; regenerate with \texttt{scripts/make\_tables.py} when they finish.}
+
+\input{tables/ladder_D}
+\input{tables/ladder_A}
+\input{tables/ladder_B}
+\input{tables/ladder_C}
+\input{tables/ladder_E}
+\input{tables/ladder_F}
+
+\section{Choosing the window}
+\label{sec:supp_tuning}
+\cref{tab:tuning} is the teacher-only run on 256 tuning prompts that chose window D before any test result was seen.
+The rule was fixed beforehand: at least 3 points more objects in box than window F while passing both quality limits (prompt match $\ge 0.95$, realism gap $\le 6.85$).
+Windows B and C place more objects but fail prompt match; E passes but gains less; D is the only window that qualifies.
+\input{tables/tuning_windows}
+
+\section{Implementation details}
+\label{sec:supp_impl}
+\paragraph{Training data.}
+Training prompts are 12{,}288 COCO train2017 captions chosen by the same eligibility rule as the test prompts; no train image overlaps the validation images used for testing.
+Each prompt is used with its real box and one alternative box of the same size and aspect ratio at a random position with IoU below 0.3 to the real one.
+Window A uses two noises per prompt; windows B--F use one.
+For windows B--E, one shared unguided teacher run per example serves all four windows (\cref{sec:method}); building their data took 12 jobs of about two hours on one NVIDIA L40S each.
+
+\paragraph{Network and optimisation.}
+The push network is a U-Net with 49.1M parameters, cross-attention to the T5 prompt tokens at the bottleneck and FiLM conditioning on the object-token embedding.
+It outputs a unit-RMS direction at $32{\times}32$, upsampled and masked by the edit region, and a scalar log size.
+We train with AdamW (learning rate $3{\times}10^{-4}$, weight decay $10^{-4}$, batch 32) for up to 60 epochs, stopping when the loss on 409 held-out training prompts has not improved for 8 epochs.
+We train one network per student seed (three per window); each test seed uses the network of its own student.
+At inference the push is scaled by 0.75.
+\TODO{Wall-clock training time per network and total compute.}
+
+\paragraph{Students.}
+The three 4-step students are distilled from PixArt-$\alpha$ with trajectory distribution matching~\cite{luo2025tdm} from three seeds and are frozen in every experiment.
+
+\section{Metric details}
+\label{sec:supp_metrics}
+\paragraph{Objects in box.}
+An RT-DETR (ResNet-50) detector~\cite{zhao2024detrs} runs on every image; an image counts as a hit when a detection of the named COCO category overlaps the target box with IoU $\ge 0.5$.
+\paragraph{Prompt match.}
+CLIP ViT-B/32~\cite{radford2021learning} image--text score divided by that of the unguided teacher for the same prompt, averaged.
+\paragraph{Realism gap.}
+Kernel inception distance~\cite{binkowski2018demystifying} on Inception-v3 pool features~\cite{szegedy2016rethinking}, pooled over all 3{,}072 images of a method and reported as the excess over the unguided teacher (${\times}10^{-3}$).
+\paragraph{Background kept.}
+SSIM between the image and the unguided image of the same model and noise, computed on the grey-scale image outside the target box.
+\paragraph{Border seams.}
+For methods that mark an edit region we compare two 8-pixel bands, just inside and just outside the region's border.
+The \emph{colour jump} is the difference of their mean colours minus the same difference in the unguided image; the \emph{edge ratio} is the Sobel edge strength over both bands relative to the unguided image.
+\paragraph{Intervals.}
+Objects-in-box intervals resample the 1{,}024 prompts 2{,}000 times with replacement, keeping each prompt's three seeds together.
+Prompt match uses the mean and spread of the 12 shard${\times}$seed runs; realism and background kept use their own bootstrap reports.
+
+\section{Background copy and seams}
+\label{sec:supp_copy}
+Copying the unguided student's background back outside the edit region guarantees a clean background but can leave a visible border when guidance has changed the scene's lighting or colours.
+\cref{tab:copy} varies how often the background is copied for the window A full recipe.
+\input{tables/copy_schedule}
+For later windows the guided image stays close to the unguided one and the copy leaves almost no seam (window D: \NDcopyseam; ablation tables).
+

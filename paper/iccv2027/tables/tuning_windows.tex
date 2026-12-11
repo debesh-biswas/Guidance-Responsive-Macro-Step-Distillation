@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Window & Steps & In box & Prompt & Realism & Passes \\
+\midrule
+A & 1--5 & 67.2 & 0.899 & 11.2 & no \\
+B & 2--6 & 70.3 & 0.930 & 8.7 & no \\
+C & 3--7 & 75.8 & 0.947 & 6.2 & no \\
+D & 4--8 & 74.6 & 0.960 & 4.0 & yes \\
+E & 5--9 & 71.5 & 0.973 & 3.2 & yes \\
+F & 6--10 & 69.5 & 0.975 & 2.5 & yes \\
+none & -- & 14.8 & 1 (ref.) & 0 (ref.) & -- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Window selection on the tuning prompts} (256 prompts, one seed; teacher only). The rule, fixed before the run: at least 3 points more objects in box than window F while passing both quality limits. Only D qualifies.}
+\label{tab:tuning}
+\end{table}
