@@ -1297,7 +1297,7 @@ First submission 9137473–9137545: all 72 exited at start-up (approval walltime
 |9141158–9141160|window C training|all data|pending|
 |9141161–9141172|window C test set|C training|pending|
 |9141173–9141175|window B training|all data|pending|
-|9141176–9141187|window B test set|B training|pending|
+|9141176–9141187|window B test set|B training|all 12 exit 0, completed (720–1507 s each; scc-501/502/503/508/513)|
 
 ## E61 window D full ladder (branch E61-window-ladders, commit 345afae, checkout .worktrees/E61-execution-345afae)
 
