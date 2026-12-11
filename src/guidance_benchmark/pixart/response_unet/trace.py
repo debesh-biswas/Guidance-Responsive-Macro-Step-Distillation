@@ -47,12 +47,12 @@ class Recorder:
         self.frames.append(dict(index=i, kind=kind, label=label, step=step, file=f"{i:02d}.png", change=change, region=region))
 
 
-def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool, arm_name: str = TABLE_ARM) -> torch.Tensor:
+def teacher_trace(be: Any, row: dict[str, Any], seed: int, rec: Recorder, guided: bool, arm_name: str = TABLE_ARM, arm: Any = None) -> torch.Tensor:
     from guidance_benchmark.pixart.layout.guidance import nudge
 
     from guidance_benchmark.pixart.layout.protocol import arm_named
 
-    arm = arm_named(arm_name)
+    arm = arm_named(arm_name) if arm is None else arm
     predict, objective, _, _ = be.functions(row)
     a = be.scheduler.alphas_cumprod.sqrt().to("cuda")
     s = (1 - be.scheduler.alphas_cumprod).sqrt().to("cuda")
@@ -315,6 +315,62 @@ def run28(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> di
     for ra, rb in zip(a["rows"], b["rows"]):
         ra["methods"].update(rb["methods"])
     out = dict(status="replicate_completed", rows=a["rows"], checks={**a["checks"], **b["checks"]})
+    out["all_match"] = all(v["matches"] for v in out["checks"].values())
+    (root / "trace.json").write_text(json.dumps(out))
+    return out
+
+
+# A31: generation strips for the paper. Main window D; window comparison A-F. Rows: a fixed-seed draw of test prompts.
+A31_SEED, A31_COUNT = 31, 8
+A31_WINDOWS = {"A": (1, 5), "B": (2, 6), "C": (3, 7), "D": (4, 8), "E": (5, 9), "F": (6, 10)}
+# our method per window: (full method, full method + background copied back), as in the paper tables
+A31_OURS = {"A": ("combo_full_n2_e030_p075_rmask", "combo_full_n2_e030_p075_rboth_c449"), "F": ("ladA_6", "ladA_7_6"),
+            **{w: (f"win{w}_ladA_6", f"win{w}_ladA_7_6") for w in "BCDE"}}
+A31_PUSH_ONLY = "winD_runa_push_p075_nolate"  # window D: learned push only, no nudges
+A31_BASELINES = ("teacher_unguided", "student_unguided", "student_self_guidance")
+
+
+def a31_rows(image_ids: Any) -> list[int]:
+    """The A31 candidate rows: A31_COUNT test prompts drawn with a fixed seed (registered before the run)."""
+    import random
+
+    return sorted(random.Random(A31_SEED).sample(sorted(image_ids), A31_COUNT))
+
+
+def window_arm(w: str) -> Any:
+    """Teacher box guidance in window w: 0.30 spread over its 5 steps (0.06 per step), as `run_teacher_runb_box`."""
+    from guidance_benchmark.pixart.layout.protocol import Arm
+    from guidance_benchmark.pixart.response_unet.pusheval import box_window
+
+    a, b = A31_WINDOWS[w]
+    return Arm(f"box-s{a}-{b}", "window", -1, 0.30, box_window(f"teacher_box_s{a}_{b}"))
+
+
+def a31_hooked() -> tuple[str, ...]:
+    return (A31_PUSH_ONLY, *(m for w in "ABCDEF" for m in A31_OURS[w]))
+
+
+def run31(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+    """A31: baselines (A16 tracer), the guided teacher in every window, and the hooked student methods; each traced
+    final image is checked against an untraced run of the same method, row and noise (mean pixel difference <= 1)."""
+    from guidance_benchmark.pixart.response.protocol import noise_seed
+
+    a = run(root, be, rows, base_seed, A31_BASELINES)
+    b = run23(root, be, rows, base_seed, a31_hooked())
+    out = dict(status="replicate_completed", rows=a["rows"], checks={**a["checks"], **b["checks"]})
+    for ra, rb in zip(out["rows"], b["rows"]):
+        ra["methods"].update(rb["methods"])
+    for ra, row in zip(out["rows"], rows):
+        seed = noise_seed("development", base_seed, row)
+        for w, (lo, hi) in A31_WINDOWS.items():
+            method = f"teacher_window_{w}"
+            rec = Recorder(root / str(row["image_id"]) / method, be.decode)
+            final = teacher_trace(be, row, seed, rec, guided=True, arm=window_arm(w))
+            traced = be.decode(final.to(torch.float16))
+            ref = be.decode(be.run_push(row, seed, f"teacher_box_s{lo}_{hi}", dict(student_forwards=0, student_backwards=0, teacher_forwards=0)).to(torch.float16))
+            diff = float(np.abs(traced.astype(np.float32) - ref.astype(np.float32)).mean())
+            out["checks"][f"{row['image_id']}/{method}"] = dict(mean_abs_pixel_difference=diff, matches=diff <= 1.0)
+            ra["methods"][method] = rec.frames
     out["all_match"] = all(v["matches"] for v in out["checks"].values())
     (root / "trace.json").write_text(json.dumps(out))
     return out

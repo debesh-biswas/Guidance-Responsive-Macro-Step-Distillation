@@ -1419,3 +1419,41 @@ class E61RegionsFixTests(unittest.TestCase):
     def test_parts_and_root(self) -> None:
         self.assertEqual(push_parts("e61r-E-3"), ("e61r", "matched", 3))
         self.assertEqual(push_root("e61r-E-3", 0), Path("results/E61-window-ladders/regions-fix/E/confirm-replicate-0/shard-3"))
+
+
+class A31Tests(unittest.TestCase):
+    def test_parts_root_and_rows(self) -> None:
+        from guidance_benchmark.pixart.response_unet import trace
+        self.assertEqual(push_parts("a31-trace"), ("a31", "trace", -1))
+        self.assertEqual(push_root("a31-trace", 0), Path("results/A31-generation-strips"))
+        ids = list(range(1000, 2024))
+        rows = trace.a31_rows(ids)
+        self.assertEqual(rows, trace.a31_rows(list(reversed(ids))))  # fixed draw, independent of input order
+        self.assertEqual(len(rows), 8)
+        self.assertEqual(len(set(rows)), 8)
+        self.assertEqual(rows, sorted(rows))
+        self.assertTrue(set(rows) <= set(ids))
+
+    def test_teacher_windows_match_registered_guidance(self) -> None:
+        from guidance_benchmark.pixart.layout.protocol import WINDOWS
+        from guidance_benchmark.pixart.response_unet import trace
+        for w, (a, b) in trace.A31_WINDOWS.items():
+            arm = trace.window_arm(w)
+            self.assertEqual(arm.times, pusheval.box_window(f"teacher_box_s{a}_{b}"))
+            self.assertAlmostEqual(arm.local_strength, 0.06)  # the per-step nudge of run_teacher_runb_box
+        self.assertEqual(trace.window_arm("A").times, WINDOWS[0])  # run-B box teacher (window A)
+        self.assertEqual(trace.window_arm("F").times, WINDOWS[1])  # the table's guided teacher (window F)
+        self.assertEqual(trace.window_arm("D").times, (764, 719, 674, 629, 584))
+
+    def test_hooked_methods_are_registered_generators(self) -> None:
+        from guidance_benchmark.pixart.response_unet import trace
+        hooked = trace.a31_hooked()
+        self.assertEqual(len(hooked), 13)
+        self.assertEqual(len(set(hooked)), 13)
+        for m in hooked:
+            base = m[5:] if m[:3] == "win" and m[4:5] == "_" else m
+            known = (base in pusheval.E57_ROWS or base in pusheval.LAD_EXTRA or base == pusheval.RUNA_NOLATE
+                     or base in pusheval.E55_COPY or base.startswith("combo_"))
+            self.assertTrue(known, m)
+        self.assertIn("winD_ladA_7_6", hooked)
+        self.assertIn("winD_runa_push_p075_nolate", hooked)
