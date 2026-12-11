@@ -1453,4 +1453,5 @@ Rebuilt region files were checked (ids match the slice, every method present, al
 
 |Job|Purpose|Submitted|Resources|Start / end|Outcome|
 |---|---|---|---|---|---|
-|9220844|A31 traces: 8 fixed-seed test prompts × 22 methods (baselines, teacher windows A–F, window D push only, ours with and without background copy in A–F); replicate 0|2026-12-11|1 L40S /8 slots /4 workers /8G per core /h_rt 3h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|—|pending|
+|9220844|A31 traces: 8 fixed-seed test prompts × 22 methods (baselines, teacher windows A–F, window D push only, ours with and without background copy in A–F); replicate 0|2026-12-11|1 L40S /8 slots /4 workers /8G per core /h_rt 3h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|ran 867 s|completed; all 176 traced finals equal untraced runs (max mean pixel difference 0.0)|
+|9221556|A32 traces: 2 hand-picked test prompts (558436 hydrant, 541911 polar bear) × 39 methods (A31 set + 17 window-D ablation rows); commit 218053d, checkout .worktrees/A32-execution-218053d|2026-12-11|1 L40S /8 slots /h_rt 2h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|—|pending|

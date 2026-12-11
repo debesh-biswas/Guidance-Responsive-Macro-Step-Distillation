@@ -13,6 +13,14 @@
 
 
 
+## 2026-12-11 — A31 traces done; A32 submitted (busier hand-picked prompts)
+
+- **A31 job 9220844:** completed in 867 s; all 176 traced final images equal untraced runs (mean pixel difference 0.0). Frames in `results/A31-generation-strips` (876 MB, bu-mlb). Strip renderer `notes/ablation-figures/strips.py` (rows = methods, columns = first guess, after student steps 1–3 = teacher steps 6/11/16, final; target box drawn).
+- **What the 8 random prompts show (window D finals):** ours fills the box well on refrigerator and bus; couch gets an extra couch; toilet a dark smear; sink and giraffe are hard to tell apart from the baselines; stop sign gets an odd shape; **person is a clear failure** (ours and push-only turn the person into a monster-like figure; candidate for the failure section).
+- **User:** the random prompts are too simple; wants busier scenes like the deck's fire hydrant.
+- **A32 (same branch, own output folder):** 558436 fire hydrant and 541911 polar bear, **hand-picked** (the figures must say so), × 39 methods: the 22 A31 methods plus every window-D ablation row not already traced (`trace.a32_ladder`, 17). Spec `experiments/A32-hydrant-strips/spec.md`; code `218053d`; tests `A32Tests`; full suite 552 OK (1 skipped). Job 9221556 (bu-mlb, about 10 min).
+- **Next:** render hydrant and polar-bear strips (main window-D rows, window comparison, appendix ablations) for the user to choose; then figures for the paper and slides.
+
 ## 2026-12-11 — A31 registered and submitted: generation strips (window D, window comparison)
 
 - **Branch:** `A31-generation-strips` (from main `8a2239a`). Visualisation only, no quantitative claim. Spec `c631950`, code `21afd8c`.
