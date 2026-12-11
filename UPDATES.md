@@ -13,6 +13,16 @@
 
 
 
+## 2026-12-11 — A31 registered and submitted: generation strips (window D, window comparison)
+
+- **Branch:** `A31-generation-strips` (from main `8a2239a`). Visualisation only, no quantitative claim. Spec `c631950`, code `21afd8c`.
+- **What:** traces of every in-between image for 8 test prompts drawn with a fixed seed (`trace.a31_rows`, seed 31): 15839 refrigerator, 44039 sink, 110490 person, 140943 bus, 142806 couch, 242465 stop sign, 449256 giraffe, 551636 toilet. 22 methods each: teacher and student unguided, direct student guidance, the guided teacher in windows A–F, window D learned push only, and our method in windows A–F with and without the background copy.
+- **Code:** `trace.run31`, `window_arm`, `a31_rows`, `a31_hooked`; `teacher_trace` accepts an explicit arm; `run.py` unit `a31` (`a31-trace`). Tests `A31Tests` (row draw fixed, teacher windows equal the registered steps at 0.06 per step, all traced methods are registered generators).
+- **Verification:** `scripts/e8_cpu_guard.py --cores 2 --tests`: 551 tests OK (1 skipped).
+- **Job:** 9220844 (bu-mlb, 1 L40S, h_rt 3 h, about 1 h expected). Output `results/A31-generation-strips` (stored on bu-mlb, linked back).
+- **Decisions (user):** window D for the main strip; the user picks the main and appendix examples by eye from the 8 fixed prompts; columns are the moments shared by teacher and student (noise, after student steps 1–3 = teacher steps 6/11/16, final) plus the student's push and nudge moments.
+- **Next:** when the job ends, check `all_match`, render one strip per prompt for the user to choose from, then register the appendix trace (every window-D ablation row on the chosen prompt).
+
 ## 2026-12-11 — W5 merged as a draft checkpoint (paper not finished)
 
 - **Status:** checkpoint merge of `W5-iccv-draft` so the next unit starts from one main; the paper is not finished. Further paper work goes on a new W branch.

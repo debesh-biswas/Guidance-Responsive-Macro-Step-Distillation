@@ -1448,3 +1448,9 @@ The first resubmission failed at admission: incomplete folders were still claime
 |9198542|e61r-E-1 r2|scc-502, ran 1270s / exit 0|
 
 Rebuilt region files were checked (ids match the slice, every method present, all values finite) and copied over the empty ones. Missing seams for rows that never saved a region were then filled on the desktop CPU (no jobs): see `UPDATES.md` 2026-12-11.
+
+## A31 generation strips (branch A31-generation-strips, commit 21afd8c, checkout .worktrees/A31-execution-21afd8c)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9220844|A31 traces: 8 fixed-seed test prompts × 22 methods (baselines, teacher windows A–F, window D push only, ours with and without background copy in A–F); replicate 0|2026-12-11|1 L40S /8 slots /4 workers /8G per core /h_rt 3h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|—|pending|
