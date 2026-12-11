@@ -13,6 +13,32 @@
 
 
 
+## 2026-12-11 — E61 done: ladders for windows B, C, E summarised; missing seams filled; ready to merge
+
+- **Status:** complete. All 36 B/C/E slices finished (job outcomes in `JOB_LOG.md`); summaries for every window are in `results/E61-window-ladders/summary/{B,C,D,E}/` (seams, pooled realism, background kept).
+- **Interrupted summary:** window C's background checks stopped at `winC_ladA_5c` when the desktop session ended; the incomplete folder was removed and `5c` to `7_6` were rerun, then window E's seams were computed. Script: session-local `finish_ce.sh` (same commands as `sum61w.sh`).
+- **Missing seams filled (CPU only, no new images):** rows whose edit region was never saved could not be seam-measured.
+  - Check: rows without nudges before the push mark their region at the guidance point before the push and before any nudge there, so they share one region. Verified on window D: `winD_ladA_3b/3c/4a/4b/4c` and `7_2a`..`7_4c` are byte-identical in `regions61.npz`.
+  - `scripts/e61_seam_regions.py` writes `regions60.npz` (E60 push-only and push + nudges right after, windows B–E, from `winW_ladA_4a`) and `regions50.npz` (E50 window A push-only, from the A29 region of `combo_late_n2_e030_p075_rmask`); `scripts/e61_seams_missing.sh` runs the seam measure. 60 region files written; each row 3,013 images measured, 59 skipped (same as the ladders).
+  - Outputs: `results/E60-shifted-window-students/summary/seams-{B,C,D,E}.json`, `results/E50-run-b-push-only/summary/seams.json`. Window A rows 4a and 6 and window F rows 2a and 3a use the existing `A29-all-seams/seams.json`.
+  - Colour jump (push only / + nudges right after): A 5.2 / 5.7, B 6.3 / 6.5, C 2.4 / 2.5, D 1.1 / 1.3, E 0.3 / 0.5.
+- **Headline (test set, 1,024 prompts × 3 seeds; in box % / prompt match / realism ×10⁻³ / background kept / colour jump), full method → with background copied back:**
+  - A: 77.1 / 0.979 / 3.6 / 0.35 / 4.5 → 76.8 / 0.982 / 4.1 / 0.54 / 14.1
+  - B: 70.6 / 0.978 / 5.7 / 0.50 / 7.6 → 70.1 / 0.977 / 6.6 / 0.69 / 11.3
+  - C: 70.2 / 0.983 / 5.0 / 0.50 / 3.9 → 69.7 / 0.981 / 5.9 / 0.70 / 6.3
+  - D: 66.1 / 0.987 / 4.0 / 0.51 / 2.4 → 66.0 / 0.986 / 4.8 / 0.72 / 3.9
+  - E: 63.8 / 0.991 / 3.7 / 0.52 / 1.3 → 62.8 / 0.989 / 4.4 / 0.73 / 1.8
+  - F: 63.4 / 0.993 / 3.6 / 0.53 / 1.1 → 62.6 / 0.991 / 4.2 / 0.73 / 1.1
+  - Every row passes both quality limits (prompt ≥ 0.95, realism ≤ 6.848); B with the copy (6.6) is closest.
+- **Unexpected / negative:**
+  - Copying the background back recovers about 0.2 background kept in every window but leaves a strong seam in A and B; the seam cost shrinks steadily from A to F.
+  - Row 5-iii (full nudges before and at the guidance point) places more objects than the full method in windows B–F (e.g. D 69.0 vs 66.1) at some cost in prompt match and realism. The full method was fixed before these runs; switching would mean choosing on the test set, so 5-iii is reported as an ablation finding.
+  - In window F the full method with the copy (62.6) does not beat direct student guidance (62.8) on objects in box; its advantage there is background (0.73 vs 0.29) and prompt match.
+- **Decisions (user):** our method in the main table is the full method with the background copied back, in every window, because the target use keeps the user's background; the version without the copy is reported next to it with its seam. Window D is the main window (chosen on the tuning prompts before the test run).
+- **Storage:** E56, E57 and E60 moved to bu-mlb (file counts verified, linked back); cs599bg at 914 / 1,000 GB.
+- **Verification:** summaries complete for all rows (the table script reports no missing cells); no code under `src/` changed in this step, so the test suite was not rerun (last full run 548 OK).
+- **Next:** merge E61 and W5 into main; then A31 generation-strip figures (window D; 8 fixed-seed test prompts traced first, user picks examples).
+
 ## 2026-12-09 — E61: window E region files rebuilt (regions-only jobs)
 
 - **Ladders done:** B, C and E finished; all 36 slices are complete.
