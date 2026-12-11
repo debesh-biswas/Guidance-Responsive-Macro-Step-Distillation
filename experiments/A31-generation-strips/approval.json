@@ -1,0 +1,26 @@
+{
+  "status": "approved_a31",
+  "approved_utc": "2026-12-11",
+  "approval_text": "plan that ... queue jobs ... I'd like to see like a row of images ... one short run (user, 2026-12-11); window D, trial run of 8 prompts then user picks, shared-moment columns (user answers)",
+  "modes": [
+    "trace"
+  ],
+  "replicates": [
+    0
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "03:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "bu-mlb",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "one trace job: 8 test prompts x 22 methods (~1 h)",
+  "automatic_retries": false
+}
