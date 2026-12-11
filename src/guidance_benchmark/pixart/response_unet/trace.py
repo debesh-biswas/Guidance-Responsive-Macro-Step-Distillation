@@ -350,13 +350,25 @@ def a31_hooked() -> tuple[str, ...]:
     return (A31_PUSH_ONLY, *(m for w in "ABCDEF" for m in A31_OURS[w]))
 
 
-def run31(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int) -> dict[str, Any]:
+# A32 (user, 2026-12-11): the deck's two busier examples, chosen by hand (not drawn), plus every window-D ablation row
+A32_ROWS = (558436, 541911)  # fire hydrant (A27), polar bear (A16)
+
+
+def a32_ladder() -> tuple[str, ...]:
+    """Window D ablation rows not already in `a31_hooked`: the E61 ladder, push + nudges right after, and no push."""
+    from guidance_benchmark.pixart.response_unet import pusheval
+
+    have = set(a31_hooked())
+    return tuple(m for m in (*pusheval.E61_METHODS["D"], "winD_runa_push_p075", "ladA_2b") if m not in have)
+
+
+def run31(root: Path, be: Any, rows: list[dict[str, Any]], base_seed: int, extra: tuple[str, ...] = ()) -> dict[str, Any]:
     """A31: baselines (A16 tracer), the guided teacher in every window, and the hooked student methods; each traced
     final image is checked against an untraced run of the same method, row and noise (mean pixel difference <= 1)."""
     from guidance_benchmark.pixart.response.protocol import noise_seed
 
     a = run(root, be, rows, base_seed, A31_BASELINES)
-    b = run23(root, be, rows, base_seed, a31_hooked())
+    b = run23(root, be, rows, base_seed, a31_hooked() + tuple(extra))
     out = dict(status="replicate_completed", rows=a["rows"], checks={**a["checks"], **b["checks"]})
     for ra, rb in zip(out["rows"], b["rows"]):
         ra["methods"].update(rb["methods"])

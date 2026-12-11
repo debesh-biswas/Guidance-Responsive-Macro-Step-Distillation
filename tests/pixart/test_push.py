@@ -1457,3 +1457,17 @@ class A31Tests(unittest.TestCase):
             self.assertTrue(known, m)
         self.assertIn("winD_ladA_7_6", hooked)
         self.assertIn("winD_runa_push_p075_nolate", hooked)
+
+
+class A32Tests(unittest.TestCase):
+    def test_parts_rows_and_ladder(self) -> None:
+        from guidance_benchmark.pixart.response_unet import trace
+        self.assertEqual(push_parts("a32-trace"), ("a32", "trace", -1))
+        self.assertEqual(push_root("a32-trace", 0), Path("results/A32-hydrant-strips"))
+        self.assertEqual(trace.A32_ROWS, (558436, 541911))
+        ladder = trace.a32_ladder()
+        self.assertFalse(set(ladder) & set(trace.a31_hooked()))
+        self.assertEqual(len(ladder), 17)  # 17 window-D ladder rows + 3a + 2b, minus ladA_6 and ladA_7_6 already traced
+        self.assertIn("winD_ladA_5c", ladder)
+        self.assertIn("winD_runa_push_p075", ladder)
+        self.assertIn("ladA_2b", ladder)
