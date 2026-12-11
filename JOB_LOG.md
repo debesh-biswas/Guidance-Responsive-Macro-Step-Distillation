@@ -1297,4 +1297,154 @@ First submission 9137473–9137545: all 72 exited at start-up (approval walltime
 |9141158–9141160|window C training|all data|pending|
 |9141161–9141172|window C test set|C training|pending|
 |9141173–9141175|window B training|all data|pending|
-|9141176–9141187|window B test set|B training|pending|
+|9141176–9141187|window B test set|B training|all 12 exit 0, completed (720–1507 s each; scc-501/502/503/508/513)|
+
+## E61 window D full ladder (branch E61-window-ladders, commit 345afae, checkout .worktrees/E61-execution-345afae)
+
+All: 1 L40S /8 slots /h_rt 3h; mail bea; submitted 2026-12-08. Projects alternate.
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9167873|e61-D-0 r0|cs599bg|scc-509, ran 4522s / exit 0, completed|
+|9167874|e61-D-1 r0|bu-mlb|scc-j03, ran 76s / exit 0, completed|
+|9167875|e61-D-2 r0|cs599bg|scc-509, ran 4152s / exit 0, completed|
+|9167876|e61-D-3 r0|bu-mlb|scc-j04, ran 4406s / exit 0, completed|
+|9167877|e61-D-0 r1|cs599bg|scc-j10, ran 4393s / exit 0, completed|
+|9167878|e61-D-1 r1|bu-mlb|scc-513, ran 4635s / exit 0, completed|
+|9167879|e61-D-2 r1|cs599bg|scc-511, ran 4006s / exit 0, completed|
+|9167880|e61-D-3 r1|bu-mlb|scc-513, ran 4583s / exit 0, completed|
+|9167881|e61-D-0 r2|cs599bg|scc-512, ran 3895s / exit 0, completed|
+|9167882|e61-D-1 r2|bu-mlb|scc-j05, ran 4751s / exit 0, completed|
+|9167883|e61-D-2 r2|cs599bg|scc-509, ran 4677s / exit 0, completed|
+|9167884|e61-D-3 r2|bu-mlb|scc-j01, ran 4645s / exit 0, completed|
+
+### E61 extension: windows E, C, B (commit e8ece4f, checkout .worktrees/E61-execution-e8ece4f), 2026-12-08
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9178510|e61-E-0 r0|cs599bg|scc-505 / exit 1 after 182s|
+|9178511|e61-E-1 r0|bu-mlb|scc-505, ran 1817s / exit 0, completed|
+|9178512|e61-E-2 r0|cs599bg|scc-505 / exit 1 after 63s|
+|9178513|e61-E-3 r0|bu-mlb|scc-506 / exit 1 after 351s|
+|9178514|e61-E-0 r1|cs599bg|no accounting record (did not start; superseded by the resubmission)|
+|9178515|e61-E-1 r1|bu-mlb|scc-j07 / exit 1 after 4786s|
+|9178516|e61-E-2 r1|cs599bg|scc-506 / exit 1 after 79s|
+|9178517|e61-E-3 r1|bu-mlb|scc-j01 / exit 1 after 182s|
+|9178518|e61-E-0 r2|cs599bg|scc-505 / exit 1 after 110s|
+|9178519|e61-E-1 r2|bu-mlb|scc-507 / exit 1 after 104s|
+|9178520|e61-E-2 r2|cs599bg|scc-506 / exit 1 after 86s|
+|9178521|e61-E-3 r2|bu-mlb|scc-j01 / exit 1 after 3898s|
+|9178522|e61-C-0 r0|cs599bg|scc-504 / exit 1 after 131s|
+|9178523|e61-C-1 r0|bu-mlb|scc-j02 / exit 1 after 3196s|
+|9178524|e61-C-2 r0|cs599bg|scc-504 / exit 1 after 4507s|
+|9178525|e61-C-3 r0|bu-mlb|scc-j01 / exit 1 after 157s|
+|9178526|e61-C-0 r1|cs599bg|scc-507 / exit 1 after 132s|
+|9178527|e61-C-1 r1|bu-mlb|scc-j02 / exit 1 after 167s|
+|9178528|e61-C-2 r1|cs599bg|scc-504 / exit 1 after 76s|
+|9178529|e61-C-3 r1|bu-mlb|scc-j07 / exit 1 after 4074s|
+|9178530|e61-C-0 r2|cs599bg|scc-504 / exit 1 after 96s|
+|9178531|e61-C-1 r2|bu-mlb|scc-505 / exit 1 after 111s|
+|9178532|e61-C-2 r2|cs599bg|scc-507 / exit 1 after 84s|
+|9178533|e61-C-3 r2|bu-mlb|scc-j08 / exit 1 after 4697s|
+|9178534|e61-B-0 r0|cs599bg|scc-504 / exit 1 after 82s|
+|9178535|e61-B-1 r0|bu-mlb|scc-j01 / exit 1 after 129s|
+|9178536|e61-B-2 r0|cs599bg|scc-504 / exit 1 after 60s|
+|9178537|e61-B-3 r0|bu-mlb|scc-j02 / exit 1 after 139s|
+|9178538|e61-B-0 r1|cs599bg|scc-504 / exit 1 after 69s|
+|9178539|e61-B-1 r1|bu-mlb|no accounting record (did not start; superseded by the resubmission)|
+|9178540|e61-B-2 r1|cs599bg|scc-507 / exit 1 after 59s|
+|9178541|e61-B-3 r1|bu-mlb|scc-j01 / exit 1 after 4852s|
+|9178542|e61-B-0 r2|cs599bg|scc-504 / exit 1 after 72s|
+|9178543|e61-B-1 r2|bu-mlb|no accounting record (did not start; superseded by the resubmission)|
+|9178544|e61-B-2 r2|cs599bg|scc-504 / exit 1 after 61s|
+|9178545|e61-B-3 r2|bu-mlb|no accounting record (did not start; superseded by the resubmission)|
+
+### E61 E, C, B resubmission after disk-quota failure, 2026-12-09 (same commit e8ece4f)
+
+First E/C/B submission (9178510–9178545): 1 job completed (e61-E-1 r0); the rest failed when /projectnb/cs599bg hit its 1,000 GB quota (logs moved to runs/failed-quota/). E61, E52 and E53 results were moved to /projectnb/bu-mlb/dbeeby/grmd-results/ with links back. Resubmitted, about 2/3 on bu-mlb:
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9182526|e61-E-0 r0|bu-mlb|scc-512 / exit 1 after 60s|
+|9182527|e61-E-2 r0|bu-mlb|scc-504 / exit 1 after 12s|
+|9182528|e61-E-3 r0|cs599bg|scc-508 / exit 1 after 4s|
+|9182529|e61-E-0 r1|bu-mlb|scc-507, ran 3s / exit 0, completed|
+|9182530|e61-E-1 r1|bu-mlb|scc-j08 / exit 1 after 4s|
+|9182531|e61-E-2 r1|cs599bg|scc-508 / exit 1 after 3s|
+|9182532|e61-E-3 r1|bu-mlb|scc-j03 / exit 1 after 3s|
+|9182533|e61-E-0 r2|bu-mlb|scc-j07 / exit 1 after 15s|
+|9182534|e61-E-1 r2|cs599bg|scc-508 / exit 1 after 2s|
+|9182535|e61-E-2 r2|bu-mlb|scc-j01 / exit 1 after 4s|
+|9182536|e61-E-3 r2|bu-mlb|scc-506 / exit 1 after 2s|
+|9182537|e61-C-0 r0|cs599bg|scc-508 / exit 1 after 1s|
+|9182538|e61-C-1 r0|bu-mlb|scc-511 / exit 1 after 4s|
+|9182539|e61-C-2 r0|bu-mlb|scc-j08 / exit 1 after 2s|
+|9182540|e61-C-3 r0|cs599bg|scc-508 / exit 1 after 4s|
+|9182541|e61-C-0 r1|bu-mlb|scc-j03 / exit 1 after 3s|
+|9182542|e61-C-1 r1|bu-mlb|scc-j07 / exit 1 after 3s|
+|9182543|e61-C-2 r1|cs599bg|scc-508 / exit 1 after 3s|
+|9182544|e61-C-3 r1|bu-mlb|scc-j01 / exit 1 after 2s|
+|9182545|e61-C-0 r2|bu-mlb|scc-506 / exit 1 after 2s|
+|9182546|e61-C-1 r2|cs599bg|scc-508 / exit 1 after 3s|
+|9182547|e61-C-2 r2|bu-mlb|scc-511 / exit 1 after 3s|
+|9182548|e61-C-3 r2|bu-mlb|scc-j08 / exit 1 after 4s|
+|9182549|e61-B-0 r0|cs599bg|scc-508 / exit 1 after 2s|
+|9182550|e61-B-1 r0|bu-mlb|scc-j03 / exit 1 after 4383s|
+|9182551|e61-B-2 r0|bu-mlb|scc-j07 / exit 1 after 2s|
+|9182552|e61-B-3 r0|cs599bg|scc-508 / exit 1 after 2s|
+|9182553|e61-B-0 r1|bu-mlb|scc-j01 / exit 1 after 2s|
+|9182554|e61-B-1 r1|bu-mlb|scc-506, ran 54001s / exit 0, completed|
+|9182555|e61-B-2 r1|cs599bg|scc-508 / exit 1 after 3s|
+|9182556|e61-B-3 r1|bu-mlb|scc-511 / exit 1 after 4s|
+|9182557|e61-B-0 r2|bu-mlb|scc-j04 / exit 1 after 18s|
+|9182558|e61-B-1 r2|cs599bg|scc-508, ran 4807s / exit 0, completed|
+|9182559|e61-B-2 r2|bu-mlb|scc-510 / exit 1 after 2s|
+|9182560|e61-B-3 r2|bu-mlb|scc-j07, ran 3860s / exit 0, completed|
+
+### E61 second resubmission, 2026-12-09 (commit e8ece4f)
+
+The first resubmission failed at admission: incomplete folders were still claimed by the failed jobs. As with earlier units, those 27 folders were renamed to <root>-failed-<job> (kept), and 9 complete slices were left untouched. Failed logs are in runs/failed-admit/.
+
+|Job|Part|Project|Outcome|
+|---|---|---|---|
+|9188268|e61-B-0 r0|bu-mlb|scc-j02, ran 4378s / exit 0, completed|
+|9188269|e61-B-1 r0|bu-mlb|scc-j05, ran 4736s / exit 0, completed|
+|9188270|e61-B-2 r0|cs599bg|scc-508, ran 3866s / exit 0, completed|
+|9188271|e61-B-3 r0|bu-mlb|scc-j03, ran 4298s / exit 0, completed|
+|9188272|e61-B-0 r1|bu-mlb|scc-503, ran 4092s / exit 0, completed|
+|9188273|e61-B-2 r1|cs599bg|scc-513, ran 4075s / exit 0, completed|
+|9188274|e61-B-3 r1|bu-mlb|scc-513, ran 3960s / exit 0, completed|
+|9188275|e61-B-0 r2|bu-mlb|scc-j04, ran 4587s / exit 0, completed|
+|9188276|e61-B-2 r2|cs599bg|scc-501, ran 4385s / exit 0, completed|
+|9188277|e61-C-0 r0|bu-mlb|scc-j03, ran 4272s / exit 0, completed|
+|9188278|e61-C-1 r0|bu-mlb|scc-j02, ran 4540s / exit 0, completed|
+|9188279|e61-C-2 r0|cs599bg|scc-508, ran 4254s / exit 0, completed|
+|9188280|e61-C-3 r0|bu-mlb|scc-j05, ran 4789s / exit 0, completed|
+|9188281|e61-C-0 r1|bu-mlb|scc-j04, ran 4419s / exit 0, completed|
+|9188282|e61-C-1 r1|cs599bg|scc-501, ran 4017s / exit 0, completed|
+|9188283|e61-C-2 r1|bu-mlb|scc-513 / exit 1 after 5s: no visible GPU; rerun below|
+|9188284|e61-C-3 r1|bu-mlb|scc-513 / exit 1 after 3s: no visible GPU; rerun below|
+|9188285|e61-C-0 r2|cs599bg|scc-508, ran 4655s / exit 0, completed|
+|9188286|e61-C-1 r2|bu-mlb|scc-j03, ran 4370s / exit 0, completed|
+|9188287|e61-C-2 r2|bu-mlb|scc-510, ran 4126s / exit 0, completed|
+|9188288|e61-C-3 r2|cs599bg|scc-508, ran 4621s / exit 0, completed|
+|9188289|e61-E-0 r0|bu-mlb|scc-j02, ran 4392s / exit 0, completed|
+|9188290|e61-E-2 r0|bu-mlb|scc-j05, ran 4722s / exit 0, completed|
+|9188291|e61-E-2 r1|cs599bg|scc-510, ran 4027s / exit 0, completed|
+|9188292|e61-E-0 r2|bu-mlb|scc-j04, ran 4897s / exit 0, completed|
+|9188293|e61-E-2 r2|bu-mlb|scc-501, ran 3998s / exit 0, completed|
+|9188294|e61-E-3 r2|cs599bg|scc-508, ran 4574s / exit 0, completed|
+
+### E61 reruns and region rebuild (commit e8ece4f, checkout .worktrees/E61-execution-e8ece4f), 2026-12-09
+
+|Job|Part|Outcome|
+|---|---|---|
+|9190930|e61-C-2 r1 (rerun of 9188283), host filter `!(scc-513*\|scc-504*)` added later|scc-508, ran 4193s / exit 0, completed|
+|9190931|e61-C-3 r1 (rerun of 9188284)|scc-504 / exit 1 after 20s: no visible GPU|
+|9196058|e61-C-3 r1 (second rerun), with host filter|scc-510, ran 4144s / exit 0, completed|
+|9198539|e61r-E-3 r0: rebuild empty `regions61.npz` (regions only, no new images)|scc-j04, ran 1128s / exit 0|
+|9198540|e61r-E-1 r1|scc-j05, ran 1171s / exit 0|
+|9198541|e61r-E-3 r1|scc-502, ran 1337s / exit 0|
+|9198542|e61r-E-1 r2|scc-502, ran 1270s / exit 0|
+
+Rebuilt region files were checked (ids match the slice, every method present, all values finite) and copied over the empty ones. Missing seams for rows that never saved a region were then filled on the desktop CPU (no jobs): see `UPDATES.md` 2026-12-11.

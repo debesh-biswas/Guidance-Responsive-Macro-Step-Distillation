@@ -1,0 +1,28 @@
+{
+  "status": "approved_e61r",
+  "approved_utc": "2026-12-09",
+  "approval_text": "I don't mind. You can redo the eSIM [E seams] again",
+  "modes": [
+    "matched"
+  ],
+  "replicates": [
+    0,
+    1,
+    2
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "04:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "cs599bg | bu-mlb",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "4 regions-only jobs for window E slices whose regions61.npz was written empty during the disk-quota failure (r0 s3, r1 s1, r1 s3, r2 s1); no new images",
+  "automatic_retries": false
+}

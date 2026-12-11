@@ -13,6 +13,101 @@
 
 
 
+## 2026-12-11 — E61 done: ladders for windows B, C, E summarised; missing seams filled; ready to merge
+
+- **Status:** complete. All 36 B/C/E slices finished (job outcomes in `JOB_LOG.md`); summaries for every window are in `results/E61-window-ladders/summary/{B,C,D,E}/` (seams, pooled realism, background kept).
+- **Interrupted summary:** window C's background checks stopped at `winC_ladA_5c` when the desktop session ended; the incomplete folder was removed and `5c` to `7_6` were rerun, then window E's seams were computed. Script: session-local `finish_ce.sh` (same commands as `sum61w.sh`).
+- **Missing seams filled (CPU only, no new images):** rows whose edit region was never saved could not be seam-measured.
+  - Check: rows without nudges before the push mark their region at the guidance point before the push and before any nudge there, so they share one region. Verified on window D: `winD_ladA_3b/3c/4a/4b/4c` and `7_2a`..`7_4c` are byte-identical in `regions61.npz`.
+  - `scripts/e61_seam_regions.py` writes `regions60.npz` (E60 push-only and push + nudges right after, windows B–E, from `winW_ladA_4a`) and `regions50.npz` (E50 window A push-only, from the A29 region of `combo_late_n2_e030_p075_rmask`); `scripts/e61_seams_missing.sh` runs the seam measure. 60 region files written; each row 3,013 images measured, 59 skipped (same as the ladders).
+  - Outputs: `results/E60-shifted-window-students/summary/seams-{B,C,D,E}.json`, `results/E50-run-b-push-only/summary/seams.json`. Window A rows 4a and 6 and window F rows 2a and 3a use the existing `A29-all-seams/seams.json`.
+  - Colour jump (push only / + nudges right after): A 5.2 / 5.7, B 6.3 / 6.5, C 2.4 / 2.5, D 1.1 / 1.3, E 0.3 / 0.5.
+- **Headline (test set, 1,024 prompts × 3 seeds; in box % / prompt match / realism ×10⁻³ / background kept / colour jump), full method → with background copied back:**
+  - A: 77.1 / 0.979 / 3.6 / 0.35 / 4.5 → 76.8 / 0.982 / 4.1 / 0.54 / 14.1
+  - B: 70.6 / 0.978 / 5.7 / 0.50 / 7.6 → 70.1 / 0.977 / 6.6 / 0.69 / 11.3
+  - C: 70.2 / 0.983 / 5.0 / 0.50 / 3.9 → 69.7 / 0.981 / 5.9 / 0.70 / 6.3
+  - D: 66.1 / 0.987 / 4.0 / 0.51 / 2.4 → 66.0 / 0.986 / 4.8 / 0.72 / 3.9
+  - E: 63.8 / 0.991 / 3.7 / 0.52 / 1.3 → 62.8 / 0.989 / 4.4 / 0.73 / 1.8
+  - F: 63.4 / 0.993 / 3.6 / 0.53 / 1.1 → 62.6 / 0.991 / 4.2 / 0.73 / 1.1
+  - Every row passes both quality limits (prompt ≥ 0.95, realism ≤ 6.848); B with the copy (6.6) is closest.
+- **Unexpected / negative:**
+  - Copying the background back recovers about 0.2 background kept in every window but leaves a strong seam in A and B; the seam cost shrinks steadily from A to F.
+  - Row 5-iii (full nudges before and at the guidance point) places more objects than the full method in windows B–F (e.g. D 69.0 vs 66.1) at some cost in prompt match and realism. The full method was fixed before these runs; switching would mean choosing on the test set, so 5-iii is reported as an ablation finding.
+  - In window F the full method with the copy (62.6) does not beat direct student guidance (62.8) on objects in box; its advantage there is background (0.73 vs 0.29) and prompt match.
+- **Decisions (user):** our method in the main table is the full method with the background copied back, in every window, because the target use keeps the user's background; the version without the copy is reported next to it with its seam. Window D is the main window (chosen on the tuning prompts before the test run).
+- **Storage:** E56, E57 and E60 moved to bu-mlb (file counts verified, linked back); cs599bg at 914 / 1,000 GB.
+- **Verification:** summaries complete for all rows (the table script reports no missing cells); no code under `src/` changed in this step, so the test suite was not rerun (last full run 548 OK).
+- **Next:** merge E61 and W5 into main; then A31 generation-strip figures (window D; 8 fixed-seed test prompts traced first, user picks examples).
+
+## 2026-12-09 — E61: window E region files rebuilt (regions-only jobs)
+
+- **Ladders done:** B, C and E finished; all 36 slices are complete.
+  - Node failures: two `scc-513` jobs and one `scc-504` job had no visible GPU (`torch.cuda.is_available()` false). Their folders were moved aside and the jobs resubmitted on other nodes.
+- **Problem:** 4 window E slices (r0 s3, r1 s1, r1 s3, r2 s1) have an empty `regions61.npz`, written while cs599bg was over quota. Images and other measures are intact; only the border seams need the regions.
+- **Fix:**
+  - New push part `e61r-W-K` rebuilds a slice's edit regions from its stored generations (`regions.run29`, no new images) into `results/E61-window-ladders/regions-fix/...`.
+  - The rebuilt files are then copied over the empty ones.
+  - Approval: `experiments/E61-window-ladders/regions-fix/`.
+  - Test `E61RegionsFixTests`; full suite 548 OK (1 skipped).
+- **Storage:** E56, E57 and E60 results moved to bu-mlb (copied, verified, linked back).
+
+## 2026-12-09 — Disk quota: results moved to bu-mlb storage; E61 E/C/B resubmitted
+
+- **Failure:**
+  - `/projectnb/cs599bg` reached 1,044 / 1,000 GB (this user 372 GB; another member 447 GB).
+  - 34 of the 35 failed E/C/B ladder jobs hit "Disk quota exceeded"; the other could not open its log file. Only `e61-E-1 r0` completed.
+- **Storage move** (nothing deleted):
+  - `results/E61-window-ladders`, `results/E52-sphere-runb-push` and `results/E53-sphere-runa-push` were copied to `/projectnb/bu-mlb/dbeeby/grmd-results/`. File counts were verified equal before the originals were removed.
+  - Each is replaced by a symlink, so the code paths are unchanged.
+  - cs599bg is now at 992 GB. New E61 images are written to bu-mlb, which has about 600 GB free.
+- **Resubmitted:** 35 jobs (24 bu-mlb, 11 cs599bg), same commit `e8ece4f`. Failed logs are in the worktree's `runs/failed-quota/`.
+- **Risk:** cs599bg has only about 8 GB of headroom; another member's writes could fill it again.
+
+## 2026-12-09 — E61 window D ladder: summaries
+
+- **Summaries** (`results/E61-window-ladders/summary/D/`): seams (`regions61.npz`), pooled realism, background kept, `table.json`.
+- **Per row** (in box / CLIP ratio / pooled KID ×10⁻³ / background kept / colour jump / edge ratio):
+  - `winD_ladA_3b`: 62.6% / 0.990 / 4.6 / 0.62 / 1.2 / 0.92
+  - `winD_ladA_3c`: 66.0% / 0.988 / 5.4 / 0.63 / 1.3 / 0.94
+  - `winD_ladA_4a`: 63.9% / 0.989 / 4.8 / 0.64 / 1.3 / 0.92
+  - `winD_ladA_4b`: 63.8% / 0.987 / 4.5 / 0.61 / 1.2 / 0.89
+  - `winD_ladA_4c`: 67.3% / 0.982 / 6.4 / 0.62 / 1.4 / 0.92
+  - `winD_ladA_5a`: 64.3% / 0.989 / 4.0 / 0.52 / 2.4 / 0.86
+  - `winD_ladA_5b`: 64.4% / 0.989 / 3.8 / 0.51 / 2.3 / 0.84
+  - `winD_ladA_5c`: 69.0% / 0.983 / 4.7 / 0.46 / 3.0 / 0.79
+  - `winD_ladA_6`: 66.1% / 0.987 / 4.0 / 0.51 / 2.4 / 0.85
+  - `winD_ladA_7_2a`: 42.4% / 0.991 / 4.5 / 0.74 / 2.1 / 0.95
+  - `winD_ladA_7_3c`: 65.0% / 0.986 / 5.4 / 0.72 / 2.4 / 0.96
+  - `winD_ladA_7_4a`: 64.3% / 0.987 / 4.8 / 0.73 / 2.3 / 0.95
+  - `winD_ladA_7_4c`: 67.4% / 0.980 / 6.4 / 0.72 / 2.5 / 0.94
+  - `winD_ladA_7_5a`: 64.4% / 0.987 / 4.7 / 0.72 / 3.8 / 0.91
+  - `winD_ladA_7_5c`: 67.5% / 0.982 / 5.7 / 0.72 / 5.1 / 0.88
+  - `winD_ladA_7_6`: 66.0% / 0.986 / 4.8 / 0.72 / 3.9 / 0.90
+  - `winD_ladA_7_3a`: 61.0% / 0.989 / 4.8 / 0.73 / 2.2 / 0.96
+- **Full method (6) with 95% intervals:** in box 66.1 [63.8, 68.4], CLIP 0.987 ± 0.004, KID 4.0 [3.7, 4.6], background 0.51 [0.50, 0.52] (`notes/ablation-figures/cis.py`).
+- **Reading:**
+  - D's best row is 5-iii (full nudges before G and at G): 69.0, above its full method.
+  - Keeping the background costs D no placement (66.1 → 66.0) and leaves a small seam (colour jump 3.9).
+- **Deck:** the paper-style main and ablation slides now include window D.
+
+## 2026-12-08 — E61: window D ladder done; ladders for E, C, B submitted
+
+- **Window D:** 9167873–9167884 all completed, no traceback. 6 jobs ran under cs599bg (csgpu and l40s nodes), 6 under bu-mlb (ece and l40s nodes), 65–79 min each. Summaries running.
+- **First objects-in-box numbers for D:** 3-i 61.6, 3-iii 66.0, 4-iii 67.3, 5-iii 69.0 (best), 6 66.1, 7·6 66.0. D sits between A and F on every row.
+- **`kid_pooled`:** E61 rows added (A24 default unchanged; test updated).
+- **Extension:** windows E, C, B, 36 jobs, alternating projects. IDs in `JOB_LOG.md`.
+
+## 2026-12-08 — Merges, whole-image push dropped, E61 registered (window D full ladder)
+
+- **Merged into `main`:**
+  - `a5f2d30` E56-ablation-ladder (window A/F ladders, results);
+  - `9a9df4f` E60-shifted-window-students.
+  - Conflicts in run.py, pushnet.py, kid_pooled.py and the logs were resolved by keeping both sides. Full suite: 546 OK, 1 skipped.
+- **E58 (whole-image push) dropped** at the user's request: 18 held jobs (9134299–9134316) deleted unrun. No result.
+- **E61 (branch `E61-window-ladders`):** full ladder for window D, 17 new rows.
+  - Code: `pusheval.LAD_SHARED`, `LAD_EXTRA`, `E61_METHODS`; `run.py` `e61-W-K`, regions `regions61.npz`. Test `E61Tests`.
+  - Jobs split between projects cs599bg and bu-mlb (the user is a member of both; a dry-run qsub verified both).
+
 ## 2026-12-08 — E60 results: students for shifted windows B–E (test set)
 
 - **Jobs:** 9141116–9141187 (commit `3b5bd4c`), all completed, no traceback:

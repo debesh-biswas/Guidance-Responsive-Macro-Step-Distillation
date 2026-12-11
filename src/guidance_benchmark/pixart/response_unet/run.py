@@ -71,7 +71,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "e55": Path("experiments/E55-copy-schedule-check"), "e56": Path("experiments/E56-ladder-run-b"),
               "e57": Path("experiments/E57-ladder-run-a"), "e58": Path("experiments/E58-whole-image-push"),
               "e59": Path("experiments/E59-shifted-teacher-windows"),
-              "e60": Path("experiments/E60-shifted-window-students")}
+              "e60": Path("experiments/E60-shifted-window-students"), "e61": Path("experiments/E61-window-ladders"),
+              "e61r": Path("experiments/E61-window-ladders/regions-fix")}
 E38_TUNE_SETS = {"B": "e35", "C": "e36", "D": "e37"}  # used row set -> unit whose confirm stores hold its teacher, M1 and full_p075
 
 
@@ -86,8 +87,8 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "data", int(push.rsplit("-", 1)[1])
     if push in ("e34-fresh", "e35"):
         return unit, "fresh", -1
-    if push.startswith("e60-") and len(push.split("-")) == 3 and push.split("-")[1] in ("B", "C", "D", "E") and push[-1] in "0123":
-        return unit, "matched", int(push[-1])  # e60-<window>-<shard>
+    if push.startswith(("e60-", "e61-", "e61r-")) and len(push.split("-")) == 3 and push.split("-")[1] in ("B", "C", "D", "E") and push[-1] in "0123":
+        return unit, "matched", int(push[-1])  # e60-<window>-<shard>, e61-<window>-<shard>
     if push in ("e51-tune-B", "e59-tune-B"):
         return unit, "tune", 0
     if push.startswith("e38-tune-") and push[-1] in E38_TUNE_SETS:
@@ -138,7 +139,9 @@ def push_root(push: str, index: int) -> Path:
         return Path("results") / PUSH_UNITS[unit].name / f"tune-{'BCD'[shard]}-replicate-{index}"
     if mode == "trace":
         return Path("results") / PUSH_UNITS[unit].name
-    if mode == "matched" and unit == "e60":
+    if mode == "matched" and unit == "e61r":  # regions-only rebuild for finished E61 slices, written to its own folder
+        return Path("results") / PUSH_UNITS["e61"].name / "regions-fix" / push.split("-")[1] / f"confirm-replicate-{index}" / f"shard-{shard}"
+    if mode == "matched" and unit in ("e60", "e61"):
         return Path("results") / PUSH_UNITS[unit].name / push.split("-")[1] / f"confirm-replicate-{index}" / f"shard-{shard}"
     if mode == "matched":
         return Path("results") / PUSH_UNITS[unit].name / f"confirm-replicate-{index}" / f"shard-{shard}"
@@ -568,25 +571,38 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         result = trace16.run23(root, backend, push_rows, rep["development_noise_seed"], (pusheval.RUNB_PUSH_ONLY,))
                     else:
                         result = (trace16.run23 if unit_p == "a23" else trace16.run)(root, backend, push_rows, rep["development_noise_seed"])
+                elif unit_p == "e61r":  # rebuild an E61 slice's edit regions from its stored generations (no new images)
+                    from guidance_benchmark.pixart.response_unet import regions
+
+                    backend.replicate, backend.models = index, {}
+                    w = push.split("-")[1]
+                    result = regions.run29(root, backend, push_rows, index, shard_p,
+                                           {m: Path("results") / PUSH_UNITS["e61"].name / w for m in pusheval.E61_METHODS[w]}, "regions61.npz")
                 elif unit_p in ("a25", "a29"):
                     from guidance_benchmark.pixart.response_unet import regions
 
                     backend.replicate, backend.models = index, {}
                     result = (regions.run29 if unit_p == "a29" else regions.run)(root, backend, push_rows, index, shard_p)
-                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51", "e52", "e53", "e54", "e55", "e56", "e57", "e58", "e60"):
+                elif unit_p in ("e41", "e42", "e43", "e44", "e46", "e47", "e48", "e49", "e50", "e51", "e52", "e53", "e54", "e55", "e56", "e57", "e58", "e60", "e61"):
                     e38_root = Path("results") / PUSH_UNITS["e38"].name / f"confirm-replicate-{index}" / f"shard-{shard_p}"
                     t_store = Store(e38_root / "teacher", dict(load(e38_root / "resolved.json")["fingerprint"], scope="teacher"))
                     result = pusheval.execute(
                         root, load(PUSH_UNITS[unit_p] / "config.json"), index, push_rows, fingerprint, backend, evaluator.evaluate,
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         ({"e41": (pusheval.TEACHER_MATCHED,), "e42": (pusheval.TEACHER_FENCED,), "e43": (pusheval.TEACHER_ANCHORED,), "e44": (pusheval.E44_VARIANT,), "e46": pusheval.E46_METHODS, "e47": pusheval.E47_METHODS, "e48": pusheval.E48_METHODS, "e49": pusheval.E49_METHODS, "e50": (pusheval.RUNB_PUSH_ONLY,), "e51": pusheval.E51_TEST, "e52": pusheval.E52_METHODS, "e53": pusheval.E53_METHODS, "e54": pusheval.E54_METHODS, "e55": pusheval.E55_METHODS, "e56": pusheval.E56_METHODS, "e57": pusheval.E57_METHODS,
-                          "e58": pusheval.E58_METHODS, "e60": pusheval.E60_METHODS.get(push.split("-")[1], ())}[unit_p]), scene=False,
+                          "e58": pusheval.E58_METHODS, "e60": pusheval.E60_METHODS.get(push.split("-")[1], ()),
+                          "e61": pusheval.E61_METHODS.get(push.split("-")[1], ())}[unit_p]), scene=False,
                     )
                     if unit_p in ("e56", "e57") and result.get("status") == "replicate_completed":  # each row's own region, for the seams
                         from guidance_benchmark.pixart.response_unet import regions
 
                         ms = pusheval.E56_METHODS if unit_p == "e56" else pusheval.E57_METHODS
                         result["regions"] = regions.run29(root, backend, push_rows, index, shard_p, {m: Path("results") / PUSH_UNITS[unit_p].name for m in ms}, f"regions{unit_p[1:]}.npz")
+                    if unit_p == "e61" and result.get("status") == "replicate_completed":  # each row's own region (window store), for the seams
+                        from guidance_benchmark.pixart.response_unet import regions
+
+                        w = push.split("-")[1]
+                        result["regions"] = regions.run29(root, backend, push_rows, index, shard_p, {m: Path("results") / PUSH_UNITS["e61"].name / w for m in pusheval.E61_METHODS[w]}, "regions61.npz")
                     if unit_p == "e54" and result.get("status") == "replicate_completed":  # regions for the border-seam measure
                         from guidance_benchmark.pixart.response_unet import regions
 
