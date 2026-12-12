@@ -1,5 +1,27 @@
 % Appendix (same content as the separate supplementary file used for submission)
 \section{Recipes in detail}
+Algorithm~\ref{alg:teacher} gives the guided teacher and \cref{fig:region_push} the edit region and learned push of \cref{sec:region}.
+\begin{algorithm}[!htb]
+\caption{Teacher with box guidance on a window}
+\label{alg:teacher}
+\begin{algorithmic}[1]
+\Require noise $z_{t_1}$, prompt, object word, box $B$, window start $a$, strength $\eta$
+\For{$k = 1$ to $20$}
+  \If{$a \le k \le a+4$}
+    \State $E \gets$ box energy of $z_{t_k}$ (\cref{eq:energy})
+    \State $z_{t_k} \gets z_{t_k} - \eta\,\mathrm{RMS}(z_{t_k})\,\nabla E / \mathrm{RMS}(\nabla E)$ \Comment{nudge}
+  \EndIf
+  \State $z_{t_{k+1}} \gets \textsc{TeacherStep}(z_{t_k})$ \Comment{guidance scale 4.5}
+\EndFor
+\State \Return image decoded from $z_{t_{21}}$
+\end{algorithmic}
+\end{algorithm}
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/edit_region_push.pdf}
+\caption{\textbf{Edit region and learned push.} Top: the edit region is built from the object's attention and the box. Middle: the training target is the difference between the teacher's guided and unguided runs from the same noise, prompt and box. Bottom: at generation the push network predicts this difference from the student alone.}
+\label{fig:region_push}
+\end{figure*}
 \label{sec:supp_flows}
 \cref{fig:flows12,fig:flows34,fig:flows57} draw every row of the ablation as the exact sequence of operations the student runs.
 Window A's guidance point is after student step 1; for windows B--F it is after student step 2, so their flows have one plain step first.
@@ -26,9 +48,8 @@ Nudges come in pairs: half ($\eta{=}0.03$) or full ($\eta{=}0.06$), on the edit 
 
 \section{Ablation ladders for every window}
 \label{sec:supp_ladders}
-\cref{sec:ablation} compares windows A, D and F row by row; \cref{tab:ladder_D} gives every row for window D.
+\cref{tab:ablation} adds one part per row for every window; \cref{tab:ladder_D} gives every variant for window D, including half or full nudges and whole-image nudges.
 The same rows for the other five windows follow; ``--'' marks a result not available for that window.
-\TODO{Windows B, C and E are still running; regenerate with \texttt{scripts/make\_tables.py} when they finish.}
 
 \input{tables/ladder_D}
 \input{tables/ladder_A}
@@ -36,6 +57,13 @@ The same rows for the other five windows follow; ``--'' marks a result not avail
 \input{tables/ladder_C}
 \input{tables/ladder_E}
 \input{tables/ladder_F}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/strip_windows.pdf}
+\caption{\textbf{The same prompt across guidance windows.} The guided teacher (window D) and our method with the background copied back, learned from each window A--F. Same noise in every row.}
+\label{fig:strip_windows}
+\end{figure*}
 
 \section{Every ablation row, step by step}
 \label{sec:strip_ablations}
@@ -56,6 +84,12 @@ Columns and box as in \cref{fig:strip_main}; every final image is the one scored
 
 \section{Choosing the window}
 \label{sec:supp_tuning}
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/teacher_windows_results.pdf}
+\caption{\textbf{Teacher guidance windows A--F.} Each window guides five consecutive teacher steps (orange), starting one step later than the previous one. Right: teacher results on the 256 tuning prompts (one seed) used to choose the window before testing; window D is the only one that places at least 3 points more objects than F while passing both quality limits (prompt match $\ge 0.95$, realism gap $\le 6.85$).}
+\label{fig:windows_schematic}
+\end{figure*}
 \cref{tab:tuning} is the teacher-only run on 256 tuning prompts that chose window D before any test result was seen.
 The rule was fixed beforehand: at least 3 points more objects in box than window F while passing both quality limits (prompt match $\ge 0.95$, realism gap $\le 6.85$).
 Windows B and C place more objects but fail prompt match; E passes but gains less; D is the only window that qualifies.
@@ -67,7 +101,7 @@ Windows B and C place more objects but fail prompt match; E passes but gains les
 Training prompts are 12{,}288 COCO train2017 captions chosen by the same eligibility rule as the test prompts; no train image overlaps the validation images used for testing.
 Each prompt is used with its real box and one alternative box of the same size and aspect ratio at a random position with IoU below 0.3 to the real one.
 Window A uses two noises per prompt; windows B--F use one.
-For windows B--E, one shared unguided teacher run per example serves all four windows (\cref{sec:method}); building their data took 12 jobs of about two hours on one NVIDIA L40S each.
+For windows B--E, one shared unguided teacher run per example serves all four windows (\cref{sec:method}); building their data took 12 jobs of about three hours on one NVIDIA L40S each (34.5 GPU-hours in total).
 
 \paragraph{Network and optimisation.}
 The push network is a U-Net with 49.1M parameters, cross-attention to the T5 prompt tokens at the bottleneck and FiLM conditioning on the object-token embedding.
@@ -75,7 +109,7 @@ It outputs a unit-RMS direction at $32{\times}32$, upsampled and masked by the e
 We train with AdamW (learning rate $3{\times}10^{-4}$, weight decay $10^{-4}$, batch 32) for up to 60 epochs, stopping when the loss on 409 held-out training prompts has not improved for 8 epochs.
 We train one network per student seed (three per window); each test seed uses the network of its own student.
 At inference the push is scaled by 0.75.
-\TODO{Wall-clock training time per network and total compute.}
+Training one network takes 14--50 minutes on one NVIDIA L40S; the 12 networks for windows B--E took 5.0 GPU-hours in total.
 
 \paragraph{Students.}
 The three 4-step students are distilled from PixArt-$\alpha$ with trajectory distribution matching~\cite{luo2025tdm} from three seeds and are frozen in every experiment.

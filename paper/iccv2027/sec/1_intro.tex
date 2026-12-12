@@ -3,8 +3,8 @@
 
 \begin{figure*}[t]
 \centering
-\figplaceholder{TODO teaser: example images (student, student self-guidance, ours, guided teacher) with boxes. Examples to be re-selected.}{4.0cm}
-\caption{\TODO{Teaser caption.}}
+\includegraphics[width=\linewidth]{figures/teaser.pdf}
+\caption{\textbf{Box control for a 4-step student.} Prompt: ``fire hydrant in the middle of a field with a bare-bones building''; red: the box for ``fire hydrant''. Without guidance both models draw the hydrant elsewhere. The guided 20-step teacher fills the box but loses most of the scene; student self-guidance stretches the hydrant; the learned push alone leaves a second hydrant. Ours, with the push, a few nudges and the background copied back, places one hydrant and keeps the scene. Same test noise for all; \cref{fig:strip_main} shows each generation step by step.}
 \label{fig:teaser}
 \end{figure*}
 

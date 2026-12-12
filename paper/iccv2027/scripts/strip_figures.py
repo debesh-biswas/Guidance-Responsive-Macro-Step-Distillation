@@ -67,10 +67,33 @@ def strip(row: dict, rows: list, name: str, cell: float = 0.9, label_w: float = 
     plt.close(fig)
 
 
+TEASER = [("teacher_unguided", "Teacher, 20 steps,\nno guidance"), ("teacher_window_D", "Teacher, box guidance\n(window D)"),
+          ("student_unguided", "Student, 4 steps,\nno guidance"), ("student_self_guidance", "Student\nself-guidance"),
+          ("winD_runa_push_p075_nolate", "Student + learned\npush only"), ("winD_ladA_7_6", "Ours (learned push + nudges,\nbackground copied back)")]
+
+
+def teaser(row: dict, name: str, cell: float = 1.1, rows: list = None) -> None:
+    """One row of final images (page 1; also the compact window comparison)."""
+    rows = TEASER if rows is None else rows
+    W, H = len(rows) * cell, cell + 0.36
+    fig = plt.figure(figsize=(W, H))
+    for j, (method, label) in enumerate(rows):
+        ax = fig.add_axes([j * cell / W, 0.02 / H, (cell - 0.04) / W, (cell - 0.04) / H])
+        ax.imshow(Image.open(RESULTS / str(row["image_id"]) / method / row["methods"][method][-1]["file"]).convert("RGB"))
+        x0, y0, x1, y1 = row["box"]
+        ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=BOX, lw=0.8))
+        ax.axis("off")
+        ax.set_title(label, fontsize=6.8, pad=2, linespacing=1.0)
+    fig.savefig(OUT / name)
+    plt.close(fig)
+
+
 def main() -> None:
     trace = {r["image_id"]: r for r in json.load(open(RESULTS / "trace.json"))["rows"]}
     if not json.load(open(RESULTS / "trace.json"))["all_match"]:
         raise SystemExit("A32 fidelity check failed")
+    teaser(trace[HYDRANT], "teaser.pdf")
+    teaser(trace[HYDRANT], "windows_row.pdf", cell=0.98, rows=WINDOWS)
     strip(trace[HYDRANT], MAIN, "strip_main.pdf")
     strip(trace[HYDRANT], WINDOWS, "strip_windows.pdf")
     strip(trace[BEAR], LADDER_A, "strip_ablations_a.pdf", cell=0.68, label_w=1.15)

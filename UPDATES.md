@@ -13,6 +13,15 @@
 
 
 
+## 2026-12-12 — W6: paper finished (compiles, 8 pages + references and appendix)
+
+- **Compiles** with the SCC `texlive/2023` module (pdflatex + bibtex, no errors, no undefined references or citations): 20 pages, main paper exactly 8 pages, references from page 9, appendix from page 10. (The default TeX Live 2018 cannot build the template; earlier "static checks only" notes are superseded.)
+- **To fit 8 pages:** moved the teacher algorithm, the teacher-windows schematic, the edit-region figure and the step-by-step window strip to the appendix; the main paper shows a one-row window comparison (`figures/windows_row.pdf`); main strip at 0.74 width; experiment floats defined at the start of Section 4; looser float fractions in the preamble; `\clearpage` before the references so every main figure precedes them; Algorithm 1 pinned with `[H]`.
+- **New:** page-1 teaser (`figures/teaser.pdf`, hydrant final images, 6 methods); outlook sentence; AI-use statement (drafted from how the assistant was actually used; the author should confirm it against the ICCV 2027 policy); compute figures from scheduler records (training data for windows B–E: 12 jobs, 34.5 L40S GPU-hours; 12 networks: 5.0 GPU-hours, 14–50 min each); the window explanation now cites the traces and states it was not isolated; TDM reference completed from arXiv (Luo, Hu, Sun, Cai, Tang); no TODOs remain.
+- **Corrections:** the appendix said data jobs took "about two hours" each; scheduler records show about three (34.5 h / 12).
+- **Overleaf:** `iccv2027_draft.zip` rebuilt at the repo root.
+- **Not done (deferred by the user):** Chen et al.'s exact update as a baseline.
+
 ## 2026-12-12 — W6: paper updated to the background-copy method, seams, all-window ablation, new figures
 
 - **Branch:** `W6-paper-update` (from main `4eff7ca`).
