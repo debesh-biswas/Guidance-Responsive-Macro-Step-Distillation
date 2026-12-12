@@ -8,23 +8,23 @@
 \cmidrule(lr){2-6} \cmidrule(l){7-11}
 Row & Push & At g.p. & Before g.p. & After & Copy & In box $\uparrow$ & Prompt $\uparrow$ & Realism $\downarrow$ & Backgr. $\uparrow$ & Seam $\downarrow$ \\
 \midrule
-No push (nudges only)$^\dagger$ &  & full &  &  &  & 21.3\pmsmall{2.1} & 1.001\pmsmall{0.003} & 2.4\pmsmall{0.2} & 0.73\pmsmall{0.00} & 0.1 \\
-Push only & \checkmark &  &  &  &  & 47.3\pmsmall{2.4} & 0.989\pmsmall{0.004} & 5.6\pmsmall{0.6} & 0.63\pmsmall{0.01} & -- \\
+No push (nudges only)$^\dagger$ &  & full &  &  &  & 21.4\pmsmall{2.1} & 1.001\pmsmall{0.003} & 2.4\pmsmall{0.2} & 0.73\pmsmall{0.00} & 0.1 \\
+Push only & \checkmark &  &  &  &  & 47.3\pmsmall{2.4} & 0.989\pmsmall{0.004} & 5.6\pmsmall{0.6} & 0.63\pmsmall{0.01} & 2.4 \\
 \midrule
-+ half nudges at guidance point & \checkmark & half &  &  &  & 65.4\pmsmall{2.2} & 0.987\pmsmall{0.004} & 5.8\pmsmall{0.6} & 0.61\pmsmall{0.01} & -- \\
-+ half nudges at g.p., whole image & \checkmark & half$^w$ &  &  &  & 65.4\pmsmall{2.3} & 0.987\pmsmall{0.004} & -- & -- & -- \\
-+ full nudges at guidance point & \checkmark & full &  &  &  & 68.5\pmsmall{2.2} & 0.981\pmsmall{0.003} & -- & -- & -- \\
++ half nudges at guidance point & \checkmark & half &  &  &  & 65.4\pmsmall{2.2} & 0.987\pmsmall{0.004} & 5.8\pmsmall{0.6} & 0.61\pmsmall{0.01} & 2.5 \\
++ half nudges at g.p., whole image & \checkmark & half$^w$ &  &  &  & 65.4\pmsmall{2.3} & 0.987\pmsmall{0.004} & 5.5\pmsmall{0.6} & 0.60\pmsmall{0.01} & 2.4 \\
++ full nudges at guidance point & \checkmark & full &  &  &  & 68.5\pmsmall{2.2} & 0.981\pmsmall{0.003} & 6.2\pmsmall{0.7} & 0.60\pmsmall{0.01} & 2.8 \\
 \midrule
-+ half at g.p. + half after & \checkmark & half &  & half &  & 66.9\pmsmall{2.2} & 0.984\pmsmall{0.004} & -- & -- & -- \\
-+ half at g.p. + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 67.0\pmsmall{2.2} & 0.984\pmsmall{0.004} & -- & -- & -- \\
-+ full at g.p. + full after & \checkmark & full &  & full &  & 70.5\pmsmall{2.2} & 0.977\pmsmall{0.003} & -- & -- & -- \\
++ half at g.p. + half after & \checkmark & half &  & half &  & 66.9\pmsmall{2.2} & 0.984\pmsmall{0.004} & 5.9\pmsmall{0.6} & 0.61\pmsmall{0.01} & 2.5 \\
++ half at g.p. + half after, whole image & \checkmark & half$^w$ &  & half$^w$ &  & 67.0\pmsmall{2.2} & 0.984\pmsmall{0.004} & 5.5\pmsmall{0.6} & 0.58\pmsmall{0.01} & 2.4 \\
++ full at g.p. + full after & \checkmark & full &  & full &  & 70.5\pmsmall{2.2} & 0.977\pmsmall{0.003} & 7.5\pmsmall{0.8} & 0.60\pmsmall{0.01} & 2.8 \\
 \midrule
-+ half before + half at g.p. & \checkmark & half & half &  &  & 68.7\pmsmall{2.2} & 0.985\pmsmall{0.003} & -- & -- & -- \\
-+ half before + half at g.p., whole image & \checkmark & half$^w$ & half &  &  & 69.3\pmsmall{2.2} & 0.985\pmsmall{0.003} & -- & -- & -- \\
-+ full before + full at g.p. & \checkmark & full & full &  &  & 72.0\pmsmall{2.1} & 0.979\pmsmall{0.004} & -- & -- & -- \\
++ half before + half at g.p. & \checkmark & half & half &  &  & 68.7\pmsmall{2.2} & 0.985\pmsmall{0.003} & 4.9\pmsmall{0.6} & 0.51\pmsmall{0.01} & 3.8 \\
++ half before + half at g.p., whole image & \checkmark & half$^w$ & half &  &  & 69.3\pmsmall{2.2} & 0.985\pmsmall{0.003} & 4.6\pmsmall{0.6} & 0.50\pmsmall{0.01} & 3.8 \\
++ full before + full at g.p. & \checkmark & full & full &  &  & 72.0\pmsmall{2.1} & 0.979\pmsmall{0.004} & 5.8\pmsmall{0.7} & 0.46\pmsmall{0.01} & 4.5 \\
 \midrule
-Full recipe (before + at + after) & \checkmark & half & half & half &  & 70.2\pmsmall{2.3} & 0.983\pmsmall{0.003} & -- & -- & -- \\
-Full recipe + background copy & \checkmark & half & half & half & \checkmark & 69.7\pmsmall{2.2} & 0.981\pmsmall{0.003} & -- & -- & -- \\
+Full recipe (before + at + after) & \checkmark & half & half & half &  & 70.2\pmsmall{2.3} & 0.983\pmsmall{0.003} & 5.0\pmsmall{0.6} & 0.50\pmsmall{0.01} & 3.9 \\
+Full recipe + background copy & \checkmark & half & half & half & \checkmark & 69.7\pmsmall{2.2} & 0.981\pmsmall{0.003} & 5.9\pmsmall{0.6} & 0.70\pmsmall{0.01} & 6.3 \\
 \bottomrule
 \end{tabular}
 \caption{Ablation for window C; same rows and columns as the window D ablation table in the main paper.}

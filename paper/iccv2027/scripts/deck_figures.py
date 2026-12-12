@@ -80,10 +80,10 @@ R.HEADS = ("Window A: push after step 1", "Windows B–F: push after step 2")
 P = "N S1 S2 S3 S4 I"
 FLOWS = {
     "recipe_main": [("Unguided student (reference)", (P, ""), (P, "")),
-                    ("Direct student guidance (reference)", (R.SELF, ""), (R.SELF, "")),
+                    ("Student self-guidance (reference)", (R.SELF, ""), (R.SELF, "")),
                     ("Ours: full method (nudges before, at and after the guidance point)", ("N Hw S1 M P Hr S2 Hr S3 S4 I", ""), ("N S1 Hw S2 M P Hr S3 Hr S4 I", ""))],
     "flows_levels_1_2": [("1 · Unguided student (reference)", (P, ""), (P, "")),
-                         ("1 · Direct student guidance (reference)", (R.SELF, ""), (R.SELF, "")),
+                         ("1 · Student self-guidance (reference)", (R.SELF, ""), (R.SELF, "")),
                          ("2-i · Learned push only", ("N S1 M P S2 S3 S4 I", ""), ("N S1 S2 M P S3 S4 I", "")),
                          ("2-ii · 2 full nudges only (no push)", ("N S1 F S2 S3 S4 I", ""), ("N S1 S2 F S3 S4 I", "")),
                          ("2-iii · Learned push, whole image", ("N S1 Pw S2 S3 S4 I", ""), ("N S1 S2 Pw S3 S4 I", ""))],

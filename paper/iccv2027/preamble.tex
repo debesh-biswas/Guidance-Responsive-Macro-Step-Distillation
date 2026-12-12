@@ -15,3 +15,14 @@
 \newcommand{\figplaceholder}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\color{gray}\small #1}}}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
+\usepackage{colortbl}
+\definecolor{shadeblue}{HTML}{DCEAFA}
+% allow pages that stack several main-paper figures and tables
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{dbltopnumber}{4}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
