@@ -21,10 +21,17 @@ REPO = HERE.parents[1]
 SCORES = REPO / "notes" / "ablation-figures" / "qual_scores_D.json"
 OUT = HERE / "figures"
 P, S, O, C = "tdm_plain", "tdm_m1_s899-674-449_n2_e060", "winD_ladA_6", "winD_ladA_7_6"
-COLS = [(P, "Student,\nno guidance"), (S, "Student\nself-guidance"), (O, "Ours"), (C, "Ours + background\ncopied back")]
+T = "teacher_box_s4_8"
+COLS = [(T, "Teacher, box\nguidance (window D)"), (P, "Student,\nno guidance"), (S, "Student\nself-guidance"), (O, "Ours"), (C, "Ours + background\ncopied back")]
 EXCLUDE = {558436, 541911}
 SEED = 7
 BOX = "#e5343b"
+
+
+def teacher_png(r: dict) -> str:
+    """The window-D guided teacher's test image for this prompt (E60 store, replicate-0 noise, same shard)."""
+    base = REPO / f"results/E60-shifted-window-students/D/confirm-replicate-0/shard-{r['shard']}/student/units"
+    return str(next(base.glob(f"*/{r['image_id']}/{T}.png")).relative_to(REPO))
 
 
 def area(r: dict) -> float:
@@ -62,7 +69,10 @@ def select(R: list[dict]) -> list[tuple[str, list[dict]]]:
 
 def main() -> None:
     groups = select(json.load(open(SCORES)))
-    cell, label_w, head, gap, cap = 0.78, 0.85, 0.34, 0.18, 0.2
+    for _, ex in groups:
+        for r in ex:
+            r[f"png/{T}"] = teacher_png(r)
+    cell, label_w, head, gap, cap = 0.66, 0.85, 0.34, 0.16, 0.2
     n_rows, n_cols = len(groups), 2 * len(COLS)
     W = label_w + n_cols * cell + gap
     H = head + n_rows * (cell + cap)
