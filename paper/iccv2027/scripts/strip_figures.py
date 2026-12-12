@@ -24,7 +24,7 @@ HYDRANT, BEAR = 558436, 541911
 MOMENTS = [(899, "First guess"), (674, "After step 1\n(teacher 6)"), (449, "After step 2\n(teacher 11)"),
            (224, "After step 3\n(teacher 16)"), (None, "Final")]
 MAIN = [("teacher_unguided", "Teacher (20 steps),\nno guidance"), ("teacher_window_D", "Teacher, box\nguidance (window D)"),
-        ("student_unguided", "Student (4 steps),\nno guidance"), ("student_self_guidance", "Student, direct\nguidance"),
+        ("student_unguided", "Student (4 steps),\nno guidance"), ("student_self_guidance", "Student\nself-guidance"),
         ("winD_runa_push_p075_nolate", "Student + learned\npush only"), ("winD_ladA_6", "Ours"),
         ("winD_ladA_7_6", "Ours + background\ncopied back")]
 WINDOWS = [("teacher_window_D", "Teacher, window D")] + [

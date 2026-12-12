@@ -16,15 +16,15 @@ We report 95\% intervals: bootstrap over prompts for objects in box, keeping a p
 We use the quality limits fixed before the study: prompt match $\ge 0.95$ and realism gap $\le 6.85$.
 
 \paragraph{Baselines.}
-The unguided teacher and student; the teacher with box guidance on each window; and \emph{direct student guidance}, which applies two full nudges before each of the student's first three steps.
+The unguided teacher and student; the teacher with box guidance on each window; and \emph{student self-guidance}, which applies two full nudges before each of the student's first three steps.
 
 \input{tables/main}
 
 \subsection{Main results}
 \cref{tab:main} compares the methods.
-Direct guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box.
-Our full method reaches \NAFullinbox\% for window A, above every guided teacher, at prompt match and realism close to direct guidance.
-For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for direct guidance) at slightly higher prompt match.
+Self-guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box.
+Our full method reaches \NAFullinbox\% for window A, above every guided teacher, at prompt match and realism close to student self-guidance.
+For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for student self-guidance) at slightly higher prompt match.
 \TODO{Qualitative figure: same prompts across methods.}
 
 \subsection{Generation, step by step}
@@ -32,7 +32,7 @@ For window D the full recipe reaches \NDFullinbox\% while keeping far more of th
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.86\linewidth]{figures/strip_main.pdf}
-\caption{\textbf{From noise to image, window D.} Each row shows one method's current best guess of the final image at moments shared by teacher and student (teacher steps 6, 11 and 16 coincide with the end of student steps 1--3); red: the target box for ``fire hydrant''. Without guidance both models draw the hydrant to the right of the box. The guided teacher fills the box but loses most of the scene; direct student guidance stretches the hydrant; the learned push alone adds a second, small hydrant while the original remains. Ours moves the single hydrant into the box between steps 1 and 2 and keeps the field and building. The prompt was chosen by hand from earlier examples; every final image is the one scored in \cref{tab:main} (same test noise).}
+\caption{\textbf{From noise to image, window D.} Each row shows one method's current best guess of the final image at moments shared by teacher and student (teacher steps 6, 11 and 16 coincide with the end of student steps 1--3); red: the target box for ``fire hydrant''. Without guidance both models draw the hydrant to the right of the box. The guided teacher fills the box but loses most of the scene; student self-guidance stretches the hydrant; the learned push alone adds a second, small hydrant while the original remains. Ours moves the single hydrant into the box between steps 1 and 2 and keeps the field and building. The prompt was chosen by hand from earlier examples; every final image is the one scored in \cref{tab:main} (same test noise).}
 \label{fig:strip_main}
 \end{figure*}
 

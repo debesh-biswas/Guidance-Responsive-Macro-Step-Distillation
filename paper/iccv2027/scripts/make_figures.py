@@ -82,7 +82,7 @@ def canvas(w, h):
 # ------------------------------------------------------------------ 1. qualitative grid
 COLS = [  # (title, unit, store, method)
     ("4-step student", "E38-clean-background-large-confirmation", "student", "tdm_plain"),
-    ("Direct student guidance", "E38-clean-background-large-confirmation", "student", "tdm_m1_s899-674-449_n2_e060"),
+    ("Student self-guidance", "E38-clean-background-large-confirmation", "student", "tdm_m1_s899-674-449_n2_e060"),
     ("Ours, window A", "E38-clean-background-large-confirmation", "student", "combo_full_n2_e030_p075_rmask"),
     ("Ours, window D", "E61-window-ladders/D", "student", "winD_ladA_6"),
     ("20-step teacher, window D", "E60-shifted-window-students/D", "student", "teacher_box_s4_8"),
@@ -179,7 +179,7 @@ def method_overview(name="method_overview"):
 P = "N S1 S2 S3 S4 I"
 SELF = "N F S1 F S2 F S3 S4 I"
 LEVELS = {
-    "flows_1_2": [("Unguided student", P, P), ("Direct student guidance", SELF, SELF),
+    "flows_1_2": [("Unguided student", P, P), ("Student self-guidance", SELF, SELF),
                   ("Push only", "N S1 M P S2 S3 S4 I", "N S1 S2 M P S3 S4 I"),
                   ("No push (2 full nudges at $G$)", "N S1 F S2 S3 S4 I", "N S1 S2 F S3 S4 I")],
     "flows_3_4": [("+ half nudges at $G$", "N S1 M P Hr S2 S3 S4 I", "N S1 S2 M P Hr S3 S4 I"),

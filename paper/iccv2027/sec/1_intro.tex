@@ -3,7 +3,7 @@
 
 \begin{figure*}[t]
 \centering
-\figplaceholder{TODO teaser: example images (student, direct guidance, ours, guided teacher) with boxes. Examples to be re-selected.}{4.0cm}
+\figplaceholder{TODO teaser: example images (student, student self-guidance, ours, guided teacher) with boxes. Examples to be re-selected.}{4.0cm}
 \caption{\TODO{Teaser caption.}}
 \label{fig:teaser}
 \end{figure*}
@@ -23,7 +23,7 @@ The teacher is only used offline, to make training targets.
 Our contributions are:
 \begin{itemize}
 \item A \textbf{learned push} that transfers training-free layout guidance from a 20-step teacher into a 4-step student without fine-tuning the student (\cref{sec:method}).
-On 1{,}024 COCO prompts it raises objects in box from \Nsselfinbox\% (direct student guidance) to \NAFullinbox\%, above the guided teacher, at matched prompt fidelity and realism (\cref{tab:main}).
+On 1{,}024 COCO prompts it raises objects in box from \Nsselfinbox\% (student self-guidance) to \NAFullinbox\%, above the guided teacher, at matched prompt fidelity and realism (\cref{tab:main}).
 \item A study of \textbf{when to guide}: sliding the teacher's guidance window over six positions (A--F) exposes a trade-off between placement and fidelity, identifies a window (D) whose teacher is strongest within quality limits, and shows that students follow early windows best (\cref{sec:when}).
 \item A \textbf{component-by-component ablation} of the inference recipe for every window (\cref{sec:ablation} and supplementary).
 \end{itemize}
