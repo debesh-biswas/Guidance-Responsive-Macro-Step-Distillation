@@ -1,6 +1,6 @@
 \section{Conclusion}
 \label{sec:conclusion}
 Few-step students leave too few steps for training-free layout guidance to work directly.
-A learned push, trained offline from the teacher's guided and unguided runs, carries that guidance into a 4-step student in a single step and, with a few small nudges, places more objects in their box than the guided teacher itself.
-Where the teacher's guidance happens matters: middle windows give the best teacher, early windows the best student.
+A learned push, trained offline from the teacher's guided and unguided runs, carries that guidance into a 4-step student in a single step; with a few small nudges and the background copied back, the student places more objects in their box than student self-guidance while keeping most of its scene, and for the earliest window more than the guided teacher itself.
+Where the teacher's guidance happens matters: middle windows give the best teacher, early windows the best student, and the seam left by keeping the background shrinks as the window moves later.
 \TODO{One or two sentences of outlook.}

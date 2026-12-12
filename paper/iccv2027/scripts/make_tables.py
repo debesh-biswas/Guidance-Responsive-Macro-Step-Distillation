@@ -114,6 +114,36 @@ def bgdir(prefix: str, m: str) -> str:
 
 
 # ------------------------------------------------------------------ main table
+def lrow(w: str, k: str) -> dict:
+    """A window's ladder row with every measure (window A's full method takes its background from A19)."""
+    unit, m, ks, bs, xs = ladder_methods(w)[k]
+    bp = A19 if (not bs and unit == E38) else None
+    if bs:
+        bp = bs + "/report.json" if (R / bs / "report.json").exists() else bgdir(bs, m)
+    return row(unit, m, ks, bp, xs)
+
+
+def hits_per_prompt(unit: str, m: str) -> dict[int, list[bool]]:
+    per: dict[int, list[bool]] = {}
+    for f in _reports(unit):
+        r = json.load(open(f))
+        for i, v in zip(r["row_ids"], _section(r, m)["per_image_iou"]):
+            per.setdefault(i, []).append(v >= 0.5)
+    return per
+
+
+def paired_gain(a: tuple[str, str], b: tuple[str, str], n: int = 10000) -> tuple[float, float, float]:
+    """Objects-in-box difference a - b (points) on the same prompts and noise, with a 95% bootstrap interval over
+    prompts (the 3 seeds of a prompt stay together)."""
+    pa, pb = hits_per_prompt(*a), hits_per_prompt(*b)
+    ids = sorted(set(pa) & set(pb))
+    if not all(len(pa[i]) == len(pb[i]) for i in ids):
+        raise ValueError("unpaired seeds")
+    d = np.array([np.mean(pa[i]) - np.mean(pb[i]) for i in ids])
+    boot = d[np.random.default_rng(0).integers(0, len(d), (n, len(d)))].mean(1)
+    return 100 * d.mean(), 100 * np.percentile(boot, 2.5), 100 * np.percentile(boot, 97.5)
+
+
 def main_table() -> dict:
     e60k, e60s, _ = src_e("E60-shifted-window-students")
     e56k, e56s, e56x = src_e("E56-ladder-run-b")
@@ -126,24 +156,24 @@ def main_table() -> dict:
         "t_F": row(E38, "original_guided", KID38, A19),
         "s_plain": row(E38, "tdm_plain", KID38, None),
         "s_self": row(E38, "tdm_m1_s899-674-449_n2_e060", KID38, A19),
-        "A_6": row(E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
-        "D_6": row("E61-window-ladders/D", "winD_ladA_6", e61k, bgdir(e61s, "winD_ladA_6")),
-        "F_6": row("E57-ladder-run-a", "ladA_6", e57k, bgdir(e57s, "ladA_6")),
+        **{f"{w}_{k}": lrow(w, k) for w in "ADF" for k in ("6", "76")},
     }
     label = {
         "t_none": "No guidance", "t_A": "Box guidance, window A", "t_D": "Box guidance, window D", "t_F": "Box guidance, window F",
-        "s_plain": "No guidance", "s_self": "Direct box guidance on the student",
-        "A_6": "Ours, window A", "D_6": "Ours, window D", "F_6": "Ours, window F",
+        "s_plain": "No guidance", "s_self": "Student self-guidance",
+        **{f"{w}_6": f"Window {w}" for w in "ADF"}, **{f"{w}_76": f"Window {w} + background copied back" for w in "ADF"},
     }
     groups = {"t_none": "\\textit{Teacher, 20 steps}", "s_plain": "\\textit{Student, 4 steps, training-free}",
-              "A_6": "\\textit{Student, 4 steps, learned push + nudges (ours, full method)}"}
-    student = ["s_self", "A_6", "D_6", "F_6"]
+              "A_6": "\\textit{Student, 4 steps, learned push + nudges (ours)}"}
+    student = ["s_self"] + [f"{w}_{k}" for w in "ADF" for k in ("6", "76")]
     # bold best / underline second among guided students, per column
-    cols = {"inbox": 1, "clip": 1, "kid": -1, "bg": 1}
+    cols = {"inbox": 1, "clip": 1, "kid": -1, "bg": 1, "seam": -1}
     marks = {}
     for c, d in cols.items():
-        fmt = {"inbox": ".1f", "clip": ".3f", "kid": ".1f", "bg": ".2f"}[c]
-        vals = [(round(rows[k][c][0], 3 if c == "clip" else 1 if c in ("inbox", "kid") else 2) * d, k) for k in student if rows[k][c]]
+        if c == "seam":  # closest to 0 is best
+            vals = [(-abs(round(rows[k]["seam"], 1)), k) for k in student if rows[k].get("seam") is not None]
+        else:
+            vals = [(round(rows[k][c][0], 3 if c == "clip" else 1 if c in ("inbox", "kid") else 2) * d, k) for k in student if rows[k][c]]
         ranks = sorted({v for v, _ in vals}, reverse=True)
         for v, k in vals:  # ties at the shown precision share the mark
             if v == ranks[0]:
@@ -152,6 +182,11 @@ def main_table() -> dict:
                 marks[(k, c)] = "\\underline"
 
     def cell(k, c, fmt, ref=None):
+        if c == "seam":
+            v = rows[k].get("seam")
+            t = "--" if v is None else f"{v + 0.0:.1f}"
+            w = marks.get((k, c))
+            return f"{w}{{{t}}}" if w and v is not None else t
         v = rows[k][c]
         s = pm(v if c == "inbox" or v is None else v[0], fmt, ref)
         w = marks.get((k, c))
@@ -163,7 +198,7 @@ def main_table() -> dict:
     lines = []
     for k in rows:
         if k in groups:
-            lines.append(f"\\multicolumn{{7}}{{l}}{{{groups[k]}}} \\\\")
+            lines.append(f"\\multicolumn{{8}}{{l}}{{{groups[k]}}} \\\\")
         steps = "20" if k.startswith("t_") else "4"
         ref = k == "t_none"
         lines.append(" & ".join([
@@ -171,6 +206,7 @@ def main_table() -> dict:
             cell(k, "clip", ".3f", "1 (ref.)" if ref else None),
             cell(k, "kid", ".1f", "0 (ref.)" if ref else None),
             cell(k, "bg", ".2f", "1 (ref.)" if ref or k == "s_plain" else None),
+            cell(k, "seam", ".1f"),
             pm(rows[k]["sec"], ".2f"),
         ]) + " \\\\")
         if k in ("t_F", "s_self"):
@@ -180,15 +216,15 @@ def main_table() -> dict:
 \\centering
 \\small
 \\setlength{{\\tabcolsep}}{{5pt}}
-\\begin{{tabular}}{{@{{}}lcccccc@{{}}}}
+\\begin{{tabular}}{{@{{}}lccccccc@{{}}}}
 \\toprule
-Method & Steps & In box (\\%) $\\uparrow$ & Prompt match $\\uparrow$ & Realism gap ($\\times10^{{-3}}$) $\\downarrow$ & Background kept $\\uparrow$ & Sec./image \\\\
+Method & Steps & In box (\\%) $\\uparrow$ & Prompt match $\\uparrow$ & Realism gap ($\\times10^{{-3}}$) $\\downarrow$ & Background kept $\\uparrow$ & Seam $\\downarrow$ & Sec./image \\\\
 \\midrule
 {body}
 \\bottomrule
 \\end{{tabular}}
 \\caption{{\\textbf{{Main results}} on 1{{,}}024 COCO val2017 prompts $\\times$ 3 seeds. $\\pm$: half-width of the 95\\% interval.
-$\\pm$ on objects in box only (other intervals in the appendix). Bold / underline: best / second best among guided students (ties share the mark). Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
+$\\pm$ on objects in box only (other intervals in the appendix). Bold / underline: best / second best among guided students (ties share the mark; seam: closest to 0). Seam: colour jump across the edit-region border relative to the unguided student (--: no edit region). Background copied back: once, one student step after the guidance point (after the nudges there). Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
 \\label{{tab:main}}
 \\end{{table*}}
 """
@@ -375,6 +411,80 @@ Row & Push & at & after & before & Copy & In box & Prompt & Realism & In box & P
     return "\n".join(f"\\newcommand{{\\Nab{w}{name[k]}}}{{{v:.1f}}}" for (w, k), v in vals.items() if v is not None)
 
 
+def ablation_all() -> None:
+    """Main-paper ablation, every window: one part added per row; two windows per block (A-B, C-D, E-F); in box, prompt
+    match, realism, background kept and seam. Bold / underline: best / second per column; shaded: rows good on every
+    measure (pass both limits, in box within 2 points of the window's best, not beaten on every measure by another)."""
+    C = CHK
+    L = [("Nudges only, no learned push", "", "", C, "", "", "2b"), ("Learned push only", C, "", "", "", "", "2a"),
+         ("+ nudges right after the push", C, "", C, "", "", "3a"), ("+ nudges one step later", C, "", C, C, "", "4a"),
+         ("+ nudges before the push", C, C, C, C, "", "6"), ("+ background copied back", C, C, C, C, C, "76")]
+    up = (True, True, False, True, False)
+
+    def vals(r):
+        return (round(r["inbox"][0], 1), round(r["clip"][0], 3), None if r["kid"] is None else round(r["kid"][0], 1),
+                None if r["bg"] is None else round(r["bg"][0], 2), None if r.get("seam") is None else round(r["seam"], 1) + 0.0)
+
+    def balanced(data):
+        best = max(d[0] for d in data.values())
+        ok = {i: d for i, d in data.items() if i > 0 and d[1] >= 0.95 and d[2] is not None and d[2] <= 6.848 and d[0] >= best - 2.0}
+
+        def beats(a, b):
+            pr = [(abs(x), abs(y), u) if j == 4 else (x, y, u) for j, (x, y, u) in enumerate(zip(a, b, up)) if x is not None and y is not None]
+            return all((x >= y) if u else (x <= y) for x, y, u in pr) and any(x != y for x, y, _ in pr)
+        return {i for i, d in ok.items() if not any(beats(e, d) for q, e in ok.items() if q != i)}
+
+    blocks = []
+    for ws in ("AB", "CD", "EF"):
+        data = {w: {i: vals(lrow(w, k)) for i, (*_, k) in enumerate(L)} for w in ws}
+        intervals = {w: {i: inbox(*ladder_methods(w)[k][:2])[1] for i, (*_, k) in enumerate(L)} for w in ws}
+        marks = {}
+        for w in ws:
+            for j in range(5):
+                col = [(None if d[j] is None else (abs(d[j]) if j == 4 else d[j]), i) for i, d in data[w].items()]
+                order = sorted({v for v, _ in col if v is not None}, reverse=up[j] if j != 4 else False)
+                for v, i in col:
+                    if v is not None and v == order[0]:
+                        marks[(w, i, j)] = "\\textbf"
+                    elif v is not None and len(order) > 1 and v == order[1]:
+                        marks[(w, i, j)] = "\\underline"
+        shade = {w: balanced(data[w]) for w in ws}
+        rows = []
+        for i, (lab, *ticks, k) in enumerate(L):
+            cells = [lab, *ticks]
+            for w in ws:
+                d = data[w][i]
+                txt = [f"{d[0]:.1f}", f"{d[1]:.3f}", "--" if d[2] is None else f"{d[2]:.1f}", "--" if d[3] is None else f"{d[3]:.2f}",
+                       "--" if d[4] is None else f"{d[4]:.1f}"]
+                for j in range(5):
+                    t = txt[j]
+                    if (w, i, j) in marks:
+                        t = f"{marks[(w, i, j)]}{{{t}}}"
+                    if j == 0:
+                        t += f"\\pmsmall{{{intervals[w][i]:.1f}}}"
+                    if i in shade[w]:
+                        t = "\\cellcolor{shadeblue}" + t
+                    cells.append(t)
+            rows.append(" & ".join(cells) + " \\\\")
+        st = {"A": "1--5", "B": "2--6", "C": "3--7", "D": "4--8", "E": "5--9", "F": "6--10"}
+        head = (" & & \\multicolumn{3}{c}{Student nudges} & & " + " & ".join(f"\\multicolumn{{5}}{{c}}{{Window {w} (teacher steps {st[w]})}}" for w in ws)
+                + " \\\\\n\\cmidrule(lr){3-5} \\cmidrule(lr){7-11} \\cmidrule(l){12-16}\n"
+                + "Row & Learned push & before push & right after & one step later & Copy & "
+                + " & ".join(["In box & Prompt & Realism & Backgr. & Seam"] * 2) + " \\\\")
+        blocks.append("\\toprule\n" + head + "\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule")
+    tex = ("\\begin{table*}[t]\n\\centering\n\\resizebox{\\linewidth}{!}{%\n\\setlength{\\tabcolsep}{3pt}\n"
+           "\\begin{tabular}{@{}lccccc|ccccc|ccccc@{}}\n" + "\n\\addlinespace[4pt]\n".join(blocks) + "\n\\end{tabular}}\n"
+           "\\caption{\\textbf{What each part adds, every window.} One part added per row (first row: no push, as a control). "
+           "Learned push: the push network's correction at the guidance point; nudges: two of the student's own box-attention steps "
+           "(before the push: whole image; right after the push and one step later: inside the edit region); copy: background copied back "
+           "once, one student step after the guidance point. In box: objects in box (\\%, $\\pm$ 95\\% interval); Prompt: prompt match; Realism: realism gap "
+           "($\\times10^{-3}$); Backgr.: background kept; Seam: colour jump at the edit-region border (closest to 0 is best). "
+           "Bold / underline: best / second best per column. Shaded: rows that pass both quality limits, place within 2 points of the "
+           "window's best, and are not beaten on every measure by another such row. 1{,}024 test prompts $\\times$ 3 seeds.}\n"
+           "\\label{tab:ablation}\n\\end{table*}\n")
+    (OUT / "tables/ablation_all.tex").write_text(tex)
+
+
 def copy_schedule_table() -> None:
     e55 = "E55-copy-schedule-check"
     rows = [("No copy", E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
@@ -441,10 +551,18 @@ if __name__ == "__main__":
     rows = main_table()
     mac = []
     for k, r in rows.items():
-        kk = k.replace("_", "").replace("3", "Push").replace("6", "Full")
+        kk = {f"{w}_76": f"{w}Copy" for w in "ADF"}.get(k, k.replace("_", "").replace("3", "Push").replace("6", "Full"))
         for c, fmt in (("inbox", ".1f"), ("clip", ".3f"), ("kid", ".1f"), ("bg", ".2f")):
             if r[c]:
                 mac.append(f"\\newcommand{{\\N{kk}{c}}}{{{r[c][0]:{fmt}}}}")
+    for w in "ADF":
+        for k, nm in (("6", "Full"), ("76", "Copy")):
+            if rows[f"{w}_{k}"].get("seam") is not None:
+                mac.append(f"\\newcommand{{\\N{w}{nm}seam}}{{{rows[f'{w}_{k}']['seam'] + 0.0:.1f}}}")
+    for w in "ADF":
+        unit, m = ladder_methods(w)["76"][:2]
+        g, lo, hi = paired_gain((unit, m), (E38, "tdm_m1_s899-674-449_n2_e060"))
+        mac += [f"\\newcommand{{\\Ngain{w}}}{{{g:.1f}}}", f"\\newcommand{{\\Ngain{w}lo}}{{{lo:.1f}}}", f"\\newcommand{{\\Ngain{w}hi}}{{{hi:.1f}}}"]
     d = {k: row(*v[:2], v[2], bgdir(v[3], v[1]) if v[3] else None, v[4]) for k, v in ladder_methods("D").items() if k in ("5c", "76")}
     mac.append(f"\\newcommand{{\\NDbestinbox}}{{{d['5c']['inbox'][0]:.1f}}}")
     mac.append(f"\\newcommand{{\\NDcopyinbox}}{{{d['76']['inbox'][0]:.1f}}}")
@@ -459,6 +577,7 @@ if __name__ == "__main__":
     window_sweep()
     with open(OUT / "tables/numbers.tex", "a") as f:
         f.write(ablation_adf() + "\n")
+    ablation_all()
     copy_schedule_table()
     tuning_windows_table()
     print("ok")

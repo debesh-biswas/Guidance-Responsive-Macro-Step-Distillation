@@ -17,13 +17,13 @@ Applying the teacher's recipe to a 4-step student reaches \Nsselfinbox\% of obje
 
 We ask whether the \emph{effect} of the teacher's guidance can be learned.
 Concretely, we train a network that, given the student's state at one point of its trajectory, the box, the prompt and the student's own attention, predicts how the teacher's guided run would differ from its unguided run over a window of teacher steps.
-At inference the student takes its normal steps; at one \emph{guidance point} (a student step boundary) it adds the predicted change, the \emph{\ours}, restricted to an edit region around the object, plus a few small nudges.
+At inference the student takes its normal steps; at one \emph{guidance point} (a student step boundary) it adds the predicted change, the \emph{\ours}, restricted to an edit region around the object, plus a few small nudges; one step later the background outside the edit region is copied back from the unguided student.
 The teacher is only used offline, to make training targets.
 
 Our contributions are:
 \begin{itemize}
 \item A \textbf{learned push} that transfers training-free layout guidance from a 20-step teacher into a 4-step student without fine-tuning the student (\cref{sec:method}).
-On 1{,}024 COCO prompts it raises objects in box from \Nsselfinbox\% (student self-guidance) to \NAFullinbox\%, above the guided teacher, at matched prompt fidelity and realism (\cref{tab:main}).
+On 1{,}024 COCO prompts it raises objects in box from \Nsselfinbox\% (student self-guidance) to \NDCopyinbox\% for window D (\NgainD{} points on the same prompts, 95\% interval \NgainDlo--\NgainDhi) and \NACopyinbox\% for window A, above the guided teacher, while keeping 1.9--2.5 times as much of the background (\cref{tab:main}).
 \item A study of \textbf{when to guide}: sliding the teacher's guidance window over six positions (A--F) exposes a trade-off between placement and fidelity, identifies a window (D) whose teacher is strongest within quality limits, and shows that students follow early windows best (\cref{sec:when}).
-\item A \textbf{component-by-component ablation} of the inference recipe for every window (\cref{sec:ablation} and supplementary).
+\item A \textbf{part-by-part ablation} of the inference recipe for every window, with objects in box, prompt match, realism, background kept and the seam at the edit-region border (\cref{sec:ablation}), and generation traces from noise to image (\cref{sec:strips}).
 \end{itemize}

@@ -22,10 +22,24 @@ The unguided teacher and student; the teacher with box guidance on each window; 
 
 \subsection{Main results}
 \cref{tab:main} compares the methods.
-Self-guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box.
-Our full method reaches \NAFullinbox\% for window A, above every guided teacher, at prompt match and realism close to student self-guidance.
-For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for student self-guidance) at slightly higher prompt match.
-\TODO{Qualitative figure: same prompts across methods.}
+Student self-guidance moves the student from \Nsplaininbox\% to \Nsselfinbox\% objects in box but redraws most of the scene (background kept \Nsselfbg).
+Our method, with the background copied back, places \NACopyinbox\% for window A, above every guided teacher, and \NDCopyinbox\% for window D: \NgainD{} points above student self-guidance on the same prompts and noise (95\% interval \NgainDlo--\NgainDhi).
+For window F it only matches student self-guidance (\NgainF{} points, \NgainFlo--\NgainFhi).
+In every window it keeps 1.9--2.5 times as much background (\NACopybg--\NFCopybg{} vs.\ \Nsselfbg) with prompt match at least 0.98 and the realism gap within its limit.
+Copying the background back adds about 0.2 background kept over the same recipe without it and costs at most a point of placement; its price is a seam at the edit-region border, large for early windows (A: \NAFullseam{} to \NACopyseam) and negligible for late ones (D: \NDFullseam{} to \NDCopyseam; F: \NFFullseam{} to \NFCopyseam).
+We use window D as the main window: it was chosen on the tuning prompts before testing and balances placement, background and seam.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/qual_cases.pdf}
+\caption{\textbf{Test examples by case} (window D). Picked by fixed rules from the per-image scores, not by eye; two examples per case with different objects. \emph{Works}: ours places the object (IoU $\ge 0.5$) while the unguided student and student self-guidance do not, box at most a quarter of the image, best background kept first. \emph{Partly works} (IoU 0.3--0.5) and \emph{Fails} (IoU $< 0.3$): random picks with a fixed seed. \emph{Background copy helps}: the largest gain in background kept from copying, with a seam under 2. \emph{Background copy leaves a seam}: the largest seam added by copying. Red: target box.}
+\label{fig:qual_cases}
+\end{figure*}
+
+\cref{fig:qual_cases} shows typical cases.
+The guided teacher often places the object by redrawing the whole scene; ours keeps the student's scene.
+Failures are mostly objects that are drawn but not inside the box, or drawn badly (the horse).
+Copying the background back helps most when the push and nudges have also changed the surroundings; it leaves a visible seam when the object's region differs strongly from the copied background along its border.
 
 \subsection{Generation, step by step}
 \label{sec:strips}
@@ -64,12 +78,12 @@ We attribute this to the guidance point: windows B--F are pushed after student s
 
 \subsection{Ablation}
 \label{sec:ablation}
-\input{tables/ablation_adf}
-\cref{tab:ablation} adds one component at a time for windows A, D and F; every row of every window is in the appendix.
-Neither part works alone: without a push, nudges place \NabFNoPush--\NabANoPush\% of objects; the push alone places \NabFPushOnly--\NabAPushOnly\%; together, at the guidance point, they reach \NabFAtGP--\NabAAtGP\%.
-Nudges after the next step add a little in every window; nudges just before the guidance point add more, most for window F (\NabFAfter\% to \NabFFull\%) and window A (\NabAAfter\% to \NabAFull\%).
+\input{tables/ablation_all}
+\cref{tab:ablation} adds one part at a time for every window; the finer variants (half or full nudges, edit region or whole image) are in the appendix.
+Neither part works alone: without the learned push, nudges place \NabFNoPush--\NabANoPush\% of objects; the learned push alone places \NabFPushOnly--\NabAPushOnly\%; with nudges right after the push they reach \NabFAtGP--\NabAAtGP\%.
+Nudges one step later add a little in every window; nudges before the push add more, most for window F (\NabFAfter\% to \NabFFull\%) and window A (\NabAAfter\% to \NabAFull\%), but they act on the whole image and lower background kept.
+Copying the background back restores it (window D: \NDFullbg{} to \NDCopybg) at almost no placement cost (\NabDFull\% to \NabDCopy\%); the seam it adds shrinks steadily from window A to F.
 Prompt match stays near 1 and the realism gap stays within its quality limit in every row.
-Copying the background back costs no placement (window D: \NabDFull\% to \NabDCopy\%); its effect on the background and the seams it leaves are analysed in the appendix.
 
 \subsection{Limitations}
 The push is learned per window and per student; a new teacher, student or guidance energy needs new training data, which costs \TODO{GPU-hours}.

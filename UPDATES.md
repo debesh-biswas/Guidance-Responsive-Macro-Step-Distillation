@@ -13,6 +13,19 @@
 
 
 
+## 2026-12-12 — W6: paper updated to the background-copy method, seams, all-window ablation, new figures
+
+- **Branch:** `W6-paper-update` (from main `4eff7ca`).
+- **Main method:** the full recipe with the background copied back (user decision 2026-12-11), in every window. Method section and Algorithm 2 now include the copy (`z <- u + M (z - u)` after the nudges one student step after the guidance point; window A: before step 3, windows B–F: before step 4; checked against the A32 traces).
+- **Table 1 (`tables/main.tex`):** seam column; ours for windows A, D, F with and without the copy; baseline named "Student self-guidance" (was "Direct box guidance on the student").
+- **Table 2 (`tables/ablation_all.tex`, label `tab:ablation`):** every window, two per block (A–B, C–D, E–F), in box ± interval, prompt match, realism, background kept, seam; bold / underline per column; shaded rows good on every measure (`colortbl`, colour `shadeblue` in the preamble). The A/D/F table is no longer included.
+- **Paired test (new, `make_tables.paired_gain`):** ours + copy minus student self-guidance, objects in box on the same prompts and noise, bootstrap over prompts with seeds together (10,000 resamples): A +14.0 (12.1 to 15.9), **D +3.3 (1.3 to 5.3)**, F −0.2 (−2.2 to 1.8). Macros `\Ngain{A,D,F}{,lo,hi}`.
+- **Figures:** generation strips (hydrant main and windows; polar-bear ablations) and `qual_cases.pdf` (window D, 10 test examples picked by fixed rules from per-image scores, with the window-D guided teacher column). Per-image scores: `notes/ablation-figures/qual_scores.py` (same measures as the tables; replicate 0; averages match the tables within one-seed noise).
+- **Text:** abstract, introduction, main results, qualitative cases, ablation and conclusion rewritten around window D and the copy; every number from `tables/numbers.tex`.
+- **Names (user):** agreed method names only ("student self-guidance", not "direct guidance").
+- **Verification:** static checks only (cluster TeX Live too old to compile): all 37 number macros defined, every reference has a label, braces balance, every figure file exists.
+- **Open:** teaser figure (placeholder), outlook sentence, AI-use statement, Chen et al.'s exact update as a baseline (deferred), compile in Overleaf.
+
 ## 2026-12-11 — A31/A32 traces complete; hydrant chosen for the main figure; merged
 
 - **A32:** job 9221701 (bu-mlb) completed in 448 s; all 78 traced finals equal untraced runs (mean pixel difference 0.0). 9221556 (cs599bg) cancelled while queued (user: submit to both projects, keep whichever starts first).

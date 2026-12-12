@@ -112,14 +112,14 @@ It is trained with a cosine loss on the direction inside $M$ and a squared error
 
 The student takes its usual four steps and, at the guidance point, adds the learned push with a few small nudges around it (\cref{fig:method}, \cref{alg:student}).
 The full method uses two half nudges on the whole image just before the guidance point, the push scaled by 0.75 with two half region-only nudges at the guidance point, and two half region-only nudges after the next student step.
-Optionally, the unguided student's background is copied back outside $M$ once, one step after the guidance point.
+Finally, after the nudges one step after the guidance point, the latent outside $M$ is replaced by the unguided student's latent from the same noise (the background is copied back), so that only the object's region differs from the unguided student.
 \cref{sec:ablation} measures every component.
 
 \begin{algorithm}[t]
-\caption{Student with the learned push (full method)}
+\caption{Student with the learned push (our method)}
 \label{alg:student}
 \begin{algorithmic}[1]
-\Require noise $z$, prompt, object word, box $B$, push network $f$, guidance point after student step $g$
+\Require noise $z$, prompt, object word, box $B$, push network $f$, guidance point after student step $g$; the unguided student's latent $u$ from the same noise runs alongside
 \For{$s = 1$ to $4$}
   \If{$s = g$}
     \State apply 2 half nudges to $z$ (whole image)
@@ -131,6 +131,7 @@ Optionally, the unguided student's background is copied back outside $M$ once, o
     \State apply 2 half nudges to $z$ inside $M$
   \ElsIf{$s = g + 1$}
     \State apply 2 half nudges to $z$ inside $M$
+    \State $z \gets u + M \odot (z - u)$ \Comment{background copied back; $u$: unguided student, same noise}
   \EndIf
 \EndFor
 \State \Return image decoded from $z$
