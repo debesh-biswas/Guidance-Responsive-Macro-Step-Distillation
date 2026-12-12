@@ -27,8 +27,28 @@ Our full method reaches \NAFullinbox\% for window A, above every guided teacher,
 For window D the full recipe reaches \NDFullinbox\% while keeping far more of the background (\NDFullbg{} vs.\ \Nsselfbg{} for direct guidance) at slightly higher prompt match.
 \TODO{Qualitative figure: same prompts across methods.}
 
+\subsection{Generation, step by step}
+\label{sec:strips}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/strip_main.pdf}
+\caption{\textbf{From noise to image, window D.} Each row shows one method's current best guess of the final image at moments shared by teacher and student (teacher steps 6, 11 and 16 coincide with the end of student steps 1--3); red: the target box for ``fire hydrant''. Without guidance both models draw the hydrant to the right of the box. The guided teacher fills the box but loses most of the scene; direct student guidance stretches the hydrant; the learned push alone adds a second, small hydrant while the original remains. Ours moves the single hydrant into the box between steps 1 and 2 and keeps the field and building. The prompt was chosen by hand from earlier examples; every final image is the one scored in \cref{tab:main} (same test noise).}
+\label{fig:strip_main}
+\end{figure*}
+
+\cref{fig:strip_main} follows one test prompt through generation.
+In this example the student settles its layout early: after one step the unguided student has already drawn the hydrant outside the box.
+The push alone draws a second, smaller hydrant in the box without removing the first; with the nudges around the guidance point, a single hydrant ends up in the box.
+\Cref{tab:ablation} measures the same effect over the test set.
+
 \subsection{When to guide}
 \label{sec:when}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/strip_windows.pdf}
+\caption{\textbf{The same prompt across guidance windows.} The guided teacher (window D) and our method with the background copied back, learned from each window A--F. Same noise in every row.}
+\label{fig:strip_windows}
+\end{figure*}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/window_sweep.pdf}
@@ -39,7 +59,7 @@ For window D the full recipe reaches \NDFullinbox\% while keeping far more of th
 \cref{fig:windows} slides the teacher's guidance window from steps 1--5 (A) to 6--10 (F).
 The teacher places most objects with middle windows (\NtDinbox\% for D) and its prompt match rises steadily with later windows: early windows move objects aggressively but drift away from the prompt (A: \NtAclip), while late windows stay faithful but move less.
 D is the earliest window whose teacher passes both quality limits, chosen on the tuning prompts before testing.
-Students follow a different curve: they track early windows best and fall steadily from A to F, with every window after A losing 5--12 points against its own teacher.
+\cref{fig:strip_windows} shows the same prompt for every window. Students follow a different curve: they track early windows best and fall steadily from A to F, with every window after A losing 5--12 points against its own teacher.
 We attribute this to the guidance point: windows B--F are pushed after student step 2, when much of the layout is already fixed. \TODO{Discuss / verify this explanation.}
 
 \subsection{Ablation}

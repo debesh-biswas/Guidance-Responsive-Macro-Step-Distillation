@@ -37,6 +37,23 @@ The same rows for the other five windows follow; ``--'' marks a result not avail
 \input{tables/ladder_E}
 \input{tables/ladder_F}
 
+\section{Every ablation row, step by step}
+\label{sec:strip_ablations}
+\cref{fig:strip_abl_a,fig:strip_abl_b} show one more test prompt (``A large white polar bear swimming in a water tank'', chosen by hand) for every window-D row of \cref{tab:ablation}, with the level names of \cref{fig:flows12,fig:flows34,fig:flows57}.
+Columns and box as in \cref{fig:strip_main}; every final image is the one scored on the test set.
+\begin{figure*}[p]
+\centering
+\includegraphics[height=0.92\textheight,keepaspectratio]{figures/strip_ablations_a.pdf}
+\caption{\textbf{Window-D ablation rows, levels 2--6} (polar bear).}
+\label{fig:strip_abl_a}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/strip_ablations_b.pdf}
+\caption{\textbf{Window-D ablation rows, level 7:} the background copied back once, before the last step, on each level.}
+\label{fig:strip_abl_b}
+\end{figure*}
+
 \section{Choosing the window}
 \label{sec:supp_tuning}
 \cref{tab:tuning} is the teacher-only run on 256 tuning prompts that chose window D before any test result was seen.
