@@ -18,4 +18,4 @@ Meng~\etal~\cite{meng2023distillation} distil classifier-free guidance~\cite{ho2
 
 \paragraph{Keeping the background.}
 Blended latent diffusion~\cite{avrahami2023blended} and RePaint~\cite{lugmayr2022repaint} preserve content outside a mask by copying it back during sampling.
-We evaluate the same copy-back as an optional last component and measure the seams it leaves.
+We use the same copy-back once, one student step after the guidance point, as the last part of our method, and measure the seam it leaves at the edit-region border.
