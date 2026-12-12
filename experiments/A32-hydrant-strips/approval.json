@@ -1,0 +1,26 @@
+{
+  "status": "approved_a32",
+  "approved_utc": "2026-12-11",
+  "approval_text": "No that is to simple something like fire hydrant one is better (user, 2026-12-11)",
+  "modes": [
+    "trace"
+  ],
+  "replicates": [
+    0
+  ],
+  "walltime_seconds": 10800,
+  "requested_hrt": "03:00:00",
+  "resources": {
+    "gpus": 1,
+    "nominal_gpu_memory_gb": 48,
+    "gpu_type": "L40S",
+    "cpu_slots": 8,
+    "worker_cores": 4,
+    "mem_per_core_gb": 8,
+    "project": "bu-mlb",
+    "email": "dbeeby@bu.edu",
+    "notifications": "bea"
+  },
+  "note": "one trace job: 2 hand-picked test prompts x 39 methods (~10 min)",
+  "automatic_retries": false
+}

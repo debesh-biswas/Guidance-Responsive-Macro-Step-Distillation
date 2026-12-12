@@ -1448,3 +1448,11 @@ The first resubmission failed at admission: incomplete folders were still claime
 |9198542|e61r-E-1 r2|scc-502, ran 1270s / exit 0|
 
 Rebuilt region files were checked (ids match the slice, every method present, all values finite) and copied over the empty ones. Missing seams for rows that never saved a region were then filled on the desktop CPU (no jobs): see `UPDATES.md` 2026-12-11.
+
+## A31 generation strips (branch A31-generation-strips, commit 21afd8c, checkout .worktrees/A31-execution-21afd8c)
+
+|Job|Purpose|Submitted|Resources|Start / end|Outcome|
+|---|---|---|---|---|---|
+|9220844|A31 traces: 8 fixed-seed test prompts × 22 methods (baselines, teacher windows A–F, window D push only, ours with and without background copy in A–F); replicate 0|2026-12-11|1 L40S /8 slots /4 workers /8G per core /h_rt 3h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|ran 867 s|completed; all 176 traced finals equal untraced runs (max mean pixel difference 0.0)|
+|9221556|A32 traces: 2 hand-picked test prompts (558436 hydrant, 541911 polar bear) × 39 methods (A31 set + 17 window-D ablation rows); commit 218053d, checkout .worktrees/A32-execution-218053d|2026-12-11|1 L40S /8 slots /h_rt 2h; project bu-mlb; hosts !(scc-513*\|scc-504*); mail bea|—|cancelled while queued (moved bu-mlb → cs599bg, then duplicated as 9221701 on bu-mlb; that copy started first)|
+|9221701|A32 duplicate of 9221556 on bu-mlb (user: submit to both projects, cancel whichever is slower); same commit and checkout|2026-12-11|same as 9221556, project bu-mlb|ran 448 s|completed; all 78 traced finals equal untraced runs (max mean pixel difference 0.0)|

@@ -56,6 +56,8 @@ PUSH_UNITS = {"m3": Path("experiments/M3-first-push-training-data"), "e28": Path
               "a26": Path("experiments/A26-push-only-traces"),
               "a27": Path("experiments/A27-run-a-failure-trace"),
               "a28": Path("experiments/A28-hydrant-full-trace"),
+              "a31": Path("experiments/A31-generation-strips"),
+              "a32": Path("experiments/A32-hydrant-strips"),
               "a25": Path("experiments/A25-edit-region-seams"),
               "a29": Path("experiments/A29-all-seams"),
               "e51": Path("experiments/E51-sphere-guided-teacher"),
@@ -95,7 +97,7 @@ def push_parts(push: str) -> tuple[str, str, int]:
         return unit, "tune", "BCD".index(push[-1])
     if push.startswith("e38-confirm-") and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "confirm38", int(push.rsplit("-", 1)[1])
-    if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace", "a26-trace", "a27-trace", "a28-trace", "a30-trace"):
+    if push in ("a16-trace", "a17-trace", "a18-trace", "a21-trace", "a23-trace", "a26-trace", "a27-trace", "a28-trace", "a30-trace", "a31-trace", "a32-trace"):
         return unit, "trace", -1
     if push.startswith(("e41-", "e42-", "e43-", "e44-", "e46-", "e47-", "e48-", "e49-", "e50-", "a25-", "a29-", "e51-", "e52-", "e53-", "e54-", "e55-", "e56-", "e57-", "e58-")) and push.rsplit("-", 1)[1] in ("0", "1", "2", "3"):
         return unit, "matched", int(push.rsplit("-", 1)[1])
@@ -373,7 +375,9 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                     from guidance_benchmark.pixart.response_unet import fresh as fresh16, trace as trace16
 
                     pool16 = {r["image_id"]: r for r in pushdata.train_pool(13312)[12288:]}
-                    push_rows = [pool16[i] for i in (trace16.A30_ROWS if unit_p == "a30" else trace16.A27_ROWS if unit_p in ("a27", "a28") else trace16.ROWS)]
+                    ids16 = (trace16.a31_rows(pool16) if unit_p == "a31" else trace16.A32_ROWS if unit_p == "a32" else trace16.A30_ROWS if unit_p == "a30"
+                             else trace16.A27_ROWS if unit_p in ("a27", "a28") else trace16.ROWS)
+                    push_rows = [pool16[i] for i in ids16]
                     fresh16.check_fresh_rows(push_rows, source["rows"]["train"] + source["rows"]["development"])
                 elif mode_p == "matched":
                     from guidance_benchmark.pixart.response_unet import fresh as fresh41
@@ -555,13 +559,17 @@ def run(index: int, expected_commit: str, extension: bool = False, e20: bool = F
                         partial(clip_condition, evaluator), stop, rep["development_noise_seed"], dev_bases, t_store, featurize,
                         pusheval.E51_METHODS if unit_p == "e51" else pusheval.E59_METHODS, scene=False,
                     )
-                elif unit_p in ("a16", "a17", "a18", "a21", "a23", "a26", "a27", "a28", "a30"):
+                elif unit_p in ("a16", "a17", "a18", "a21", "a23", "a26", "a27", "a28", "a30", "a31", "a32"):
                     from guidance_benchmark.pixart.response_unet import trace as trace16
 
                     if index != 0:
                         raise ValueError("A16/A17 traces use replicate 0 noise")
                     backend.replicate, backend.models = index, {}
-                    if unit_p == "a30":
+                    if unit_p == "a31":
+                        result = trace16.run31(root, backend, push_rows, rep["development_noise_seed"])
+                    elif unit_p == "a32":
+                        result = trace16.run31(root, backend, push_rows, rep["development_noise_seed"], trace16.a32_ladder())
+                    elif unit_p == "a30":
                         result = trace16.run23(root, backend, push_rows, rep["development_noise_seed"], trace16.A30_METHODS)
                     elif unit_p == "a28":
                         result = trace16.run28(root, backend, push_rows, rep["development_noise_seed"])

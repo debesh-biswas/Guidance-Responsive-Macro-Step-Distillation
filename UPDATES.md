@@ -13,6 +13,32 @@
 
 
 
+## 2026-12-11 — A31/A32 traces complete; hydrant chosen for the main figure; merged
+
+- **A32:** job 9221701 (bu-mlb) completed in 448 s; all 78 traced finals equal untraced runs (mean pixel difference 0.0). 9221556 (cs599bg) cancelled while queued (user: submit to both projects, keep whichever starts first).
+- **Hydrant (558436), window D:** the unguided teacher and student draw the hydrant to the right of the box; the window-D teacher fills the box but loses most of the scene; direct student guidance gives a stretched hydrant; **learned push only leaves two objects** (a small hydrant in the box plus the original big one as a grey pillar); ours, with or without the background copy, has one hydrant in the box plus a building and fence from the prompt. The hydrant moves into the box between student steps 1 and 2.
+- **Decisions (user):** the hydrant is the main-paper example. Window comparison: hydrant. Appendix example with every window-D ablation row: polar bear (541911), so the paper shows a second prompt. Both were hand-picked from the earlier deck examples; captions must say so. The A31 random draw is kept as supporting material; its person prompt is a failure example.
+- **Verification:** full suite 552 OK (1 skipped) at `218053d`.
+- **Next:** W6 paper unit: figures from these traces (PDF, two-column), paper text and tables updated to the background-copy main method, seams in Table 1, all-window Table 2; refresh the qualitative slides.
+
+## 2026-12-11 — A31 traces done; A32 submitted (busier hand-picked prompts)
+
+- **A31 job 9220844:** completed in 867 s; all 176 traced final images equal untraced runs (mean pixel difference 0.0). Frames in `results/A31-generation-strips` (876 MB, bu-mlb). Strip renderer `notes/ablation-figures/strips.py` (rows = methods, columns = first guess, after student steps 1–3 = teacher steps 6/11/16, final; target box drawn).
+- **What the 8 random prompts show (window D finals):** ours fills the box well on refrigerator and bus; couch gets an extra couch; toilet a dark smear; sink and giraffe are hard to tell apart from the baselines; stop sign gets an odd shape; **person is a clear failure** (ours and push-only turn the person into a monster-like figure; candidate for the failure section).
+- **User:** the random prompts are too simple; wants busier scenes like the deck's fire hydrant.
+- **A32 (same branch, own output folder):** 558436 fire hydrant and 541911 polar bear, **hand-picked** (the figures must say so), × 39 methods: the 22 A31 methods plus every window-D ablation row not already traced (`trace.a32_ladder`, 17). Spec `experiments/A32-hydrant-strips/spec.md`; code `218053d`; tests `A32Tests`; full suite 552 OK (1 skipped). Job 9221556 (bu-mlb, about 10 min).
+- **Next:** render hydrant and polar-bear strips (main window-D rows, window comparison, appendix ablations) for the user to choose; then figures for the paper and slides.
+
+## 2026-12-11 — A31 registered and submitted: generation strips (window D, window comparison)
+
+- **Branch:** `A31-generation-strips` (from main `8a2239a`). Visualisation only, no quantitative claim. Spec `c631950`, code `21afd8c`.
+- **What:** traces of every in-between image for 8 test prompts drawn with a fixed seed (`trace.a31_rows`, seed 31): 15839 refrigerator, 44039 sink, 110490 person, 140943 bus, 142806 couch, 242465 stop sign, 449256 giraffe, 551636 toilet. 22 methods each: teacher and student unguided, direct student guidance, the guided teacher in windows A–F, window D learned push only, and our method in windows A–F with and without the background copy.
+- **Code:** `trace.run31`, `window_arm`, `a31_rows`, `a31_hooked`; `teacher_trace` accepts an explicit arm; `run.py` unit `a31` (`a31-trace`). Tests `A31Tests` (row draw fixed, teacher windows equal the registered steps at 0.06 per step, all traced methods are registered generators).
+- **Verification:** `scripts/e8_cpu_guard.py --cores 2 --tests`: 551 tests OK (1 skipped).
+- **Job:** 9220844 (bu-mlb, 1 L40S, h_rt 3 h, about 1 h expected). Output `results/A31-generation-strips` (stored on bu-mlb, linked back).
+- **Decisions (user):** window D for the main strip; the user picks the main and appendix examples by eye from the 8 fixed prompts; columns are the moments shared by teacher and student (noise, after student steps 1–3 = teacher steps 6/11/16, final) plus the student's push and nudge moments.
+- **Next:** when the job ends, check `all_match`, render one strip per prompt for the user to choose from, then register the appendix trace (every window-D ablation row on the chosen prompt).
+
 ## 2026-12-11 — W5 merged as a draft checkpoint (paper not finished)
 
 - **Status:** checkpoint merge of `W5-iccv-draft` so the next unit starts from one main; the paper is not finished. Further paper work goes on a new W branch.
