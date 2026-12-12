@@ -13,6 +13,12 @@
 
 
 
+## 2026-12-12 — W11: ablation rows carry their level labels
+
+- **User (via the Paper-writer session, Overleaf 250344b):** every ablation row starts with its level label (2-ii, 2-i, 3-i ... 6, 7), matching the flow diagrams.
+- **`make_tables.py`:** `LEVEL` map and `lev()`; ladder and all-window rows prefixed with `\makebox[2.5em][l]{level}`; header "Level and row"; ladder D caption adds the flow-diagram reference; ladders A, B, C, E, F caption now "same rows and columns as \cref{tab:ladder_D}, levels as in ..." (the old caption wrongly said the window D table is in the main paper); all-window caption adds the levels sentence. Numbers unchanged.
+- **Verification:** repo copy compiles (texlive/2023, no errors or undefined references).
+
 ## 2026-12-12 — W10: no "recipe" in generated tables and figure labels
 
 - **User (relayed by the Paper-writer session):** the word "recipe" must not appear anywhere in the paper; Overleaf updated (5770bee).
