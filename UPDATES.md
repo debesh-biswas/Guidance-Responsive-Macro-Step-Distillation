@@ -13,6 +13,14 @@
 
 
 
+## 2026-12-11 — A31/A32 traces complete; hydrant chosen for the main figure; merged
+
+- **A32:** job 9221701 (bu-mlb) completed in 448 s; all 78 traced finals equal untraced runs (mean pixel difference 0.0). 9221556 (cs599bg) cancelled while queued (user: submit to both projects, keep whichever starts first).
+- **Hydrant (558436), window D:** the unguided teacher and student draw the hydrant to the right of the box; the window-D teacher fills the box but loses most of the scene; direct student guidance gives a stretched hydrant; **learned push only leaves two objects** (a small hydrant in the box plus the original big one as a grey pillar); ours, with or without the background copy, has one hydrant in the box plus a building and fence from the prompt. The hydrant moves into the box between student steps 1 and 2.
+- **Decisions (user):** the hydrant is the main-paper example. Window comparison: hydrant. Appendix example with every window-D ablation row: polar bear (541911), so the paper shows a second prompt. Both were hand-picked from the earlier deck examples; captions must say so. The A31 random draw is kept as supporting material; its person prompt is a failure example.
+- **Verification:** full suite 552 OK (1 skipped) at `218053d`.
+- **Next:** W6 paper unit: figures from these traces (PDF, two-column), paper text and tables updated to the background-copy main method, seams in Table 1, all-window Table 2; refresh the qualitative slides.
+
 ## 2026-12-11 — A31 traces done; A32 submitted (busier hand-picked prompts)
 
 - **A31 job 9220844:** completed in 867 s; all 176 traced final images equal untraced runs (mean pixel difference 0.0). Frames in `results/A31-generation-strips` (876 MB, bu-mlb). Strip renderer `notes/ablation-figures/strips.py` (rows = methods, columns = first guess, after student steps 1–3 = teacher steps 6/11/16, final; target box drawn).
