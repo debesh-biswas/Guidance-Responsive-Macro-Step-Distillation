@@ -13,6 +13,13 @@
 
 
 
+## 2026-12-12 — W8: window plot shows our method; student-vs-teacher gap corrected
+
+- **Found by the Paper-writer session:** `window_sweep.pdf` drew the "+ nudges right after the push" row (`winW_runa_push_p075` / `runa_push_p075`) labelled "push + nudges", and Section 4.4 said every window after A loses 5–12 points to its own teacher. That is true for that row only.
+- **Fix:** the plot now also draws our method (full recipe + background copy, `ladder_methods(w)["76"]`) and labels every line; the text gives both gaps from generated macros: push + nudges right after, B–F: 5–12 points below the teacher; ours, B–F: 1–7 points below; window A: 9.7 points above.
+- **Also checked:** the A31 "person" prompt (110490) is not a measured failure: the detector finds a person in the box (IoU 0.88 for ours); it only looks wrong. It is not in the paper.
+- **Verification:** compiles (texlive/2023), main paper still 8 pages; references on page 9.
+
 ## 2026-12-12 — W6: paper finished (compiles, 8 pages + references and appendix)
 
 - **Compiles** with the SCC `texlive/2023` module (pdflatex + bibtex, no errors, no undefined references or citations): 20 pages, main paper exactly 8 pages, references from page 9, appendix from page 10. (The default TeX Live 2018 cannot build the template; earlier "static checks only" notes are superseded.)

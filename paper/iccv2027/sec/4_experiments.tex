@@ -16,7 +16,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/window_sweep.pdf}
-\caption{\textbf{When to guide.} Teacher guidance on windows A--F (teacher steps $a$ to $a{+}4$) and the students learned from each window. Shaded: 95\% intervals. Right: prompt match with the quality limit.}
+\caption{\textbf{When to guide.} Teacher guidance on windows A--F (teacher steps $a$ to $a{+}4$) and the students learned from each window: our method (full recipe with the background copied back), the learned push with nudges right after it, and the learned push alone. Shaded: 95\% intervals. Right: prompt match with the quality limit.}
 \label{fig:windows}
 \end{figure*}
 \begin{figure*}[t]
@@ -75,7 +75,7 @@ The push alone draws a second, smaller hydrant in the box without removing the f
 \cref{fig:windows} slides the teacher's guidance window from steps 1--5 (A) to 6--10 (F).
 The teacher places most objects with middle windows (\NtDinbox\% for D) and its prompt match rises steadily with later windows: early windows move objects aggressively but drift away from the prompt (A: \NtAclip), while late windows stay faithful but move less.
 D is the earliest window whose teacher passes both quality limits, chosen on the tuning prompts before testing.
-\cref{fig:windows_row} shows the same prompt for every window. Students follow a different curve: they track early windows best and fall steadily from A to F, with every window after A losing 5--12 points against its own teacher.
+\cref{fig:windows_row} shows the same prompt for every window. Students follow a different curve: they track early windows best and fall from A to F. With only the push and nudges right after it, every window after A places \NgapRightMin--\NgapRightMax{} points fewer objects than its own teacher; our full method recovers most of this gap (\NgapOursMin--\NgapOursMax{} points below its teacher for windows B--F, and \NgapOursA{} points above it for window A).
 We attribute this to the guidance point: windows B--F are pushed after student step 2, when much of the layout is already fixed. The traces agree (\cref{fig:strip_main}): after one step the unguided student has already placed the hydrant. We have not isolated this effect, for instance by applying window A's push after step 2.
 
 \subsection{Ablation}

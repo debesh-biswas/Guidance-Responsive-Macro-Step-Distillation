@@ -338,23 +338,25 @@ def window_sweep() -> None:
         T[w] = (f"E60-shifted-window-students/{w}", f"teacher_box_s{a}_{a + 4}")
         S3[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075")
         S2[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075_nolate")
+    OURS = {w: tuple(ladder_methods(w)["76"][:2]) for w in "ABCDEF"}  # our method: full recipe + background copied back
     W = list("ABCDEF")
     series = {}
-    for name, src in (("t", T), ("s3", S3), ("s2", S2)):
+    for name, src in (("t", T), ("s3", S3), ("s2", S2), ("ours", OURS)):
         series[name] = [inbox(*src[w]) for w in W]
         series[name + "_clip"] = [clip(*src[w]) for w in W]
     json.dump({k: v for k, v in series.items()}, open(OUT / "figures/window_sweep.json", "w"), indent=1, default=float)
     plt.rcParams.update({"font.family": "serif", "font.size": 8})
     fig, axs = plt.subplots(1, 2, figsize=(6.9, 2.2), gridspec_kw=dict(wspace=0.32))
     x = np.arange(6)
-    cols = {"t": "#257de0", "s3": "#f47230", "s2": "#00b894"}
-    labs = {"t": "Teacher (20 steps)", "s3": "Student: push + nudges", "s2": "Student: push only"}
-    marks = {"t": "o", "s3": "s", "s2": "^"}
-    for k in ("t", "s3", "s2"):
+    cols = {"t": "#257de0", "s3": "#f47230", "s2": "#00b894", "ours": "#8e44ad"}
+    labs = {"t": "Teacher (20 steps)", "s3": "Student: push + nudges right after", "s2": "Student: learned push only",
+            "ours": "Ours (+ background copied back)"}
+    marks = {"t": "o", "s3": "s", "s2": "^", "ours": "D"}
+    for k in ("t", "ours", "s3", "s2"):
         y = np.array([v[0] for v in series[k]]); e = np.array([v[1] for v in series[k]])
         axs[0].fill_between(x, y - e, y + e, color=cols[k], alpha=0.15, lw=0)
         axs[0].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
-    for k in ("t", "s3", "s2"):
+    for k in ("t", "ours", "s3", "s2"):
         y = np.array([v[0] for v in series[k + "_clip"]])
         axs[1].plot(x, y, color=cols[k], marker=marks[k], ms=4, lw=1.5, label=labs[k])
     axs[1].axhline(0.95, color="#666666", lw=0.8, ls="--")
@@ -368,9 +370,13 @@ def window_sweep() -> None:
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="y", color="#eeeeee", lw=0.6)
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=7, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.06))
+    fig.legend(h, l, frameon=False, fontsize=7, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.06))
     fig.savefig(OUT / "figures/window_sweep.pdf", bbox_inches="tight")
     plt.close(fig)
+    gap = lambda k: [series[k][i][0] - series["t"][i][0] for i in range(1, 6)]  # windows B-F, student minus its teacher
+    return "\n".join([f"\\newcommand{{\\NgapRightMin}}{{{-max(gap('s3')):.0f}}}", f"\\newcommand{{\\NgapRightMax}}{{{-min(gap('s3')):.0f}}}",
+                      f"\\newcommand{{\\NgapOursMin}}{{{-max(gap('ours')):.0f}}}", f"\\newcommand{{\\NgapOursMax}}{{{-min(gap('ours')):.0f}}}",
+                      f"\\newcommand{{\\NgapOursA}}{{{series['ours'][0][0] - series['t'][0][0]:.1f}}}"])
 
 
 def ablation_adf() -> None:
@@ -574,9 +580,9 @@ if __name__ == "__main__":
                  "Prompt: prompt match; Realism: realism gap ($\\times10^{-3}$); Backgr.: background kept; Seam: border colour jump.", star=True)
     for w, st in (("A", "1--5"), ("B", "2--6"), ("C", "3--7"), ("E", "5--9"), ("F", "6--10")):
         ladder_table(w, st, f"ladder_{w}", f"Ablation for window {w}; same rows and columns as the window D ablation table in the main paper.", star=True)
-    window_sweep()
+    sweep_macros = window_sweep()
     with open(OUT / "tables/numbers.tex", "a") as f:
-        f.write(ablation_adf() + "\n")
+        f.write(ablation_adf() + "\n" + sweep_macros + "\n")
     ablation_all()
     copy_schedule_table()
     tuning_windows_table()
