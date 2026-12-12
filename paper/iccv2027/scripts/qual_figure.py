@@ -54,7 +54,8 @@ def select(R: list[dict]) -> list[tuple[str, list[dict]]]:
     rnd.shuffle(partial); rnd.shuffle(fail)
     seamed = [r for r in R if iou(r, O) >= 0.5 and iou(r, C) >= 0.5 and r.get(f"seam/{C}") is not None]
     helps = sorted([r for r in seamed if abs(r[f"seam/{C}"]) < 2], key=lambda r: -(r[f"bg/{C}"] - r[f"bg/{O}"]))
-    hurts = sorted(seamed, key=lambda r: -r[f"seam/{C}"])
+    hurts = sorted([r for r in seamed if r.get(f"seam/{O}") is not None],  # seam the copy adds (distance from 0)
+                   key=lambda r: -(abs(r[f"seam/{C}"]) - abs(r[f"seam/{O}"])))
     return [("Works", pick(works)), ("Partly works", pick(partial)), ("Fails", pick(fail)),
             ("Background copy\nhelps", pick(helps)), ("Background copy\nleaves a seam", pick(hurts))]
 
