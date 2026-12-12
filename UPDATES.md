@@ -13,6 +13,12 @@
 
 
 
+## 2026-12-12 — W10: no "recipe" in generated tables and figure labels
+
+- **User (relayed by the Paper-writer session):** the word "recipe" must not appear anywhere in the paper; Overleaf updated (5770bee).
+- **Generators changed to match Overleaf:** `make_tables.py` ladder rows "All nudges (before + at + after)" and "All nudges + background copy (ours)"; copy-schedule caption "for window A, with the push and all nudges."; `make_figures.py` flow and schematic labels likewise. File names such as `recipe_main.pdf` are unchanged (never printed). Tables regenerated; no generated table contains "recipe"; numbers unchanged.
+- **Note:** the Overleaf ladder tables use a compact appendix layout (table[H], footnotesize) that the generator does not produce yet; regenerated ladder files must be merged by hand on Overleaf, not uploaded whole.
+
 ## 2026-12-12 — W9: no-push row labelled as whole-image full nudges
 
 - **Found by the Paper-writer session:** the no-push control (`ladA_2b`, `g=(2, 0.06, False)`) nudges the whole image with two full nudges at the guidance point, but the ladder tables printed its cell as plain "full" and the all-window table's caption said nudges right after the push act inside the edit region.

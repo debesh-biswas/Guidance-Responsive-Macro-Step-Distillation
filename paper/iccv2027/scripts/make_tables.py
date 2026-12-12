@@ -247,8 +247,8 @@ LADDER = [
     ("+ half before + half at g.p.", CHK, "half", "half", "", "", "5a"),
     ("+ half before + half at g.p., whole image", CHK, "half$^w$", "half", "", "", "5b"),
     ("+ full before + full at g.p.", CHK, "full", "full", "", "", "5c"),
-    ("Full recipe (before + at + after)", CHK, "half", "half", "half", "", "6"),
-    ("Full recipe + background copy", CHK, "half", "half", "half", CHK, "76"),
+    ("All nudges (before + at + after)", CHK, "half", "half", "half", "", "6"),
+    ("All nudges + background copy (ours)", CHK, "half", "half", "half", CHK, "76"),
 ]
 
 
@@ -338,7 +338,7 @@ def window_sweep() -> None:
         T[w] = (f"E60-shifted-window-students/{w}", f"teacher_box_s{a}_{a + 4}")
         S3[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075")
         S2[w] = (f"E60-shifted-window-students/{w}", f"win{w}_runa_push_p075_nolate")
-    OURS = {w: tuple(ladder_methods(w)["76"][:2]) for w in "ABCDEF"}  # our method: full recipe + background copied back
+    OURS = {w: tuple(ladder_methods(w)["76"][:2]) for w in "ABCDEF"}  # our method: push + all nudges + background copied back
     W = list("ABCDEF")
     series = {}
     for name, src in (("t", T), ("s3", S3), ("s2", S2), ("ours", OURS)):
@@ -514,7 +514,7 @@ Background copy & In box & Prompt & Realism & Backgr. & Seam \\\\
 {chr(10).join(lines)}
 \\bottomrule
 \\end{{tabular}}
-\\caption{{\\textbf{{Copy schedule}} for the window A full recipe. Copying more often keeps more background ({rs[1]['bg'][0]:.2f} to {rs[3]['bg'][0]:.2f}) but does not shrink the seam (border colour jump {min(r['seam'] for r in rs[1:]):.1f}--{max(r['seam'] for r in rs[1:]):.1f} for every schedule, against {rs[0]['seam']:.1f} without copying) and leaves placement unchanged within the intervals; the seam comes from copying at all.}}
+\\caption{{\\textbf{{Copy schedule}} for window A, with the push and all nudges. Copying more often keeps more background ({rs[1]['bg'][0]:.2f} to {rs[3]['bg'][0]:.2f}) but does not shrink the seam (border colour jump {min(r['seam'] for r in rs[1:]):.1f}--{max(r['seam'] for r in rs[1:]):.1f} for every schedule, against {rs[0]['seam']:.1f} without copying) and leaves placement unchanged within the intervals; the seam comes from copying at all.}}
 \\label{{tab:copy}}
 \\end{{table}}
 """

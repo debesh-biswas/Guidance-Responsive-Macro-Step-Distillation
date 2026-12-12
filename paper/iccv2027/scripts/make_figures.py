@@ -168,7 +168,7 @@ def method_overview(name="method_overview"):
     box(ax, xr + 1.35, 0.51, 0.85, 0.5, "U-Net\n(49M)", TEAL, None, False, "white", True, 7)
     arrow(ax, xr + 2.2, 0.51, 0.18)
     box(ax, xr + 2.4, 0.51, 0.85, 0.5, "push $\\hat d$\n(direction × size,\ninside region)", "#e8f5f3", TEAL, True, INK, False, 6.3)
-    ax.text(0.0, 1.13, "(c) Inference: 4-step student, window D (guidance point $G$ after step 2), full recipe", fontsize=7.5, weight="bold", color=INK)
+    ax.text(0.0, 1.13, "(c) Inference: 4-step student, window D (guidance point $G$ after step 2), push and all nudges", fontsize=7.5, weight="bold", color=INK)
     toks = "N S1 Hw S2 M P Hr S3 Hr S4 I"
     flow(ax, 0.0, 1.45, toks, h=0.34, scale=1.0, fs=6.3)
     ax.text(0.0, 1.85, "Optional: copy the unguided student's background back outside the region once, one step after $G$.", fontsize=6.3, color=GREY)
@@ -189,8 +189,8 @@ LEVELS = {
                   ("+ full at $G$ + full after", "N S1 M P Fr S2 Fr S3 S4 I", "N S1 S2 M P Fr S3 Fr S4 I")],
     "flows_5_7": [("+ half before $G$ + half at $G$", "N Hw S1 M P Hr S2 S3 S4 I", "N S1 Hw S2 M P Hr S3 S4 I"),
                   ("+ full before $G$ + full at $G$", "N F S1 M P Fr S2 S3 S4 I", "N S1 F S2 M P Fr S3 S4 I"),
-                  ("Full recipe (before + at + after)", "N Hw S1 M P Hr S2 Hr S3 S4 I", "N S1 Hw S2 M P Hr S3 Hr S4 I"),
-                  ("Full recipe + background copy", "N Hw S1 M P Hr S2 Hr C S3 S4 I", "N S1 Hw S2 M P Hr S3 Hr C S4 I")],
+                  ("All nudges (before + at + after)", "N Hw S1 M P Hr S2 Hr S3 S4 I", "N S1 Hw S2 M P Hr S3 Hr S4 I"),
+                  ("All nudges + background copy (ours)", "N Hw S1 M P Hr S2 Hr C S3 S4 I", "N S1 Hw S2 M P Hr S3 Hr C S4 I")],
 }
 
 
