@@ -13,6 +13,13 @@
 
 
 
+## 2026-12-12 — W9: no-push row labelled as whole-image full nudges
+
+- **Found by the Paper-writer session:** the no-push control (`ladA_2b`, `g=(2, 0.06, False)`) nudges the whole image with two full nudges at the guidance point, but the ladder tables printed its cell as plain "full" and the all-window table's caption said nudges right after the push act inside the edit region.
+- **Fix (`make_tables.py`):** ladder tables print "full$^w$" for that row; `tables/ablation_all.tex` marks the row with $^\ast$ and the caption states the exception. All tables regenerated; numbers unchanged.
+- **Overleaf is now the live paper** (Paper-writer session, user-approved); the repo copy of `main.tex`, `main.bib` and `sec/` is behind it and must not be uploaded over it. Regenerated table files have to be uploaded to Overleaf individually.
+- **Paper-writer figure script:** copied from that session's scratch folder to `notes/paper-writer/paper_figures.py` (not committed) until the user decides whether it joins `paper/iccv2027/scripts/`.
+
 ## 2026-12-12 — W8: window plot shows our method; student-vs-teacher gap corrected
 
 - **Found by the Paper-writer session:** `window_sweep.pdf` drew the "+ nudges right after the push" row (`winW_runa_push_p075` / `runa_push_p075`) labelled "push + nudges", and Section 4.4 said every window after A loses 5–12 points to its own teacher. That is true for that row only.

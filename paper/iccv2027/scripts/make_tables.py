@@ -236,7 +236,7 @@ $\\pm$ on objects in box only (other intervals in the appendix). Bold / underlin
 CHK = "\\checkmark"
 # (label, push, at G, before G, after, copy, method-key)
 LADDER = [
-    ("No push (nudges only)", "", "full", "", "", "", "2b"),
+    ("No push (nudges only)", "", "full$^w$", "", "", "", "2b"),
     ("Push only", CHK, "", "", "", "", "2a"),
     ("+ half nudges at guidance point", CHK, "half", "", "", "", "3a"),
     ("+ half nudges at g.p., whole image", CHK, "half$^w$", "", "", "", "3b"),
@@ -422,7 +422,7 @@ def ablation_all() -> None:
     match, realism, background kept and seam. Bold / underline: best / second per column; shaded: rows good on every
     measure (pass both limits, in box within 2 points of the window's best, not beaten on every measure by another)."""
     C = CHK
-    L = [("Nudges only, no learned push", "", "", C, "", "", "2b"), ("Learned push only", C, "", "", "", "", "2a"),
+    L = [("Nudges only, no learned push$^\\ast$", "", "", C, "", "", "2b"), ("Learned push only", C, "", "", "", "", "2a"),
          ("+ nudges right after the push", C, "", C, "", "", "3a"), ("+ nudges one step later", C, "", C, C, "", "4a"),
          ("+ nudges before the push", C, C, C, C, "", "6"), ("+ background copied back", C, C, C, C, C, "76")]
     up = (True, True, False, True, False)
@@ -482,7 +482,8 @@ def ablation_all() -> None:
            "\\begin{tabular}{@{}lccccc|ccccc|ccccc@{}}\n" + "\n\\addlinespace[4pt]\n".join(blocks) + "\n\\end{tabular}}\n"
            "\\caption{\\textbf{What each part adds, every window.} One part added per row (first row: no push, as a control). "
            "Learned push: the push network's correction at the guidance point; nudges: two of the student's own box-attention steps "
-           "(before the push: whole image; right after the push and one step later: inside the edit region); copy: background copied back "
+           "(before the push: whole image; right after the push and one step later: inside the edit region; $^\\ast$: the no-push "
+           "control uses two full nudges on the whole image at the guidance point); copy: background copied back "
            "once, one student step after the guidance point. In box: objects in box (\\%, $\\pm$ 95\\% interval); Prompt: prompt match; Realism: realism gap "
            "($\\times10^{-3}$); Backgr.: background kept; Seam: colour jump at the edit-region border (closest to 0 is best). "
            "Bold / underline: best / second best per column. Shaded: rows that pass both quality limits, place within 2 points of the "
