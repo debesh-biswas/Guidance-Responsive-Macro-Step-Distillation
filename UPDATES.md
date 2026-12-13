@@ -13,6 +13,12 @@
 
 
 
+## 2026-12-13 — DOC14: status "to be submitted"; Future work section
+
+- **User:** the paper is not under review yet; status should say it is to be submitted to ICCV 2027; add Future work before the licence.
+- README badge, banner, PDF link label, repository map, citation note; `CITATION.cff`; `LICENSE`: "to be submitted to ICCV 2027" / "manuscript" instead of "submission under review".
+- README: new "Future work" section before "License", following the paper's Future Work paragraph (two students × two kinds of guidance; one push network for several windows and boxes; human evaluation).
+
 ## 2026-12-13 — DOC13: release polish
 
 - User approved all release changes ("it should look like a good thing"); forks and viewing are fine.
