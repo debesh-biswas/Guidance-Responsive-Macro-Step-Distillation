@@ -13,6 +13,12 @@
 
 
 
+## 2026-12-13 — DOC13: release polish
+
+- User approved all release changes ("it should look like a good thing"); forks and viewing are fine.
+- README: status, paper, licence and Python badges under the author line.
+- Teaser: the last label ("Ours (learned push + nudges, background copied back)") was clipped at the right edge in both the README image and the paper's `figures/teaser.pdf`; now "Ours" (the caption explains it). README image rendered at 220 dpi. Paper-writer told to update the teaser on Overleaf.
+
 ## 2026-12-13 — DOC12: repository organised as a paper release
 
 - **User:** organise the repository like a professional paper release, everything linked, nothing removed (move unused material aside), do not disturb the running E62 jobs; the paper is a submission, not a published paper; add a licence so nobody can reuse the work.
