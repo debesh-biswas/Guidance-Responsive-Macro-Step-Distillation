@@ -305,7 +305,7 @@ def ladder_table(window: str, steps: str, name: str, caption: str, star: bool) -
     for lab, push, atg, before, after, copy, key in LADDER:
         unit, m, ks, bs, xs = src[key]
         ok = bool(_reports(unit)) and inbox(unit, m) is not None
-        bpath = (bs + "/report.json" if (R / bs / "report.json").exists() else bgdir(bs, m)) if bs else None
+        bpath = (bs + "/report.json" if (R / bs / "report.json").exists() else bgdir(bs, m)) if bs else (A19 if unit == E38 else None)
         r = row(unit, m, ks, bpath, xs) if ok else dict(inbox=None, clip=None, kid=None, bg=None, seam=None)
         lab2 = lev(key) + lab + ("$^\\dagger$" if key == "2b" and window != "A" else "")
         lines.append(" & ".join([lab2, push, atg, before, after, copy, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"),
