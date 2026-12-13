@@ -13,6 +13,18 @@
 
 
 
+## 2026-12-13 — W12: window A ladder shows background kept for the full method; review fact-check
+
+- **Bug (found by the Paper-writer session):** `ladder_A.tex` level 6 printed "--" for background kept while Tables 1–2 show 0.35. `ladder_methods("A")["6"]` (E38 store) has no background directory; only `lrow` used the A19 report. `ladder_table` now falls back to A19 for E38 rows; the cell reads 0.35 ± 0.01. Nothing else changed.
+- **Review fact-check (for an external 3/10 review, answered to the Paper-writer with sources):**
+  - existing matched no-push control: E39 `combo_full_n2_e030_p000_rmask` (window A, no copy, 1,024 unused train2017 prompts × 3): 51.7 vs 77.3;
+  - oracle push: E25/E28 dev (64 × 3, window A, push only): exact teacher difference 72.9, through the output form 72.4, first network 65.6;
+  - held-out fit per window: in each network's `train.json` (`fit.*`);
+  - stronger self-guidance: E40 matched-latency variants; E56 `ladB_7_self` (self-guidance + copy, test set) 61.1 in box, background 0.57, seam 7.9;
+  - GAD transfer: E39, +14.7 [12.9, 16.6] over GAD self-guidance.
+- **Not done:** no test-time alternative boxes; no window A with one noise; no attention or prompt input ablation; no Chen exact-update baseline.
+- **Paper wording to fix (Overleaf):** each network is trained on data from all three students (shard k uses student (k mod 6) mod 3), so "the network of its own student" is wrong; eligibility = a category that occurs exactly once in the image and is named in the caption (others may be mentioned).
+
 ## 2026-12-12 — W11: ablation rows carry their level labels
 
 - **User (via the Paper-writer session, Overleaf 250344b):** every ablation row starts with its level label (2-ii, 2-i, 3-i ... 6, 7), matching the flow diagrams.
