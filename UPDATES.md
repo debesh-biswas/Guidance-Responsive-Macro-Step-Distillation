@@ -13,6 +13,16 @@
 
 
 
+## 2026-12-13 — W13: review evidence as generated tables and macros; hand edits mirrored
+
+- **For the Paper-writer session (user-approved review fixes):**
+  - `tables/main.tex`: new row "Student self-guidance + background copied back" (E56 `ladB_7_self`, test set, copy one step after student step 1): 61.1 / 0.989 / 3.6 / 0.57 / seam 7.9; macros `\Nsselfcopy{inbox,clip,kid,bg,seam}`.
+  - `tables/extra_evidence.tex` (new; `make_tables.extra_evidence`, from committed reports only): window-A further checks (E39 Part A, unused train2017 prompts), matched-latency self-guidance (E40), push-prediction table (E28 dev oracle + held-out fit per window from each network's `train.json`). Labels `tab:extra_a`, `tab:extra_latency`, `tab:extra_fit`.
+  - Macros: `\NevMethodA`, `\NevNoPushA`, `\NevNoPushGain{,lo,hi}`, `\NevGadOurs`, `\NevGadSelf`, `\NevGadGain{,lo,hi}`, `\NevOracle`, `\NevOracleForm`, `\NevNetDev`, `\NevSelfDev`, `\NfitCosA`, `\NfitCosMin`, `\NfitCosMax`.
+- **Mirrored Overleaf hand edits:** "Passes limits" column; no "-0.0" seams; Table 1 caption interval sentence. The rewritten all-window ablation caption was not mirrored: its exact text is only on Overleaf (asked the Paper-writer for it).
+- **Verification:** tables regenerate; a scratch build with the evidence tables in the appendix compiles (texlive/2023), no undefined references.
+- **E62** remains open on its own branch (jobs queued).
+
 ## 2026-12-13 — W12: window A ladder shows background kept for the full method; review fact-check
 
 - **Bug (found by the Paper-writer session):** `ladder_A.tex` level 6 printed "--" for background kept while Tables 1–2 show 0.35. `ladder_methods("A")["6"]` (E38 store) has no background directory; only `lrow` used the A19 report. `ladder_table` now falls back to A19 for E38 rows; the cell reads 0.35 ± 0.01. Nothing else changed.

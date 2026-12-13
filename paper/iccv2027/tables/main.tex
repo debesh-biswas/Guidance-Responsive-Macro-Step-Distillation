@@ -15,6 +15,7 @@ Method & Steps & In box (\%) $\uparrow$ & Prompt match $\uparrow$ & Realism gap 
 \multicolumn{8}{l}{\textit{Student, 4 steps, training-free}} \\
 \quad No guidance & 4 & 15.4\pmsmall{1.8} & 1.001 & 2.5 & 1 (ref.) & -- & 0.13 \\
 \quad Student self-guidance & 4 & 62.8\pmsmall{2.4} & 0.978 & \textbf{3.3} & 0.29 & -- & 0.49 \\
+\quad Student self-guidance + background copied back & 4 & 61.1\pmsmall{2.4} & 0.989 & \underline{3.6} & 0.57 & 7.9 & 0.70 \\
 \midrule
 \multicolumn{8}{l}{\textit{Student, 4 steps, learned push + nudges (ours)}} \\
 \quad Window A & 4 & \textbf{77.1}\pmsmall{2.1} & 0.979 & \underline{3.6} & 0.35 & 4.5 & 0.65 \\
@@ -26,6 +27,6 @@ Method & Steps & In box (\%) $\uparrow$ & Prompt match $\uparrow$ & Realism gap 
 \bottomrule
 \end{tabular}
 \caption{\textbf{Main results} on 1{,}024 COCO val2017 prompts $\times$ 3 seeds. $\pm$: half-width of the 95\% interval.
-$\pm$ on objects in box only (other intervals in the appendix). Bold / underline: best / second best among guided students (ties share the mark; seam: closest to 0). Seam: colour jump across the edit-region border relative to the unguided student (--: no edit region). Background copied back: once, one student step after the guidance point (after the nudges there). Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}
+$\pm$ on objects in box only; intervals of our method on the other measures are in the appendix tables. Bold / underline: best / second best among guided students (ties share the mark; seam: closest to 0). Seam: colour jump across the edit-region border relative to the unguided student (--: no edit region). Background copied back: once, one student step after the guidance point (after the nudges there); for student self-guidance, one step after student step 1. Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}
 \label{tab:main}
 \end{table*}

@@ -156,16 +156,18 @@ def main_table() -> dict:
         "t_F": row(E38, "original_guided", KID38, A19),
         "s_plain": row(E38, "tdm_plain", KID38, None),
         "s_self": row(E38, "tdm_m1_s899-674-449_n2_e060", KID38, A19),
+        "s_selfcopy": row("E56-ladder-run-b", "ladB_7_self", e56k, bgdir(e56s, "ladB_7_self"), e56x),
         **{f"{w}_{k}": lrow(w, k) for w in "ADF" for k in ("6", "76")},
     }
     label = {
         "t_none": "No guidance", "t_A": "Box guidance, window A", "t_D": "Box guidance, window D", "t_F": "Box guidance, window F",
         "s_plain": "No guidance", "s_self": "Student self-guidance",
+        "s_selfcopy": "Student self-guidance + background copied back",
         **{f"{w}_6": f"Window {w}" for w in "ADF"}, **{f"{w}_76": f"Window {w} + background copied back" for w in "ADF"},
     }
     groups = {"t_none": "\\textit{Teacher, 20 steps}", "s_plain": "\\textit{Student, 4 steps, training-free}",
               "A_6": "\\textit{Student, 4 steps, learned push + nudges (ours)}"}
-    student = ["s_self"] + [f"{w}_{k}" for w in "ADF" for k in ("6", "76")]
+    student = ["s_self", "s_selfcopy"] + [f"{w}_{k}" for w in "ADF" for k in ("6", "76")]
     # bold best / underline second among guided students, per column
     cols = {"inbox": 1, "clip": 1, "kid": -1, "bg": 1, "seam": -1}
     marks = {}
@@ -209,7 +211,7 @@ def main_table() -> dict:
             cell(k, "seam", ".1f"),
             pm(rows[k]["sec"], ".2f"),
         ]) + " \\\\")
-        if k in ("t_F", "s_self"):
+        if k in ("t_F", "s_selfcopy"):
             lines.append("\\midrule")
     body = "\n".join(lines)
     tex = f"""\\begin{{table*}}[t]
@@ -224,7 +226,7 @@ Method & Steps & In box (\\%) $\\uparrow$ & Prompt match $\\uparrow$ & Realism g
 \\bottomrule
 \\end{{tabular}}
 \\caption{{\\textbf{{Main results}} on 1{{,}}024 COCO val2017 prompts $\\times$ 3 seeds. $\\pm$: half-width of the 95\\% interval.
-$\\pm$ on objects in box only (other intervals in the appendix). Bold / underline: best / second best among guided students (ties share the mark; seam: closest to 0). Seam: colour jump across the edit-region border relative to the unguided student (--: no edit region). Background copied back: once, one student step after the guidance point (after the nudges there). Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
+$\\pm$ on objects in box only; intervals of our method on the other measures are in the appendix tables. Bold / underline: best / second best among guided students (ties share the mark; seam: closest to 0). Seam: colour jump across the edit-region border relative to the unguided student (--: no edit region). Background copied back: once, one student step after the guidance point (after the nudges there); for student self-guidance, one step after student step 1. Windows A, D and F guide teacher steps 1--5, 4--8 and 6--10.}}
 \\label{{tab:main}}
 \\end{{table*}}
 """
@@ -309,7 +311,7 @@ def ladder_table(window: str, steps: str, name: str, caption: str, star: bool) -
         r = row(unit, m, ks, bpath, xs) if ok else dict(inbox=None, clip=None, kid=None, bg=None, seam=None)
         lab2 = lev(key) + lab + ("$^\\dagger$" if key == "2b" and window != "A" else "")
         lines.append(" & ".join([lab2, push, atg, before, after, copy, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"),
-                                 pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(r["seam"], ".1f")]) + " \\\\")
+                                 pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(None if r["seam"] is None else r["seam"] + 0.0, ".1f")]) + " \\\\")
         if key in ("2a", "3c", "4c", "5c"):
             lines.append("\\midrule")
     env = "table*" if star else "table"
@@ -500,6 +502,96 @@ def ablation_all() -> None:
     (OUT / "tables/ablation_all.tex").write_text(tex)
 
 
+def extra_evidence() -> str:
+    """Appendix evidence for the review, generated from committed reports (no new runs):
+    E39 Part A and E40 (window A, unused train2017 prompts), E28 (dev oracle), push-network held-out fit (train.json).
+    Writes tables/extra_evidence.tex; returns macros."""
+    X = Path("experiments")
+    e39 = json.load(open(X / "E39-completeness-checks/final-report/part-a-decision.json"))
+    e40 = json.load(open(X / "E40-matched-latency-quality/final-report/decision.json"))
+    e28 = json.load(open(X / "E28-first-push-network/final-report/aggregate-report.json"))["summary"]
+    pm39 = e39["per_method"]
+    rows39 = [("Our method (window A)", "combo_full_n2_e030_p075_rmask"),
+              ("Nudges only, no learned push (same schedule and edit region)", "combo_full_n2_e030_p000_rmask"),
+              ("Learned push only", "combo_full_n0_e030_p075"),
+              ("Our method without the edit region", "combo_full_n2_e030_p075"),
+              ("Student self-guidance", "tdm_m1_s899-674-449_n2_e060"),
+              ("Student self-guidance, 3 nudges per step", "tdm_m1_s899-674-449_n3_e060"),
+              ("Student self-guidance, 4 nudges per step", "tdm_m1_s899-674-449_n4_e060"),
+              ("GAD student, no guidance", "gad_plain"),
+              ("GAD student, student self-guidance", "gad_m1_e060"),
+              ("GAD student, our method (push network trained on TDM)", "combo_full_n2_e030_p075_rmask_sgad")]
+    l39 = [f"{lab} & {100 * pm39[m]['pooled_iou_050']:.1f} & {pm39[m]['pooled_clip_ratio']:.3f} & {1e3 * pm39[m]['kid_excess']:.1f} & {pm39[m]['seconds']:.2f} \\\\"
+           for lab, m in rows39]
+    v40 = e40["variants"]
+    l40 = [f"Our method (window A) & {e40['method']['seconds']:.2f} & {100 * e40['method']['pooled_iou_050']:.1f} & {e40['method']['clip']:.3f} & {1e3 * e40['method']['kid']:.1f} & yes \\\\"]
+    for m, v in sorted(v40.items(), key=lambda kv: (kv[1]["seconds"], kv[0])):
+        n, eta = m.split("_n")[1].split("_e")
+        l40.append(f"Student self-guidance, {n} nudges, $\\eta={int(eta) / 1000:.3g}$ & {v['seconds']:.2f} & {100 * v['pooled_iou_050']:.1f} & {v['clip']:.3f} & {1e3 * v['kid']:.1f} & {'yes' if v['passes_quality'] else 'no'} \\\\")
+    rows28 = [("Teacher's push, masked by the edit region", "b_mask"), ("Teacher's push through the network's output form", "oracle_ds"),
+              ("First learned push network", "net_full"), ("Student self-guidance", "tdm_m1_s899-674-449_n2_e060"), ("No guidance", "tdm_plain")]
+    l28 = [f"{lab} & {100 * e28[m]['pooled_iou_050']:.1f} \\\\" for lab, m in rows28]
+    fitdir = {"A": "E31-larger-push-network/models", "F": "E45-run-a-push/models", **{w: f"E60-shifted-window-students/models/{w}" for w in "BCDE"}}
+    fit = {}
+    for w, d in fitdir.items():
+        fs = [json.load(open(R / d / f"big_all_s{k}" / "train.json"))["fit"] for k in range(3)]
+        fit[w] = {q: float(np.mean([f[q]["mean"] for f in fs])) for q in ("net_cosine", "net_explained", "net_size_ratio", "scalar_nudge_cosine")}
+    lfit = [f"{w} & {fit[w]['net_cosine']:.2f} & {fit[w]['net_explained']:.2f} & {fit[w]['net_size_ratio']:.2f} & {fit[w]['scalar_nudge_cosine']:.2f} \\\\" for w in "ABCDEF"]
+    nl = chr(10)
+    tex = f"""\\begin{{table}}[!htb]
+\\centering\\footnotesize\\setlength{{\\tabcolsep}}{{3pt}}
+\\begin{{tabular}}{{@{{}}lcccc@{{}}}}
+\\toprule
+Method & In box & Prompt & Realism & Sec./image \\\\
+\\midrule
+{nl.join(l39)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{Further checks, window A}}, on 1{{,}}024 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). Realism: realism gap ($\\times10^{{-3}}$). Our method here is the version without the background copy.}}
+\\label{{tab:extra_a}}
+\\end{{table}}
+\\begin{{table}}[!htb]
+\\centering\\footnotesize\\setlength{{\\tabcolsep}}{{3pt}}
+\\begin{{tabular}}{{@{{}}lccccc@{{}}}}
+\\toprule
+Method & Sec./image & In box & Prompt & Realism & Passes limits \\\\
+\\midrule
+{nl.join(l40)}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{Stronger student self-guidance at matched sampling time}}, window A, on 768 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). More or stronger nudges per step reach our method's placement only by breaking the quality limits.}}
+\\label{{tab:extra_latency}}
+\\end{{table}}
+\\begin{{table}}[!htb]
+\\centering\\footnotesize\\setlength{{\\tabcolsep}}{{3pt}}
+\\begin{{tabular}}{{@{{}}lc@{{}}lccccc@{{}}}}
+\\toprule
+Push at the guidance point & In box & \\hspace{{1em}} & Window & Cosine & Explained & Size ratio & Nudge cosine \\\\
+\\midrule
+{nl.join(a + " & & " + b.replace(chr(92) * 2, "").strip() + " " + chr(92) * 2 if i < len(lfit) else a for i, (a, b) in enumerate(zip([x.replace(chr(92) * 2, "").strip() for x in l28] + [" & "] * (len(lfit) - len(l28)), lfit)))}
+\\bottomrule
+\\end{{tabular}}
+\\caption{{\\textbf{{How well the push is predicted.}} Left: window A, development set (64 prompts $\\times$ 3 seeds), learned push without nudges versus the teacher's actual push. Right: held-out fit of the push networks for each window (mean of 3 seeds): cosine between predicted and target direction inside the edit region, explained energy, predicted-to-target size ratio, and the cosine reached by a fitted multiple of the student's own nudge gradient.}}
+\\label{{tab:extra_fit}}
+\\end{{table}}
+"""
+    (OUT / "tables/extra_evidence.tex").write_text(tex)
+    d39 = e39["item2"]["combo_full_n2_e030_p000_rmask"]["vs_method"]
+    dg = e39["item3"]["gad"]["vs_gad_m1"]
+    mac = {"NevMethodA": 100 * pm39["combo_full_n2_e030_p075_rmask"]["pooled_iou_050"],
+           "NevNoPushA": 100 * pm39["combo_full_n2_e030_p000_rmask"]["pooled_iou_050"],
+           "NevNoPushGain": 100 * d39["difference"], "NevNoPushGainlo": 100 * d39["lower95"], "NevNoPushGainhi": 100 * d39["upper95"],
+           "NevGadOurs": 100 * pm39["combo_full_n2_e030_p075_rmask_sgad"]["pooled_iou_050"], "NevGadSelf": 100 * pm39["gad_m1_e060"]["pooled_iou_050"],
+           "NevGadGain": 100 * dg["difference"], "NevGadGainlo": 100 * dg["lower95"], "NevGadGainhi": 100 * dg["upper95"],
+           "NevOracle": 100 * e28["b_mask"]["pooled_iou_050"], "NevOracleForm": 100 * e28["oracle_ds"]["pooled_iou_050"],
+           "NevNetDev": 100 * e28["net_full"]["pooled_iou_050"], "NevSelfDev": 100 * e28["tdm_m1_s899-674-449_n2_e060"]["pooled_iou_050"]}
+    out = [f"\\newcommand{{\\{k}}}{{{v:.1f}}}" for k, v in mac.items()]
+    cos = {w: fit[w]["net_cosine"] for w in "ABCDEF"}
+    out += [f"\\newcommand{{\\NfitCosA}}{{{cos['A']:.2f}}}", f"\\newcommand{{\\NfitCosMin}}{{{min(cos[w] for w in 'BCDEF'):.2f}}}",
+            f"\\newcommand{{\\NfitCosMax}}{{{max(cos[w] for w in 'BCDEF'):.2f}}}"]
+    return chr(10).join(out)
+
+
 def copy_schedule_table() -> None:
     e55 = "E55-copy-schedule-check"
     rows = [("No copy", E38, "combo_full_n2_e030_p075_rmask", KID38, A19),
@@ -510,7 +602,7 @@ def copy_schedule_table() -> None:
     for lab, unit, m, ks, bs in rows:
         r = row(unit, m, ks, bs, f"{e55}/summary/seams.json")
         rs.append(r)
-        lines.append(" & ".join([lab, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"), pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(r["seam"], ".1f")]) + " \\\\")
+        lines.append(" & ".join([lab, pm(r["inbox"], ".1f"), pm(r["clip"], ".3f"), pm(r["kid"], ".1f"), pm(r["bg"], ".2f"), pm(None if r["seam"] is None else r["seam"] + 0.0, ".1f")]) + " \\\\")
     tex = f"""\\begin{{table}}[t]
 \\centering
 \\small
@@ -548,7 +640,7 @@ def tuning_windows_table() -> None:
 \\small
 \\begin{{tabular}}{{@{{}}llcccc@{{}}}}
 \\toprule
-Window & Steps & In box & Prompt & Realism & Passes \\\\
+Window & Steps & In box & Prompt & Realism & Passes limits \\\\
 \\midrule
 {chr(10).join(lines)}
 \\bottomrule
@@ -570,6 +662,7 @@ if __name__ == "__main__":
         for c, fmt in (("inbox", ".1f"), ("clip", ".3f"), ("kid", ".1f"), ("bg", ".2f")):
             if r[c]:
                 mac.append(f"\\newcommand{{\\N{kk}{c}}}{{{r[c][0]:{fmt}}}}")
+    mac.append(f"\\newcommand{{\\Nsselfcopyseam}}{{{rows['s_selfcopy']['seam'] + 0.0:.1f}}}")
     for w in "ADF":
         for k, nm in (("6", "Full"), ("76", "Copy")):
             if rows[f"{w}_{k}"].get("seam") is not None:
@@ -591,7 +684,7 @@ if __name__ == "__main__":
         ladder_table(w, st, f"ladder_{w}", f"Ablation for window {w}; same rows and columns as \\cref{{tab:ladder_D}}, levels as in \\cref{{fig:flows12,fig:flows34,fig:flows57}}.", star=True)
     sweep_macros = window_sweep()
     with open(OUT / "tables/numbers.tex", "a") as f:
-        f.write(ablation_adf() + "\n" + sweep_macros + "\n")
+        f.write(ablation_adf() + "\n" + sweep_macros + "\n" + extra_evidence() + "\n")
     ablation_all()
     copy_schedule_table()
     tuning_windows_table()
