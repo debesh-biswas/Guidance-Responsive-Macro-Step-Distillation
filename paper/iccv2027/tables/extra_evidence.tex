@@ -21,20 +21,20 @@ GAD student, our method (push network trained on TDM) & 78.4 & 0.976 & 4.6 & 0.6
 \end{table}
 \begin{table}[!htb]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Method & Sec./image & In box & Prompt & Realism & Passes limits \\
+Method & Sec./image & In box & Prompt & Realism & Masked realism & Passes limits \\
 \midrule
-Our method (window A) & 0.63 & 76.6 & 0.978 & 3.5 & yes \\
-Student self-guidance, 2 nudges, $\eta=0.06$ & 0.48 & 61.6 & 0.974 & 3.3 & yes \\
-Student self-guidance, 3 nudges, $\eta=0.06$ & 0.64 & 72.2 & 0.932 & 7.2 & no \\
-Student self-guidance, 3 nudges, $\eta=0.04$ & 0.64 & 68.3 & 0.972 & 3.5 & no \\
-Student self-guidance, 4 nudges, $\eta=0.03$ & 0.82 & 71.1 & 0.966 & 3.6 & no \\
-Student self-guidance, 4 nudges, $\eta=0.045$ & 0.82 & 75.5 & 0.931 & 7.2 & no \\
-Student self-guidance, 4 nudges, $\eta=0.06$ & 0.82 & 76.1 & 0.894 & 12.0 & no \\
+Our method (window A) & 0.63 & 76.6 & 0.978 & 3.5 & 5.8 & yes \\
+Student self-guidance, 2 nudges, $\eta=0.06$ & 0.48 & 61.6 & 0.974 & 3.3 & 6.9 & yes \\
+Student self-guidance, 3 nudges, $\eta=0.06$ & 0.64 & 72.2 & 0.932 & 7.2 & 22.8 & no \\
+Student self-guidance, 3 nudges, $\eta=0.04$ & 0.64 & 68.3 & 0.972 & 3.5 & 8.3 & no \\
+Student self-guidance, 4 nudges, $\eta=0.03$ & 0.82 & 71.1 & 0.966 & 3.6 & 9.8 & no \\
+Student self-guidance, 4 nudges, $\eta=0.045$ & 0.82 & 75.5 & 0.931 & 7.2 & 25.7 & no \\
+Student self-guidance, 4 nudges, $\eta=0.06$ & 0.82 & 76.1 & 0.894 & 12.0 & 39.9 & no \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Stronger student self-guidance at matched sampling time}, window A, on 768 unused COCO train2017 prompts $\times$ 3 seeds (not the test set). More or stronger nudges per step reach our method's placement only by breaking the quality limits.}
+\caption{\textbf{Stronger student self-guidance at matched sampling time}, window A, on 768 unused COCO train2017 prompts $\times$ 3 seeds (not the test set). Masked realism: the realism gap with the box masked out ($\\times10^{-3}$), which tests the background; in this study a variant passes only if prompt match $\\ge 0.95$, realism gap $\\le 6.85$ and masked realism gap $\\le 7.3$. More or stronger nudges per step reach our method's placement only by breaking the quality limits; the gentler variants keep prompt match and realism but fail on the background.}
 \label{tab:extra_latency}
 \end{table}
 \begin{table}[!htb]

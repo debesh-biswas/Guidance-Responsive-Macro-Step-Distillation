@@ -13,6 +13,12 @@
 
 
 
+## 2026-12-13 — W15: exact ablation caption; masked-realism column in the matched-latency table
+
+- `ablation_all` caption replaced by the Paper-writer's Overleaf text (identical byte for byte).
+- `tab:extra_latency`: the E40 pass rule also required the masked realism gap ≤ 7.3×10⁻³ (background), which is why the gentle variants (3 nudges η 0.04: 8.3; 4 nudges η 0.03: 9.8) fail although prompt match and realism pass. Added a "Masked realism" column and the rule to the caption.
+- Verification: scratch build with the evidence tables compiles (texlive/2023), no undefined references.
+
 ## 2026-12-13 — W13: review evidence as generated tables and macros; hand edits mirrored
 
 - **For the Paper-writer session (user-approved review fixes):**

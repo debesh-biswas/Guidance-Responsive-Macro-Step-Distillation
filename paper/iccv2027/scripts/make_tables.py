@@ -490,14 +490,7 @@ def ablation_all() -> None:
         blocks.append("\\toprule\n" + head + "\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule")
     tex = ("\\begin{table*}[t]\n\\centering\n\\resizebox{\\linewidth}{!}{%\n\\setlength{\\tabcolsep}{3pt}\n"
            "\\begin{tabular}{@{}lccccc|ccccc|ccccc@{}}\n" + "\n\\addlinespace[4pt]\n".join(blocks) + "\n\\end{tabular}}\n"
-           "\\caption{\\textbf{What each part adds, every window.} One part added per row (first row: no push, as a control); levels as in the appendix flow diagrams (\\cref{fig:flows12,fig:flows34,fig:flows57}). "
-           "Learned push: the push network's correction at the guidance point; nudges: two of the student's own box-attention steps "
-           "(before the push: whole image; right after the push and one step later: inside the edit region; $^\\ast$: the no-push "
-           "control uses two full nudges on the whole image at the guidance point); copy: background copied back "
-           "once, one student step after the guidance point. In box: objects in box (\\%, $\\pm$ 95\\% interval); Prompt: prompt match; Realism: realism gap "
-           "($\\times10^{-3}$); Backgr.: background kept; Seam: colour jump at the edit-region border (closest to 0 is best). "
-           "Bold / underline: best / second best per column. Shaded: rows that pass both quality limits, place within 2 points of the "
-           "window's best, and are not beaten on every measure by another such row. 1{,}024 test prompts $\\times$ 3 seeds.}\n"
+           "\\caption{\\textbf{What each part adds, every window.} After the two single-part rows, one part is added per row; levels as in the appendix flow diagrams (\\cref{fig:flows12,fig:flows34,fig:flows57}). Nudges: two of the student's own box-attention steps (before the push: whole image; right after the push and one step later: edit region; $^\\ast$: the no-push control uses two full whole-image nudges at the guidance point). Copy: background copied back one student step after the guidance point. In box (\\%, $\\pm$ 95\\% interval), Prompt match, Realism gap ($\\times10^{-3}$), Backgr.: background kept, Seam: colour jump at the edit-region border. Bold / underline: best / second best per column. Shaded: rows within both quality limits and 2 points of the window's best placement, not beaten on every measure by another such row.}\n"
            "\\label{tab:ablation}\n\\end{table*}\n")
     (OUT / "tables/ablation_all.tex").write_text(tex)
 
@@ -524,10 +517,10 @@ def extra_evidence() -> str:
     l39 = [f"{lab} & {100 * pm39[m]['pooled_iou_050']:.1f} & {pm39[m]['pooled_clip_ratio']:.3f} & {1e3 * pm39[m]['kid_excess']:.1f} & {pm39[m]['seconds']:.2f} \\\\"
            for lab, m in rows39]
     v40 = e40["variants"]
-    l40 = [f"Our method (window A) & {e40['method']['seconds']:.2f} & {100 * e40['method']['pooled_iou_050']:.1f} & {e40['method']['clip']:.3f} & {1e3 * e40['method']['kid']:.1f} & yes \\\\"]
+    l40 = [f"Our method (window A) & {e40['method']['seconds']:.2f} & {100 * e40['method']['pooled_iou_050']:.1f} & {e40['method']['clip']:.3f} & {1e3 * e40['method']['kid']:.1f} & {1e3 * e40['method']['masked_kid']:.1f} & yes \\\\"]
     for m, v in sorted(v40.items(), key=lambda kv: (kv[1]["seconds"], kv[0])):
         n, eta = m.split("_n")[1].split("_e")
-        l40.append(f"Student self-guidance, {n} nudges, $\\eta={int(eta) / 1000:.3g}$ & {v['seconds']:.2f} & {100 * v['pooled_iou_050']:.1f} & {v['clip']:.3f} & {1e3 * v['kid']:.1f} & {'yes' if v['passes_quality'] else 'no'} \\\\")
+        l40.append(f"Student self-guidance, {n} nudges, $\\eta={int(eta) / 1000:.3g}$ & {v['seconds']:.2f} & {100 * v['pooled_iou_050']:.1f} & {v['clip']:.3f} & {1e3 * v['kid']:.1f} & {1e3 * v['masked_kid']:.1f} & {'yes' if v['passes_quality'] else 'no'} \\\\")
     rows28 = [("Teacher's push, masked by the edit region", "b_mask"), ("Teacher's push through the network's output form", "oracle_ds"),
               ("First learned push network", "net_full"), ("Student self-guidance", "tdm_m1_s899-674-449_n2_e060"), ("No guidance", "tdm_plain")]
     l28 = [f"{lab} & {100 * e28[m]['pooled_iou_050']:.1f} \\\\" for lab, m in rows28]
@@ -552,14 +545,14 @@ Method & In box & Prompt & Realism & Sec./image \\\\
 \\end{{table}}
 \\begin{{table}}[!htb]
 \\centering\\footnotesize\\setlength{{\\tabcolsep}}{{3pt}}
-\\begin{{tabular}}{{@{{}}lccccc@{{}}}}
+\\begin{{tabular}}{{@{{}}lcccccc@{{}}}}
 \\toprule
-Method & Sec./image & In box & Prompt & Realism & Passes limits \\\\
+Method & Sec./image & In box & Prompt & Realism & Masked realism & Passes limits \\\\
 \\midrule
 {nl.join(l40)}
 \\bottomrule
 \\end{{tabular}}
-\\caption{{\\textbf{{Stronger student self-guidance at matched sampling time}}, window A, on 768 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). More or stronger nudges per step reach our method's placement only by breaking the quality limits.}}
+\\caption{{\\textbf{{Stronger student self-guidance at matched sampling time}}, window A, on 768 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). Masked realism: the realism gap with the box masked out ($\\\\times10^{{-3}}$), which tests the background; in this study a variant passes only if prompt match $\\\\ge 0.95$, realism gap $\\\\le 6.85$ and masked realism gap $\\\\le 7.3$. More or stronger nudges per step reach our method's placement only by breaking the quality limits; the gentler variants keep prompt match and realism but fail on the background.}}
 \\label{{tab:extra_latency}}
 \\end{{table}}
 \\begin{{table}}[!htb]
