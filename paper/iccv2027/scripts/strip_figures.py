@@ -69,7 +69,7 @@ def strip(row: dict, rows: list, name: str, cell: float = 0.9, label_w: float = 
 
 TEASER = [("teacher_unguided", "Teacher, 20 steps,\nno guidance"), ("teacher_window_D", "Teacher, box guidance\n(window D)"),
           ("student_unguided", "Student, 4 steps,\nno guidance"), ("student_self_guidance", "Student\nself-guidance"),
-          ("winD_runa_push_p075_nolate", "Student + learned\npush only"), ("winD_ladA_7_6", "Ours (learned push + nudges,\nbackground copied back)")]
+          ("winD_runa_push_p075_nolate", "Student + learned\npush only"), ("winD_ladA_7_6", "Ours")]
 
 
 def teaser(row: dict, name: str, cell: float = 1.1, rows: list = None) -> None:

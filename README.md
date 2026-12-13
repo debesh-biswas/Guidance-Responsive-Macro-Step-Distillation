@@ -2,6 +2,11 @@
 
 **Debesh Biswas** · Boston University
 
+[![Status: under review](https://img.shields.io/badge/status-under%20review%20(ICCV%202027)-orange)](Learning_to_Push.pdf)
+[![Paper PDF](https://img.shields.io/badge/paper-PDF-blue)](Learning_to_Push.pdf)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10--3.13-informational)](requirements.txt)
+
 > **Status: submission under review (ICCV 2027).** This is not a peer-reviewed or published paper. Copyright © 2026 Debesh Biswas, all rights reserved: no part of this repository (code, paper, figures or data) may be copied, reused, modified or redistributed without written permission. See [LICENSE](LICENSE).
 
 📄 **[Paper (PDF, submitted version)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md) · 📝 [Paper source](paper/iccv2027/)

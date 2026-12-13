@@ -49,7 +49,7 @@ def fill_readme() -> None:
 def teaser() -> None:
     out = ROOT / "docs" / "assets"
     out.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", str(PAPER / "figures" / "teaser.pdf"), str(out / "teaser")], check=True)
+    subprocess.run(["pdftoppm", "-r", "220", "-png", "-singlefile", str(PAPER / "figures" / "teaser.pdf"), str(out / "teaser")], check=True)
 
 
 def title_of(unit: Path) -> str:
