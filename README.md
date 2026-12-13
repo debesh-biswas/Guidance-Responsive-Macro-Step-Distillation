@@ -1,92 +1,84 @@
-# Guidance-Responsive Macro-Step Distillation
+# Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students
 
-## Paper (final)
+**Debesh Biswas** · Boston University
 
-**[Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students](Learning_to_Push.pdf)** — Debesh Biswas, Boston University. ICCV 2027 format; main paper, references and appendix in one PDF.
+> **Status: submission under review (ICCV 2027).** This is not a peer-reviewed or published paper. Copyright © 2026 Debesh Biswas, all rights reserved: no part of this repository (code, paper, figures or data) may be copied, reused, modified or redistributed without written permission. See [LICENSE](LICENSE).
 
-Training-free layout guidance places an object inside a user-given box by repeatedly nudging the noisy latent, which needs many sampling steps. Few-step distilled students leave almost none, and guiding them directly (student self-guidance) moves objects but redraws most of the scene. The paper learns what the guidance would have done: a small network, trained offline on a 20-step PixArt-α teacher, predicts how the teacher's guidance over a window of its steps changes the latent, and a 4-step student applies this learned push once at a guidance point, together with a few of its own nudges and the background copied back from the unguided student. On COCO the method places more objects in their box than student self-guidance for early and middle guidance windows, matches it for the latest ones while keeping most of the scene, and for the earliest window surpasses the guided teacher at about half its sampling time.
+📄 **[Paper (PDF, submitted version)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md) · 📝 [Paper source](paper/iccv2027/)
 
-- Paper source, generated tables and figure scripts: [`paper/iccv2027/`](paper/iccv2027/) (`scripts/make_tables.py` writes every table and the number macros from logged runs).
-- Experiment records: `experiments/` (one specification per unit), run log [`UPDATES.md`](UPDATES.md), cluster jobs [`JOB_LOG.md`](JOB_LOG.md).
+![Teaser: box control for a 4-step student](docs/assets/teaser.png)
+
+*The fire hydrant should be inside the red box. Without guidance both models draw it elsewhere; the guided 20-step teacher fills the box but loses most of the scene; student self-guidance stretches the object; the learned push alone leaves a second hydrant; ours places one hydrant and keeps the scene. Same test noise for all.*
+
+## Summary
+
+Training-free layout guidance places an object inside a user-given box by repeatedly nudging the noisy latent so that the object word's cross-attention moves into the box. It needs many sampling steps, and few-step distilled students leave almost none: guiding a 4-step student directly (*student self-guidance*) moves objects but redraws most of the scene. We learn what the guidance would have done instead of running it. A small network, trained offline on a 20-step PixArt-α teacher, predicts how the teacher's guidance over a window of its steps changes the latent, and the 4-step student applies this **learned push** once, at a *guidance point*. A few of the student's own nudges complete the move, and the background outside the object's region is copied back from the unguided student. The paper also slides the teacher's guidance window across six positions (A–F) and ablates every part.
+
+## Results (test set)
+
+<!-- results:start -->
+| Method | Objects in box (%) ↑ | Prompt match ↑ | Realism gap (×10⁻³) ↓ | Background kept ↑ |
+|---|---|---|---|---|
+| Teacher (20 steps), box guidance, window A | 67.1 | 0.905 | 12.3 | 0.33 |
+| Teacher (20 steps), box guidance, window D | 72.0 | 0.966 | 3.8 | 0.42 |
+| Teacher (20 steps), box guidance, window F | 66.0 | 0.983 | 1.8 | 0.51 |
+| Student (4 steps), self-guidance | 62.8 | 0.978 | 3.3 | 0.29 |
+| Student (4 steps), self-guidance + background copied back | 61.1 | 0.989 | 3.6 | 0.57 |
+| **Ours**, window A | 76.8 | 0.982 | 4.1 | 0.54 |
+| **Ours**, window D (main) | 66.0 | 0.986 | 4.8 | 0.72 |
+| **Ours**, window F | 62.6 | 0.991 | 4.2 | 0.73 |
+
+Ours = learned push + the student's own nudges + background copied back. 1,024 COCO val2017 prompts × 3 seeds. Paired gain of ours over student self-guidance in objects in box (same prompts and noise, 95% interval): window A +14.0 [12.1, 15.9], window D +3.3 [1.3, 5.3], window F -0.2 [-2.2, 1.8]. Generated from `paper/iccv2027/tables/numbers.tex` by `scripts/release/build_release_docs.py`; full tables, intervals and seams are in the paper.
+<!-- results:end -->
+
+## Repository map
+
+| Path | What it contains |
+|---|---|
+| [`Learning_to_Push.pdf`](Learning_to_Push.pdf) | The submitted paper (main text, references and appendix). |
+| [`paper/iccv2027/`](paper/iccv2027/) | Paper source; `tables/` and most `figures/` are **generated** by [`scripts/`](paper/iccv2027/scripts/) from stored results. |
+| [`src/guidance_benchmark/pixart/response_unet/`](src/guidance_benchmark/pixart/response_unet/) | The method: push network (`pushnet.py`), training data (`pushdata.py`), generation and evaluation of every method (`pusheval.py`), job entry point (`run.py`), generation traces (`trace.py`). |
+| [`src/guidance_benchmark/pixart/`](src/guidance_benchmark/pixart/) | PixArt-α teacher and student, box guidance (`layout/`), measures: realism (`kid_pooled.py`), background kept (`bg_paired.py`), seams (`seams.py`). |
+| [`experiments/`](experiments/README.md) | One folder per experiment or analysis unit, each with its registered `spec.md`; [index](experiments/README.md) marks the units the paper uses. |
+| [`UPDATES.md`](UPDATES.md), [`JOB_LOG.md`](JOB_LOG.md) | Dated log of every decision and result; every cluster job with its outcome. |
+| [`docs/`](docs/README.md) | Proposal, research plan, reproduction guide, provenance, decision records. |
+| [`tests/`](tests/) | Offline unit tests (no GPU, no model downloads). |
+| [`scripts/`](scripts/) | Cluster job scripts (`active/`), CPU guard, release-page builder (`release/`). |
+| [`analysis/`](analysis/), [`studies/`](studies/), [`configs/`](configs/) | Earlier analyses (A1–A11), the box-conditioned study data rules, shared configs. |
+| [`archive/`](archive/) | Superseded drafts and notes kept for the record. |
+
+## Reproducing the paper
+
+**Environment.** Python 3.10–3.13; `python -m venv .venv && .venv/bin/pip install -r requirements.txt`. Generation needs the PixArt-α teacher, the TDM 4-step student and an NVIDIA GPU (all runs used an L40S); see [`docs/REPRODUCING.md`](docs/REPRODUCING.md) and [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
+
+**Tables, numbers and figures from stored results** (run from the repository root; the stored images and per-image scores are large and live on cluster storage, not in git):
+
+```bash
+.venv/bin/python paper/iccv2027/scripts/make_tables.py      # every table and tables/numbers.tex (all numbers in the text)
+.venv/bin/python paper/iccv2027/scripts/strip_figures.py    # generation strips and teaser (from the A31/A32 traces)
+.venv/bin/python paper/iccv2027/scripts/qual_figure.py      # rule-picked qualitative cases
+.venv/bin/python scripts/release/build_release_docs.py      # this README's results table, teaser image and experiment index
+```
+
+**New runs.** Every run is registered first (`experiments/<unit>/spec.md`, `config.json`, `approval.json`) and launched from a frozen checkout with [`scripts/active/run_push_scc.sh`](scripts/active/run_push_scc.sh) (`PUSH_PART=<unit>-<part>`); see a recent unit such as [`experiments/E61-window-ladders/`](experiments/E61-window-ladders/) and its entries in [`JOB_LOG.md`](JOB_LOG.md). Tests: `.venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests`.
 
 ## Project history
 
-The project started from a broader question: preserve the endpoint response to guidance inside skipped teacher intervals.
-The disk reference mechanism is complete (E5 passed its registered oracle-state response gate); MNIST E6–E9 and A5–A7 document a negative teacher/guidance handoff.
-PixArt-α infrastructure (M2) and E10 established the layout-guidance setting
-([E10 confirmation](experiments/E10-pixart-layout-headroom/confirmation-summary.md)); the learned push and its evaluation (E19 onward) lead to the paper above.
+The repository started from a broader question, preserving a teacher's response to guidance inside skipped sampling intervals, under the working name *Guidance-Responsive Macro-Step Distillation*. Earlier tracks (a disk-placement reference mechanism, an MNIST track with a negative result, and the first PixArt-α headroom studies) are described in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md); the learned push and its evaluation run from E19 onward ([index](experiments/README.md)).
 
-## Track map
+## Citation
 
-| Track | Code | Tests | State |
-|---|---|---|---|
-| Shared infrastructure | `src/guidance_benchmark/core/` | `tests/core/` | CPU policy, devices, provenance, persistence, plotting and shared U-Net |
-| Disk mechanism | `src/guidance_benchmark/disk/` | `tests/disk/` | E1–E5 / A1, A3, A4; completed reference mechanism |
-| Legacy MNIST | `src/guidance_benchmark/legacy/mnist/` | `tests/legacy/mnist/` | E6–E9 / A5–A7; negative joint handoff |
-| PixArt infrastructure | `src/guidance_benchmark/pixart/` | `tests/pixart/` | [M2 complete](experiments/M2-pixart-gad-setup/summary.md); [E10 implementation / submission boundary](experiments/E10-pixart-layout-headroom/README.md) |
+The paper is under review; please do not cite or redistribute it without permission. If you have permission:
 
-`guidance_benchmark.cli` is the public thin dispatcher. Its existing disk and
-analysis subcommands remain available. Experiment/analysis records stay in
-`experiments/` and `analysis/`. Archived scheduler scripts live in
-`scripts/legacy/`; exact historical execution uses the original paths at a
-[reproduction tag](docs/REPRODUCING.md), including frozen source hashes.
-
-The [proposal](docs/PROPOSAL.md), [research plan](docs/RESEARCH_PLAN.md),
-[stage map](STAGES.md) and [handoff log](UPDATES.md) define the scientific scope.
-See [A7](analysis/A7-e9-guidance-diagnosis/summary.md) for the saved-output
-guidance diagnosis. E5 establishes relative response improvement for a fixed
-window; absolute disk validity remains weak and no inference speedup is claimed.
-
-## Install
-
-Python 3.10–3.13 is supported. Existing light dependencies stay unchanged:
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+```bibtex
+@unpublished{biswas2026learningtopush,
+  title  = {Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students},
+  author = {Biswas, Debesh},
+  note   = {Submission under review (ICCV 2027)},
+  year   = {2026}
+}
 ```
 
-On SCC, use the already validated environment or an available Python/PyTorch
-module. Module names and new-track cache locations must be supplied explicitly.
-Training and large evaluations use SCC batch jobs, with at most eight allocated
-cores. Tiny CPU verification uses two cores and one PyTorch inter-op thread:
+## License
 
-```bash
-MPLCONFIGDIR=/tmp/grmd-mpl .venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests
-```
-
-Run checks and smokes sequentially. The guard remains at its documented path
-because AGENTS.md names it; its implementation now imports the core CPU policy.
-
-## Current entrypoints
-
-```bash
-.venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.cli -- --help
-.venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.cli -- preview --help
-.venv/bin/python scripts/e8_cpu_guard.py --cores 2 --module guidance_benchmark.legacy.mnist.capacity_extension -- --help
-```
-
-Generic disk development remains supported. For example, `evaluate` takes a
-prediction NPZ with `images` and `sample_ids`, plus a target NPZ with aligned
-`targets` and `sample_ids`; outputs include CSR, geometry validity and position
-error. Invalid images stay in the CSR denominator. `preview` accepts training
-and validation only. Keep official/disk test archives untouched.
-
-The layout comparison uses only temporary synthetic fixtures, with no existing
-archive or model reads:
-
-```bash
-MPLCONFIGDIR=/tmp/grmd-mpl .venv/bin/python scripts/layout_smoke.py --track disk --output /tmp/disk-smoke.json
-MPLCONFIGDIR=/tmp/grmd-mpl .venv/bin/python scripts/layout_smoke.py --track mnist --output /tmp/mnist-smoke.json
-```
-
-These are tiny verification pipelines, not scientific experiments. Formal closed
-protocols cannot resume against the relocated tree: source/config/spec pins are
-intentionally unchanged and reject it. Follow [REPRODUCING](docs/REPRODUCING.md)
-for the historical commands and all provenance caveats. Historical reproduction
-instructions do not authorize a new run or opening protected splits.
-
-E10 closure: [decision 0002](docs/decisions/0002-pixart-window-response.md) completes the required review. A separately registered fixed-window oracle-response feasibility study may follow; E10 remains full_guidance_only. Approximation and matched-latency claims remain conditional.
-
-[E11 fixed-window response feasibility](experiments/E11-pixart-window-response/README.md) is preregistered, implemented and verified offline; ready for user-side SCC development submission. Initial job8196734 saved teacher pairs but failed sampler consistency before response training. The frozen-loop repair awaits GPU validation/retry; no confirmed response result exists, and approximation/speedup stages remain gated.
+Copyright © 2026 Debesh Biswas. **All rights reserved.** No licence is granted; see [LICENSE](LICENSE).

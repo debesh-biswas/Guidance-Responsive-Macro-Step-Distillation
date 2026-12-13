@@ -13,6 +13,20 @@
 
 
 
+## 2026-12-13 — DOC12: repository organised as a paper release
+
+- **User:** organise the repository like a professional paper release, everything linked, nothing removed (move unused material aside), do not disturb the running E62 jobs; the paper is a submission, not a published paper; add a licence so nobody can reuse the work.
+- **README.md** rewritten as the release page: title, author, status banner ("submission under review (ICCV 2027)", all rights reserved), PDF link, teaser image, summary, a **generated** results table (`scripts/release/build_release_docs.py` reads `paper/iccv2027/tables/numbers.tex`, the same macros as the paper), repository map, reproduction commands, project history, citation (with a do-not-cite-without-permission note) and licence.
+- **LICENSE:** "All rights reserved", no licence granted; third-party components keep their own licences. **CITATION.cff** (preferred citation: unpublished, under review).
+- **Index pages:** `experiments/README.md` (generated: every unit with its title, "paper" for units whose results the paper's scripts read), `docs/README.md`, `paper/iccv2027/README.md` (which script makes which output; Overleaf is the live copy).
+- **Moved with `git mv` (history kept) to `archive/`:** `Writeup.md`, `STAGES.md`, `agent-prompt-housekeeping-and-pixart.md`, `docs/superpowers/` (nothing in code or tests reads them). Old README development notes moved unchanged to `docs/DEVELOPMENT.md`.
+- **Not moved:** `src/`, `tests/`, `scripts/`, `experiments/`, `analysis/`, `studies/`, `paper/`, `configs/` (code reads these paths); nothing outside git touched; E62 jobs run from their frozen checkout and were not affected.
+- **Verification:** full suite 552 OK (1 skipped) after the moves.
+
+## 2026-12-13 — DOC11: final paper PDF in the repository root; README links it
+
+- `Learning_to_Push.pdf` (22 pages, the user's compiled submission) added at the root; README linked it. Pushed `main` (`45fd0f4`); local `main` was 363 commits ahead, so all work since the last push was published. Checked first: repository public; no file over 5 MB; no tokens or secret-like files; the only email in the new changes (the user's BU address) was already public. (This entry was missing from the DOC11 commit itself.)
+
 ## 2026-12-13 — W16: escaping fix in the matched-latency caption
 
 - The W15 caption text had doubled backslashes inside math (`$\\times10^{-3}$`, `$\\ge 0.95$`, `$\\le 6.85$`, `$\\le 7.3$`), which LaTeX reads as a line break (found by the Paper-writer session, fixed on Overleaf 8a1b951). Fixed in `make_tables.py`; no generated table contains a doubled backslash inside math any more.
