@@ -552,7 +552,7 @@ Method & Sec./image & In box & Prompt & Realism & Masked realism & Passes limits
 {nl.join(l40)}
 \\bottomrule
 \\end{{tabular}}
-\\caption{{\\textbf{{Stronger student self-guidance at matched sampling time}}, window A, on 768 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). Masked realism: the realism gap with the box masked out ($\\\\times10^{{-3}}$), which tests the background; in this study a variant passes only if prompt match $\\\\ge 0.95$, realism gap $\\\\le 6.85$ and masked realism gap $\\\\le 7.3$. More or stronger nudges per step reach our method's placement only by breaking the quality limits; the gentler variants keep prompt match and realism but fail on the background.}}
+\\caption{{\\textbf{{Stronger student self-guidance at matched sampling time}}, window A, on 768 unused COCO train2017 prompts $\\times$ 3 seeds (not the test set). Masked realism: the realism gap with the box masked out ($\\times10^{{-3}}$), which tests the background; in this study a variant passes only if prompt match $\\ge 0.95$, realism gap $\\le 6.85$ and masked realism gap $\\le 7.3$. More or stronger nudges per step reach our method's placement only by breaking the quality limits; the gentler variants keep prompt match and realism but fail on the background.}}
 \\label{{tab:extra_latency}}
 \\end{{table}}
 \\begin{{table}}[!htb]
