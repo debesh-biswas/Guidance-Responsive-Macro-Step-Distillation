@@ -13,6 +13,10 @@
 
 
 
+## 2026-12-13 — W16: escaping fix in the matched-latency caption
+
+- The W15 caption text had doubled backslashes inside math (`$\\times10^{-3}$`, `$\\ge 0.95$`, `$\\le 6.85$`, `$\\le 7.3$`), which LaTeX reads as a line break (found by the Paper-writer session, fixed on Overleaf 8a1b951). Fixed in `make_tables.py`; no generated table contains a doubled backslash inside math any more.
+
 ## 2026-12-13 — W15: exact ablation caption; masked-realism column in the matched-latency table
 
 - `ablation_all` caption replaced by the Paper-writer's Overleaf text (identical byte for byte).
