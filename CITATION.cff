@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "This paper is a submission under review and is not published. Please do not cite or redistribute it without the author's permission. All rights reserved (see LICENSE)."
+message: "This paper is a manuscript to be submitted to ICCV 2027 and is not published. Please do not cite or redistribute it without the author's permission. All rights reserved (see LICENSE)."
 title: "Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students"
 authors:
   - family-names: Biswas
@@ -15,4 +15,4 @@ preferred-citation:
     - family-names: Biswas
       given-names: Debesh
   year: 2026
-  notes: "Submission under review (ICCV 2027)"
+  notes: "To be submitted to ICCV 2027"

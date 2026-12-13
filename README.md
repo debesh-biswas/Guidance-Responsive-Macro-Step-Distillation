@@ -2,14 +2,14 @@
 
 **Debesh Biswas** · Boston University
 
-[![Status: under review](https://img.shields.io/badge/status-under%20review%20(ICCV%202027)-orange)](Learning_to_Push.pdf)
+[![Status: to be submitted to ICCV 2027](https://img.shields.io/badge/status-to%20be%20submitted%20(ICCV%202027)-orange)](Learning_to_Push.pdf)
 [![Paper PDF](https://img.shields.io/badge/paper-PDF-blue)](Learning_to_Push.pdf)
 [![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 [![Python 3.10–3.13](https://img.shields.io/badge/python-3.10--3.13-informational)](requirements.txt)
 
-> **Status: submission under review (ICCV 2027).** This is not a peer-reviewed or published paper. Copyright © 2026 Debesh Biswas, all rights reserved: no part of this repository (code, paper, figures or data) may be copied, reused, modified or redistributed without written permission. See [LICENSE](LICENSE).
+> **Status: to be submitted to ICCV 2027.** This is a manuscript, not a peer-reviewed or published paper. Copyright © 2026 Debesh Biswas, all rights reserved: no part of this repository (code, paper, figures or data) may be copied, reused, modified or redistributed without written permission. See [LICENSE](LICENSE).
 
-📄 **[Paper (PDF, submitted version)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md) · 📝 [Paper source](paper/iccv2027/)
+📄 **[Paper (PDF, manuscript)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md) · 📝 [Paper source](paper/iccv2027/)
 
 ![Teaser: box control for a 4-step student](docs/assets/teaser.png)
 
@@ -40,7 +40,7 @@ Ours = learned push + the student's own nudges + background copied back. 1,024 C
 
 | Path | What it contains |
 |---|---|
-| [`Learning_to_Push.pdf`](Learning_to_Push.pdf) | The submitted paper (main text, references and appendix). |
+| [`Learning_to_Push.pdf`](Learning_to_Push.pdf) | The paper manuscript (main text, references and appendix). |
 | [`paper/iccv2027/`](paper/iccv2027/) | Paper source; `tables/` and most `figures/` are **generated** by [`scripts/`](paper/iccv2027/scripts/) from stored results. |
 | [`src/guidance_benchmark/pixart/response_unet/`](src/guidance_benchmark/pixart/response_unet/) | The method: push network (`pushnet.py`), training data (`pushdata.py`), generation and evaluation of every method (`pusheval.py`), job entry point (`run.py`), generation traces (`trace.py`). |
 | [`src/guidance_benchmark/pixart/`](src/guidance_benchmark/pixart/) | PixArt-α teacher and student, box guidance (`layout/`), measures: realism (`kid_pooled.py`), background kept (`bg_paired.py`), seams (`seams.py`). |
@@ -73,16 +73,24 @@ The repository started from a broader question, preserving a teacher's response 
 
 ## Citation
 
-The paper is under review; please do not cite or redistribute it without permission. If you have permission:
+The paper has not been submitted or published yet; please do not cite or redistribute it without permission. If you have permission:
 
 ```bibtex
 @unpublished{biswas2026learningtopush,
   title  = {Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students},
   author = {Biswas, Debesh},
-  note   = {Submission under review (ICCV 2027)},
+  note   = {Manuscript, to be submitted to ICCV 2027},
   year   = {2026}
 }
 ```
+
+## Future work
+
+From the paper's Future Work section:
+
+- **Two students × two kinds of guidance.** The experiments use one student (distilled with trajectory distribution matching) and one form of nudge. The next step crosses two students — the same one, and a student distilled with an added geometric-alignment term that restores its sensitivity to the initial noise (GAD) — with two forms of guidance: our learned push and the spherical Gaussian constraint, which keeps each guidance step close to the data manifold.
+- **One push network for more settings.** A single push network that covers several guidance windows and several boxes per prompt.
+- **Human evaluation.** A human study of placement and of how well the object is drawn, alongside the automatic measures.
 
 ## License
 
