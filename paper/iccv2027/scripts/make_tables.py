@@ -571,7 +571,7 @@ Push at the guidance point & In box & \\hspace{{1em}} & Window & Cosine & Explai
 {nl.join(a + " & & " + b.replace(chr(92) * 2, "").strip() + " " + chr(92) * 2 if i < len(lfit) else a for i, (a, b) in enumerate(zip([x.replace(chr(92) * 2, "").strip() for x in l28] + [" & "] * (len(lfit) - len(l28)), lfit)))}
 \\bottomrule
 \\end{{tabular}}
-\\caption{{\\textbf{{How well the push is predicted.}} Left: window A, development set (64 prompts $\\times$ 3 seeds), learned push without nudges versus the teacher's actual push. Right: held-out fit of the push networks for each window (mean of 3 seeds): cosine between predicted and target direction inside the edit region, explained energy, predicted-to-target size ratio, and the cosine reached by a fitted multiple of the student's own nudge gradient.}}
+\\caption{{\\textbf{{How well the push is predicted.}} Left: window A, development set (64 prompts $\\times$ 3 seeds), the push alone (no nudges): the teacher's actual push against the first learned push network, with student self-guidance and no guidance for reference. Right: held-out fit of the push networks for each window (mean of 3 seeds): cosine between predicted and target direction inside the edit region, explained energy, predicted-to-target size ratio, and the cosine reached by a fitted multiple of the student's own nudge gradient.}}
 \\label{{tab:extra_fit}}
 \\end{{table}}
 """
