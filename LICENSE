@@ -1,0 +1,22 @@
+Copyright (c) 2026 Debesh Biswas. All rights reserved.
+
+This repository and everything in it (source code, documentation, the paper
+"Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion
+Students" and its figures, tables and data) are the property of the copyright
+holder. The paper is a submission under review and has not been published.
+
+No licence is granted. Without prior written permission from the copyright
+holder, you may not copy, reproduce, modify, merge, publish, distribute,
+sublicense, sell, or create derivative works from any part of this repository,
+and you may not use it to train or evaluate models or include it in other works.
+
+Viewing this repository on GitHub, and the limited copying that GitHub's Terms of
+Service permit for that purpose, does not grant any further rights.
+
+Third-party components keep their own licences: models, datasets and code
+referenced or loaded by this repository (for example PixArt-alpha, TDM, COCO,
+RT-DETR, CLIP and Inception) are governed by their respective licences; see
+docs/PROVENANCE.md.
+
+To request permission, contact the copyright holder through the repository
+owner's GitHub profile.

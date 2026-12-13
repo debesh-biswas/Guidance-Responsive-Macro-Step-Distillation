@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "This paper is a submission under review and is not published. Please do not cite or redistribute it without the author's permission. All rights reserved (see LICENSE)."
+title: "Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students"
+authors:
+  - family-names: Biswas
+    given-names: Debesh
+    affiliation: Boston University
+type: software
+license-url: "https://github.com/debesh-biswas/Guidance-Responsive-Macro-Step-Distillation/blob/main/LICENSE"
+repository-code: "https://github.com/debesh-biswas/Guidance-Responsive-Macro-Step-Distillation"
+preferred-citation:
+  type: unpublished
+  title: "Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students"
+  authors:
+    - family-names: Biswas
+      given-names: Debesh
+  year: 2026
+  notes: "Submission under review (ICCV 2027)"
