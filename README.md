@@ -1,12 +1,20 @@
 # Guidance-Responsive Macro-Step Distillation
 
-Research question: preserve the endpoint response to guidance inside skipped teacher intervals.
-The disk reference mechanism is complete: E5 passed its registered oracle-state response gate.
-MNIST E6–E9 and A5–A7 document a negative teacher/guidance handoff; RF unguided quality passes at E9.
-PixArt-α M2 infrastructure and E10 development/confirmation are complete. E10 reports
-[full_guidance_only](experiments/E10-pixart-layout-headroom/confirmation-summary.md): repeated-window
-control passes, while no registered single intervention passes all development gates.
-The protocol requires a guidance/novelty decision review before response experiments.
+## Paper (final)
+
+**[Learning to Push: Carrying Training-Free Layout Guidance into Few-Step Diffusion Students](Learning_to_Push.pdf)** — Debesh Biswas, Boston University. ICCV 2027 format; main paper, references and appendix in one PDF.
+
+Training-free layout guidance places an object inside a user-given box by repeatedly nudging the noisy latent, which needs many sampling steps. Few-step distilled students leave almost none, and guiding them directly (student self-guidance) moves objects but redraws most of the scene. The paper learns what the guidance would have done: a small network, trained offline on a 20-step PixArt-α teacher, predicts how the teacher's guidance over a window of its steps changes the latent, and a 4-step student applies this learned push once at a guidance point, together with a few of its own nudges and the background copied back from the unguided student. On COCO the method places more objects in their box than student self-guidance for early and middle guidance windows, matches it for the latest ones while keeping most of the scene, and for the earliest window surpasses the guided teacher at about half its sampling time.
+
+- Paper source, generated tables and figure scripts: [`paper/iccv2027/`](paper/iccv2027/) (`scripts/make_tables.py` writes every table and the number macros from logged runs).
+- Experiment records: `experiments/` (one specification per unit), run log [`UPDATES.md`](UPDATES.md), cluster jobs [`JOB_LOG.md`](JOB_LOG.md).
+
+## Project history
+
+The project started from a broader question: preserve the endpoint response to guidance inside skipped teacher intervals.
+The disk reference mechanism is complete (E5 passed its registered oracle-state response gate); MNIST E6–E9 and A5–A7 document a negative teacher/guidance handoff.
+PixArt-α infrastructure (M2) and E10 established the layout-guidance setting
+([E10 confirmation](experiments/E10-pixart-layout-headroom/confirmation-summary.md)); the learned push and its evaluation (E19 onward) lead to the paper above.
 
 ## Track map
 
