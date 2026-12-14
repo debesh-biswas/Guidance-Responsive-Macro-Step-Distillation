@@ -9,7 +9,7 @@
 
 > **Status: to be submitted to ICCV 2027.** This is a manuscript, not a peer-reviewed or published paper. Copyright © 2026 Debesh Biswas, all rights reserved: no part of this repository (code, paper, figures or data) may be copied, reused, modified or redistributed without written permission. See [LICENSE](LICENSE).
 
-📄 **[Paper (PDF, manuscript)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md) · 📝 [Paper source](paper/iccv2027/)
+📄 **[Paper (PDF, manuscript)](Learning_to_Push.pdf)** · 🧪 [Experiment index](experiments/README.md) · 📚 [Documentation](docs/README.md)
 
 ![Teaser: box control for a 4-step student](docs/assets/teaser.png)
 
@@ -41,7 +41,6 @@ Ours = learned push + the student's own nudges + background copied back. 1,024 C
 | Path | What it contains |
 |---|---|
 | [`Learning_to_Push.pdf`](Learning_to_Push.pdf) | The paper manuscript (main text, references and appendix). |
-| [`paper/iccv2027/`](paper/iccv2027/) | Paper source; `tables/` and most `figures/` are **generated** by [`scripts/`](paper/iccv2027/scripts/) from stored results. |
 | [`src/guidance_benchmark/pixart/response_unet/`](src/guidance_benchmark/pixart/response_unet/) | The method: push network (`pushnet.py`), training data (`pushdata.py`), generation and evaluation of every method (`pusheval.py`), job entry point (`run.py`), generation traces (`trace.py`). |
 | [`src/guidance_benchmark/pixart/`](src/guidance_benchmark/pixart/) | PixArt-α teacher and student, box guidance (`layout/`), measures: realism (`kid_pooled.py`), background kept (`bg_paired.py`), seams (`seams.py`). |
 | [`experiments/`](experiments/README.md) | One folder per experiment or analysis unit, each with its registered `spec.md`; [index](experiments/README.md) marks the units the paper uses. |
