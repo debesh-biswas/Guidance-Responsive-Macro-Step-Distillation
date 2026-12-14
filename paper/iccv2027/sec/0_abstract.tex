@@ -1,9 +1,0 @@
-\begin{abstract}
-Training-free layout guidance places an object inside a user-given box by nudging the noisy latent along the gradient of a cross-attention energy at a few sampling steps.
-Few-step distilled students are the models people want to run, yet they leave almost no steps to nudge: on a 4-step student, applying the same guidance to the student itself (student self-guidance) reaches only \Nsselfinbox\% of objects in their box.
-We propose a \emph{learned push}: a small network, trained offline from the 20-step teacher, that predicts in one shot how the teacher's guidance over a window of its steps would have moved the latent, and applies that change to the student at a single guidance point.
-Small nudges of the student's own around that point complete the move, and the rest of the image is copied back from the unguided student so that only the object's region changes.
-We study \emph{when} to guide by sliding the teacher's guidance window across six positions, and dissect the inference recipe part by part, including the seam that keeping the background leaves.
-On 1{,}024 COCO prompts with three seeds, our method places \NDCopyinbox\% of objects in their box for the main window D, \NgainD{} points more than student self-guidance on the same prompts and noise (95\% interval \NgainDlo--\NgainDhi), and \NACopyinbox\% for the earliest window, above every guided teacher.
-It keeps two and a half times as much of the scene (background kept \NDCopybg{} vs.\ \Nsselfbg), stays within both quality limits, and samples in about half the time of the guided teacher.
-\end{abstract}

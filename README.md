@@ -33,7 +33,7 @@ Training-free layout guidance places an object inside a user-given box by repeat
 | **Ours**, window D (main) | 66.0 | 0.986 | 4.8 | 0.72 |
 | **Ours**, window F | 62.6 | 0.991 | 4.2 | 0.73 |
 
-Ours = learned push + the student's own nudges + background copied back. 1,024 COCO val2017 prompts × 3 seeds. Paired gain of ours over student self-guidance in objects in box (same prompts and noise, 95% interval): window A +14.0 [12.1, 15.9], window D +3.3 [1.3, 5.3], window F -0.2 [-2.2, 1.8]. Generated from `paper/iccv2027/tables/numbers.tex` by `scripts/release/build_release_docs.py`; full tables, intervals and seams are in the paper.
+Ours = learned push + the student's own nudges + background copied back. 1,024 COCO val2017 prompts × 3 seeds. Paired gain of ours over student self-guidance in objects in box (same prompts and noise, 95% interval): window A +14.0 [12.1, 15.9], window D +3.3 [1.3, 5.3], window F -0.2 [-2.2, 1.8]. Generated from the paper's own number macros by `scripts/release/build_release_docs.py`; full tables, intervals and seams are in the paper.
 <!-- results:end -->
 
 ## Repository map
@@ -50,21 +50,6 @@ Ours = learned push + the student's own nudges + background copied back. 1,024 C
 | [`scripts/`](scripts/) | Cluster job scripts (`active/`), CPU guard, release-page builder (`release/`). |
 | [`analysis/`](analysis/), [`studies/`](studies/), [`configs/`](configs/) | Earlier analyses (A1–A11), the box-conditioned study data rules, shared configs. |
 | [`archive/`](archive/) | Superseded drafts and notes kept for the record. |
-
-## Reproducing the paper
-
-**Environment.** Python 3.10–3.13; `python -m venv .venv && .venv/bin/pip install -r requirements.txt`. Generation needs the PixArt-α teacher, the TDM 4-step student and an NVIDIA GPU (all runs used an L40S); see [`docs/REPRODUCING.md`](docs/REPRODUCING.md) and [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
-
-**Tables, numbers and figures from stored results** (run from the repository root; the stored images and per-image scores are large and live on cluster storage, not in git):
-
-```bash
-.venv/bin/python paper/iccv2027/scripts/make_tables.py      # every table and tables/numbers.tex (all numbers in the text)
-.venv/bin/python paper/iccv2027/scripts/strip_figures.py    # generation strips and teaser (from the A31/A32 traces)
-.venv/bin/python paper/iccv2027/scripts/qual_figure.py      # rule-picked qualitative cases
-.venv/bin/python scripts/release/build_release_docs.py      # this README's results table, teaser image and experiment index
-```
-
-**New runs.** Every run is registered first (`experiments/<unit>/spec.md`, `config.json`, `approval.json`) and launched from a frozen checkout with [`scripts/active/run_push_scc.sh`](scripts/active/run_push_scc.sh) (`PUSH_PART=<unit>-<part>`); see a recent unit such as [`experiments/E61-window-ladders/`](experiments/E61-window-ladders/) and its entries in [`JOB_LOG.md`](JOB_LOG.md). Tests: `.venv/bin/python scripts/e8_cpu_guard.py --cores 2 --tests`.
 
 ## Project history
 

@@ -30,3 +30,6 @@ notes/
 
 # Local knowledge graph (rebuilt by graphify hooks; kept out of git)
 graphify-out/
+
+# paper source (local only; removed from the repository 2026-12-13, kept in git history)
+paper/iccv2027/
